@@ -2,9 +2,22 @@
 
 **从第一张图到完整报告，把数据讲到可以做决定。**
 
-![见数 / 19 页经营演示、交互流向、同数据双版](docs/showcase/media/jee-selected-works.jpg)
+[![城市节律：沿出行时钟查看早高峰、午间、晚高峰和夜间](docs/showcase/motion/rhythm.gif)](https://jigongxian900-dotcom.github.io/data-charts-master/showcase/motion/rhythm.html)
 
-[看作品集](#打开成品) · [图表图谱](https://jigongxian900-dotcom.github.io/data-charts-master/diagram-atlas.html) · [安装](#安装与第一次使用) · [English](README.en.md)
+**旗舰动效｜一座城市的晚高峰。** 24 小时、三种出行方式。切换时间，亮起的扇区和累计读数一起变。[进入可操作作品 ↗](https://jigongxian900-dotcom.github.io/data-charts-master/showcase/motion/rhythm.html)
+
+[打开完整作品集 ↗](https://jigongxian900-dotcom.github.io/data-charts-master/showcase/) · [看动效案例](#会动的证据) · [图表图谱](https://jigongxian900-dotcom.github.io/data-charts-master/diagram-atlas.html) · [安装](#安装与第一次使用) · [English](README.en.md)
+
+## 会动的证据
+
+点开画面，试试改变周次、固定权重或追踪分支。
+
+| 01 · 订单怎么回落 | 02 · 为什么合计反而上涨 | 03 · 旧衣最后去了哪 |
+| --- | --- | --- |
+| [![五周订单，重点跟着周次走](docs/showcase/motion/retail.gif)](https://jigongxian900-dotcom.github.io/data-charts-master/showcase/motion/?scene=retail) | [![固定权重，拆开结构反转](docs/showcase/motion/shares.gif)](https://jigongxian900-dotcom.github.io/data-charts-master/showcase/motion/?scene=shares) | [![切换分支，追查100件旧衣](docs/showcase/motion/flow.gif)](https://jigongxian900-dotcom.github.io/data-charts-master/showcase/motion/?scene=flow) |
+| 移动周次，焦点与读数一起走；11 月 21 日是 616 单。 | 固定 1 月渠道权重，核对 2 月 32.8% 与实际 44.4%。 | 切换四条去向，分母固定为同一批 100 件。 |
+
+GIF 是实物界面录制。点任一画面进入可操作页面；下面三案可在同一入口连续切换。订单为公开 UCI Online Retail 数据集的示例汇总；结构和路由为示例数据。
 
 ## 打开成品
 

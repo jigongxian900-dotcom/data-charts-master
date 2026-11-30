@@ -42,13 +42,20 @@ footer{margin:78px 0 28px;color:var(--soft)}
 footer .wrap{border-top:1px solid var(--rule);padding-top:18px}
 @media(max-width:760px){.wrap{width:calc(100% - 32px)}.hero{padding-top:42px;grid-template-columns:1fr}.feature{grid-template-columns:1fr}.cases{grid-template-columns:repeat(2,minmax(0,1fr))}.feature div{padding:22px}header img{width:123px}nav{gap:10px}.row{margin-top:38px}}
 @media(max-width:455px){.cases{grid-template-columns:1fr}.row{align-items:start;flex-direction:column}.hero p:last-child{font-size:15px}}
-</style>
+.motion-demos{margin:14px 0 34px;gap:14px}.motion-demos a{display:block;color:inherit;text-decoration:none}.motion-demos a img{display:block;width:100%;height:auto;aspect-ratio:760/490;object-fit:contain}.motion-demos a span{display:block;padding:10px 0;border-bottom:1px solid currentColor;font-size:13px}#rhythm picture{display:block}#rhythm img{display:block;width:100%;height:auto;object-fit:contain}#rhythm a{color:inherit}</style>
 </head>
 <body>
-<header><div class="wrap"><a href="./" aria-label="Jee Charts 作品集"><img src="media/wordmark.svg" alt="Jee Charts"></a><nav><a href="#cases">案例</a><a href="#film">宣传片</a><a href="https://github.com/jigongxian900-dotcom/data-charts-master#安装与第一次使用">安装</a></nav></div></header>
+<header><div class="wrap"><a href="./" aria-label="Jee Charts 作品集"><img src="media/wordmark.svg" alt="Jee Charts"></a><nav><a href="#motion">动效</a><a href="#cases">案例</a><a href="#film">宣传片</a><a href="https://github.com/jigongxian900-dotcom/data-charts-master#安装与第一次使用">安装</a></nav></div></header>
 <main class="wrap">
   <section class="hero"><div><p class="small">JEE CHARTS · 见数</p><h1>把证据讲清楚。</h1><p>从业务问题出发，制作图表、交互报告和动态演示。</p></div><a href="../diagram-atlas.html">查看图形与动效图谱 ↗</a></section>
-  <article class="feature"><img src="media/dispatch-1.jpg" alt="四个配送片区的延迟走势和晚高峰演示封面"><div><p class="small">19 页动态演示</p><h2>晚餐晚到了，<br>支援先去哪？</h2><p>一组支援人手，四个配送片区。沿着准时率、延迟存量和未回传订单，把现场判断推到一条可执行的改派规则。</p><a href="dispatch-deck.html">进入演示 ↗</a>　<a href="dispatch-data.json">源数据</a></div></article>
+    <article class="feature" id="rhythm"><a href="motion/rhythm.html"><picture><source media="(prefers-reduced-motion: reduce)" srcset="motion/rhythm-poster.png"><img src="motion/rhythm.gif" alt="切换早高峰、午间、晚高峰与夜间，出行时钟各扇区亮起"></picture></a><div><p class="small">最新动效 / 24 小时 · 三种出行方式</p><h2>一座城市的<br>晚高峰</h2><p>读半径、切时段，直接看地铁、公交和骑行的构成。演示里每扇为 1 小时。</p><a href="motion/rhythm.html">亲手操作 ↗</a></div></article>
+<div class="row" id="motion"><h2>会动的证据</h2><p>点开一张图，动手改变读数。</p></div>
+  <div class="cases motion-demos">
+    <a href="motion/?scene=retail"><picture><source media="(prefers-reduced-motion: reduce)" srcset="motion/retail-poster.png"><img src="motion/retail.gif" alt="五周订单，选择11月21日，读数616单"></picture><span>01 / 订单怎么回落</span></a>
+    <a href="motion/?scene=shares"><picture><source media="(prefers-reduced-motion: reduce)" srcset="motion/shares-poster.png"><img src="motion/shares.gif" alt="固定渠道权重，比较32.8%与44.4%"></picture><span>02 / 为什么合计反而上涨</span></a>
+    <a href="motion/?scene=flow"><picture><source media="(prefers-reduced-motion: reduce)" srcset="motion/flow-poster.png"><img src="motion/flow.gif" alt="选择旧衣去向，分母始终是100件"></picture><span>03 / 旧衣最终去了哪</span></a>
+  </div>
+<article class="feature"><img src="media/dispatch-1.jpg" alt="四个配送片区的延迟走势和晚高峰演示封面"><div><p class="small">19 页动态演示</p><h2>晚餐晚到了，<br>支援先去哪？</h2><p>一组支援人手，四个配送片区。沿着准时率、延迟存量和未回传订单，把现场判断推到一条可执行的改派规则。</p><a href="dispatch-deck.html">进入演示 ↗</a>　<a href="dispatch-data.json">源数据</a></div></article>
   <div class="row" id="cases"><h2>可操作的案例</h2><p>演示数据均为原创模拟。</p></div>
   <div class="cases">
     <article class="case"><a href="bridge.html"><img src="media/bridge.jpg" alt="总激活率的变化与归因桥" loading="lazy"><h3>两条渠道都降，总激活率却升了</h3></a><p>固定渠道占比，查清指标为何反转。</p></article>
