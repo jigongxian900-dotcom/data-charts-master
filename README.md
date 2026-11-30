@@ -26,6 +26,17 @@
 
 案例使用模拟数据。
 
+## 同一组数据，两种读法
+
+**开会先看变化，复盘再看原因。** 固定五周订单、比较基准、颜色与来源；只换主图的空间和辅助证据的出场顺序。
+
+| A · 研究版：主图与辅助证据同屏 | B · 决策版：放大关键变化 |
+| --- | --- |
+| [![研究版，主图和两项辅助指标](docs/showcase/retail-style/retail-study.png)](https://jigongxian900-dotcom.github.io/data-charts-master/showcase/retail-style/study.html) | [![决策版，通栏订单趋势](docs/showcase/retail-style/retail-decision.png)](https://jigongxian900-dotcom.github.io/data-charts-master/showcase/retail-style/decision.html) |
+| 订单量、每单件数、商品件数放在一次扫读中。 | 主图比研究版宽 27%，看最后两周的变化更直接。 |
+
+[下载练习题和输入](docs/showcase/retail-style/brief.md) · [查看 A/B 方法与数据出处](docs/showcase/retail-style/method.md) · [下载图表计划 JSON](docs/showcase/retail-style/retail-plan.json)
+
 ## 安装与第一次使用
 
 在项目根目录执行一条命令。根据你使用的 Agent 选对应路径。

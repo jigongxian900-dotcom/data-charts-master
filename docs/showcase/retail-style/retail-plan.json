@@ -1,0 +1,98 @@
+{
+  "format": "report",
+  "evidenceSpread": true,
+  "reportStyle": "survey",
+  "palette": "tidal",
+  "chapter": "英国网上零售交易",
+  "scope": "2011 年 10 月 24 日至 11 月 27 日",
+  "title": "订单量在最后一周回落",
+  "lead": "最后一周记录 616 单，较前一周少 71 单。商品件数也同步下降。",
+  "heroChart": "orders",
+  "figures": [
+    {
+      "id": "orders",
+      "kind": "years",
+      "evidenceFrame": true,
+      "title": "连续五周的订单量",
+      "unit": "单",
+      "data": [
+        [
+          "10月24日",
+          519
+        ],
+        [
+          "10月31日",
+          527
+        ],
+        [
+          "11月07日",
+          634
+        ],
+        [
+          "11月14日",
+          687
+        ],
+        [
+          "11月21日",
+          616
+        ]
+      ],
+      "focus": "11月21日"
+    }
+  ],
+  "evidenceKpis": [
+    {
+      "kind": "trend",
+      "label": "每单件数",
+      "unit": "件",
+      "data": [
+        [
+          "10月24日",
+          288.4
+        ],
+        [
+          "10月31日",
+          301.1
+        ],
+        [
+          "11月07日",
+          288.1
+        ],
+        [
+          "11月14日",
+          270.2
+        ],
+        [
+          "11月21日",
+          252.2
+        ]
+      ],
+      "context": "每周商品件数 ÷ 该周订单数"
+    },
+    {
+      "kind": "pair",
+      "label": "最近两周商品件数",
+      "unit": "件",
+      "data": [
+        [
+          "11月14日",
+          185609
+        ],
+        [
+          "11月21日",
+          155342
+        ]
+      ],
+      "context": "按同一自然周统计"
+    }
+  ],
+  "order": [
+    [
+      "@",
+      "统计范围",
+      "基于 UCI Online Retail 公开交易数据的正向记录汇总。日期为每个自然周的起始日。"
+    ]
+  ],
+  "source": "https://doi.org/10.24432/C5BW33",
+  "provenance": "Daqing Chen · UCI Online Retail"
+}
