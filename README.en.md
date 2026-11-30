@@ -110,19 +110,19 @@ The 54-case gallery recomposes KPI cards, mini-trends and complete readings for 
 Codex:
 
 ```sh
-git clone https://github.com/jigongxian900-dotcom/data-charts-master.git .agents/skills/jee-charts-master
+git clone https://github.com/jigongxian900-dotcom/data-charts-master.git .agents/skills/jee-charts
 ```
 
 Claude Code:
 
 ```sh
-git clone https://github.com/jigongxian900-dotcom/data-charts-master.git .claude/skills/jee-charts-master
+git clone https://github.com/jigongxian900-dotcom/data-charts-master.git .claude/skills/jee-charts
 ```
 
-Open an agent session in that project. Invoke `$jee-charts-master` in Codex or `/jee-charts-master` in Claude Code. If discovery is unavailable, ask the agent to read the installed `SKILL.md` directly.
+Open an agent session in that project. Invoke `$jee-charts` in Codex or `/jee-charts` in Claude Code. If discovery is unavailable, ask the agent to read the installed `SKILL.md` directly.
 
 ```text
-Use jee-charts-master. Identify which regions missed target.
+Use jee-charts. Identify which regions missed target.
 Check periods, units, denominators and missing values before choosing the chart.
 Build an offline HTML with source notes, raw table, mobile layout and SVG export.
 Use the ruby palette. A missing target is unknown, not zero.

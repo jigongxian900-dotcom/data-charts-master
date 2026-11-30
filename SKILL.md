@@ -1,6 +1,6 @@
 ---
-name: jee-charts-master
-description: 按业务问题设计数据图表、复杂组合、流程图和架构图，生成离线交互 HTML、单页或多章报告、16:9 演示及 SVG。按图义匹配动效，保留口径、责任与真实路径。原名 data-charts-master。
+name: jee-charts
+description: 按业务问题设计数据图表、复杂组合、流程图和架构图，生成离线交互 HTML、单页或多章报告、16:9 演示及 SVG。按图义匹配动效，保留口径、责任与真实路径。旧名 jee-charts-master、data-charts-master。
 ---
 
 # Jee Charts

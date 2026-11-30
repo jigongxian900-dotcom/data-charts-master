@@ -1,18 +1,27 @@
-<p align="center"><img src="docs/showcase/media/wordmark.svg" width="304" alt="Jee Charts"></p>
+# Jee Charts · 见数 / Jee吉吉
 
-# Jee Charts · 见数
+**从第一张图到完整报告，把数据讲到可以做决定。**
 
-从业务问题出发，生成能交付的**图表、交互报告和动态演示**。适用于 Codex、Claude Code 和支持 `SKILL.md` 的 Agent。
+![见数 / 19 页经营演示、交互流向、同数据双版](docs/showcase/media/jee-selected-works.jpg)
 
-[打开作品集 ↗](https://jigongxian900-dotcom.github.io/data-charts-master/showcase/) · [看宣传片 ↗](https://jigongxian900-dotcom.github.io/data-charts-master/showcase/#film) · [安装](#安装与第一次使用) · [English](README.en.md)
-
-[![同一条证据随动效展开：36.0%、32.8%、44.4%](docs/showcase/media/launch-motion.gif)](https://jigongxian900-dotcom.github.io/data-charts-master/showcase/#film)
+[看作品集](#打开成品) · [图表图谱](https://jigongxian900-dotcom.github.io/data-charts-master/diagram-atlas.html) · [安装](#安装与第一次使用) · [English](README.en.md)
 
 ## 打开成品
 
 [![《晚餐晚到了，支援先去哪？》19 页经营演示](docs/showcase/media/dispatch-1.jpg)](https://jigongxian900-dotcom.github.io/data-charts-master/showcase/dispatch-deck.html)
 
 **晚餐晚到了，支援先去哪？** 19 页 16:9 动态演示。从晚高峰延迟读数一路推到有条件的改派规则。第 13 页可以改动补传单数，观察该留在北城还是换到东岸。[看完整演示](https://jigongxian900-dotcom.github.io/data-charts-master/showcase/dispatch-deck.html) · [核对源数据](docs/showcase/dispatch-data.json)
+
+
+### 交互作品选集
+
+| 旧衣去哪儿了 · 流向 | 售后工单 · 分布与层级 |
+| --- | --- |
+| [![旧衣流向案例](docs/showcase/media/routes.jpg)](https://jigongxian900-dotcom.github.io/data-charts-master/showcase/routes.html) | [![售后工单分布案例](docs/showcase/media/density.jpg)](https://jigongxian900-dotcom.github.io/data-charts-master/showcase/density.html) |
+| 沿路径查看去处与在途差额。 | 下钻六边形密集区，再看支出层级。 |
+
+[![动态演示选段](docs/showcase/media/launch-motion.gif)](https://jigongxian900-dotcom.github.io/data-charts-master/showcase/#film)
+
 
 | 场景 | 成品 | 可以做什么 |
 | --- | --- | --- |
@@ -44,16 +53,16 @@
 **Codex**
 
 ```sh
-git clone https://github.com/jigongxian900-dotcom/data-charts-master.git .agents/skills/jee-charts-master
+git clone https://github.com/jigongxian900-dotcom/data-charts-master.git .agents/skills/jee-charts
 ```
 
 **Claude Code**
 
 ```sh
-git clone https://github.com/jigongxian900-dotcom/data-charts-master.git .claude/skills/jee-charts-master
+git clone https://github.com/jigongxian900-dotcom/data-charts-master.git .claude/skills/jee-charts
 ```
 
-把数据交给 Agent，在 Codex 中点名 `$jee-charts-master`，在 Claude Code 中使用 `/jee-charts-master`。也可以直接把下面的请求和数据一起交给 Agent。
+把数据交给 Agent，在 Codex 中点名 `$jee-charts`，在 Claude Code 中使用 `/jee-charts`。也可以直接把下面的请求和数据一起交给 Agent。
 
 ```text
 用 Jee Charts 把这份运营数据做成带交互的 16:9 HTML 演示。
