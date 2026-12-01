@@ -1,0 +1,24 @@
+[data-motion-profile="resolve"] .moving .signature-bar{
+  animation-duration:.48s;animation-timing-function:cubic-bezier(.21,.71,.28,1)
+}
+[data-motion-profile="resolve"] .moving .end-gap-proof{
+  animation-timing-function:cubic-bezier(.2,.72,.24,1)
+}
+[data-motion-profile="carry"] .moving .signature-bar{
+  animation-duration:.69s;animation-timing-function:cubic-bezier(.32,.05,.18,1)
+}
+[data-motion-profile="carry"] .moving .cover .signature-proof:not(.has-context) .signature-result>:is(strong,small){
+  animation-delay:calc(var(--sum-delay) + .24s)
+}
+/* In a diagnostic view the whole scale is available before a selective highlight. */
+[data-motion-profile="inspect"] .moving :is(.slide-pictures> :not([data-geometry="waterfall"]),.evidence-pair,.exhibit-pair,.signature-recall) *{
+  animation:none!important
+}
+[data-motion-profile="inspect"] .moving :not([data-geometry="waterfall"]) > :is(.draw,.kpi-trace,.kpi-ring-fill){stroke-dashoffset:0}
+[data-motion-profile="inspect"] .moving .slide-pictures> :not([data-geometry="waterfall"]) :is(.trace,.from-left,.from-right,.from-base,.from-top){clip-path:none}
+@media (prefers-reduced-motion:no-preference){
+  [data-motion-profile="inspect"] .moving :is(.end-gap-proof,.signature-end,.reconciled-net){
+    animation:inspect-focus .28s ease-out .18s both!important
+  }
+}
+@keyframes inspect-focus{from{opacity:.38}to{opacity:1}}

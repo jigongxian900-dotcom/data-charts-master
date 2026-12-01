@@ -1,0 +1,738 @@
+{
+  "name": "见数 · Chromatic Atlas",
+  "version": "1.6",
+  "default_theme_ids": [
+    "ruby",
+    "tidal",
+    "cobalt",
+    "grove",
+    "iris",
+    "nocturne",
+    "graphite"
+  ],
+  "featured_theme_ids": [
+    "harbor-finance",
+    "copper-retail",
+    "azure-growth",
+    "ink-research"
+  ],
+  "purpose": "Jee Charts 原创演示与报告配色。旧图谱配色继续使用原有配色文件。",
+  "roles": {
+    "accent": "主比较对象或当前选择，不代表好坏",
+    "accent2": "第二比较对象，避免用于同一对象的不同状态",
+    "positive": "有利结果；涨跌是否有利必须按指标定义判断",
+    "negative": "不利结果；降低类指标不能把下降自动标红",
+    "neutral": "参照或未选对象；未知必须另配缺失符号",
+    "categorical": "离散类别，同一文档保留类别到颜色的映射",
+    "sequential": "从低到高；须有数值图例，不能表示离散类别",
+    "diverging": "负偏离到正偏离，中点必须有业务基准，不自动等于好坏"
+  },
+  "themes": [
+    {
+      "id": "amber-night",
+      "name": "夜色金",
+      "use": "暗场专题与现场大屏；焦墨底、琥珀焦点、铜橘次证据。用于明确的起始、终点或关键变化。",
+      "paper": "#1D1D19",
+      "surface": "#25251F",
+      "ink": "#F3E9D5",
+      "muted": "#C4B8A2",
+      "grid": "#4F4C40",
+      "accent": "#F6C56E",
+      "accent2": "#E79A70",
+      "neutral": "#A79C84",
+      "positive": "#AFC494",
+      "negative": "#EEA293",
+      "categorical": [
+        "#F6C56E",
+        "#E79A70",
+        "#606B60",
+        "#9B947C",
+        "#9A775D",
+        "#757F83",
+        "#484A41",
+        "#B1AA99"
+      ],
+      "sequential": [
+        "#302E24",
+        "#53462C",
+        "#7F6234",
+        "#B48A4D",
+        "#F6C56E",
+        "#FFE2A7"
+      ],
+      "diverging": [
+        "#E79780",
+        "#AB6E5A",
+        "#6C4E40",
+        "#302E24",
+        "#514F36",
+        "#A47F48",
+        "#F6C56E"
+      ]
+    },
+    {
+      "id": "lacquer-red",
+      "name": "朱漆红",
+      "use": "消费品、零售与中文经营年报；暖白底，朱漆红聚焦，胡桃褐支撑对照。",
+      "paper": "#F7EFE5",
+      "surface": "#FDF7EE",
+      "ink": "#2F2322",
+      "muted": "#66564E",
+      "grid": "#D3C4B8",
+      "accent": "#8D263B",
+      "accent2": "#85512F",
+      "neutral": "#796B62",
+      "positive": "#3C6454",
+      "negative": "#7D4637",
+      "categorical": [
+        "#8D263B",
+        "#85512F",
+        "#636D60",
+        "#A39B8D",
+        "#B56861",
+        "#8B766C",
+        "#C7B9AA",
+        "#535D6D"
+      ],
+      "sequential": [
+        "#F6E8E1",
+        "#E8C6C1",
+        "#CC938F",
+        "#AE615F",
+        "#8D263B",
+        "#5F1828"
+      ],
+      "diverging": [
+        "#7D4637",
+        "#AC7661",
+        "#D8B1A0",
+        "#F7EFE5",
+        "#BBC7B9",
+        "#799282",
+        "#3C6454"
+      ]
+    },
+    {
+      "id": "glacier-blue",
+      "name": "冰川蓝",
+      "use": "产品、科技与科研对照；冷瓷白底、矿物蓝焦点、低饱和苔色第二证据。",
+      "paper": "#EDF3F5",
+      "surface": "#F6FAFB",
+      "ink": "#202D35",
+      "muted": "#475E69",
+      "grid": "#C2D0D6",
+      "accent": "#275B83",
+      "accent2": "#4F633B",
+      "neutral": "#647985",
+      "positive": "#426548",
+      "negative": "#855342",
+      "categorical": [
+        "#275B83",
+        "#4F633B",
+        "#5A7584",
+        "#91A6AB",
+        "#8D7773",
+        "#788E98",
+        "#B0BCC3",
+        "#6A6282"
+      ],
+      "sequential": [
+        "#E7EFF3",
+        "#C7DCE7",
+        "#A2C2D4",
+        "#6794B3",
+        "#275B83",
+        "#173C59"
+      ],
+      "diverging": [
+        "#855342",
+        "#B9826D",
+        "#DDBCB0",
+        "#EDF3F5",
+        "#AEC8D9",
+        "#7297B3",
+        "#275B83"
+      ]
+    },
+    {
+      "id": "print-red",
+      "name": "胶印红",
+      "use": "看净变动与动作优先级。奶油纸面、深炭正文、浆果红决策焦点。",
+      "paper": "#F5EBDF",
+      "surface": "#FFF9F0",
+      "ink": "#27201F",
+      "muted": "#62514B",
+      "grid": "#CFC0B4",
+      "accent": "#A02248",
+      "accent2": "#624F63",
+      "neutral": "#766A65",
+      "positive": "#36624D",
+      "negative": "#A02248",
+      "categorical": [
+        "#A02248",
+        "#62566A",
+        "#9B512F",
+        "#375C50",
+        "#7D493A",
+        "#725875",
+        "#415469",
+        "#685629"
+      ],
+      "sequential": [
+        "#F8EEE9",
+        "#E7BEC8",
+        "#D7879C",
+        "#BF4E72",
+        "#A02248",
+        "#661631"
+      ],
+      "diverging": [
+        "#9A2E44",
+        "#C85B72",
+        "#EAA3A8",
+        "#F5EBDF",
+        "#ADD0B9",
+        "#608971",
+        "#365B4A"
+      ]
+    },
+    {
+      "id": "midnight-cyan",
+      "name": "午夜青",
+      "use": "低光放映与时间叙事。墨蓝舞台、轻灰文字、青色证据方向和琥珀参照。",
+      "paper": "#152129",
+      "surface": "#20303A",
+      "ink": "#EFF4EF",
+      "muted": "#BCC9C8",
+      "grid": "#3E5460",
+      "accent": "#7BD7C2",
+      "accent2": "#F2BB83",
+      "neutral": "#8BA4AC",
+      "positive": "#7BD7C2",
+      "negative": "#F4A69D",
+      "categorical": [
+        "#7BD7C2",
+        "#F2BB83",
+        "#B0A7E1",
+        "#7BB8E7",
+        "#F0A6B9",
+        "#A7C57F",
+        "#C3B59F",
+        "#88CAD5"
+      ],
+      "sequential": [
+        "#203D44",
+        "#2F5D60",
+        "#3C7980",
+        "#4EA39A",
+        "#7BD7C2",
+        "#CBF3DC"
+      ],
+      "diverging": [
+        "#C36C73",
+        "#BA9C87",
+        "#8D7570",
+        "#20303A",
+        "#397D79",
+        "#65B4A5",
+        "#A2E1CB"
+      ]
+    },
+    {
+      "id": "shop-blue",
+      "name": "工装蓝",
+      "use": "指标核对、计划与实绩的并读。高明度冷白、深蓝数字和带条件的橙色偏差。",
+      "paper": "#ECF0F6",
+      "surface": "#F9FBFE",
+      "ink": "#152743",
+      "muted": "#4D5E73",
+      "grid": "#B8C5D8",
+      "accent": "#1946A4",
+      "accent2": "#965025",
+      "neutral": "#657895",
+      "positive": "#27604F",
+      "negative": "#97432F",
+      "categorical": [
+        "#1946A4",
+        "#965025",
+        "#376E70",
+        "#684979",
+        "#6E6542",
+        "#8D405B",
+        "#415C78",
+        "#5D6C37"
+      ],
+      "sequential": [
+        "#E6EDF9",
+        "#BCD1F0",
+        "#8FB1E4",
+        "#5183CB",
+        "#1946A4",
+        "#102961"
+      ],
+      "diverging": [
+        "#96472B",
+        "#BB734C",
+        "#E3AF93",
+        "#ECF0F6",
+        "#9FBCE5",
+        "#5A86C5",
+        "#1946A4"
+      ]
+    },
+    {
+      "id": "harbor-finance",
+      "name": "港湾财务",
+      "use": "预算差额、现金流、成本与对账。底色冷白，参照用灰蓝，差额用独立正负色。",
+      "paper": "#F2F5F8",
+      "surface": "#FFFFFF",
+      "ink": "#243748",
+      "muted": "#4C6070",
+      "grid": "#D3DDE5",
+      "accent": "#254F71",
+      "accent2": "#866225",
+      "positive": "#33624F",
+      "negative": "#963E32",
+      "neutral": "#6A7C89",
+      "categorical": [
+        "#254F71",
+        "#866225",
+        "#33624F",
+        "#963E32",
+        "#665B87",
+        "#6B5A50",
+        "#376775",
+        "#7C4966"
+      ],
+      "sequential": [
+        "#EAF1F7",
+        "#C8D8E5",
+        "#A2BED0",
+        "#7299B6",
+        "#487493",
+        "#254F71"
+      ],
+      "diverging": [
+        "#963E32",
+        "#D39B87",
+        "#F2F5F8",
+        "#90AF9D",
+        "#33624F"
+      ]
+    },
+    {
+      "id": "copper-retail",
+      "name": "陶铜零售",
+      "use": "门店、品类和渠道结构。暖纸配陶铜与橄榄，门店比较另保留形状和名称。",
+      "paper": "#F7EFE2",
+      "surface": "#FFFAEF",
+      "ink": "#3B2D27",
+      "muted": "#635448",
+      "grid": "#DED0BE",
+      "accent": "#963F2B",
+      "accent2": "#536236",
+      "positive": "#34624B",
+      "negative": "#992F48",
+      "neutral": "#88715F",
+      "categorical": [
+        "#963F2B",
+        "#536236",
+        "#73527D",
+        "#336579",
+        "#8A5C21",
+        "#974E66",
+        "#625344",
+        "#4B6960"
+      ],
+      "sequential": [
+        "#FBEADB",
+        "#EFCCB4",
+        "#DEA788",
+        "#C47B57",
+        "#AD5638",
+        "#963F2B"
+      ],
+      "diverging": [
+        "#992F48",
+        "#CE96A1",
+        "#F7EFE2",
+        "#96B69E",
+        "#34624B"
+      ]
+    },
+    {
+      "id": "azure-growth",
+      "name": "晴蓝增长",
+      "use": "漏斗、留存和渠道分析。冷白加群青与浆果紫，成熟度和缺报独立标记。",
+      "paper": "#EFF4F8",
+      "surface": "#FFFFFF",
+      "ink": "#233448",
+      "muted": "#4E5E71",
+      "grid": "#D4E0E9",
+      "accent": "#28539B",
+      "accent2": "#963A71",
+      "positive": "#306650",
+      "negative": "#9F402C",
+      "neutral": "#718098",
+      "categorical": [
+        "#28539B",
+        "#963A71",
+        "#36715E",
+        "#9F402C",
+        "#765D30",
+        "#655697",
+        "#326F81",
+        "#6F5D52"
+      ],
+      "sequential": [
+        "#EDF3FF",
+        "#CDDBF4",
+        "#A7BEE6",
+        "#7D9FD3",
+        "#547CB8",
+        "#28539B"
+      ],
+      "diverging": [
+        "#9F402C",
+        "#DEA78D",
+        "#EFF4F8",
+        "#94B8A7",
+        "#306650"
+      ]
+    },
+    {
+      "id": "ink-research",
+      "name": "墨青科研",
+      "use": "论文图、区间估计和方法核查。白底、墨青和褐橙，保留灰度分辨。",
+      "paper": "#FAFAF7",
+      "surface": "#FFFFFF",
+      "ink": "#263135",
+      "muted": "#536066",
+      "grid": "#D5DDDE",
+      "accent": "#185967",
+      "accent2": "#925016",
+      "positive": "#33644D",
+      "negative": "#9E4551",
+      "neutral": "#68787C",
+      "categorical": [
+        "#185967",
+        "#925016",
+        "#6B527E",
+        "#38704F",
+        "#9E4551",
+        "#525E86",
+        "#5D6664",
+        "#796347"
+      ],
+      "sequential": [
+        "#ECF3F2",
+        "#CEDFDB",
+        "#AACAC5",
+        "#81B0AC",
+        "#548987",
+        "#185967"
+      ],
+      "diverging": [
+        "#9E4551",
+        "#D4A2A8",
+        "#FAFAF7",
+        "#96B8AB",
+        "#33644D"
+      ]
+    },
+    {
+      "id": "tidal",
+      "name": "墨海 · 珊瑚",
+      "use": "编辑式经营分析与对比叙事",
+      "paper": "#F7F5F0",
+      "surface": "#FFFFFF",
+      "ink": "#162F40",
+      "muted": "#596974",
+      "grid": "#D8DFDF",
+      "accent": "#176B87",
+      "accent2": "#C65338",
+      "positive": "#087F73",
+      "negative": "#B83D45",
+      "neutral": "#87969E",
+      "categorical": [
+        "#176B87",
+        "#C65338",
+        "#67823D",
+        "#7D62A3",
+        "#B47C16",
+        "#A74978",
+        "#3B8880",
+        "#686173"
+      ],
+      "sequential": [
+        "#EAF3F3",
+        "#C4DEDF",
+        "#93BFC6",
+        "#609DAB",
+        "#337A90",
+        "#15536E"
+      ],
+      "diverging": [
+        "#A6334E",
+        "#D5788D",
+        "#EFC1CB",
+        "#ECEBE7",
+        "#B6DADB",
+        "#5FA7AD",
+        "#176B78"
+      ]
+    },
+    {
+      "id": "cobalt",
+      "name": "霁蓝 · 琥珀",
+      "use": "精确比较、技术数据与清晰投屏",
+      "paper": "#F4F7FC",
+      "surface": "#FFFFFF",
+      "ink": "#192D52",
+      "muted": "#53647D",
+      "grid": "#D5DFEE",
+      "accent": "#3159BD",
+      "accent2": "#B3700F",
+      "positive": "#087F73",
+      "negative": "#B83D45",
+      "neutral": "#8393AE",
+      "categorical": [
+        "#3159BD",
+        "#B3700F",
+        "#168477",
+        "#9452A7",
+        "#BF5261",
+        "#6A7834",
+        "#27879D",
+        "#725D4E"
+      ],
+      "sequential": [
+        "#EDF1FE",
+        "#CAD6FA",
+        "#9DB3ED",
+        "#718FDC",
+        "#4D6AC7",
+        "#294497"
+      ],
+      "diverging": [
+        "#A4580D",
+        "#D79945",
+        "#F2D5A2",
+        "#EFF0F0",
+        "#BCCCF0",
+        "#7799DD",
+        "#3159BD"
+      ]
+    },
+    {
+      "id": "grove",
+      "name": "松绿 · 陶土",
+      "use": "持续运营、供应链与时间序列",
+      "paper": "#F5F6EF",
+      "surface": "#FFFFFB",
+      "ink": "#203C33",
+      "muted": "#596B5F",
+      "grid": "#D7DFD1",
+      "accent": "#2C765E",
+      "accent2": "#B65232",
+      "positive": "#20764F",
+      "negative": "#B54441",
+      "neutral": "#8E9C8C",
+      "categorical": [
+        "#2C765E",
+        "#B65232",
+        "#557DA1",
+        "#8C6193",
+        "#A58218",
+        "#AB587C",
+        "#467F82",
+        "#70674C"
+      ],
+      "sequential": [
+        "#EEF3E7",
+        "#D5E5C3",
+        "#AFCEA0",
+        "#82B27F",
+        "#528E62",
+        "#286746"
+      ],
+      "diverging": [
+        "#A34430",
+        "#D58464",
+        "#EECAB3",
+        "#EEEFE7",
+        "#C5DFCC",
+        "#7CB896",
+        "#2C765E"
+      ]
+    },
+    {
+      "id": "iris",
+      "name": "梅紫 · 青瓷",
+      "use": "多组科研分布、区间与关系探索",
+      "paper": "#F8F4F8",
+      "surface": "#FFFFFF",
+      "ink": "#392C4A",
+      "muted": "#6C6077",
+      "grid": "#E0D8E4",
+      "accent": "#80529A",
+      "accent2": "#237F88",
+      "positive": "#087F73",
+      "negative": "#B83D45",
+      "neutral": "#9D90A6",
+      "categorical": [
+        "#80529A",
+        "#237F88",
+        "#BE6541",
+        "#5574AD",
+        "#77853C",
+        "#B94D7A",
+        "#9C7C26",
+        "#6B626A"
+      ],
+      "sequential": [
+        "#F2ECF6",
+        "#DFCCE9",
+        "#C6AAD9",
+        "#AA84C2",
+        "#8A60A8",
+        "#653C81"
+      ],
+      "diverging": [
+        "#75418F",
+        "#AE80C0",
+        "#DDC3E6",
+        "#EEEBEE",
+        "#BADEE0",
+        "#69ADB4",
+        "#237F88"
+      ]
+    },
+    {
+      "id": "nocturne",
+      "name": "夜航 · 流光",
+      "use": "屏幕探索与演示；打印切换浅色主题",
+      "paper": "#101C2C",
+      "surface": "#16263A",
+      "ink": "#F0F5F9",
+      "muted": "#ACBBCB",
+      "grid": "#35495F",
+      "accent": "#ACDE6B",
+      "accent2": "#77C6F0",
+      "positive": "#63D5B1",
+      "negative": "#FF9589",
+      "neutral": "#879AAE",
+      "categorical": [
+        "#ACDE6B",
+        "#77C6F0",
+        "#F5AD79",
+        "#C3A2EA",
+        "#64D4C0",
+        "#F28BB2",
+        "#E9D178",
+        "#BBC8D5"
+      ],
+      "sequential": [
+        "#263E4D",
+        "#365F64",
+        "#4A8280",
+        "#63A79A",
+        "#82C9A9",
+        "#B1E5BC"
+      ],
+      "diverging": [
+        "#F49A99",
+        "#B8798B",
+        "#735A74",
+        "#354153",
+        "#406F7D",
+        "#58ABB0",
+        "#83DDD3"
+      ]
+    },
+    {
+      "id": "graphite",
+      "name": "石墨 · 印刷",
+      "use": "黑白打印与无彩色检查；必须加线型/纹理/直接标签",
+      "paper": "#FAF9F6",
+      "surface": "#FFFFFF",
+      "ink": "#252727",
+      "muted": "#626565",
+      "grid": "#D6D8D5",
+      "accent": "#353A3C",
+      "accent2": "#7A8082",
+      "positive": "#404A48",
+      "negative": "#6E625E",
+      "neutral": "#929695",
+      "categorical": [
+        "#353A3C",
+        "#6D7476",
+        "#7D8687",
+        "#545859",
+        "#858D88",
+        "#6E7B73",
+        "#484D4C",
+        "#7C8076"
+      ],
+      "sequential": [
+        "#ECEEEB",
+        "#D2D6D2",
+        "#B4BAB6",
+        "#909994",
+        "#68736D",
+        "#3D4A42"
+      ],
+      "diverging": [
+        "#414141",
+        "#7C7C7C",
+        "#BABABA",
+        "#F2F2F2",
+        "#B4BDBA",
+        "#75867F",
+        "#33483F"
+      ]
+    },
+    {
+      "id": "ruby",
+      "name": "石榴红 · Ruby",
+      "use": "强调重点与差额的原创石榴红；暖纸底色，青瓷作第二比较色",
+      "paper": "#FBF8F5",
+      "surface": "#FFFFFF",
+      "ink": "#30262D",
+      "muted": "#6E6067",
+      "grid": "#E4D9DC",
+      "accent": "#A51D36",
+      "accent2": "#287C82",
+      "positive": "#167763",
+      "negative": "#AF4A25",
+      "neutral": "#9A8C92",
+      "categorical": [
+        "#A51D36",
+        "#287C82",
+        "#A77B27",
+        "#79618F",
+        "#42759A",
+        "#B45D71",
+        "#58764C",
+        "#76656B"
+      ],
+      "sequential": [
+        "#FBEDEF",
+        "#F3CDD4",
+        "#E7A4B0",
+        "#D57286",
+        "#B94660",
+        "#8E1D38"
+      ],
+      "diverging": [
+        "#2F6B83",
+        "#77A5B8",
+        "#CADFE5",
+        "#F2EEEB",
+        "#F0C6CF",
+        "#D67B90",
+        "#A51D36"
+      ]
+    }
+  ]
+}

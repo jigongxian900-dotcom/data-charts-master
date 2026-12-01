@@ -1,0 +1,44 @@
+/* The same caption rule, open data bracket and numeral run through topic skins. */
+.ed-figure.es-figure {
+  --es-rule:color-mix(in srgb,var(--ink) 22%,var(--paper));
+  min-inline-size:0;padding:0;border:0;border-top:1px solid var(--ink);background:transparent;
+}
+.es-figure > figcaption {
+  display:flex;align-items:baseline;justify-content:space-between;gap:9px 24px;
+  padding:11px 0 9px;margin:0;border-bottom:1px solid var(--es-rule);
+}
+.es-figure > figcaption h2{font:710 calc(16px * var(--size))/1.25 var(--sans);letter-spacing:0}
+.es-figure .es-context{color:var(--muted);font-size:var(--small);text-align:right}
+.es-figure .figure-note{margin-top:2px;padding-top:10px;border-top:1px solid var(--es-rule);font-size:var(--small)}
+.evidence-stage{min-width:0}
+.es-canvas{width:100%;display:block;height:auto;overflow:visible}
+.es-canvas text{fill:var(--ink);font:600 calc(16px * var(--size))/1.2 var(--sans)}
+.es-canvas .es-note{fill:var(--muted);font-size:calc(12px * var(--size));font-weight:540}
+.es-canvas .es-numeral{font:680 calc(31px * var(--size))/1 var(--number,Georgia,serif);letter-spacing:-.035em;fill:var(--accent)}
+.es-axis,.es-trace,.es-connector,.es-component,.es-offset{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.es-axis{stroke:var(--es-rule,var(--line));stroke-width:1.2}
+.es-trace,.es-connector{stroke:var(--accent);stroke-width:2}
+.es-node{fill:var(--paper);stroke:var(--accent);stroke-width:2;paint-order:stroke fill}
+.es-component{stroke:var(--accent);stroke-width:5}
+.es-offset{stroke:var(--accent2);stroke-width:2.5}
+.es-wash{fill:color-mix(in srgb,var(--accent) 13%,var(--paper))}
+.es-wash-alt{fill:color-mix(in srgb,var(--accent2) 16%,var(--paper))}
+[data-format] .edition .hero:has(.es-figure){display:grid;grid-template-columns:minmax(0,1fr);gap:20px;padding-block:25px}
+[data-format] .edition .hero:has(.es-figure) .hero-copy{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);gap:4px 30px;max-width:none;align-items:end}
+.hero:has(.es-figure) .hero-copy .scope{grid-column:1/-1;margin-bottom:2px}
+[data-format] .edition .hero:has(.es-figure) .hero-copy h1{font-size:calc(clamp(33px,4.5vw,57px) * var(--size));line-height:1.13;max-width:17em}
+.hero:has(.es-figure) .hero-copy .lead{margin:0}
+[data-report-style="folio"] .hero:has(.es-figure) .lead-plate{grid-row:1}
+[data-report-style="folio"] .hero:has(.es-figure) .hero-copy{grid-row:2}
+@media(min-width:721px){
+  [data-report-style="folio"][data-format] .edition .hero:has(.es-figure) .scope{grid-column:1;grid-row:1}
+  [data-report-style="folio"][data-format] .edition .hero:has(.es-figure) h1{grid-column:1;grid-row:2}
+  [data-report-style="folio"][data-format] .edition .hero:has(.es-figure) .lead{grid-column:2;grid-row:2;align-self:end}
+}
+@media(max-width:720px){
+  [data-format] .edition .hero:has(.es-figure) .hero-copy{display:block}
+  .hero:has(.es-figure) .hero-copy .lead{margin-top:8px}
+  .es-figure > figcaption{flex-wrap:wrap}
+  .evidence-stage{overflow:auto}
+  .es-canvas{min-width:660px}
+}

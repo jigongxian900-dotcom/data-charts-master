@@ -1,0 +1,22 @@
+.axis-transition{color:var(--ink);font-variant-numeric:tabular-nums}
+.axis-tools,.axis-tools>div{display:flex;align-items:center;flex-wrap:wrap;gap:.55em}
+.axis-tools{justify-content:space-between;font-size:max(14px,.87em)}
+.axis-tools button,.axis-tools select{background:transparent;border:0;border-bottom:1px solid var(--line);font:inherit;color:inherit;padding:.25em .4em;cursor:pointer}
+.axis-tools button[aria-pressed=true]{border-color:var(--accent);font-weight:700}
+.axis-transition svg{width:100%;display:block;max-height:430px;overflow:visible}
+.axis-transition .axis-scales line{stroke:var(--neutral);stroke-width:1}
+.axis-transition .axis-scales text,.axis-transition .axis-object text{fill:var(--ink);font:13px var(--sans)}
+.axis-transition .axis-object{cursor:pointer}
+.axis-object circle{fill:var(--neutral);stroke:var(--paper);stroke-width:1.5}
+.axis-object text{opacity:0;paint-order:stroke;stroke:var(--paper);stroke-width:4;stroke-linejoin:round;pointer-events:none}
+.axis-object .axis-measure{stroke:var(--neutral);stroke-width:8}
+.axis-object[data-picked=true] circle{fill:var(--accent)}
+.axis-object[data-picked=true] .axis-measure{stroke:var(--accent)}
+.axis-object[data-picked=true] text{opacity:1;fill:var(--accent);font-weight:700}
+[data-axis-view="1"] .axis-object circle,[data-axis-view="2"] .axis-object circle{r:3px}
+[data-axis-view="1"] .axis-object text{opacity:0}
+[data-axis-view="2"] .axis-object .axis-measure{stroke-width:24;stroke-dasharray:none}
+[data-axis-view="2"] .axis-object:not([data-picked=true])[data-band="1"] .axis-measure{stroke:color-mix(in srgb,var(--neutral) 60%,var(--paper))}
+.axis-transition [data-axis-reading]{min-height:2em;border-top:1px solid var(--line);padding-top:.5em}
+@media screen and (prefers-reduced-motion:no-preference){.axis-transition .axis-object{transition:transform 720ms cubic-bezier(.35,.03,.23,1)}.axis-object circle{transition:r .5s,fill .2s}}
+@media print{.axis-tools{display:none}}

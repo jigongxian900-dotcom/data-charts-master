@@ -1,0 +1,28 @@
+{
+  "deck": "source.json",
+  "motionPages": [
+    1,
+    2
+  ],
+  "directions": [
+    {
+      "id": "aside",
+      "pages": [
+        {
+          "page": 2,
+          "briefingFrame": "focus"
+        }
+      ]
+    },
+    {
+      "id": "wide",
+      "pages": [
+        {
+          "page": 2,
+          "briefingFrame": "full",
+          "leadPlacement": "below"
+        }
+      ]
+    }
+  ]
+}

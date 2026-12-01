@@ -59,6 +59,10 @@ GIF 是实物界面录制。点任一画面进入可操作页面；下面三案�
 
 [下载练习题和输入](docs/showcase/retail-style/brief.md) · [查看 A/B 方法与数据出处](docs/showcase/retail-style/method.md) · [下载图表计划 JSON](docs/showcase/retail-style/retail-plan.json)
 
+## 5.66.30 技能更新
+
+新版从真数生成[两期开场与完整演示](examples/briefing/README.md)，支持同源两套构图实渲选稿。密集散点可用鼠标或键盘[定位原始记录](examples/structure-density/index.html)。[图表引擎选法](references/chart-engines.md)覆盖七套常用方案。
+
 ## 安装与第一次使用
 
 在项目根目录执行一条命令。根据你使用的 Agent 选对应路径。

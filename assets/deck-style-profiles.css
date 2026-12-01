@@ -1,0 +1,203 @@
+/* Each profile composes the existing evidence. The chart still owns its scale,
+   category colours, glyph positions, source text and motion timing. */
+body.deck[data-style-profile] .scene {
+  padding-inline:var(--profile-margin);
+}
+body.deck[data-style-profile] .scene .editorial-slide-footer {
+  inset-inline:var(--profile-margin);
+}
+body.deck[data-style-profile] .slide-head h2 {
+  font-family:var(--title-face);
+}
+body[data-style-profile] :is(.pair-read,.primary-number-read strong,.kpi-read strong,.signature-result>strong) {
+  font-family:var(--metric-face);
+}
+
+/* International typographic style. The opening is read across, then down. */
+body.deck[data-style-profile="modernist"] {
+  --profile-margin:76px;
+  --title-face:"Arial","Microsoft YaHei","PingFang SC",sans-serif;
+  --metric-face:"Arial","Microsoft YaHei",sans-serif;
+}
+body[data-style-profile="modernist"] .deck-mast {
+  border-block-start:3px solid var(--ink);padding:10px 0 13px;
+}
+body[data-style-profile="modernist"] .deck-mast strong {font-family:var(--title-face);font-weight:800}
+body[data-style-profile="modernist"] .slide-spread.cover:has(.slide-pictures) {
+  grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;
+  align-content:center;gap:27px;min-height:690px;
+}
+body[data-style-profile="modernist"] .slide-spread.cover:has(.slide-pictures) .slide-head {
+  grid-area:1/1;padding:0;display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);
+  align-items:end;gap:0 65px;
+}
+body[data-style-profile="modernist"] .slide-spread.cover .slide-head h2 {
+  margin:0;font-size:var(--cover-title-size,calc(85px * var(--size)));font-weight:800;
+  line-height:1.03;letter-spacing:-.057em;max-width:none;
+}
+body[data-style-profile="modernist"] .cover .slide-head .minute {grid-column:1/-1}
+body[data-style-profile="modernist"] .cover .slide-head .dek {
+  margin:0 0 5px;font-size:calc(27px * var(--size));line-height:1.36;max-width:18em;
+}
+body[data-style-profile="modernist"] .slide-spread.cover:has(.slide-pictures) .slide-pictures {
+  grid-area:2/1;padding:0;inline-size:100%;align-self:start;
+}
+body[data-style-profile="modernist"] .cover .slide-pictures>.ed-figure {
+  --plate-cap:335px;
+}
+body[data-style-profile="modernist"] .cover .slide-pictures svg.plate {max-height:335px}
+body[data-style-profile="modernist"] .cover .signature-proof {
+  display:grid;grid-template-columns:minmax(0,.68fr) minmax(0,1.32fr);gap:48px;
+  align-items:center;border-top:1.5px solid var(--line);padding-top:30px;
+}
+body[data-style-profile="modernist"] .cover .signature-result {
+  border:0;padding:0;align-self:center;
+}
+body[data-style-profile="modernist"] .cover .signature-proof .plate {margin:0;max-height:315px}
+body[data-style-profile="modernist"] .scene .slide-spread.feature {gap:26px}
+body[data-style-profile="modernist"] .feature:not(.lead-below) .slide-head:not(.with-readout):has(.dek) {
+  grid-template-columns:minmax(0,1.9fr) minmax(0,.9fr);align-items:end;gap:36px;
+}
+body[data-style-profile="modernist"] .slide-spread.evidencePair {align-content:center;gap:44px}
+body[data-style-profile="modernist"] .pair-item {border-top:4px solid var(--ink)}
+body[data-style-profile="modernist"] .pair-track {height:17px}
+body[data-style-profile="modernist"] .plate .series-line:not(.series-alt) {stroke-width:4.5;stroke-linecap:butt}
+body[data-style-profile="modernist"] .ed-figure:is([data-geometry="waterfall"],[data-geometry="columns"]) .plate rect.rise {rx:0}
+body[data-style-profile="modernist"] .actions .action-list .primary-action {border-top:4px solid var(--accent)}
+
+/* Exhibition catalogue. The exhibit is read first, with the opening copy in a side column. */
+body.deck[data-style-profile="exhibition"] {
+  --profile-margin:95px;
+  --title-face:"Georgia","Noto Serif CJK SC","Source Han Serif SC","FangSong","SimSun",serif;
+  --metric-face:"Georgia","Cambria","SimSun",serif;
+}
+body[data-style-profile="exhibition"] .deck-mast {
+  border:0;align-items:center;color:var(--muted);padding-block:2px 18px;
+}
+body[data-style-profile="exhibition"] .deck-mast strong {font:600 27px/1.2 var(--title-face);letter-spacing:.08em}
+body[data-style-profile="exhibition"] .slide-spread.cover:has(.slide-pictures) {
+  grid-template-columns:minmax(0,1fr) var(--cover-copy-width,minmax(0,.81fr));
+  align-content:center;column-gap:76px;min-height:680px;
+}
+body[data-style-profile="exhibition"] .slide-spread.cover:has(.slide-pictures) .slide-head {
+  grid-area:1/2;padding:0 0 80px;align-self:center;
+}
+body[data-style-profile="exhibition"] .slide-spread.cover .slide-head h2 {
+  font-weight:550;font-size:var(--cover-title-size,calc(81px * var(--size)));line-height:1.16;
+  letter-spacing:-.03em;margin:0;
+}
+body[data-style-profile="exhibition"] .cover .slide-head .dek {margin:32px 0 0;max-width:18em;line-height:1.62}
+body[data-style-profile="exhibition"] .slide-spread.cover:has(.slide-pictures) .slide-pictures {
+  grid-area:1/1;padding:78px 0 0;align-self:center;
+}
+body[data-style-profile="exhibition"] .scene .slide-spread.feature {gap:26px}
+body[data-style-profile="exhibition"] .feature:not(.lead-below) .slide-head:not(.with-readout):has(.dek) {
+  grid-template-columns:minmax(0,1.7fr) minmax(0,.72fr);gap:60px;align-items:center;
+}
+body[data-style-profile="exhibition"] .slide-spread.feature .slide-head h2,
+body[data-style-profile="exhibition"] .slide-spread.split .slide-head h2 {font-weight:550;line-height:1.19;letter-spacing:-.025em}
+body[data-style-profile="exhibition"] .feature .slide-pictures:not(.duet,.quartet) {
+  width:92%;justify-self:center;
+}
+body[data-style-profile="exhibition"] .scene .slide-spread.split {
+  grid-template-columns:minmax(0,1.28fr) minmax(0,.78fr);column-gap:80px;
+}
+body[data-style-profile="exhibition"] .split>.slide-head {grid-area:1/2;align-self:center}
+body[data-style-profile="exhibition"] .split>.slide-pictures {grid-area:1/1;padding-top:38px}
+body[data-style-profile="exhibition"] .pair-item {border-top:1px solid var(--line);padding-top:28px}
+body[data-style-profile="exhibition"] .pair-track {height:7px}
+body[data-style-profile="exhibition"] .evidence-pair {padding-inline:50px;column-gap:10%}
+body[data-style-profile="exhibition"] .plate .series-line:not(.series-alt) {stroke-width:2.7;stroke-linecap:round}
+body[data-style-profile="exhibition"] .ed-figure[data-geometry="waterfall"] rect.rise {rx:1.5px}
+body[data-style-profile="exhibition"] .ed-figure[data-geometry="waterfall"] rect.ink {
+  fill:color-mix(in srgb,var(--ink) 76%,var(--paper));
+}
+body[data-style-profile="exhibition"] .ed-figure :is(figcaption h2,.read) {font-family:var(--metric-face)}
+body[data-style-profile="exhibition"] .actions .action-list {margin-inline-start:60px}
+body[data-style-profile="exhibition"] .actions .action-list .primary-action {border-top:1.5px solid var(--ink)}
+
+/* Engineering journal. Units, measurement and results share an alignment. */
+body.deck[data-style-profile="technical"] {
+  --profile-margin:67px;
+  --title-face:"Bahnschrift","Arial","Microsoft YaHei",sans-serif;
+  --metric-face:"Consolas","Cascadia Mono","Microsoft YaHei",monospace;
+}
+body[data-style-profile="technical"] .deck-mast {
+  font-family:var(--metric-face);border-block-end:1px solid var(--line);padding:0 0 16px;
+}
+body[data-style-profile="technical"] .deck-mast strong {font-family:var(--title-face);letter-spacing:.05em}
+body[data-style-profile="technical"] .slide-spread.cover:has(.slide-pictures) {
+  grid-template-columns:var(--cover-copy-width,minmax(0,.64fr)) minmax(0,1.36fr);
+  column-gap:47px;align-content:center;min-height:680px;
+}
+body[data-style-profile="technical"] .slide-spread.cover:has(.slide-pictures) .slide-head {
+  align-self:start;padding:16px 0 0;border-top:3px solid var(--accent);
+}
+body[data-style-profile="technical"] .slide-spread.cover .slide-head h2 {
+  font-weight:650;letter-spacing:-.048em;line-height:1.09;
+  font-size:var(--cover-title-size,calc(74px * var(--size)));margin-top:17px;
+}
+body[data-style-profile="technical"] .slide-spread.cover:has(.slide-pictures) .slide-pictures {
+  padding:70px 0 0;
+}
+body[data-style-profile="technical"] .ed-figure :is(.read,.tick,.figure-unit),
+body[data-style-profile="technical"] .pair-basis dd {font-family:var(--metric-face)}
+body[data-style-profile="technical"] .scene .slide-spread.feature {gap:21px;margin-top:34px}
+body[data-style-profile="technical"] .feature:not(.lead-below) .slide-head:not(.with-readout):has(.dek) {
+  grid-template-columns:minmax(0,1.76fr) minmax(0,.83fr);gap:54px;
+}
+body[data-style-profile="technical"] .feature .slide-head .dek,
+body[data-style-profile="technical"] .split .slide-head .dek {
+  border-left:2px solid var(--line);padding-left:21px;
+}
+body[data-style-profile="technical"] .scene .slide-spread.split {
+  grid-template-columns:minmax(0,.68fr) minmax(0,1.32fr);gap:55px;
+}
+body[data-style-profile="technical"] .scene .slide-spread.split.chart-first {
+  grid-template-columns:minmax(0,1.32fr) minmax(0,.68fr);
+}
+body[data-style-profile="technical"] .evidence-pair {column-gap:44px}
+body[data-style-profile="technical"] .pair-item {border-top:1px solid var(--line)}
+body[data-style-profile="technical"] .pair-item+.pair-item {border-left:1px solid var(--line);padding-left:40px}
+body[data-style-profile="technical"] .pair-track {height:6px}
+body[data-style-profile="technical"] .pair-read {letter-spacing:-.06em}
+body[data-style-profile="technical"] .plate .series-line:not(.series-alt) {stroke-width:3;stroke-linecap:butt;stroke-linejoin:bevel}
+body[data-style-profile="technical"] .ed-figure[data-geometry="waterfall"] rect.rise {
+  rx:0;stroke-width:1.5px;paint-order:stroke fill;
+}
+body[data-style-profile="technical"] .ed-figure[data-geometry="waterfall"] rect.ink {
+  fill:color-mix(in srgb,var(--ink) 18%,var(--paper));stroke:var(--ink);
+}
+body[data-style-profile="technical"] .ed-figure[data-geometry="waterfall"] rect.core {
+  fill:color-mix(in srgb,var(--accent) 35%,var(--paper));stroke:var(--accent);
+}
+body[data-style-profile="technical"] .ed-figure[data-geometry="waterfall"] rect.secondary {
+  fill:color-mix(in srgb,var(--accent2) 35%,var(--paper));stroke:var(--accent2);
+}
+body[data-style-profile="technical"] .action-side.with-evidence {grid-template-columns:minmax(0,1fr) minmax(0,.44fr)}
+body[data-style-profile="technical"] .action-list li::before {font-family:var(--metric-face)}
+body[data-style-profile] .slide-head :is(.title-word,.title-quantity){white-space:nowrap}
+body[data-style-profile="exhibition"] .exhibit-pair{
+  display:grid;grid-template-columns:minmax(0,1.27fr) minmax(0,.73fr);column-gap:65px;
+  align-items:center;margin:0
+}
+.exhibit-pair figure{min-width:0;margin:0}
+.exhibit-pair .plate{width:100%;height:auto;max-height:320px;display:block}
+.exhibit-period{font:650 23px var(--sans);fill:var(--ink)}
+.exhibit-exact{font:650 32px var(--metric-face);fill:var(--accent)}
+.exhibit-end{font:500 19px var(--sans);fill:var(--muted)}
+.exhibit-scale{stroke:var(--line);stroke-width:1}
+.exhibit-span{stroke:var(--neutral);stroke-width:2}
+.exhibit-span.latest{stroke:var(--accent);stroke-width:3}
+.exhibit-dot{fill:var(--paper);stroke:var(--ink);stroke-width:2}
+.exhibit-dot.latest{fill:var(--accent);stroke:var(--accent)}
+.exhibit-delta{
+  font:650 calc(48px * var(--size))/1.16 var(--title-face);color:var(--accent);
+  letter-spacing:-.045em;margin:12px 0 0
+}
+.exhibit-pair aside{border-top:1px solid var(--line);padding-top:18px}
+.exhibit-pair aside>p{font:500 calc(20px * var(--size))/1.3 var(--sans);color:var(--muted)}
+.exhibit-pair aside h3{font:650 calc(25px * var(--size))/1.2 var(--sans);margin:21px 0 8px}
+.exhibit-pair aside dl{margin:0;font:500 calc(23px * var(--size))/1.45 var(--sans);font-variant-numeric:tabular-nums}
+.exhibit-pair aside dl>div{display:flex;justify-content:space-between;gap:10px}
+.exhibit-pair aside dd{margin:0;color:var(--ink)}

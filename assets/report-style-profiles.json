@@ -1,0 +1,86 @@
+{
+  "profiles": {
+    "signal": {
+      "name": "决策版",
+      "edition": "comparison",
+      "palette": "print-red",
+      "intent": "短题眼、左文右证据，就地给同比、差额和原量。",
+      "kinds": [
+        "periodShares",
+        "paired",
+        "growthCompare",
+        "referenceSpan",
+        "years",
+        "waterfall"
+      ]
+    },
+    "chronicle": {
+      "name": "纪事版",
+      "edition": "trajectory",
+      "palette": "tidal",
+      "intent": "横向时间铺满图幅，标题和段落按真实转折接续。",
+      "kinds": [
+        "line",
+        "area",
+        "trendDelta",
+        "indexedTrend",
+        "chronicle",
+        "rankTimeline"
+      ]
+    },
+    "folio": {
+      "name": "图录版",
+      "edition": "folio",
+      "palette": "grove",
+      "intent": "数据形态先露出，标题和释义作为下沿题签。",
+      "kinds": [
+        "shareStrip",
+        "composition",
+        "sliceRing",
+        "donut",
+        "stack",
+        "weightedSector",
+        "rankConcentration",
+        "tileCounts",
+        "units"
+      ]
+    },
+    "survey": {
+      "name": "研究版",
+      "edition": "register",
+      "palette": "glacier-blue",
+      "intent": "题名压实，窄侧注和可核查的大图对齐，适合原值与样本。",
+      "kinds": [
+        "boxplot",
+        "heat",
+        "bar",
+        "rankedTable",
+        "scatter",
+        "lollipopRows",
+        "countedBars"
+      ]
+    }
+  },
+  "readingTasks": {
+    "decide": [
+      "signal",
+      "survey"
+    ],
+    "explain": [
+      "chronicle",
+      "folio"
+    ],
+    "diagnose": [
+      "survey",
+      "signal"
+    ],
+    "compare": [
+      "signal",
+      "folio"
+    ],
+    "explore": [
+      "folio",
+      "survey"
+    ]
+  }
+}

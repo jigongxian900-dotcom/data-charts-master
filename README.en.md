@@ -101,6 +101,10 @@ The 54-case gallery recomposes KPI cards, mini-trends and complete readings for 
   <img src="docs/assets/mobile-showcase.png" alt="Mobile KPI, target and butterfly layouts" width="100%">
 </picture>
 
+## Skill update 5.66.30
+
+Build a data-driven opening from comparable periods, render two layouts for review, and inspect the original records in a dense scatterplot. [Runnable briefing](examples/briefing/README.md) · [Interactive density example](examples/structure-density/index.html)
+
 ## Install and use
 
 **Only browsing?** Open the [gallery](https://jigongxian900-dotcom.github.io/data-charts-master/), or download the [latest release](https://github.com/jigongxian900-dotcom/data-charts-master/releases/latest) and open `docs/index.html`. Viewing needs no Node.js, Python or API key.

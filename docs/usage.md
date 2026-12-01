@@ -4,7 +4,7 @@
 
 1. **只看效果**：打开在线图谱，或解压发行包后打开 `docs/index.html`。无需运行环境。
 2. **让 Agent 选图制作**：把完整技能文件夹放入工具支持的技能目录。
-3. **运行现成生成器**：Python 助手处理六类通用图；Node.js 重建固定数据的54例图谱。
+3. **运行现成生成器**：Python 助手处理基础图，Node.js 生成 16:9 演示和候选对照。参看[可运行入口](../examples/briefing/README.md)。
 
 ## Agent 安装
 
@@ -28,7 +28,7 @@ git clone https://github.com/jigongxian900-dotcom/data-charts-master.git .claude
 
 ### 下载 ZIP / 其他 Agent
 
-从 Releases 下载并解压。把**包含 `SKILL.md` 的完整文件夹**改名为 `jee-charts`，放入工具的自定义技能目录。不要多嵌套一层，也不要只复制 `SKILL.md`。
+下载 GitHub 默认分支的 ZIP 并解压。把**包含 `SKILL.md` 的完整文件夹**改名为 `jee-charts`，放入工具的自定义技能目录。不要多嵌套一层，也不要只复制 `SKILL.md`。
 
 工具没有技能发现功能时，可直接说：“读取 `安装路径/SKILL.md`，按其中方法完成这次图表任务。”此方式依赖 Agent 能读取本地文件。
 

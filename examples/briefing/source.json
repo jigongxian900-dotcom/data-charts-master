@@ -1,0 +1,90 @@
+{
+  "title": "工单量上涨，返工率下降",
+  "series": "售后运营 / 季度复盘",
+  "delivery": "briefing",
+  "visualIdentity": "jee",
+  "styleProfile": "modernist",
+  "provenance": "Jee Charts 原创合成数据",
+  "slides": [
+    {
+      "layout": "cover",
+      "title": "工单量上涨，返工率下降",
+      "lead": "同口径比较两个季度。",
+      "openingFacts": {
+        "periods": [
+          "上年同期",
+          "本期"
+        ],
+        "rows": [
+          {
+            "label": "完成工单",
+            "unit": "件",
+            "before": 1200,
+            "after": 1320,
+            "change": "relative",
+            "digits": 1,
+            "originalDigits": 0
+          },
+          {
+            "label": "返工率",
+            "unit": "%",
+            "before": 4.4,
+            "after": 3.7,
+            "change": "points",
+            "digits": 1,
+            "originalDigits": 1
+          }
+        ]
+      }
+    },
+    {
+      "layout": "feature",
+      "title": "本期多完成 120 件工单",
+      "lead": "完成量从 1,200 件升至 1,320 件。",
+      "figures": [
+        {
+          "id": "tickets",
+          "kind": "years",
+          "title": "两期已完成工单",
+          "unit": "件",
+          "data": [
+            [
+              "上年同期",
+              1200
+            ],
+            [
+              "本期",
+              1320
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "feature",
+      "title": "返工率下降 0.7 个百分点",
+      "lead": "下次复盘按工单类别核对是否持续。",
+      "figures": [
+        {
+          "id": "rework",
+          "kind": "paired",
+          "pairStyle": "direct",
+          "title": "同口径返工率",
+          "unit": "%",
+          "labels": [
+            "上年同期",
+            "本期"
+          ],
+          "digits": 1,
+          "data": [
+            [
+              "返工率",
+              4.4,
+              3.7
+            ]
+          ]
+        }
+      ]
+    }
+  ]
+}
