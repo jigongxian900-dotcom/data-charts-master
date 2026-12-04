@@ -37,3 +37,5 @@ let wasOpen;addEventListener('beforeprint',()=>{wasOpen=$('dataDetails').open;$(
 </script></html>`;
 fs.writeFileSync(path.join(dir,'reviewed.html'),html.replace('__HELPER__',helper).replace('__SOURCE__',JSON.stringify(source)));
 console.log('Built reviewed.html from source.json');
+
+

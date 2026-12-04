@@ -238,7 +238,8 @@ function build(spec,edition=null){
       view=briefing.actions(p.actions,p.heroNumber,p.reviewMetric,baselines,p.actionLayout);
       if(signature&&p.signatureClose) view+='<aside class="signature-recall">'+require('./signature-proof.cjs')(spec.signature,true)+'</aside>';
     }
-    if(layout==='reference')view=briefing.referenceTable(p.table);
+    if(layout==='reference')view=briefing.referenceTable(p.table)+
+      (p.table.totalRow&&p.table.note?'<p class="reference-note">'+h(p.table.note)+'</p>':'');
     const nav=(p.links||[]).length?'<div class="chapter-links">'+p.links.map(([label,page])=>
       '<button type="button" data-go="'+(destinations[page-1]??page-1)+'">'+(toc?'<span>'+h(label)+'</span><span class="toc-page">'+
         h(String((destinations[page-1]??page-1)+1).padStart(2,'0'))+'</span>':h(label)+' ↗')+'</button>').join('')+'</div>':'';

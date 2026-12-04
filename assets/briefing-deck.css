@@ -427,6 +427,9 @@ body.deck.briefing-deck[data-face="sans"]{
 .briefing-table thead th{font-size:calc(18px * var(--size));color:var(--muted)}
 .briefing-table tbody th{font-weight:600}
 .briefing-table td{text-align:right}.briefing-table thead th:not(:first-child){text-align:right}
+.briefing-table tfoot :is(td,th){border-top:2px solid var(--ink);font-weight:740}
+.reference .reference-note{max-width:57em;color:var(--muted);font-size:calc(20px * var(--size));line-height:1.45}
+.reference .chapter-links{justify-self:start;margin-top:0}
 
 .deck .feature .ed-figure:is([data-geometry="growthCompare"],[data-geometry="deltaBars"]):only-child .growth-periods{font-size:calc(23px * var(--size))}
 .deck .feature .ed-figure:is([data-geometry="growthCompare"],[data-geometry="deltaBars"]):only-child .ed-bar{grid-template-columns:minmax(0,1fr) minmax(0,2fr);min-height:74px;font-size:calc(30px * var(--size))}

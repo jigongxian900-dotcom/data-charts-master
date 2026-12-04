@@ -493,3 +493,4 @@ footer.ed-foot{display:flex;justify-content:space-between;flex-wrap:wrap;gap:5px
 @keyframes projected-reveal{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 .playing [data-pair-row] .proof-enter{animation:paired-reading .22s ease-out var(--proof-delay,0ms) both}
 @keyframes paired-reading{from{opacity:0}to{opacity:1}}
+

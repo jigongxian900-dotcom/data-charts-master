@@ -13,8 +13,9 @@
 | 单图或小组图 | [图表目录](../catalog.html)选形状。六种基础图用 [`chart_html.py build --audience formal`](html-delivery.md)。时间对照参看[两站曲线](../examples/adaptive-series/README.md) | 图题、必要刻度、直接标签、单位和来源 | 换数据后形状、轴域、单位和标题同步。目标尺寸检查字体与直标 |
 | 一页简报 | [匹配主图的整页骨架](../report-catalog.md)。双年同窗用[制作入口](../examples/editorial-monthly/README.md)或 `matched-months-brief` | 主判断、主图、关键数字与一行来源。按同月、异月或并列换构图 | 首屏看出结果、跟谁比和差多少。正常速播放有证据变化，成品无技术或原始表入口 |
 | 经营周报或月报 | [周期报告排版](report-layouts.md#经营周报与月报) · [两份可重建实样](../examples/period-reports/README.md) | 周报将本周、对照和异常并读。月报从结果走到差距、主要分项和复核 | 核对整周与整月口径。看首屏读数、证据到场和下期要查的指标 |
-| 连续分析 | [报告目录](../report-catalog.md)选章法。市场目标、增长来源及同店数据符合字段时，用 [`build_dynamic_report.py --audience formal`](report-layouts.md) | 开篇提出问题，各章以结论和图举证，结尾给答案或动作 | 跳章能达，图与所选对象同步，术语与口径沿报告可追溯 |
+| 连续分析 | [专业长报告](professional-reports.md)先排章节，从[报告目录](../report-catalog.md)取相应做法。市场目标、增长来源及同店数据符合字段时，用 [`build_dynamic_report.py --audience formal`](report-layouts.md) | 开篇提出问题，各章以结论和图举证，结尾给答案或动作 | 从首章读到末章，核查跳转及图表。完整数据与来源可追溯 |
 | 密集时间序列 | [密集趋势页面和输入](../examples/dense-trend/README.md) | 总览看变化，年份缩放后查原数 | 缩放前后极值、缺口和日期对应一致 |
+| 大模型技术报告 | [性能条件与自动选图](model-technical-report.md) | 参数口径、同条件能力、部署速度与 API 成本 | 切两种条件并点原值，复算换缓存和时段后的估算 |
 | 连续分析 · 规模与增量 | [规模与增量实物和构建命令](../examples/source-change/README.md) | 题眼、真实结构、两期差额、长期背景。保留同一分项在每幕的身份 | 检查有符号的增量、两期原值、三个图的焦点联动和换期后的总数 |
 | 连续分析 · 双占比的变化与对照 | [交互样例、输入与命令](../examples/two-measure-story/README.md) | 两条真实曲线构成主视觉，同一年再看各地对照 | 扫年份时同步图上落点、两项读数与各地比较；换地区时核对上图刻度，保留下方共尺 |
 | 自读 · 看整体、展开共尺、比较差额 | [三种读法的输入与构建](../examples/composed-evidence/README.md) | 同一批分项从闭合盘展开成直尺，换到差额时另建零线 | 检查分项 ID、总量、动效中间帧和可核对的原值 |
@@ -23,7 +24,7 @@
 | 独立图解 | [单页 SVG 图解构建器](workflow-diagrams.md#独立说明图) | 决策、系统、时序或归属由关系决定构图。一句话定阅读目标 | 终态核对节点、边、分组和出界，播放时关系或时间顺序能读出来 |
 | 社媒图文 | [信息图选型](social-posters.md) · [同题实物](../examples/social-posters/style-directions/index.html)及[输入](../examples/social-posters/style-directions/source.json) | 3:4；一张转发出去仍能读懂数据关系 | 在分享宽度停一帧，日期、主图、单位能一起读 |
 | 独立 SVG | 取源数据及图形几何，保留独立 SVG 的 viewBox、文字、单位与来源；用 [SVG 检查程序](../scripts/validate_svg.py)验文件 | 静态终态在独立查看器可读 | 打开实际 .svg，核对文字和图形。涉及 HTML 的标签换成 SVG 文字后再次实看 |
-| 原生 PowerPoint | 见数完成选图与页稿，交给已安装的原生演示工具。[对象与数据编辑验收](capability-evidence.md) | 按要求选择可编辑对象或保留精细图形 | 在 PowerPoint 打开副本，修改所需对象或数据，保存、重开、复读关键数字 |
+| 原生 PowerPoint | 见数完成选图与页稿，再交给可用的原生演示制作入口。[对象与数据编辑验收](capability-evidence.md) | 按要求选择可编辑对象或保留精细图形 | 在 PowerPoint 打开副本，修改所需对象或数据，保存、重开、复读关键数字 |
 | 复建既有图组 | 已有 `compose_html.py` 的输入或制作记录，沿用[原组合入口和命令](composed-outputs.md) | 保留原项目的图、页序和用户已选样式 | 打开同一输入重建的页面，按原入口核对读数与操作 |
 
 ## 同表两问

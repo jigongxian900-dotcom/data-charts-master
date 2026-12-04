@@ -23,3 +23,4 @@
   root.createChartFocus=createChartFocus;
   if(typeof module!=='undefined'&&module.exports)module.exports={createChartFocus};
 })(typeof globalThis!=='undefined'?globalThis:this);
+

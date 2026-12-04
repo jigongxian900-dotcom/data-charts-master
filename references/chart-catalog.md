@@ -151,5 +151,5 @@
 先问组合比拆图多带来什么。同单位的点+线可共享轴；不同单位优先共享时间轴的小多图。确需双轴时写单位与范围，避免任意轴范围制造同步。Leon的4–5条系列提示是检查触发，不是硬上限。
 
 弦图、径向、流带、蜂群、华夫、平行坐标可用，但说明比普通图多揭示什么、怎样解码、手机/静态怎样读。无收益就简化。按需查 [FT Visual Vocabulary](https://ft-interactive.github.io/visual-vocabulary/) 与 [From Data to Viz](https://www.data-to-viz.com/)。
-
+ 
 **小比例与精确人数。** 读者要辨认少数个体且有整数分子、分母时，使用 countedShare。part 为分子、total 为正整数整体（最多 1200）、partLabel 与 wholeLabel 分别为两个群体名、unit 为计数单位。每格对应真实一个单位。大规模人群按比例与直接标数，两个接近的比例用同尺位置比较。[圆环、KPI 与漏斗](figure-forms.md#圆环kpi-与漏斗的分工)

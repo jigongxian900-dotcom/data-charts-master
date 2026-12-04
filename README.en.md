@@ -101,9 +101,14 @@ The 54-case gallery recomposes KPI cards, mini-trends and complete readings for 
   <img src="docs/assets/mobile-showcase.png" alt="Mobile KPI, target and butterfly layouts" width="100%">
 </picture>
 
-## Skill update 5.81.1
+## Jee Charts 5.83.3
 
-Annual reviews put both period totals, the monthly series, and the differences together. Comparison matrices open with the original figures and can emphasize absolute or relative change. Reports and 16:9 briefings verify that readings match their rows in the rendered chart. [Annual review workflow](references/annual-review.md) · [Chart catalog](catalog.html) · [Report layouts](report-catalog.md) · [Presentation layouts](presentation-catalog.md)
+[Latest interactive work](https://jigongxian900-dotcom.github.io/data-charts-master/showcase/#latest) · [121 chart entries in nine categories](https://jigongxian900-dotcom.github.io/data-charts-master/chart-library/catalog.html#inventory)
+
+Continuous technical reports compare model capability, deployment performance and API cost under stated conditions. Read the new MiniMax M4 and DeepSeek V4.1 Flash reports, the Microsoft FY2026 review and presentation, and the Port of Los Angeles dashboard and annual review.
+
+[Technical report workflow](references/model-technical-report.md) · [Chart catalog](catalog.html)
+
 
 ## Install and use
 

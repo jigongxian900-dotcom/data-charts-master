@@ -77,3 +77,4 @@ class Maps(unittest.TestCase):
         c=base();c['map']['features'][0]['geometry']['coordinates'].append([[101,1],[102,1],[102,2],[101,1]])
         self.assertIn('fill-rule="evenodd"',render(c,'desktop',{}).svg)
 if __name__=='__main__': unittest.main(verbosity=2)
+

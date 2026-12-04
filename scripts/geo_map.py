@@ -187,3 +187,4 @@ def render(c, variant, theme_css):
     return RenderedChart(svg,ledger,sorted(coverage,key=lambda r:r['row_index']),fields,svg)
 
 RENDERER=CustomRenderer('Regional geographic map candidate',validate,render)
+

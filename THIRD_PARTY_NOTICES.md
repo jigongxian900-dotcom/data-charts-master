@@ -23,3 +23,7 @@ The original palettes and synthetic fixtures remain first-party works. Examples 
 The mechanism index in `references/inspiration-library.json` links nine specific works discovered through [DKMECO](https://www.dkmeco.com/community/visual) and Tableau Public. It records observations, evidence boundaries and counterexamples. No workbook, image, template or implementation from those works is redistributed.
 
 This attribution statement is not an exhaustive proof of originality. The bounded release audit found no identical full Git blobs between this public tree and the reviewed upstream trees; it does not rule out all fragment-level derivation. No claim of upstream endorsement or an exclusive right to chart ideas is made.
+
+## Public data in current reports
+
+Published interactive reports use reported figures from the [MiniMax M4 technical report](https://github.com/MiniMax-AI/MiniMax-M4/blob/main/docs/MiniMax_M4_Technical_Report.pdf), the [DeepSeek V4.1 Flash technical report](https://arxiv.org/html/2609.19969) and its cited deployment tests, [Microsoft Investor Relations](https://www.microsoft.com/en-us/Investor/), and [Port of Los Angeles container statistics](https://www.portoflosangeles.org/business/statistics/container-statistics). Each report cites its source and comparison conditions. The public works contain original layouts and charts derived from reported facts.

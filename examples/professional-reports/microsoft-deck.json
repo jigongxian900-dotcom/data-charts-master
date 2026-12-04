@@ -1,0 +1,435 @@
+{
+  "delivery": "briefing",
+  "visualIdentity": "jee",
+  "visualStyle": "operating",
+  "palette": "harbor-finance",
+  "briefingRhythm": true,
+  "title": "微软 FY2026 · 利润增长与现金去向",
+  "series": "微软 · FY2026 经营复盘",
+  "sharedFigures": {
+    "sales": {
+      "id": "sales",
+      "kind": "years",
+      "title": "集团营收",
+      "unit": "亿美元",
+      "data": [
+        [
+          "FY2024",
+          2451.22
+        ],
+        [
+          "FY2025",
+          2817.24
+        ],
+        [
+          "FY2026",
+          3318.39
+        ]
+      ],
+      "digits": 2,
+      "focus": "FY2026",
+      "source": "annual",
+      "locator": "合并损益表"
+    },
+    "margins": {
+      "id": "margins",
+      "kind": "line",
+      "title": "毛利率与营业利润率",
+      "unit": "%",
+      "labels": [
+        "FY2024",
+        "FY2025",
+        "FY2026"
+      ],
+      "series": [
+        [
+          "毛利率",
+          [
+            69.76444382797138,
+            68.8237423861652,
+            67.94409337058032
+          ]
+        ],
+        [
+          "营业利润率",
+          [
+            44.64429957327371,
+            45.62195624085985,
+            46.780818408927225
+          ]
+        ]
+      ],
+      "allReadings": true,
+      "readDigits": 2,
+      "source": "annual",
+      "locator": "合并损益表 · 各除以同期营业收入"
+    },
+    "cloud": {
+      "id": "cloud",
+      "kind": "years",
+      "title": "Microsoft Cloud 收入",
+      "unit": "亿美元",
+      "data": [
+        [
+          "FY2024",
+          1377
+        ],
+        [
+          "FY2025",
+          1689
+        ],
+        [
+          "FY2026",
+          2144
+        ]
+      ],
+      "digits": 0,
+      "focus": "FY2026",
+      "source": "annual",
+      "locator": "管理层讨论 · Microsoft Cloud"
+    },
+    "order": {
+      "id": "order",
+      "kind": "progress",
+      "title": "预计 12 个月内确认的合同收入占比",
+      "unit": "%",
+      "data": [
+        30,
+        100
+      ],
+      "note": "管理层披露约 30%。",
+      "source": "call",
+      "locator": "FY2026 Q4 电话会"
+    },
+    "revenueContribution": {
+      "id": "revenue-contribution",
+      "kind": "bar",
+      "signed": true,
+      "sort": false,
+      "forceLabel": true,
+      "title": "分部对营收净增的贡献",
+      "unit": "亿美元",
+      "focus": "智能云",
+      "data": [
+        [
+          "智能云",
+          315.26
+        ],
+        [
+          "生产力与业务流程",
+          191.86
+        ],
+        [
+          "更多个人计算",
+          -5.97
+        ]
+      ],
+      "note": "三项净增合计 501.15 亿美元。"
+    }
+  },
+  "sources": [
+    {
+      "id": "annual",
+      "label": "Microsoft 2026 年报 · 管理层讨论、分部及财务报表",
+      "url": "https://www.microsoft.com/investor/reports/ar26/"
+    },
+    {
+      "id": "prior",
+      "label": "Microsoft 2025 年报 · 云业务毛利率",
+      "url": "https://www.microsoft.com/investor/reports/ar25/"
+    },
+    {
+      "id": "call",
+      "label": "Microsoft FY2026 Q4 财报电话会 · 合同收入确认节奏",
+      "url": "https://www.microsoft.com/en-us/investor/events/fy-2026/earnings-fy-2026-q4"
+    }
+  ],
+  "provenance": "财年截至 6 月 30 日。金额为亿美元。依据合并报表与分部披露。",
+  "slides": [
+    {
+      "layout": "cover",
+      "title": "微软 2026 财年\n利润涨了，现金呢？",
+      "lead": "营业利润继续增长。按经营现金减现金购建的口径，自由现金流从 716.11 亿美元降到 669.87 亿美元。",
+      "heroNumber": {
+        "value": -46.24,
+        "digits": 2,
+        "unit": "亿美元",
+        "label": "自由现金流同比变动",
+        "context": "FY2026 对照 FY2025"
+      }
+    },
+    {
+      "layout": "toc",
+      "title": "从业务增长追到现金",
+      "links": [
+        [
+          "哪些业务拉动营收",
+          3
+        ],
+        [
+          "云收入与利润率如何变化",
+          5
+        ],
+        [
+          "新增现金去了哪里",
+          8
+        ],
+        [
+          "下期观察",
+          9
+        ],
+        [
+          "对账附表",
+          10
+        ]
+      ]
+    },
+    {
+      "layout": "feature",
+      "title": "集团收入增加 501.15 亿美元",
+      "figures": [
+        {
+          "reuse": "sales"
+        }
+      ],
+      "lead": "FY2026 同比增长 17.8%。"
+    },
+    {
+      "layout": "feature",
+      "title": "智能云贡献了近三分之二的营收净增",
+      "figures": [
+        {
+          "reuse": "revenueContribution"
+        }
+      ]
+    },
+    {
+      "layout": "feature",
+      "title": "毛利率下降，营业利润率上升",
+      "figures": [
+        {
+          "reuse": "margins"
+        }
+      ]
+    },
+    {
+      "layout": "result",
+      "title": "云收入增长，毛利率下滑",
+      "readout": [
+        "66",
+        "%"
+      ],
+      "readoutLabel": "FY2026 Microsoft Cloud 毛利率",
+      "lead": "上年是 69%，同比下降 3 个百分点。",
+      "figures": [
+        {
+          "reuse": "cloud"
+        }
+      ]
+    },
+    {
+      "layout": "result",
+      "title": "已签合同分期确认为收入",
+      "readout": [
+        "6,780",
+        "亿美元"
+      ],
+      "readoutLabel": "商业剩余履约义务",
+      "lead": "管理层预计约三成将在未来 12 个月确认。",
+      "figures": [
+        {
+          "reuse": "order"
+        }
+      ]
+    },
+    {
+      "layout": "profitBridge",
+      "title": "新增经营现金被更多的购建支出用掉",
+      "profitBridge": {
+        "before": [
+          "FY2025 自由现金流",
+          716.11
+        ],
+        "after": [
+          "FY2026 自由现金流",
+          669.87
+        ],
+        "drivers": [
+          [
+            "经营现金增加",
+            467.73
+          ],
+          [
+            "现金购建支出增加",
+            -513.97
+          ]
+        ],
+        "unit": "亿美元",
+        "measureLabel": "自由现金流",
+        "caption": "从上年到本年的现金对账",
+        "note": "自由现金流按经营活动现金净流入减购建物业和设备的现金支出计算。"
+      }
+    },
+    {
+      "layout": "actions",
+      "title": "下期先看新增现金能否覆盖新增投入",
+      "actionLayout": "agenda",
+      "actions": [
+        {
+          "subject": "云收入兑现",
+          "action": "并看云业务增长和合同收入的确认进度。",
+          "baseline": {
+            "value": "约 30%",
+            "label": "商业履约义务预计 12 个月内确认"
+          }
+        },
+        {
+          "subject": "云业务毛利",
+          "action": "沿同一口径观察容量投入后的毛利率。",
+          "baseline": {
+            "value": "66%",
+            "label": "FY2026 Microsoft Cloud 毛利率"
+          }
+        },
+        {
+          "subject": "现金回报",
+          "action": "核对新增经营现金能否覆盖新增现金购建。",
+          "baseline": {
+            "value": "669.87",
+            "unit": "亿美元",
+            "label": "FY2026 自由现金流"
+          }
+        }
+      ]
+    },
+    {
+      "layout": "reference",
+      "title": "集团三年经营与现金",
+      "table": {
+        "type": "table",
+        "heading": "集团三年对照",
+        "headers": [
+          "项目 · 亿美元",
+          "FY2024",
+          "FY2025",
+          "FY2026",
+          "同比变动"
+        ],
+        "rows": [
+          [
+            "收入",
+            "2,451.22",
+            "2,817.24",
+            "3,318.39",
+            "+501.15"
+          ],
+          [
+            "毛利额",
+            "1,710.08",
+            "1,938.93",
+            "2,254.65",
+            "+315.72"
+          ],
+          [
+            "营业利润",
+            "1,094.33",
+            "1,285.28",
+            "1,552.37",
+            "+267.09"
+          ],
+          [
+            "净利润",
+            "881.36",
+            "1,018.32",
+            "1,337.49",
+            "+319.17"
+          ],
+          [
+            "经营现金流",
+            "1,185.48",
+            "1,361.62",
+            "1,829.35",
+            "+467.73"
+          ],
+          [
+            "现金购建支出",
+            "444.77",
+            "645.51",
+            "1,159.48",
+            "+513.97"
+          ],
+          [
+            "自由现金流",
+            "740.71",
+            "716.11",
+            "669.87",
+            "−46.24"
+          ]
+        ],
+        "source": "annual",
+        "locator": "合并损益表及现金流量表"
+      },
+      "eyebrow": "附表 01",
+      "lead": "金额为亿美元。同比变动采用 FY2026 减 FY2025。",
+      "foot": "Microsoft 2026 年报 · 合并损益表、现金流量表"
+    },
+    {
+      "layout": "reference",
+      "title": "分部收入加总与集团收入一致",
+      "table": {
+        "type": "table",
+        "heading": "各分部营收",
+        "headers": [
+          "业务 · 亿美元",
+          "FY2024",
+          "FY2025",
+          "FY2026",
+          "同比变动"
+        ],
+        "rows": [
+          [
+            "生产力与业务流程",
+            "1,068.20",
+            "1,208.10",
+            "1,399.96",
+            "+191.86"
+          ],
+          [
+            "智能云",
+            "874.64",
+            "1,062.65",
+            "1,377.91",
+            "+315.26"
+          ],
+          [
+            "更多个人计算",
+            "508.38",
+            "546.49",
+            "540.52",
+            "−5.97"
+          ]
+        ],
+        "source": "annual",
+        "locator": "分部损益表",
+        "totalRow": [
+          "集团合计",
+          "2,451.22",
+          "2,817.24",
+          "3,318.39",
+          "+501.15"
+        ],
+        "focusColumn": 3,
+        "note": "集团合计等于三项分部之和。同比分项以 FY2026 减 FY2025。"
+      },
+      "eyebrow": "附表 02",
+      "lead": "分部合计与集团财务报表逐年对照。",
+      "foot": "Microsoft 2026 年报 · 分部收入",
+      "links": [
+        [
+          "返回结论",
+          9
+        ]
+      ]
+    }
+  ]
+}

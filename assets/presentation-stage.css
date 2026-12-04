@@ -1,6 +1,7 @@
 .viewport{position:fixed;inset:0;display:grid;place-items:center;background:var(--stage-surround,var(--paper,transparent))}
 .frame{position:relative;width:calc(1600px * var(--scale));height:calc(900px * var(--scale));background:var(--paper)}
 .frame>.stage{width:1600px;height:900px;zoom:var(--scale)}
+.frame>.stage:focus{outline:0}
 @supports not (zoom:1){.frame>.stage{transform:scale(var(--scale));transform-origin:0 0}}
 .scene{width:1600px;height:900px;position:relative;overflow:hidden;background:var(--paper);color:var(--ink)}
 .scene[hidden]{display:none}

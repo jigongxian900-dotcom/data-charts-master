@@ -1,5 +1,5 @@
 {
-  "release": "5.81.1",
+  "release": "5.83.3",
   "legacy_mit_boundary": "0ffed29325bd5c0ec01c819e5e9aec41b92c1947",
   "legacy_mit_release": "v5.2.0",
   "new_original_additions_and_changes": "PolyForm-Noncommercial-1.0.0; separate commercial permission",
@@ -72,25 +72,25 @@
     {
       "path": "README.en.md",
       "status": "modified-legacy-MIT-plus-new",
-      "release_sha256": "197099feac439006b7ef1d4ed3bd3318a2a8b36672d43825e02fcce36784c7ae",
+      "release_sha256": "c1d1249e4cdc58729d85661df8f73caacd6999df7e01e2eed5250a76e7ff6253",
       "legacy_sha256": "ba7eb2a5d822ba39fd244b12b2a2b8b99f8846a9dcdc312941d8b2a792e24eab"
     },
     {
       "path": "README.md",
       "status": "modified-legacy-MIT-plus-new",
-      "release_sha256": "e86f7913a523983d89aa141e108d6f5a91e7f3e509f995f0fafe5cac52d2547c",
+      "release_sha256": "1422462c18a9069a000a6e2ad29540a3ece20ee6634a5c37f8cc13a64eb8d532",
       "legacy_sha256": "b4dd66a519a04fe8d987f49e4a8f150aac58ef616a51bf732f573a4796467a37"
     },
     {
       "path": "SKILL.md",
       "status": "modified-legacy-MIT-plus-new",
-      "release_sha256": "5507f1f13baf90b300e3f6684dd5b3a653304c21237c528c126b4551f6d9285a",
+      "release_sha256": "c98fbd63d2e3902a59e05711eb88ffb5e95a3638844238161983cd837df1cba1",
       "legacy_sha256": "c6c56831820be2e563ea88e962d64b88004c7a6464690cb8489da392e8848e4d"
     },
     {
       "path": "THIRD_PARTY_NOTICES.md",
       "status": "modified-legacy-MIT-plus-new",
-      "release_sha256": "d46e22800f92ec35d99bb5c7390d1db5756b42e0a9c864a767ad68e0760dd066",
+      "release_sha256": "16879ac0241693658d6dcbd33c1324d26134d1313c54fbcab33fbb03742e0aff",
       "legacy_sha256": "7f3237afada7904d523acac31cd2b5d0169783b4c97fca9b9362535bb354678d"
     },
     {
@@ -126,7 +126,7 @@
     {
       "path": "assets/briefing-deck.css",
       "status": "new-first-party",
-      "release_sha256": "dd724d9c1004d8a6e30ebe89dcb2b9dcaa93c15fde76e16bf15fe783d3721e28",
+      "release_sha256": "c7f146b90b2fef3bdcaff8a517daecaf2e0c6980f0a9eba958e55d55e2f470a3",
       "legacy_sha256": null
     },
     {
@@ -138,7 +138,7 @@
     {
       "path": "assets/chart-focus-state.js",
       "status": "new-first-party",
-      "release_sha256": "d7d57d5daada954eff02571978e8b4273cabcfe3fbfbe40b10d31057529218ee",
+      "release_sha256": "bbb76608c803e6b3c54a2d9b85a6858cfd5a271592b785f424dbb3b82c1be44d",
       "legacy_sha256": null
     },
     {
@@ -150,7 +150,7 @@
     {
       "path": "assets/chart-label-audit.js",
       "status": "new-first-party",
-      "release_sha256": "9cf92ace3892dad7bf21a2b83a5ae98aaa1d7ad27f1ceaf2c0cd7864497b0a5a",
+      "release_sha256": "853d8cbae381a289f4b4c980ed591d9d4b27ff15e1a5189e749d53733b5073e8",
       "legacy_sha256": null
     },
     {
@@ -336,7 +336,7 @@
     {
       "path": "assets/editorial-canvas.css",
       "status": "new-first-party",
-      "release_sha256": "9b94dfdf4b20cd6055a99da1ccd844fb8d24c54977537a4914a17d859b4efe98",
+      "release_sha256": "2730b08efd8184cad391f3ee8d12bcec129e3c07aa2b252b8202ce45d16dc008",
       "legacy_sha256": null
     },
     {
@@ -508,6 +508,18 @@
       "legacy_sha256": null
     },
     {
+      "path": "assets/model-report.css",
+      "status": "new-first-party",
+      "release_sha256": "86bf68e9099e0721babc978fa5b44758bfe7eaf276714e69a3725b27e5224cd2",
+      "legacy_sha256": null
+    },
+    {
+      "path": "assets/model-report.js",
+      "status": "new-first-party",
+      "release_sha256": "1049fb35f07c100a5f93bb44afe2cb564b0f2af9280c034c5ceed0d1c3dddbe8",
+      "legacy_sha256": null
+    },
+    {
       "path": "assets/motion-business-demo.html",
       "status": "new-first-party",
       "release_sha256": "5e3ca17be9916f3b9e2149b43c749ca8f0f0728a7a4df38a63134f973aed1e26",
@@ -582,7 +594,7 @@
     {
       "path": "assets/presentation-stage.css",
       "status": "new-first-party",
-      "release_sha256": "0a49330a9d0279bd2f9c19089315e64ca16bf7ec4de1e392033e3f1df858f518",
+      "release_sha256": "3f7fc1014678aa15245b7ebea5419f48cd5b1e9865572e8bb8e908285326213c",
       "legacy_sha256": null
     },
     {
@@ -613,6 +625,18 @@
       "path": "assets/record-folio.js",
       "status": "new-first-party",
       "release_sha256": "32f899ddc51658b56428096054f317e2df41317dcad9fbd4ed28509ec7766197",
+      "legacy_sha256": null
+    },
+    {
+      "path": "assets/report-chapters.css",
+      "status": "new-first-party",
+      "release_sha256": "a3affaae61df9a704f9474b18f57003d36cb71b18f05be222a64b1982bd9ce1e",
+      "legacy_sha256": null
+    },
+    {
+      "path": "assets/report-chapters.js",
+      "status": "new-first-party",
+      "release_sha256": "f958a286fedf0d4c4c972f128e25800d2a9969606b2a74ef94d855e1f7332d04",
       "legacy_sha256": null
     },
     {
@@ -940,6 +964,906 @@
       "legacy_sha256": "3fa5e3927acad92542540079e56f71c9356656190e4a5aab25a5a3e4c70966b6"
     },
     {
+      "path": "docs/chart-library/assets/style-previews/brief.jpg",
+      "status": "new-first-party",
+      "release_sha256": "05520c50a4b6180d1b911a7dce3d185df46e40ff42ecfb5c24c7f9dde907fa31",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/chart-library/assets/style-previews/dashboard.jpg",
+      "status": "new-first-party",
+      "release_sha256": "4bb3f1ef4cfc818cff0cd3bdeee0464f127d80d94173a271224e54d852c18c62",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/chart-library/assets/style-previews/data.jpg",
+      "status": "new-first-party",
+      "release_sha256": "bb3cd70f798f909ed88340f144107d77ad299bb588c6cf7f7d9e7ed9eff584b2",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/chart-library/assets/style-previews/decks.jpg",
+      "status": "new-first-party",
+      "release_sha256": "81575a9e652f7e7cf621d829348618a7aa9992589fcaedbd21706c8661819244",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/chart-library/assets/style-previews/report.jpg",
+      "status": "new-first-party",
+      "release_sha256": "cc9b5ad98753610e1ebc6639f9e39357a545da45ce9e7e9a5646fb63ab628db8",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/chart-library/catalog.html",
+      "status": "new-first-party",
+      "release_sha256": "835583c19db29284495227485be47139e82b856ec2be00b8769ea8e0f5cf337a",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/chart-library/examples/axis-transition/index.html",
+      "status": "new-first-party",
+      "release_sha256": "876158515b6b638848188afc43fd969b67c7933f8b29c435576ca50f78926a7a",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/chart-library/examples/briefing/cash.json",
+      "status": "new-first-party",
+      "release_sha256": "aa9b0dc24ddef17eb831b4023a7d93e713bd863ccbf81445ba487bfa4ac2b1fa",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/chart-library/examples/chart-combinations/index.html",
+      "status": "new-first-party",
+      "release_sha256": "2d6138ffebd93a768a2d34ed744af8f3aa3b74ed5a57a13f8b51e798a419aedd",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/chart-library/examples/common-charts/candles.html",
+      "status": "new-first-party",
+      "release_sha256": "9cddd2b7fc2fd7a9f6458499b0511719583b673440e5d26972ba3d39164c2056",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/chart-library/examples/common-charts/candles.svg",
+      "status": "new-first-party",
+      "release_sha256": "8429504c7de89c2367e315ae37b7f6cf61983df852076c71178c39340e87ffb7",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/chart-library/examples/common-charts/clock.html",
+      "status": "new-first-party",
+      "release_sha256": "829352372af814932117f92ea23bf9987e9860841500ec0a9f41b02c51eadef8",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/chart-library/examples/common-charts/clock.svg",
+      "status": "new-first-party",
+      "release_sha256": "bb663881b4958d2cf49d34577210153a6b9929595e4928af18a463767fe8892f",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/chart-library/examples/common-charts/fan.html",
+      "status": "new-first-party",
+      "release_sha256": "642db2acea60f5e8f58587905a2a7f1b7dbf791eb302d713a28994cee6d6dfc1",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/chart-library/examples/common-charts/fan.svg",
+      "status": "new-first-party",
+      "release_sha256": "b908a2265e6919bc0b02c9d7f0329e962a5f9106a70d79e504cf506e91ec7bbc",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/chart-library/examples/common-charts/stream.html",
+      "status": "new-first-party",
+      "release_sha256": "100eac14fd1b9fa85bd3da3bb84804592699b094eb46cbc5d6f1154b3f268fcb",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/chart-library/examples/common-charts/stream.svg",
+      "status": "new-first-party",
+      "release_sha256": "097aa52b5c77fc97d5d829fb1b5489496e6092a11834f577b5247663136594e5",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/chart-library/examples/common-charts/trace.html",
+      "status": "new-first-party",
+      "release_sha256": "de2b6472e562f8cf2067f9ed8ccd1e78d7f4c16176ac6886c7ac80e4873c2dd3",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/chart-library/examples/common-charts/trace.svg",
+      "status": "new-first-party",
+      "release_sha256": "93611a7080c528c2dff77f855549add8835b7734e8f3537e3d481d87e7d21dc4",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/chart-library/examples/comparison-patterns/cd-revenue.html",
+      "status": "new-first-party",
+      "release_sha256": "d67f9d48f90c3b9ee4cc0d457bf5d48f116bdda137f602ec57010ae26119a0db",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/chart-library/examples/comparison-patterns/gap-plot.png",
+      "status": "new-first-party",
+      "release_sha256": "7a4972b7dec373772da8c3b24e69075c1bc71e2b5cb1fdc747df3398272b741f",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/chart-library/examples/comparison-patterns/index-plot.png",
+      "status": "new-first-party",
+      "release_sha256": "73233088f0a3fd746fe4bbfdce6e475d12e387f9257bb23d18eddccfce0133c6",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/chart-library/examples/comparison-patterns/index.html",
+      "status": "new-first-party",
+      "release_sha256": "b9e5458bb074c37de174047a3fde3c7f2e85547144e2252ac544edfd3966681d",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/chart-library/examples/comparison-patterns/strip-plot.png",
+      "status": "new-first-party",
+      "release_sha256": "eb8c8f521726f23c2954c95f051ba54727fbd7dd6be5cb5e55c052ad8aa2e2bb",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/chart-library/examples/composed/report.html",
+      "status": "new-first-party",
+      "release_sha256": "cebe73fe71c531dca7f6c03e92b4eddcbbf7e6ef2310f6d6f1e28139d6670435",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/chart-library/examples/composed/slides.html",
+      "status": "new-first-party",
+      "release_sha256": "cc65fce78c90033efbf8e1a8618d21b7ee3e8194effa0ecd7d1a3d51cb3234f0",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/chart-library/examples/dashboard-atlas/atlas.html",
+      "status": "new-first-party",
+      "release_sha256": "88dde430c257b3d818b24398de7a2014b20122336c53cf048b9b757ef9429186",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/chart-library/examples/dashboard-atlas/svg/01-rankedbar.svg",
+      "status": "new-first-party",
+      "release_sha256": "2c0c57e73d1ae2db718972474345ffc5f2d3e00d5b1d32b10185a440e39af7c0",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/chart-library/examples/dashboard-atlas/svg/02-dot.svg",
+      "status": "new-first-party",
+      "release_sha256": "4ce399f269b28e1a66a8881fb72d0f8720d93d5897d772c45eac99eab7851e26",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/chart-library/examples/dashboard-atlas/svg/03-dumbbell.svg",
+      "status": "new-first-party",
+      "release_sha256": "5ca2a12d7ffbf6fd9877eb8c0062ea74f25eabee8e19966b9a529addf581a2bb",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/chart-library/examples/dashboard-atlas/svg/04-bullet.svg",
+      "status": "new-first-party",
+      "release_sha256": "ce7f4d443b27d9bd683b3d3f9ea2430e630f9e8e9eadc00f557971f3f4a9ddd6",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/chart-library/examples/dashboard-atlas/svg/05-slope.svg",
+      "status": "new-first-party",
+      "release_sha256": "69d73c55f1af5e48365fe563856d17dc067761cbb5b5ac152ee4487a5f66acc4",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/chart-library/examples/dashboard-atlas/svg/06-line.svg",
+      "status": "new-first-party",
+      "release_sha256": "e503505ed6452dd7f54d9a354ee321ad1c81560dc5b6d67958efc769cb550b9f",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/chart-library/examples/dashboard-atlas/svg/07-area.svg",
+      "status": "new-first-party",
+      "release_sha256": "ad69c94d96d46a3503766101551244ddfe6f2aeeca127592cbb329205470ec27",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/chart-library/examples/dashboard-atlas/svg/08-smallmultiples.svg",
+      "status": "new-first-party",
+      "release_sha256": "363fc53c829847c315c4d1b4e95df91ae4623de49e0162b9ce641b8fe7315bc1",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/chart-library/examples/dashboard-atlas/svg/09-stacked.svg",
+      "status": "new-first-party",
+      "release_sha256": "d3aff3148299e3729427e7d93277a83567c3001d6ffc066d5c7283b680c9454a",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/chart-library/examples/dashboard-atlas/svg/10-percentstack.svg",
+      "status": "new-first-party",
+      "release_sha256": "026b44e9a637bc9ed111834613d9e0e683a3d3eab66458f5b0dc6acc1026505f",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/chart-library/examples/dashboard-atlas/svg/11-waterfall.svg",
+      "status": "new-first-party",
+      "release_sha256": "3cda9bbcbb5f23a505bc9e40a634d49a68183c4510f6827cdbe8dbc809b38b83",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/chart-library/examples/dashboard-atlas/svg/12-pareto.svg",
+      "status": "new-first-party",
+      "release_sha256": "08f60ac8026b1ddffbd013c566f3a10a850bbe5b023d25a726394fcd15b9a40b",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/chart-library/examples/dashboard-atlas/svg/13-treemap.svg",
+      "status": "new-first-party",
+      "release_sha256": "4b9648818922ae55cb6eb02a50530a01317733e7faa376e2a6c8ad480fe12da0",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/chart-library/examples/dashboard-atlas/svg/14-waffle.svg",
+      "status": "new-first-party",
+      "release_sha256": "0f4a5663685498848cee0a1b9b1977a948f6ef21fc5cefb792cbc12925a1ec2c",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/chart-library/examples/dashboard-atlas/svg/15-donut.svg",
+      "status": "new-first-party",
+      "release_sha256": "fd5eea2be5f32100b2b3feea03a5b26074ee4f3c6d198faaf153780db545bd95",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/chart-library/examples/dashboard-atlas/svg/16-funnel.svg",
+      "status": "new-first-party",
+      "release_sha256": "f38d4a7cd8b3f98533265d85e6c32a015eb07c0844d8b41080004066a7af121e",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/chart-library/examples/dashboard-atlas/svg/17-sankey.svg",
+      "status": "new-first-party",
+      "release_sha256": "4096fbdce21a44433763295cb37ed3e8db64df986650181174e891c4dea66c8a",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/chart-library/examples/dashboard-atlas/svg/18-heatmap.svg",
+      "status": "new-first-party",
+      "release_sha256": "3bda9eb3d74ecde722b3c6bc79a98b604034f8b771062b8624d4e0d02e23d819",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/chart-library/examples/dashboard-atlas/svg/19-scatter.svg",
+      "status": "new-first-party",
+      "release_sha256": "7c16edf063dd638a30726da38eb1768d43ba6c0fa442520676b0ab7cf300e08e",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/chart-library/examples/dashboard-atlas/svg/20-bubble.svg",
+      "status": "new-first-party",
+      "release_sha256": "6d12c96157c24b6773e6a70d6a98c21c5df9109fb09bb7af8abc0a732d4ba0f4",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/chart-library/examples/dashboard-atlas/svg/21-histogram.svg",
+      "status": "new-first-party",
+      "release_sha256": "699ba81efa9ea08a6d01a55be63578b5652f7502099e55a7826e63bfc9eb9376",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/chart-library/examples/dashboard-atlas/svg/22-box.svg",
+      "status": "new-first-party",
+      "release_sha256": "b439aa4b956f95bf47d411b184ba0f5d3ff51789ebe15710bd41c2aa3c431018",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/chart-library/examples/dashboard-atlas/svg/23-ecdf.svg",
+      "status": "new-first-party",
+      "release_sha256": "83f5030a2b983c7fd6f011f2c23837ecf288d2358c3c1f75709c9d1f12373548",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/chart-library/examples/dashboard-atlas/svg/24-ridgeline.svg",
+      "status": "new-first-party",
+      "release_sha256": "40e8a6e3d312908b0bb02aba54d7a6614a0f6f99b283fd3e8e531ccb12ed098c",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/chart-library/examples/dashboard-atlas/svg/25-forest.svg",
+      "status": "new-first-party",
+      "release_sha256": "bea9592720075f88572c3910efd045e6f6b77d1348c8a2d418c4e3d2f11da3de",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/chart-library/examples/dashboard-atlas/svg/26-bump.svg",
+      "status": "new-first-party",
+      "release_sha256": "8f188b10c9183e303dbe172872fd84252443356d75759c089f35d973734db369",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/chart-library/examples/dashboard-atlas/svg/27-cartogram.svg",
+      "status": "new-first-party",
+      "release_sha256": "20bab4a4c08eccf25e8a49edb436d18f5cd438bee80b775f6ca22b411024015e",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/chart-library/examples/dashboard-atlas/svg/28-calendar.svg",
+      "status": "new-first-party",
+      "release_sha256": "84a72f931a15ae37059f86b0b86690786886ac369629e2a5791aa832720dfe67",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/chart-library/examples/dashboard-atlas/svg/29-process.svg",
+      "status": "new-first-party",
+      "release_sha256": "5d3f1e0fab547955e49db3fcbc3d67da68b1042a733ae552d46926a90d7259f2",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/chart-library/examples/dashboard-atlas/svg/30-swimlane.svg",
+      "status": "new-first-party",
+      "release_sha256": "38a5c9fd8b6a80af15dfa497785731087d29243053ce31605a39c5c3a2c55788",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/chart-library/examples/dashboard-atlas/svg/31-kpi-spark.svg",
+      "status": "new-first-party",
+      "release_sha256": "6df3fb9df778db43c619896ad164fa6d885dda24c28012cc80bb284749041cf0",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/chart-library/examples/dashboard-atlas/svg/32-kpi-compare.svg",
+      "status": "new-first-party",
+      "release_sha256": "022396c686c73538e97f68da495c8b5b54c8fb965a8d0cd411d267ba128422fe",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/chart-library/examples/dashboard-atlas/svg/33-kpi-target-trend.svg",
+      "status": "new-first-party",
+      "release_sha256": "980e0654034954d4315e9d688e02e5b00a4e2640ea90aa675907c6f30bc34e60",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/chart-library/examples/dashboard-atlas/svg/34-multi-bullet.svg",
+      "status": "new-first-party",
+      "release_sha256": "149f26425831d392611cecbd330ee052d39ebf04185060dd33fe9b306030e700",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/chart-library/examples/dashboard-atlas/svg/35-attainment-ring.svg",
+      "status": "new-first-party",
+      "release_sha256": "08b34739d2979f3bcb231e4af4f25e13e05fcd90cf5b04d3d59169b58159bb23",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/chart-library/examples/dashboard-atlas/svg/36-radial-progress.svg",
+      "status": "new-first-party",
+      "release_sha256": "950fc1f42a90242672b1b396455561a8ddf3cf3e661cb83593a102b82c7d0ac5",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/chart-library/examples/dashboard-atlas/svg/37-butterfly.svg",
+      "status": "new-first-party",
+      "release_sha256": "5cf6da3cb03677078b06e51adb20bac247bc8659709093f9b59579821dc8e742",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/chart-library/examples/dashboard-atlas/svg/38-likert.svg",
+      "status": "new-first-party",
+      "release_sha256": "4569b661a25f163acb8babefa0c2769d23f5bad7bcd8770354c486118ce9b335",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/chart-library/examples/dashboard-atlas/svg/39-grouped-bars.svg",
+      "status": "new-first-party",
+      "release_sha256": "5ee99057a01a8b79efad0775e0ed68369796cfd77a3176f2c018cda3ae7d6cd0",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/chart-library/examples/dashboard-atlas/svg/40-actual-target.svg",
+      "status": "new-first-party",
+      "release_sha256": "72a35d25e6bfcc6d1b7283c1d139df565648878bcaa482c603ef9d89b04ef199",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/chart-library/examples/dashboard-atlas/svg/41-actual-forecast.svg",
+      "status": "new-first-party",
+      "release_sha256": "fcaf50709dd5fd0d21e4532cd71a38dd11a17403bdb4bcbbaf9655bf6ddd07e8",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/chart-library/examples/dashboard-atlas/svg/42-control-chart.svg",
+      "status": "new-first-party",
+      "release_sha256": "4df4f5292a25f7093313a3fd0439fa59d3ccdc0560ab0b9d5ee7a3c12649bd3d",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/chart-library/examples/dashboard-atlas/svg/43-cumulative-plan.svg",
+      "status": "new-first-party",
+      "release_sha256": "05290323f06a49bef07d7e1d9e04cea82af1eeab79fb338101309abc344dee2c",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/chart-library/examples/dashboard-atlas/svg/44-cohort-triangle.svg",
+      "status": "new-first-party",
+      "release_sha256": "872ca5538a92478fb2bfb638ae2f4615427bca8052e535738d027f2d44cd490b",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/chart-library/examples/dashboard-atlas/svg/45-retention-curves.svg",
+      "status": "new-first-party",
+      "release_sha256": "a99eb2450d9a33faa61fc6150c412ce21767fcc0db6d79f247d28770624b90a5",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/chart-library/examples/dashboard-atlas/svg/46-seasonal-smallmultiples.svg",
+      "status": "new-first-party",
+      "release_sha256": "ccb9411ee1f6053502e1424ed670caae88d50eb99e8967ecfe270863c6e291aa",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/chart-library/examples/dashboard-atlas/svg/47-marimekko.svg",
+      "status": "new-first-party",
+      "release_sha256": "ce75201cf1cdcb024a01193c413d604fd50c7a28cb055515fbccd62f50c9461d",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/chart-library/examples/dashboard-atlas/svg/48-parallel-coordinates.svg",
+      "status": "new-first-party",
+      "release_sha256": "74405cb16b0587f0a9863b29c0ba2b4d757244e4b6e6f7ef7fa33ec13147c646",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/chart-library/examples/dashboard-atlas/svg/49-quadrant-layered.svg",
+      "status": "new-first-party",
+      "release_sha256": "2ee8428a56763453972326e1011784e66b1c56acabd57c20680911f4100ec1a4",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/chart-library/examples/dashboard-atlas/svg/50-rank-spark-table.svg",
+      "status": "new-first-party",
+      "release_sha256": "8c4ec6faae0bec62a06e374a124e3b651f0e7b0024ed4f026f2eac39200577d6",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/chart-library/examples/dashboard-atlas/svg/51-margin-scale.svg",
+      "status": "new-first-party",
+      "release_sha256": "da07ac2babb65bbe253ec5a5e345f883918d2d1dda8308ab37b7029e2ce62a98",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/chart-library/examples/dashboard-atlas/svg/52-connected-scatter.svg",
+      "status": "new-first-party",
+      "release_sha256": "8c1f9bb6d16f871804245d36f6929185ac9261289034412ce1607db3d311600f",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/chart-library/examples/dashboard-atlas/svg/53-arithmetic-tree.svg",
+      "status": "new-first-party",
+      "release_sha256": "e44527190acb8a44be03e61877db00dfe3e66cf3621877db9d180957919f872a",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/chart-library/examples/dashboard-atlas/svg/54-operating-overview.svg",
+      "status": "new-first-party",
+      "release_sha256": "f1d93270eb3a956ddba5cf6cddb804a78507bf13a296df4459c8015e16b0c83e",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/chart-library/examples/decision-atlas/index.html",
+      "status": "new-first-party",
+      "release_sha256": "c98eb2319f8d9244bd6a5e23dde48b7478d858ccba6d5f1d68e2fac39d887585",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/chart-library/examples/deck-style-profiles/spotify-exhibition.html",
+      "status": "new-first-party",
+      "release_sha256": "34e28ca853457eaf39ae91bdd723b1cf1f9f175bf0bb54a108ecdd426733fa33",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/chart-library/examples/deck-style-profiles/spotify-modernist.html",
+      "status": "new-first-party",
+      "release_sha256": "eb4df1841417afc29757552c1c6e8add9706739f837c60226491818efce9a819",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/chart-library/examples/deck-style-profiles/spotify-technical.html",
+      "status": "new-first-party",
+      "release_sha256": "027b16e8e55dd5aa2285c77d6394d6fa33e2a5dd9038532b125dc8ba3b416943",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/chart-library/examples/diagram-atlas/index.html",
+      "status": "new-first-party",
+      "release_sha256": "82a0fe107c891b3878ebcff1e128d867688be7885d6b849c64432504c1b432aa",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/chart-library/examples/distribution-and-network/dependencies.html",
+      "status": "new-first-party",
+      "release_sha256": "406deec341e9c4f8dde6e125a2ca33633f9fb2c716c1bc62ac0550666d71b358",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/chart-library/examples/distribution-and-network/swarm.html",
+      "status": "new-first-party",
+      "release_sha256": "475a532b7240019f13a2580929bec99c7824327987a630504090c0e1af2dcec1",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/chart-library/examples/editorial-monthly/styles.html",
+      "status": "new-first-party",
+      "release_sha256": "be23d10f4f2ef221d837ebea365c9448d08af25114813b369906394bcff7f4d1",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/chart-library/examples/editorial-series/event-clock.html",
+      "status": "new-first-party",
+      "release_sha256": "1db252db083dd928b776cc4fd5de1ba4026279c7a3a0b1d56080283e7770ae99",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/chart-library/examples/editorial-series/milestone-rail.html",
+      "status": "new-first-party",
+      "release_sha256": "b82b5e8f60019e609144c7fdb9d97d0a25fac5ca23921cb3be710ff6bea98032",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/chart-library/examples/editorial-series/rank-timeline.html",
+      "status": "new-first-party",
+      "release_sha256": "f302548063d74b12838eb3d6f74d55782876bc3e5cf181661790fe5320ab3206",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/chart-library/examples/evidence-bridge/index.html",
+      "status": "new-first-party",
+      "release_sha256": "83d122a129e0839a490df3da89977ec6463e48d4f46394075ccb32a4f78a8ae9",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/chart-library/examples/evidence-shapes/index.html",
+      "status": "new-first-party",
+      "release_sha256": "d54eefc812901c948f21b8131c554367017a375f600300fe3bf59603b180def9",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/chart-library/examples/expressive-forms/index.html",
+      "status": "new-first-party",
+      "release_sha256": "524429a9af5c98e08e8f10bea03a3678e9401a7503ecbf1ba8065733019aa9e6",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/chart-library/examples/expressive-forms/parks-accumulation.html",
+      "status": "new-first-party",
+      "release_sha256": "efb61b167ad9db37de1f3518d3e94d532baea8fffb6387b848d926da204f35a1",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/chart-library/examples/expressive-forms/parks-membership.html",
+      "status": "new-first-party",
+      "release_sha256": "59312d0f1d0399ba51bbf0122293003829f0855324eaa3cfd3dfcd1239f8e76a",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/chart-library/examples/expressive-forms/switch-exact.html",
+      "status": "new-first-party",
+      "release_sha256": "9331743144b74b157551004007bfb82609064f66d80ecdc9d592f1104a126ff9",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/chart-library/examples/expressive-forms/switch-gap.html",
+      "status": "new-first-party",
+      "release_sha256": "c96c63fffb7fd7cffe5432fdff6b7658cdba5b9346638daf2d61c0e47ebd671e",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/chart-library/examples/figure-forms/index.html",
+      "status": "new-first-party",
+      "release_sha256": "1e9cc4d1e476f104d67c473074a8c68e17a5e11b8b849d4eee0afa9df03fee48",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/chart-library/examples/figure-forms/previews/clock.jpg",
+      "status": "new-first-party",
+      "release_sha256": "f1c760591aa92cef1c3439f8bc0260d7109ebf796703ffc483cde035b311e126",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/chart-library/examples/figure-forms/previews/counted-share.jpg",
+      "status": "new-first-party",
+      "release_sha256": "7b12065ea7377c36518da1932b1063b4e3e66dd739b884014b6069b76416b858",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/chart-library/examples/figure-forms/previews/field.jpg",
+      "status": "new-first-party",
+      "release_sha256": "ffd74cad40cd1649c1c905f94b7fd7791de63fa8bf8052d6910759fb127ffe5f",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/chart-library/examples/figure-forms/previews/flow.jpg",
+      "status": "new-first-party",
+      "release_sha256": "f4b00230163e1a9513fbe4cbaa09f9568ba0ae490c94bf1033a224781f8ab0f6",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/chart-library/examples/figure-forms/previews/funnel.jpg",
+      "status": "new-first-party",
+      "release_sha256": "581ebf39afded9c04482594ed59e20cf27acd34a4e2656dfb84df0c38d1b1f59",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/chart-library/examples/figure-forms/previews/meter.jpg",
+      "status": "new-first-party",
+      "release_sha256": "62d370f215af29bc42cd3eae520fff623565e92e9cb9520c7955d12f368742d2",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/chart-library/examples/figure-forms/previews/milestones.jpg",
+      "status": "new-first-party",
+      "release_sha256": "d66a93343aaef66b79609d619b833a9b51afa87fb320ab180e49adfce03d2c58",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/chart-library/examples/figure-forms/previews/ring.jpg",
+      "status": "new-first-party",
+      "release_sha256": "21c2b5690853e8a15d638bab0bdfd3875d52f2544ecbbcd0d88dccf69bc74d1b",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/chart-library/examples/figure-forms/previews/rose.jpg",
+      "status": "new-first-party",
+      "release_sha256": "3650a3b459c831eed05a93feeda14d871b0536760236d27c3b6f601063d8c7c3",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/chart-library/examples/figure-forms/previews/same-periods.jpg",
+      "status": "new-first-party",
+      "release_sha256": "1024aaa37c920eb85d05caf07a2b5c11b307096408b922c1b5bd5aaab38c1836",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/chart-library/examples/figure-forms/previews/tiles.jpg",
+      "status": "new-first-party",
+      "release_sha256": "3d96b57f4f7c02c20c094b680c0ad596ccec56460b885a007bc2fedbc3e0207c",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/chart-library/examples/figure-forms/previews/weighted-sector.jpg",
+      "status": "new-first-party",
+      "release_sha256": "a7a067a984a8d41902fb44ba4367ed57f1d4f7b59959d40f66e9fdb8a1d5434e",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/chart-library/examples/figure-forms/previews/wind.jpg",
+      "status": "new-first-party",
+      "release_sha256": "1f639e9898a98bba80dc098f8d7748d8142a6f07e2f1d1e7517b2e9062351264",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/chart-library/examples/geospatial/coverage-rate.png",
+      "status": "new-first-party",
+      "release_sha256": "daad48d54fb92d80b27fb5e507816880e3392cb22a1cea491ffb4242f83fc662",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/chart-library/examples/geospatial/delivery-volume.png",
+      "status": "new-first-party",
+      "release_sha256": "95a5dbef87f2f608691875cbc7b5602948e7d8aa50bab14d739e8435d7a0d89a",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/chart-library/examples/geospatial/index.html",
+      "status": "new-first-party",
+      "release_sha256": "c30eb7a3b976db03dd4278b3ce1fdc7ac1fd4b540e9313a609a6c9490058417d",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/chart-library/examples/geospatial/story.html",
+      "status": "new-first-party",
+      "release_sha256": "1bfe94f53948475fe6e4fc52813380eaac33c5029a10438c2d02e61016245376",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/chart-library/examples/interaction-lab/dir-1.html",
+      "status": "new-first-party",
+      "release_sha256": "d047c053f47f671b39adc18dc7de66f7cf4cc08e0f3a2b48390543122b7f35a0",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/chart-library/examples/interaction-lab/dir-2.html",
+      "status": "new-first-party",
+      "release_sha256": "aebff3a2b3a72274bbee9d229a421b196ec798ddcc8dbd077d29b61e077693bd",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/chart-library/examples/interaction-lab/dir-3.html",
+      "status": "new-first-party",
+      "release_sha256": "447af3f9fa9695cf8da7845367a012103b604df977bd5ed6b48412d3b6674d88",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/chart-library/examples/kpi-brief/overview.html",
+      "status": "new-first-party",
+      "release_sha256": "3935ce7d2db6a19b36846b0b704953739869a570f8a4c8673149cfcb5df1262c",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/chart-library/examples/kpi-operations/index.html",
+      "status": "new-first-party",
+      "release_sha256": "ad3428d68e11ac95ecb23202b9249fc468601ea47f854f2b801dfa89c762e906",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/chart-library/examples/linked-route-motion/reviewed.html",
+      "status": "new-first-party",
+      "release_sha256": "77b542559792b9bfc6f8284fabbf84382af0fc2ded07a17d5345d53b03315072",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/chart-library/examples/motion-gallery/index.html",
+      "status": "new-first-party",
+      "release_sha256": "d11388a19b6af18d6a803023560126a01aa7de8998508d037f465067bcf96e4e",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/chart-library/examples/operating-story/report.html",
+      "status": "new-first-party",
+      "release_sha256": "03b2ad96856b7c5105667ea76417cebda1ef6543b1d8c85c1d5d15f365f64491",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/chart-library/examples/presentation-editorial/index.html",
+      "status": "new-first-party",
+      "release_sha256": "c45b6d303cbce8dd31595c8f2b3c591bc6730c271cb90d760f1fa03c02737a2b",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/chart-library/examples/question-figure/exact-lookup.html",
+      "status": "new-first-party",
+      "release_sha256": "efdfed34f7c47c6cbc2baff68beeca96cbda5e9c66fba6c78cb3e5afab1d37c9",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/chart-library/examples/question-figure/index.html",
+      "status": "new-first-party",
+      "release_sha256": "98e33866e8665004de54f870e593cd6c14c6009231a66c6a3e368822f0b97e94",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/chart-library/examples/question-figure/paired-readings.html",
+      "status": "new-first-party",
+      "release_sha256": "2be96213357966aa0463e43f1cab7fdff172759be370e193ddd66ca13f8e76e3",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/chart-library/examples/report-kpis/final.html",
+      "status": "new-first-party",
+      "release_sha256": "08e5683043ad983a422f73b6b6d8df8ebec75e662e32c9b1fe648be1c9a3aa5b",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/chart-library/examples/report-kpis/final.png",
+      "status": "new-first-party",
+      "release_sha256": "e3950922a5be22a598a69a0b8bf7501d1617b51876be217c9d6cbe0504c65950",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/chart-library/examples/report-kpis/index.html",
+      "status": "new-first-party",
+      "release_sha256": "66a14ea319bcb977521b1293890dac07baf7e9e3205d5bdbcd98717ea7d9ce2f",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/chart-library/examples/report-kpis/market.html",
+      "status": "new-first-party",
+      "release_sha256": "7f136c08d6dc9dfdbf0b8a2602809d764338a911b3bcea51cdcba9b59a0410b3",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/chart-library/examples/report-kpis/retail.html",
+      "status": "new-first-party",
+      "release_sha256": "9247529a917beb3c173011e091e2f2aefd9c0beadd14cc7e85b1604f3b9318f7",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/chart-library/examples/report-kpis/retail.png",
+      "status": "new-first-party",
+      "release_sha256": "7ca5c7ead91aefe138af3f7eef3ca6c9ae453b400877f3656557aff7b0c94cf9",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/chart-library/examples/report-kpis/states.html",
+      "status": "new-first-party",
+      "release_sha256": "9ed5a46c5470c9acb9861c63371e4e1aec564e76e393ee4eee2b1ba104d036db",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/chart-library/examples/report-kpis/states.png",
+      "status": "new-first-party",
+      "release_sha256": "afbf8cc988afa844aba4eddc03d070d3d060dd7b3fd00322e9da4e5e86a5e45c",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/chart-library/examples/report-layouts/brief.html",
+      "status": "new-first-party",
+      "release_sha256": "3069b415179a356ef861aeb6f688a1d5ea84c86e1d0a904a882b220d037a4c69",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/chart-library/examples/report-layouts/report.html",
+      "status": "new-first-party",
+      "release_sha256": "46cadb3e13b8f68b3c21f639adbda43826db615536688c349e55a164ece407b3",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/chart-library/examples/report-layouts/slides.html",
+      "status": "new-first-party",
+      "release_sha256": "ea703f9937d8cfe1fc20f513b97cda62f5662372cada8d976d6fd49ffff4567c",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/chart-library/examples/retail-kpi/index.html",
+      "status": "new-first-party",
+      "release_sha256": "9f35f61878c501d6268e6770fd656eee20475f37afe9c2f958775b722c23fd2c",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/chart-library/examples/social-posters/style-directions/index.html",
+      "status": "new-first-party",
+      "release_sha256": "d6bea4a55722db16960ebb38c190b414826d7212551cb0e69548cedd38915d9c",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/chart-library/examples/specialty-figures/index.html",
+      "status": "new-first-party",
+      "release_sha256": "20e8f9d253da01b66218dcae303503a9af0b00baa9978770d698a30fe68be078",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/chart-library/examples/structure-density/hexbin.png",
+      "status": "new-first-party",
+      "release_sha256": "e1c408acbd90f8630fc60e0db00ed522b9df9773b04446f3a917462367d84ae3",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/chart-library/examples/structure-density/icicle.png",
+      "status": "new-first-party",
+      "release_sha256": "d1ea45245a50c8398cd465f65cf46779581b79c80db3fb5eb49bbcfe21271aa4",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/chart-library/examples/structure-density/index.html",
+      "status": "new-first-party",
+      "release_sha256": "b940f55aece7f64b61b54f5ebc66a3d71f6fd6ffb60f7e335013d55fdd47bee9",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/chart-library/examples/structure-density/matrix-totals.png",
+      "status": "new-first-party",
+      "release_sha256": "7d14defc4c1fac5332892920df464c01152cd5362ac239f49dba298be1394a69",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/chart-library/examples/time-window/g17.html",
+      "status": "new-first-party",
+      "release_sha256": "6bc50c7de1f4512632573d47277b64d493d56cb1927e744ef2fb33242b3bd9fd",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/chart-library/examples/variants/index.html",
+      "status": "new-first-party",
+      "release_sha256": "d4b9a17a9924090cba102e0e1d3d8b4da07b575b9c20ca1de44abfc72f83046e",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/chart-library/examples/workflow/index.html",
+      "status": "new-first-party",
+      "release_sha256": "ca2ece8b174a7588d980beb53d4170c01628980ddd8b83a55a5c240257bf6002",
+      "legacy_sha256": null
+    },
+    {
       "path": "docs/chart-shapes.html",
       "status": "new-first-party",
       "release_sha256": "249752124c854b9cc766f91fd21e9a3d15b8c6afabfbf1ca69f296f4c870f443",
@@ -1164,13 +2088,49 @@
     {
       "path": "docs/showcase/index.html",
       "status": "new-first-party",
-      "release_sha256": "3fa168acf166a0f257ee033c72ee23430e480515e2cd8b0ac272e7c28d005595",
+      "release_sha256": "0d3927184a4961a90cac424d8b26bdc31cd05e399de903572abb1bde67c3134c",
       "legacy_sha256": null
     },
     {
       "path": "docs/showcase/kpi.html",
       "status": "new-first-party",
       "release_sha256": "ad3428d68e11ac95ecb23202b9249fc468601ea47f854f2b801dfa89c762e906",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/showcase/latest/deepseek-v41-flash.html",
+      "status": "new-first-party",
+      "release_sha256": "785e45b7e2acf1f2a418b416d1aa56395b6a3c674c6f824c5fdb0e4309f968d4",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/showcase/latest/microsoft-fy2026-presentation.html",
+      "status": "new-first-party",
+      "release_sha256": "94d80a56f4ddc1ef03440e7d6e7c3368730ac3129b08cdf0807678fd37e1c24e",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/showcase/latest/microsoft-fy2026.html",
+      "status": "new-first-party",
+      "release_sha256": "6494f1d021b399d0c0868a8683bd8fb4a34a97a3bcbf15e2b0d83e931d345feb",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/showcase/latest/minimax-m4.html",
+      "status": "new-first-party",
+      "release_sha256": "7f06117fc816147bba97b4c1160ef7425916dab25475a17f7cfa2832da5c8920",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/showcase/latest/port-of-los-angeles-dashboard.html",
+      "status": "new-first-party",
+      "release_sha256": "dac193dc3000ba340f7406e77b33db4180220c10348907aef34e31e53bb4cc02",
+      "legacy_sha256": null
+    },
+    {
+      "path": "docs/showcase/latest/port-of-los-angeles-review.html",
+      "status": "new-first-party",
+      "release_sha256": "b429b769eabbf5a7151af4a47af0521cefd81e1fdf5a3682826ac6313e42bf87",
       "legacy_sha256": null
     },
     {
@@ -2076,7 +3036,7 @@
     {
       "path": "examples/briefing/index.html",
       "status": "new-first-party",
-      "release_sha256": "d334f58f7af5890ba18dbac6dbe73e06c23009c7a0dd593cf7df8fb27a338e90",
+      "release_sha256": "223dabb8ea6571d3f08c77e82c1648c9a2132591f7d2def1eeb0e139c26eae18",
       "legacy_sha256": null
     },
     {
@@ -3492,7 +4452,7 @@
     {
       "path": "examples/geospatial/index.html",
       "status": "new-first-party",
-      "release_sha256": "7385e3e989f108751c12b41a785f677d66a151fd9254520f70a68d94b5266b8d",
+      "release_sha256": "c30eb7a3b976db03dd4278b3ce1fdc7ac1fd4b540e9313a609a6c9490058417d",
       "legacy_sha256": null
     },
     {
@@ -3606,7 +4566,7 @@
     {
       "path": "examples/inventory-balance-holdout/README.md",
       "status": "new-first-party",
-      "release_sha256": "9868e9d954094b6aa783beeab227fd8d19526514986e0632024c436531fdf4a9",
+      "release_sha256": "1aa157bde21487290feb2054364c76eeba684dd1a941abd92650f9d1fb527ffe",
       "legacy_sha256": null
     },
     {
@@ -3732,13 +4692,13 @@
     {
       "path": "examples/kpi-brief/index.html",
       "status": "new-first-party",
-      "release_sha256": "5e4b082ec05f23cafa2f6b3b1658a31b6eb584d41764b20ad4156cf2a9471597",
+      "release_sha256": "c816ab21634566a593ec5e988b929d795415460dcd2b8302ec404d809abe7c2e",
       "legacy_sha256": null
     },
     {
       "path": "examples/kpi-brief/overview.html",
       "status": "new-first-party",
-      "release_sha256": "be0a6a67043ca27d1a6a06ede53e4d57aee8dfd6385c9a2613520dc04546efdf",
+      "release_sha256": "3935ce7d2db6a19b36846b0b704953739869a570f8a4c8673149cfcb5df1262c",
       "legacy_sha256": null
     },
     {
@@ -3756,7 +4716,7 @@
     {
       "path": "examples/kpi-brief/source.json",
       "status": "new-first-party",
-      "release_sha256": "fa338a28bd761e1b13623452df01677e0055814b7018108a499570eae4f352b6",
+      "release_sha256": "3a0da8c9045d3b942347534ce9ff746946aae5a5dc98983896a7d13c35d06d04",
       "legacy_sha256": null
     },
     {
@@ -3804,7 +4764,7 @@
     {
       "path": "examples/linked-route-motion/build-reviewed.cjs",
       "status": "new-first-party",
-      "release_sha256": "232397036d6c400e13f49e676146a16a7c36e6bb56a706840423f6525faf66d0",
+      "release_sha256": "b6c1c41a8574ffc816300a74c05506e81e8432d0c01f5ecd5126b73ba99baddf",
       "legacy_sha256": null
     },
     {
@@ -4002,7 +4962,7 @@
     {
       "path": "examples/paired-delivery-comparison/build-reviewed.cjs",
       "status": "new-first-party",
-      "release_sha256": "ca4459b1ed1748f495a57ef08052aad08d35e05dcd9f9d11275e584a13cbf6f9",
+      "release_sha256": "674b57fd38902c962697de39f68a6f1cb2b59e71a99c56e2dfd01ca461ba5731",
       "legacy_sha256": null
     },
     {
@@ -4032,7 +4992,7 @@
     {
       "path": "examples/period-change-review/build-reviewed.cjs",
       "status": "new-first-party",
-      "release_sha256": "5f679cb2f2d91ca194af1fad395e10f5f51f161ad9e460148509c3e5b2f0f26d",
+      "release_sha256": "faa0a598e311d12595955655aa5bf4ceec600b9e17c4e18cb5a75052c2e6f5d3",
       "legacy_sha256": null
     },
     {
@@ -4117,6 +5077,24 @@
       "path": "examples/presentation-editorial/source.json",
       "status": "new-first-party",
       "release_sha256": "646dc3f9d860e85d4ceab37efab0f7c2b7da094c070b1d40a7369cc69f0fc55d",
+      "legacy_sha256": null
+    },
+    {
+      "path": "examples/professional-reports/microsoft-deck.json",
+      "status": "new-first-party",
+      "release_sha256": "33b724ae0464a47f0152cdf582a89b15e4fa0bece348a721ec3483c4fcca4fc7",
+      "legacy_sha256": null
+    },
+    {
+      "path": "examples/professional-reports/microsoft-report.json",
+      "status": "new-first-party",
+      "release_sha256": "6a6a9f8a3279cd0bd65de4b4151a8ce3cb260fa6e810233f3e3eaa0ccef9a8cf",
+      "legacy_sha256": null
+    },
+    {
+      "path": "examples/professional-reports/minimax-m4-long.json",
+      "status": "new-first-party",
+      "release_sha256": "da75373adc12336c40cb81261a4acddea327e127f34d9c4500d618a3e183ca57",
       "legacy_sha256": null
     },
     {
@@ -4512,7 +5490,7 @@
     {
       "path": "examples/report-layouts/editorial-pickup.html",
       "status": "new-first-party",
-      "release_sha256": "3c82f7d176826c4e73d1842b4f03c66ed0fd8084df48d2d9d29ed5055fc55d37",
+      "release_sha256": "232873a30be27775469b8062dbeffb6caaabcffb9c70163488a330f70aa094c5",
       "legacy_sha256": null
     },
     {
@@ -4944,7 +5922,7 @@
     {
       "path": "references/autonomous-quality-loop.md",
       "status": "new-first-party",
-      "release_sha256": "6867d1875fd1e0f9b2e5447195aa43e31dffbcfb791d64eee4038fcc40a0b273",
+      "release_sha256": "7795fcf05b3a623edcb41c9e549bd3adec75f67d39e328b97b68c1ad6228da0f",
       "legacy_sha256": null
     },
     {
@@ -4956,7 +5934,7 @@
     {
       "path": "references/brief-styles.md",
       "status": "new-first-party",
-      "release_sha256": "d68e93e677967414d3f0653176ca93ca7c845395079f28fa4b4a8a738424319b",
+      "release_sha256": "dcceab8b4818882ca6b356a284ef9ba9280b8eda7ce62ad2272cef8f237b458b",
       "legacy_sha256": null
     },
     {
@@ -4974,7 +5952,7 @@
     {
       "path": "references/business-question-selection.md",
       "status": "modified-legacy-MIT-plus-new",
-      "release_sha256": "efde2262bd8cda8cee1327eca844c2dd3cb4491dccb1fc897ebc7c7a9ff4992b",
+      "release_sha256": "29db78b9d13f683662dc6118d6f5df8f9f1df906844bc4cb102094d0111b9ae6",
       "legacy_sha256": "731159835a85f333faf080ec74db34346644e51f906ae87bbca2cb44bec4cf91"
     },
     {
@@ -4986,13 +5964,13 @@
     {
       "path": "references/chart-catalog.md",
       "status": "modified-legacy-MIT-plus-new",
-      "release_sha256": "3d74762968ed972c836b1d17fb90b78b95a6a729a91c128dd38539618a94d4f0",
+      "release_sha256": "5af162cd599690d4aad4c59c2ba5b68d06faf6ebae194a558846b8194e885709",
       "legacy_sha256": "f4ffbcd7a9b9718ea7c0740f81eac3705b862cffcaaf48d2c3040c628d2e7351"
     },
     {
       "path": "references/chart-choice.md",
       "status": "new-first-party",
-      "release_sha256": "2bc710d19f05d165591a3e7ecbc7c77b3b633480aedb7a722f2f47ce7c1bd178",
+      "release_sha256": "59233625966908b312167c5bea1b961264b206e060422ed7fee86b0ab8426dc4",
       "legacy_sha256": null
     },
     {
@@ -5070,7 +6048,7 @@
     {
       "path": "references/dashboard-mode.md",
       "status": "new-first-party",
-      "release_sha256": "b54f5208db8dfd86b76d0408bf94b5c928210ad2f834a75bfa3a7d12851a81cf",
+      "release_sha256": "d1cd868613f9a7142006d60e496759ef57e0baba001edbe5cdac3fc0b0f5c955",
       "legacy_sha256": null
     },
     {
@@ -5136,7 +6114,7 @@
     {
       "path": "references/entry-details.md",
       "status": "new-first-party",
-      "release_sha256": "ec0c4307c60faf7c8160f632a61e0e2c3ec51d507202a89de1b9217815d61dc7",
+      "release_sha256": "b1ba435ef7d5c03e51617746f3c9674affc6fe4cbf3df74b042f15d2c71a4765",
       "legacy_sha256": null
     },
     {
@@ -5184,13 +6162,13 @@
     {
       "path": "references/figure-forms.md",
       "status": "new-first-party",
-      "release_sha256": "d2f5b0cc466d473786f81ae635d687311dfa8b219b67628048f2ffa9fc1e554c",
+      "release_sha256": "147d56660b43ce3069f2e9aa3a96130ae20cec94d1dfe2c77f1a5c8c2400dac6",
       "legacy_sha256": null
     },
     {
       "path": "references/first-draft.md",
       "status": "new-first-party",
-      "release_sha256": "b689797e883c0e3a5e6207b1697a8cc69695aa5c5dc83ed0b7a1f428af64cd21",
+      "release_sha256": "84ae6f54860c26e16b5229d8bdeccca7ad65661c13eebec03ac54020cfeaacdf",
       "legacy_sha256": null
     },
     {
@@ -5208,7 +6186,7 @@
     {
       "path": "references/html-motion-playbook.md",
       "status": "new-first-party",
-      "release_sha256": "17cf6d3754e52a7fa09fb595b1b07c77062d26ebedc74eeea1e6a2af4003ee31",
+      "release_sha256": "924ff61c9ab5a1b3b4fb64694e7008766a723be22c2e06657c1b84af5d1b47b0",
       "legacy_sha256": null
     },
     {
@@ -5226,7 +6204,7 @@
     {
       "path": "references/interaction-motion-design.md",
       "status": "new-first-party",
-      "release_sha256": "d09aed0a9936dd13b16e9adac312ccbe7b188310fcaa3adcb83ec2cdd7bb8f7a",
+      "release_sha256": "40df6e92b033c862d0336b76be215edf1c724f18b9c619b71d1a9dc44dcec614",
       "legacy_sha256": null
     },
     {
@@ -5245,6 +6223,12 @@
       "path": "references/kpi-trend-composition.md",
       "status": "new-first-party",
       "release_sha256": "ca8dfc99edf83a517cdde4f968f46fb6893f148f7e4bf730cf866bb921b96a69",
+      "legacy_sha256": null
+    },
+    {
+      "path": "references/model-technical-report.md",
+      "status": "new-first-party",
+      "release_sha256": "374f1e1fe579cca0fb0196a7ebb25b92613efe1cea522705700ddd42370e3acb",
       "legacy_sha256": null
     },
     {
@@ -5334,7 +6318,13 @@
     {
       "path": "references/production-routes.md",
       "status": "new-first-party",
-      "release_sha256": "4d778e3ccb310aec22f616fbad8b8c7b28fe1c9df7cc1dbd676a1f8c1c68d183",
+      "release_sha256": "2da2fc6d329d480cdf121375d293297d1b94a11de2527d85142b55febffc0c4a",
+      "legacy_sha256": null
+    },
+    {
+      "path": "references/professional-reports.md",
+      "status": "new-first-party",
+      "release_sha256": "ea4c706773246918e053b9943b2fee5fa02b5d579605c1fbce2c752ef1a9fbd9",
       "legacy_sha256": null
     },
     {
@@ -5436,7 +6426,7 @@
     {
       "path": "report-catalog.md",
       "status": "new-first-party",
-      "release_sha256": "949b49c1ae5bc92afc78c2d226d884b579d81e79ec21fc1a3599473c27a1d03e",
+      "release_sha256": "2e12c8b35243a9cce50f8200ab7d5e606dc6f267eafe8a090a92a19ac509b996",
       "legacy_sha256": null
     },
     {
@@ -5472,7 +6462,7 @@
     {
       "path": "scripts/briefing-figures.cjs",
       "status": "new-first-party",
-      "release_sha256": "0862f5b46011d5c0cbee2ffc144b238f1296dd040b04c065ddb9b6f86f759678",
+      "release_sha256": "f03c24caf5ca10fa113ee6e8a165e6fef3df72bb8b809d138fc22d58cf7fd9c3",
       "legacy_sha256": null
     },
     {
@@ -5556,7 +6546,7 @@
     {
       "path": "scripts/build_editorial_deck.cjs",
       "status": "new-first-party",
-      "release_sha256": "8ca1f27646b3fb49f1a4fbe2152f33c7944e2d741e7f5f10e7bf12e6de192148",
+      "release_sha256": "f38ab013d825fe31d7562741113ccbeebbf57a31ab494b957d829f934e16b503",
       "legacy_sha256": null
     },
     {
@@ -5580,7 +6570,7 @@
     {
       "path": "scripts/build_editorial_report.cjs",
       "status": "new-first-party",
-      "release_sha256": "b4019f7cbb4b17d8a253ff084e87b7a81d245a3d4f89e6110cded55e46f6b4df",
+      "release_sha256": "78bd0583f8004ca1ef1ede77bcf1b60d5b3bb59819927af4a7e1c829cb7ee666",
       "legacy_sha256": null
     },
     {
@@ -5617,6 +6607,12 @@
       "path": "scripts/build_map_story.py",
       "status": "new-first-party",
       "release_sha256": "6734bf931a0e4a43f3ec5c1c70eb3d4a062fd49c59e528a964d0975d5035289f",
+      "legacy_sha256": null
+    },
+    {
+      "path": "scripts/build_model_report.cjs",
+      "status": "new-first-party",
+      "release_sha256": "8395e9d9b070a037102e69f1a64f1b1eee218eb384515c41db16e591ed32dd13",
       "legacy_sha256": null
     },
     {
@@ -5676,7 +6672,7 @@
     {
       "path": "scripts/build_two_measure_story.cjs",
       "status": "new-first-party",
-      "release_sha256": "753d26a45bd2d8de575d5ce0c797a811f1c9fba2f5375d2a5658c862f4f9a125",
+      "release_sha256": "b14af5b1fe3bfbc035a4b79a27cbef579887c943f40fdeb4d746698a0c76c9a2",
       "legacy_sha256": null
     },
     {
@@ -5748,7 +6744,7 @@
     {
       "path": "scripts/comparison-editions.cjs",
       "status": "new-first-party",
-      "release_sha256": "1466c7e84a059065c9908564144e16daaee20cd90219eec7dccab3d94f7bfbd7",
+      "release_sha256": "133db5ae838a983fabadcdbacf024ffa2e20d71bacb12119d97d33a22f128817",
       "legacy_sha256": null
     },
     {
@@ -5844,7 +6840,7 @@
     {
       "path": "scripts/geo_map.py",
       "status": "new-first-party",
-      "release_sha256": "85ba7e13f55f37cfd3e79e2bad384f213d6b863436011580c284be3bd61cbbdf",
+      "release_sha256": "91fa734829a1fafca1c7eb18fe446dbe268453acbce0bce2325571c737ca066c",
       "legacy_sha256": null
     },
     {
@@ -5898,7 +6894,7 @@
     {
       "path": "scripts/kpi-builder/template.html",
       "status": "new-first-party",
-      "release_sha256": "8bf1a60c8ab5ae62636fbd661e7f11629de9b487b53e5f069c87a5ce8d763d84",
+      "release_sha256": "fdab6ef6c7415afb97ee6cbf92811bcb4d74dbeea795695e3bbffd3b64bca93e",
       "legacy_sha256": null
     },
     {
@@ -6013,6 +7009,12 @@
       "path": "scripts/record-folio.cjs",
       "status": "new-first-party",
       "release_sha256": "77ab7a3a57a6623ab96b684e744cef086b26d400e7e9f4cc4248d8997fae41f2",
+      "legacy_sha256": null
+    },
+    {
+      "path": "scripts/report-chapters.cjs",
+      "status": "new-first-party",
+      "release_sha256": "2184463f83e7fd11b5be36a33ee0f8b65330dc35c133da525137f86142950c15",
       "legacy_sha256": null
     },
     {
@@ -6138,7 +7140,7 @@
     {
       "path": "scripts/test_chart_focus.cjs",
       "status": "new-first-party",
-      "release_sha256": "e02ead2dbf707074bbf2c58f528634242c1cbc7179ed6476ee639186fdb4a309",
+      "release_sha256": "2e320be5838d11c2350fe56ee262ef57effc0d20e960d132ef634ad71533bd3d",
       "legacy_sha256": null
     },
     {
@@ -6162,7 +7164,7 @@
     {
       "path": "scripts/test_chart_label_audit.cjs",
       "status": "new-first-party",
-      "release_sha256": "7c676bbf428e6695a6281c675267e9591dac284c1d33af32ad364abcca11b42d",
+      "release_sha256": "1e292b87cab577f222258981f2de4d7bfc89def0a35c39eb46426792f3034f69",
       "legacy_sha256": null
     },
     {
@@ -6264,7 +7266,7 @@
     {
       "path": "scripts/test_geo_map.py",
       "status": "new-first-party",
-      "release_sha256": "d1c57ae25c093191b2083067b48fd10be325c155a89d811cab5f5561ecb54ceb",
+      "release_sha256": "3472dca2e4ece59ac1c78f4f5ed9bb04448d44a86e36b8ee3ccd313d6d40f4d2",
       "legacy_sha256": null
     },
     {
@@ -6300,7 +7302,7 @@
     {
       "path": "scripts/test_paired_change_groups.cjs",
       "status": "new-first-party",
-      "release_sha256": "755aa9e9e9a31ce684639793bb6063a5294bda08e1ee854786d4e8fc9e9ce04f",
+      "release_sha256": "5eae802e13aa4747196184f259b4be8281fee56e5526e65c548ce0f48933950e",
       "legacy_sha256": null
     },
     {

@@ -12,3 +12,4 @@ await run('multiline gap false positive disclosed','<text x="30" y="50"><tspan x
 await run('child visibility visible overrides hidden ancestor','<g visibility="hidden"><text visibility="visible" x="30" y="60">Alpha</text><text visibility="visible" x="35" y="60">Beta</text></g>',r=>{assert.equal(r.measured,2);assert.equal(r.status,'review-required')});
 await page.screenshot({path:dir+'/independent-visible-child.png'});
 results.push({name:'no network requests',pass:requests.length===0,requests});const report={scope:'Independent Edge fixtures; not general visual acceptance',results,passed:results.filter(x=>x.pass).length,total:results.length};fs.writeFileSync(dir+'/independent-label-results.json',JSON.stringify(report,null,2));console.log(JSON.stringify(report,null,2));await browser.close();if(report.passed!==report.total)process.exitCode=1;})();
+

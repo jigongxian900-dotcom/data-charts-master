@@ -221,7 +221,11 @@ function reportOrder(p,figures) {
   return order;
 }
 function build(p, {reviewSourceHash} = {}) {
-  if(require('./comparison-editions.cjs').matches(p,'report'))return require('./comparison-editions.cjs').report(p);
+  const longform=p.chapters!==undefined;
+  if(longform)assert.ok(p.format==='report'&&!p.single&&!p.order,'Use the continuous report preset and a chapter plan');
+  if(p.openingLayout!==undefined)assert.ok(longform&&p.openingLayout==='wide-evidence'&&p.heroChart,
+    'A wide opening must contain the main figure of a continuous report');
+  if(!longform&&require('./comparison-editions.cjs').matches(p,'report'))return require('./comparison-editions.cjs').report(p);
   assert.ok(formats.has(p.format),'Choose a fixed page preset');
   assert.ok(!('width' in p || 'height' in p),'Use a page preset');
   p=resolveFigures(p);
@@ -264,7 +268,7 @@ function build(p, {reviewSourceHash} = {}) {
       'Name the unit of the period totals');
     return plate(identity?{...planned,visualIdentity:'jee',evidenceSpread}:planned,role,sideCaption,showTotals);
   };
-  const placements=reportOrder(p,figures);
+  const placements=longform?[]:reportOrder(p,figures);
   const chapters=new Map();
   for(const [kind,title,,key] of placements){
     if(kind!=='@'||key===undefined)continue;
@@ -288,6 +292,11 @@ function build(p, {reviewSourceHash} = {}) {
   const heroChart=p.heroChart?'<div class="lead-plate"'+(review?' data-draft-primary data-draft-region="main"':'')+'>'+
     (leadingKpis?kpis:'')+insert(p.heroChart,p.heroRole||'feature',readingArticle)+'</div>':
     p.periodComparison?'':summary(p);
+  const document=longform?require('./report-chapters.cjs').renderChapters(p.chapters,p.sources,(id,cite)=>{
+    const figure=figures.get(id);
+    const html=insert(id,'feature');
+    return html+(figure.source?'<p class="doc-source">'+cite(figure.source,figure.locator)+'</p>':'');
+  },block=>'<div class="table-scroll">'+referenceTable(block,'ed-table lookup-values')+'</div>'):null;
   assert.equal(used.size,figures.size,'Include each figure in the reading plan');
   const src = /^https?:[/][/]/.test(p.source||'')?p.source:'';
   if(p.direction)assert.ok(directions.has(p.direction),'Choose a known editorial direction');
@@ -295,13 +304,13 @@ function build(p, {reviewSourceHash} = {}) {
     ['monthly','weekly','dashboard','brief'].includes(layout) ? 'overview' :
     ['story','journal','annual','almanac'].includes(layout) ? 'narrative' :
     ['research','collage','people','poster'].includes(layout) ? 'feature' : 'standard';
-  const body='<main class="edition'+(p.single?' single':'')+(evidenceSpread?' jee-evidence-spread':'')+'"><header class="masthead">'+(anonymous?'':'<a class="signature" href="#" aria-label="见数，回到开头">见数</a>')+
+  const body='<main class="edition'+(longform?' longform doc-business':'')+(p.single?' single':'')+(evidenceSpread?' jee-evidence-spread':'')+'"><header class="masthead">'+(anonymous?'':'<a class="signature" href="#" aria-label="见数，回到开头">见数</a>')+
     '<span class="mast-tools mast-label">'+h(p.chapter||'')+'</span>'+textControl()+'</header>'+
-    '<div class="hero"><div class="hero-copy"'+(review?' data-draft-region="copy"':'')+'>'+ (p.scope&&p.scope!==p.chapter?'<p class="scope">'+h(p.scope)+'</p>':'')+
+    '<div class="hero"'+(p.openingLayout?' data-doc-opener="wide-evidence"':'')+'><div class="hero-copy"'+(review?' data-draft-region="copy"':'')+'>'+ (p.scope&&p.scope!==p.chapter?'<p class="scope">'+h(p.scope)+'</p>':'')+
     '<h1>'+headline(p.title,p.figures||[],p.titlePhrases)+'</h1>'+
     (p.lead?'<p class="lead"'+(review?' data-draft-intro':'')+'>'+headline(p.lead,p.figures||[],[],true)+'</p>':'')+
     (p.headerMetrics?.length?summary({metrics:p.headerMetrics}):'')+'</div>'+heroChart+(leadingKpis?'':kpis)+'</div>'+
-    contents+(p.periodComparison?linkedPeriod(p.periodComparison):'')+'<div class="spread">'+blocks+'</div>'+
+    (p.periodComparison?linkedPeriod(p.periodComparison):'')+(document?document.nav+document.sections:contents+'<div class="spread">'+blocks+'</div>')+
     (p.closing?'<p class="closing">'+h(p.closing)+'</p>':'')+
     '<footer class="ed-foot">'+(p.provenance?'<span>'+h(p.provenance)+'</span>':'')+(src?'<a href="'+h(src)+'">数据出处</a>':'')+'</footer></main>';
   const usesEvidenceArrival=evidenceSpread||stages||kpis||body.includes('class="expressive-proof"')||body.includes('data-volume-share');
@@ -318,11 +327,13 @@ function build(p, {reviewSourceHash} = {}) {
     (stages?'\n'+asset('evidence-stage.css'):'')+
     (kpis?'\n'+asset('report-kpi.css'):'')+
     (usesPeriodReview?'\n'+asset('period-review.css'):'')+
+    (longform?'\n'+asset('report-chapters.css'):'')+
     '\n:root{'+(identity&&!style&&!p.palette&&!p.direction?jee.identityTokens:themeVars(p.palette||p.direction||style?.palette||(readingArticle?'ink-research':editions[edition]?.palette)||'ink-research'))+'}</style></head><body data-format="'+p.format+
     '"'+(identity?' data-identity="jee"':'')+(style?' data-report-style="'+styleId+'"':'')+' data-layout="'+h(layout)+'" data-direction="'+h(p.direction||'')+'" data-edition="'+h(edition)+'" data-composition="'+composition+'" data-letter="standard">'+body+'<script type="application/json" id="source-data">'+
     JSON.stringify(p).replaceAll('<','\\u003c')+'</script>'+
     (review?'<script id="draft-source-hash" type="application/json">'+JSON.stringify(reviewSourceHash)+'</script>':'')+'<script>'+
-    [clock,evidence.motion,body.includes('data-record-trace')?asset('chart-focus-state.js'):'',runtime,usesEvidenceArrival?asset('jee-evidence-arrival.js'):'',
+    [clock,evidence.motion,body.includes('data-record-trace')?asset('chart-focus-state.js'):'',runtime,
+     longform?asset('report-chapters.js'):'',usesEvidenceArrival?asset('jee-evidence-arrival.js'):'',
      body.includes('data-evidence-window')?asset('editorial-window.js'):'',
      body.includes('data-axis-transition')?asset('axis-transition.js'):'',
      body.includes('data-rank-timeline')?asset('rank-timeline.js'):'',

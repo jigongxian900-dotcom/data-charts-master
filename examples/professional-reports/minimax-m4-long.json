@@ -1,0 +1,656 @@
+{
+  "title": "MiniMax M4 的长任务性能",
+  "palette": "burgundy",
+  "stamp": "技术报告解读 · API 价目核对于 2026-12-04",
+  "lead": "M4 的技术报告将长任务的性能拆成三件事：模型能不能做完、设备能同时服务多少请求、增加推理预算能换来多少得分。下面结合报告的测试条件、部署实测和官方报价逐项阅读。",
+  "subject": "MiniMax M4",
+  "sources": [
+    {
+      "id": "paper",
+      "label": "MiniMax M4 技术报告",
+      "url": "https://github.com/MiniMax-AI/MiniMax-M4/blob/main/docs/MiniMax_M4_Technical_Report.pdf"
+    },
+    {
+      "id": "api",
+      "label": "MiniMax API 官方价目",
+      "url": "https://platform.minimax.io/docs/pricing/overview"
+    }
+  ],
+  "specs": [
+    {
+      "label": "总参数",
+      "read": "2.74 万亿",
+      "detail": "多模态混合专家模型",
+      "source": "paper"
+    },
+    {
+      "label": "每 token 激活",
+      "read": "660 亿",
+      "detail": "推理时参与该 token 计算的参数量",
+      "source": "paper"
+    },
+    {
+      "label": "上下文窗口",
+      "read": "100 万 token",
+      "detail": "支持的输入上下文规模",
+      "source": "paper"
+    },
+    {
+      "label": "模型层数",
+      "read": "68 层",
+      "detail": "技术报告 §4.2 的架构描述",
+      "source": "paper"
+    }
+  ],
+  "ability": [
+    {
+      "id": "design",
+      "title": "DesignArena · HTML",
+      "unit": "榜单分",
+      "source": "paper",
+      "condition": {
+        "task": "HTML 设计",
+        "protocol": "报告发布前同一 DesignArena 榜单快照 · 人类偏好",
+        "setup": "图 1 与表 2"
+      },
+      "rows": [
+        {
+          "label": "MiniMax M4",
+          "value": 1440
+        },
+        {
+          "label": "Kimi K3.1 Pro",
+          "value": 1402
+        },
+        {
+          "label": "DeepSeek V4.1 Flash 1017",
+          "value": 1361
+        },
+        {
+          "label": "GLM-5.3",
+          "value": 1335
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "value": 1460
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "value": 1445
+        },
+        {
+          "label": "GPT-6.2 Sol",
+          "value": 1466
+        },
+        {
+          "label": "Gemini 4 Neon",
+          "value": 1437
+        }
+      ],
+      "locator": "M4 报告表 2 · 榜单分"
+    },
+    {
+      "id": "agent",
+      "title": "Agent Arena",
+      "unit": "榜单分",
+      "source": "paper",
+      "condition": {
+        "task": "Agent 任务",
+        "protocol": "报告发布前同一 Agent Arena 榜单快照 · 人类偏好",
+        "setup": "图 1 与表 2"
+      },
+      "rows": [
+        {
+          "label": "MiniMax M4",
+          "value": 1194
+        },
+        {
+          "label": "Kimi K3.1 Pro",
+          "value": 1146
+        },
+        {
+          "label": "DeepSeek V4.1 Flash 1017",
+          "value": 1104
+        },
+        {
+          "label": "GLM-5.3",
+          "value": 1098
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "value": 1433
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "value": 1350
+        },
+        {
+          "label": "GPT-6.2 Sol",
+          "value": 1217
+        },
+        {
+          "label": "Gemini 4 Neon",
+          "value": 1313
+        }
+      ],
+      "locator": "M4 报告表 2 · 榜单分"
+    },
+    {
+      "id": "webdev",
+      "title": "Code Arena · WebDev Overall",
+      "unit": "榜单分",
+      "source": "paper",
+      "condition": {
+        "task": "WebDev Overall",
+        "protocol": "报告发布前同一 Code Arena 榜单快照 · 人类偏好",
+        "setup": "图 1 与表 2"
+      },
+      "rows": [
+        {
+          "label": "MiniMax M4",
+          "value": 1725
+        },
+        {
+          "label": "Kimi K3.1 Pro",
+          "value": 1682
+        },
+        {
+          "label": "DeepSeek V4.1 Flash 1017",
+          "value": 1661
+        },
+        {
+          "label": "GLM-5.3",
+          "value": 1623
+        },
+        {
+          "label": "Claude Fable 5.2",
+          "value": 1819
+        },
+        {
+          "label": "Claude Opus 5.5",
+          "value": 1818
+        },
+        {
+          "label": "GPT-6.2 Sol",
+          "value": 1752
+        },
+        {
+          "label": "Gemini 4 Neon",
+          "value": 1759
+        }
+      ],
+      "locator": "M4 报告表 2 · 榜单分"
+    }
+  ],
+  "observations": [
+    {
+      "title": "M4 报告中的其他能力读数",
+      "source": "paper",
+      "headers": [
+        "能力",
+        "测试",
+        "M4 原报值"
+      ],
+      "rows": [
+        [
+          "编程",
+          "FrontierCode-AA 2.0",
+          "33.0"
+        ],
+        [
+          "编程",
+          "SWE-Marathon v1.2",
+          "44.0"
+        ],
+        [
+          "编程",
+          "ProgramBench",
+          "40.0"
+        ],
+        [
+          "研究与工程",
+          "Terminal Bench Science",
+          "42.9"
+        ],
+        [
+          "研究与工程",
+          "FrontierCS 2（FCI）",
+          "46.6"
+        ],
+        [
+          "通用 Agent",
+          "OSWorld v2.1",
+          "80.0"
+        ],
+        [
+          "通用 Agent",
+          "Vals Index v2.2",
+          "61.7"
+        ],
+        [
+          "芯片工程",
+          "Analog Design Bench",
+          "88.7"
+        ],
+        [
+          "芯片工程",
+          "Razavi-Bench",
+          "94.3"
+        ],
+        [
+          "财务",
+          "Finance Agent v2",
+          "66.7"
+        ],
+        [
+          "财务",
+          "Frontier Finance",
+          "64.1"
+        ],
+        [
+          "财务",
+          "YC-Bench 净值",
+          "290 万美元"
+        ]
+      ],
+      "description": "表 2 各行保留原指标。M4 的主要基准表使用 Max 推理档。",
+      "locator": "M4 报告表 2"
+    }
+  ],
+  "speed": [
+    {
+      "id": "m4-speed",
+      "title": "推理部署的公开测点",
+      "unit": "token/s/芯片",
+      "source": "paper",
+      "condition": {
+        "task": "单用户生成速度 100 token/s",
+        "protocol": "报告图 1b · 解码输出吞吐",
+        "setup": "MiniMax M4 · Huawei Ascend 950DT"
+      },
+      "rows": [
+        {
+          "label": "950DT",
+          "value": 1589
+        }
+      ],
+      "note": "该点描述 950DT 上的 M4 服务。原图还列出 InferenceX 的其他设备与模型配置，部署口径逐项注明。",
+      "locator": "M4 报告图 1b"
+    },
+    {
+      "id": "prefill",
+      "title": "FP8 预填充内核",
+      "unit": "倍 MSA",
+      "source": "paper",
+      "condition": {
+        "task": "FP8 预填充",
+        "protocol": "报告 §3.1 · 有效 attention FLOPs/s",
+        "setup": "同阶段 MSA＝1"
+      },
+      "rows": [
+        {
+          "label": "MSA",
+          "value": 1
+        },
+        {
+          "label": "MSA2",
+          "value": 4.48
+        }
+      ],
+      "locator": "M4 报告图 6 · 注意力内核",
+      "focus": "MSA2",
+      "axisMax": 10
+    },
+    {
+      "id": "decode",
+      "title": "FP8 解码内核",
+      "unit": "倍 MSA",
+      "source": "paper",
+      "condition": {
+        "task": "FP8 解码",
+        "protocol": "报告 §3.1 · 有效 attention FLOPs/s",
+        "setup": "同阶段 MSA＝1"
+      },
+      "rows": [
+        {
+          "label": "MSA",
+          "value": 1
+        },
+        {
+          "label": "MSA2",
+          "value": 8
+        }
+      ],
+      "locator": "M4 报告图 6 · 注意力内核",
+      "focus": "MSA2",
+      "axisMax": 10
+    }
+  ],
+  "effort": [
+    {
+      "id": "code-effort",
+      "title": "Code++（内部）",
+      "unit": "分",
+      "source": "paper",
+      "condition": {
+        "task": "Code++（内部）",
+        "protocol": "五种离散推理档位，横向等距表示档位顺序",
+        "setup": "MiniMax M4"
+      },
+      "rows": [
+        {
+          "label": "Low",
+          "value": 32
+        },
+        {
+          "label": "Medium",
+          "value": 40
+        },
+        {
+          "label": "High",
+          "value": 47
+        },
+        {
+          "label": "XHigh",
+          "value": 49
+        },
+        {
+          "label": "Max",
+          "value": 50.3
+        }
+      ],
+      "order": "given",
+      "note": "+18.3 分 · 约 1.5× 输出量",
+      "axisMax": 100,
+      "ordinal": true,
+      "xLabel": "推理档位",
+      "locator": "M4 报告图 28"
+    },
+    {
+      "id": "computer-effort",
+      "title": "OSWorld v2.1",
+      "unit": "分",
+      "source": "paper",
+      "condition": {
+        "task": "OSWorld v2.1",
+        "protocol": "五种离散推理档位，横向等距表示档位顺序",
+        "setup": "MiniMax M4"
+      },
+      "rows": [
+        {
+          "label": "Low",
+          "value": 69.4
+        },
+        {
+          "label": "Medium",
+          "value": 74.6
+        },
+        {
+          "label": "High",
+          "value": 75
+        },
+        {
+          "label": "XHigh",
+          "value": 78.4
+        },
+        {
+          "label": "Max",
+          "value": 80
+        }
+      ],
+      "order": "given",
+      "note": "+10.6 分 · 约 1.9× 输出量",
+      "axisMax": 100,
+      "ordinal": true,
+      "xLabel": "推理档位",
+      "locator": "M4 报告图 28"
+    },
+    {
+      "id": "finance-effort",
+      "title": "Frontier Finance",
+      "unit": "分",
+      "source": "paper",
+      "condition": {
+        "task": "Frontier Finance",
+        "protocol": "五种离散推理档位，横向等距表示档位顺序",
+        "setup": "MiniMax M4"
+      },
+      "rows": [
+        {
+          "label": "Low",
+          "value": 56.7
+        },
+        {
+          "label": "Medium",
+          "value": 59.9
+        },
+        {
+          "label": "High",
+          "value": 61.5
+        },
+        {
+          "label": "XHigh",
+          "value": 62.6
+        },
+        {
+          "label": "Max",
+          "value": 64.1
+        }
+      ],
+      "order": "given",
+      "note": "+7.4 分 · 约 5.7× 输出量",
+      "axisMax": 100,
+      "ordinal": true,
+      "xLabel": "推理档位",
+      "locator": "M4 报告图 28"
+    }
+  ],
+  "tariffs": [
+    {
+      "label": "MiniMax M4 标准 API",
+      "version": "MiniMax-M4",
+      "source": "api",
+      "read": 0.05,
+      "input": 0.8,
+      "output": 3.1
+    }
+  ],
+  "summaryRead": {
+    "ref": "m4-speed-1",
+    "label": "950DT",
+    "context": "昇腾 950DT · 单用户 100 token/s"
+  },
+  "chapters": [
+    {
+      "id": "architecture",
+      "label": "架构",
+      "title": "长上下文下的显存约束",
+      "blocks": [
+        {
+          "type": "text",
+          "paragraphs": [
+            "长任务需要把注意力键值（KV）缓存留在内存里。并发请求越多、上下文越长，缓存占用越大。M4 采用 MSA2 选取相关的缓存块，并由 MFlashKV 管理数据访问。技术报告还描述了把运行时 KV 缓存卸载到 SSD 的实现。"
+          ],
+          "source": "paper",
+          "locator": "M4 报告 §2.1、§3.3"
+        },
+        {
+          "type": "evidence",
+          "refs": [
+            "model-specs"
+          ]
+        },
+        {
+          "type": "text",
+          "paragraphs": [
+            "后训练先将任务分给领域模型，分别做强化学习，再用多教师策略蒸馏把多个领域的能力合到一个模型。下面先按任务看能力读数，再按设备与精度看推理效率。"
+          ],
+          "source": "paper",
+          "locator": "M4 报告 §6.2–6.3",
+          "heading": "后训练路径"
+        }
+      ]
+    },
+    {
+      "id": "evaluation",
+      "label": "能力评测",
+      "title": "M4 在 HTML 设计项列第 4",
+      "blocks": [
+        {
+          "type": "evidence",
+          "refs": [
+            "design-1"
+          ],
+          "reading": {
+            "heading": "距该组第一名 26 分",
+            "paragraphs": [
+              "原报告列出了八款模型。M4 在 Agent Arena 排第 5，在网页开发项排第 5。",
+              "各榜单按自己的规则计分。名次限于报告列出的这组模型。"
+            ],
+            "source": "paper",
+            "locator": "技术报告表 2"
+          }
+        },
+        {
+          "type": "evidence",
+          "refs": [
+            "agent-1"
+          ]
+        },
+        {
+          "type": "evidence",
+          "refs": [
+            "webdev-1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "serving",
+      "label": "部署性能",
+      "title": "服务吞吐与内核加速各有测量单位",
+      "blocks": [
+        {
+          "type": "text",
+          "paragraphs": [
+            "内核测量解释计算阶段的改进。整体部署还受到通信、缓存和调度影响。先读取原报告的服务测点，再看两个 FP8 阶段各自的加速倍数。"
+          ],
+          "source": "paper",
+          "locator": "M4 报告图 1b、§3.1"
+        },
+        {
+          "type": "evidence",
+          "refs": [
+            "m4-speed-1"
+          ]
+        },
+        {
+          "type": "evidence",
+          "refs": [
+            "prefill-1",
+            "decode-1"
+          ]
+        },
+        {
+          "type": "table",
+          "heading": "同一论文中另两项内核测量",
+          "headers": [
+            "工作阶段",
+            "精度",
+            "MSA2 / MSA"
+          ],
+          "rows": [
+            [
+              "训练前向",
+              "BF16",
+              "3.98×"
+            ],
+            [
+              "训练反向",
+              "BF16",
+              "1.54×"
+            ]
+          ],
+          "source": "paper",
+          "locator": "M4 报告图 6 · 每个阶段内以 MSA 为 1×",
+          "numericColumns": [
+            2
+          ]
+        }
+      ]
+    },
+    {
+      "id": "effort",
+      "label": "推理预算",
+      "title": "Code++ 升至 Max 多 18.3 分",
+      "blocks": [
+        {
+          "type": "text",
+          "paragraphs": [
+            "以下比较均从 Low 到 Max。Code++ 在 High 已多拿 15 分，最后由 XHigh 升至 Max 多 1.3 分。Frontier Finance 升至 Max 多 7.4 分，输出约为 Low 档的 5.7 倍。"
+          ],
+          "source": "paper",
+          "locator": "M4 报告图 28"
+        },
+        {
+          "type": "evidence",
+          "refs": [
+            "code-effort-1",
+            "computer-effort-1",
+            "finance-effort-1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "estimate",
+      "label": "费用估算",
+      "title": "托管 API 费用随请求组成变化",
+      "blocks": [
+        {
+          "type": "text",
+          "paragraphs": [
+            "以 1,000 次请求为例，每次输入 8,000 token、输出 2,000 token。按核对日官方单价，无缓存命中时估算 12.60 美元。改变请求长度或命中比例，未命中输入、缓存命中和输出分别重新计价。"
+          ],
+          "source": "api",
+          "locator": "MiniMax 官方 API 价目"
+        },
+        {
+          "type": "evidence",
+          "refs": [
+            "api-cost"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reproduction",
+      "label": "复测口径",
+      "title": "复测时先固定负载和计量单位",
+      "blocks": [
+        {
+          "type": "text",
+          "paragraphs": [
+            "复测能力时，记录模型版本、任务集和推理档。复测服务时，固定精度、设备、上下文长度和并发，再分别记录单用户解码速度、系统吞吐和首个 token 的等待时间。",
+            "内核倍数的分母是同阶段的 MSA。芯片吞吐随服务配置改变。API 单价对应托管调用。根据要决定的是算力采购、容量规划还是应用预算，选择相应的一组证据。"
+          ],
+          "source": "paper",
+          "locator": "M4 报告 §3、§6.5–6.6"
+        }
+      ]
+    },
+    {
+      "id": "appendix",
+      "label": "评测附表",
+      "title": "其他单项能力读数",
+      "blocks": [
+        {
+          "type": "evidence",
+          "refs": [
+            "observations-1"
+          ]
+        }
+      ]
+    }
+  ]
+}

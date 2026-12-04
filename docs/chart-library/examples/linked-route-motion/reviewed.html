@@ -1,0 +1,340 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>配送准点率 · 线路排查</title><style>
+*{box-sizing:border-box}body{margin:0;background:#f5f4ef;color:#192c34;font:16px/1.6 "Segoe UI","Microsoft YaHei",sans-serif}main{max-width:1180px;margin:38px auto;padding:0 30px}header{border-top:5px solid #203f4a;padding-top:18px}.eyebrow{letter-spacing:2px;font-size:13px;color:#52666b}h1{font-size:32px;margin:10px 0}h2{font-size:21px;margin:0 0 6px}p{margin:8px 0}.muted{color:#52666b;font-size:14px}.summary{font-size:19px;max-width:990px}.toolbar{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:24px 0 12px}button,select{font:inherit;color:inherit;border:1px solid #8c9b9d;background:white;border-radius:5px;padding:7px 12px}button{cursor:pointer}button:hover{background:#e7eeed}input{accent-color:#176974}button:focus-visible,select:focus-visible,input:focus-visible,svg g:focus-visible{outline:3px solid #136c9c;outline-offset:3px}.status{background:#e4eceb;padding:10px 15px;border-left:4px solid #176974;min-height:46px}section{margin-top:24px}.scroll{overflow-x:auto}svg{display:block;width:100%;min-width:980px;font:14px "Segoe UI","Microsoft YaHei",sans-serif}svg text{fill:#192c34}.route{cursor:pointer}.route .wash{fill:transparent;stroke:transparent}.route:hover .wash,.route:focus .wash{fill:#eef2ef}.route.selected .wash{fill:#e8efeb;stroke:#176974;stroke-width:2}.rule{stroke:#c9d2d0}.bar{fill:#a64628}.good .bar{fill:#476f77}.rate{fill:white;stroke:#a64628;stroke-width:3}.good .rate{stroke:#476f77}.note{border-top:1px solid #c7cfcb;padding-top:12px}.detail{background:white;padding:22px 24px;border-top:3px solid #176974}.detail-head{display:flex;justify-content:space-between;gap:18px}.daygrid{display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:18px}.day{border-top:1px solid #c9d2d0;padding-top:8px}.track{height:20px;background:#edf0ed;margin:10px 0}.fill{height:100%;background:#a64628}.big{font-size:25px;font-weight:600}.sub{font-size:14px;color:#52666b}table{border-collapse:collapse;width:100%;font-size:14px;margin-top:15px}td,th{text-align:right;border-bottom:1px solid #d6dcd8;padding:8px}td:first-child,th:first-child{text-align:left}footer{font-size:13px;color:#52666b;padding:24px 0}summary{cursor:pointer}@media print{body{background:white}main{margin:0}.toolbar{display:none}svg{min-width:0}.detail{break-inside:avoid}details>table{display:table}}
+</style><main><header><div class="eyebrow">OPERATIONS / 线路服务排查 · 合成数据</div><h1>哪些线路未达 95%，且迟到单负担更大？</h1><p class="summary" id="summary"></p><p class="muted">范围：全部五条线路、连续四个观测日。负担指迟到订单数量，不代表迟到时长或投资优先级。</p></header>
+<div class="toolbar"><label>线路排序 <select id="sort"><option value="late">迟到订单：多 → 少</option><option value="rate">准点率：低 → 高</option><option value="id">线路编号：A → E</option></select></label><label><input id="static" type="checkbox"> 静态对照（同信息，立即重排）</label><button id="clear">返回全线路 / Esc</button><span id="motionState" class="muted"></span></div>
+<div id="status" class="status" role="status" aria-live="polite"></div>
+<section><h2>01 / 线路全景</h2><p class="muted">同一行联读：迟到订单条形 + 准点率位置。红褐表示低于 95%；点击或 Enter 钉住线路，悬停或键盘聚焦预览。</p><div class="scroll" tabindex="0" role="region" aria-label="线路全景，可横向滚动"><svg id="chart" viewBox="0 0 1080 435" aria-label="线路迟到订单与准点率对齐图"><g id="axes"></g><g id="marks"></g></svg></div></section>
+<section class="detail" aria-label="逐日证据"><div class="detail-head"><div><h2 id="detailTitle"></h2><p id="detailSummary"></p></div><span class="muted">02 / 逐日证据</span></div><div id="days" class="daygrid"></div><p class="muted" id="dayScale"></p></section>
+<section class="note"><details id="dataDetails"><summary>核对全部原始记录与口径（20 条）</summary><table><thead><tr><th>线路 / 观测日</th><th>订单</th><th>准点订单</th><th>迟到订单</th><th>准点率</th></tr></thead><tbody id="records"></tbody></table></details><p class="muted">准点率 = 同范围准点订单合计 ÷ 订单合计，不平均每日百分比。日序为第 1–4 日，未提供真实日期。日条形共用固定零基线与全局最大日迟到单数，切换线路不自动缩放。</p><button id="download">下载全量源数据 JSON</button></section><footer>合成样本 · 未提供成本、容量、干预收益与执行可行性；此页仅用于问题定位，不推导投入顺序。动画只移动相同线路 ID 的整行几何，数值、单位与尺度均不变。</footer></main><script>/* ChartMotion 1.0.1 | optional, dependency-free scene transitions | MIT */
+(function (root, factory) {
+  'use strict';
+  var api = factory();
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  else root.ChartMotion = api;
+})(typeof globalThis !== 'undefined' ? globalThis : this, function () {
+  'use strict';
+
+  function clone(value, path) {
+    path = path || 'geometry';
+    if (typeof value === 'number') {
+      if (!Number.isFinite(value)) throw new TypeError(path + ': expected a finite number');
+      return value;
+    }
+    if (value === null || typeof value === 'string' || typeof value === 'boolean') return value;
+    if (Array.isArray(value)) {
+      for (var i = 0; i < value.length; i += 1) {
+        if (!Object.prototype.hasOwnProperty.call(value, i)) throw new TypeError(path + ': sparse arrays are not supported');
+      }
+      return value.map(function (v, index) { return clone(v, path + '[' + index + ']'); });
+    }
+    if (value && (Object.getPrototypeOf(value) === Object.prototype || Object.getPrototypeOf(value) === null)) {
+      var copy = Object.create(null);
+      Object.keys(value).forEach(function (key) { copy[key] = clone(value[key], path + '.' + key); });
+      return copy;
+    }
+    throw new TypeError(path + ': expected numbers, static strings/booleans/null, arrays or plain objects');
+  }
+  function scene(input) {
+    var result = new Map();
+    var entries;
+    if (input instanceof Map) entries = input.entries();
+    else if (input && (Object.getPrototypeOf(input) === Object.prototype || Object.getPrototypeOf(input) === null)) entries = Object.entries(input);
+    else throw new TypeError('scene must be a Map or plain object keyed by stable string IDs');
+    for (var pair of entries) {
+      if (typeof pair[0] !== 'string' || !pair[0]) throw new TypeError('scene IDs must be nonempty strings');
+      result.set(pair[0], clone(pair[1], pair[0]));
+    }
+    return result;
+  }
+  function equal(a, b) {
+    if (a === b) return true;
+    if (!a || !b || typeof a !== 'object' || typeof b !== 'object' || Array.isArray(a) !== Array.isArray(b)) return false;
+    var ak = Object.keys(a), bk = Object.keys(b);
+    return ak.length === bk.length && ak.every(function (key) { return Object.prototype.hasOwnProperty.call(b, key) && equal(a[key], b[key]); });
+  }
+  function equalScene(a, b) {
+    return a.size === b.size && Array.from(a).every(function (pair) { return b.has(pair[0]) && equal(pair[1], b.get(pair[0])); });
+  }
+  function compatible(a, b, path) {
+    if (typeof a === 'number' && typeof b === 'number') return;
+    if (a === b) return;
+    if (a && b && typeof a === 'object' && typeof b === 'object' && Array.isArray(a) === Array.isArray(b)) {
+      var ak = Object.keys(a), bk = Object.keys(b);
+      if (ak.length === bk.length && ak.every(function (k) { return Object.prototype.hasOwnProperty.call(b, k); })) {
+        ak.forEach(function (k) { compatible(a[k], b[k], path + '.' + k); });
+        return;
+      }
+    }
+    throw new TypeError(path + ': incompatible geometry; supply interpolate or make an explicit staged transition (SVG path strings are never number-morphed)');
+  }
+  function interpolateNumbers(a, b, t) {
+    if (typeof a === 'number' && typeof b === 'number') return a * (1 - t) + b * t;
+    if (a === b) return a;
+    var output = Array.isArray(a) ? [] : Object.create(null);
+    Object.keys(a).forEach(function (k) { output[k] = interpolateNumbers(a[k], b[k], t); });
+    return output;
+  }
+  function create(options) {
+    options = options || {};
+    if (typeof options.paint !== 'function') throw new TypeError('paint is required');
+    var host = typeof window !== 'undefined' ? window : null;
+    var env = options.environment || {};
+    var now = env.now || function () { return typeof performance !== 'undefined' ? performance.now() : Date.now(); };
+    var raf = env.requestFrame || (host && host.requestAnimationFrame ? host.requestAnimationFrame.bind(host) : function (fn) { return setTimeout(fn, 16); });
+    var caf = env.cancelFrame || (host && host.cancelAnimationFrame ? host.cancelAnimationFrame.bind(host) : clearTimeout);
+    var eventTarget = Object.prototype.hasOwnProperty.call(env, 'eventTarget') ? env.eventTarget : host;
+    var media = Object.prototype.hasOwnProperty.call(env, 'mediaQuery') ? env.mediaQuery : (host && host.matchMedia ? host.matchMedia('(prefers-reduced-motion: reduce)') : null);
+    var current = scene(options.scene || {}), destination = scene(current);
+    var job = null, pending = null, frame = null, generation = 0, destroyed = false, stableDepth = 0;
+    var reduced = !!(media && media.matches), lastMeta = options.meta, visiblePhase = 'settled', visibleProgress = 1;
+    function alive() { if (destroyed) throw new Error('ChartMotion has been destroyed'); }
+    function invalidate() {
+      generation += 1;
+      if (frame !== null) caf(frame);
+      frame = null;
+      job = null;
+      return generation;
+    }
+    function info(phase, progress, reason, active) {
+      return { phase: phase, progress: progress, reason: reason, meta: active ? active.meta : lastMeta,
+        entering: active ? active.entering.slice() : [], exiting: active ? active.exiting.slice() : [] };
+    }
+    function paint(phase, progress, reason, active) {
+      visiblePhase = phase; visibleProgress = progress;
+      options.paint(scene(current), info(phase, progress, reason, active));
+    }
+    function settle(active, reason) {
+      var token = invalidate();
+      pending = null;
+      current = scene(active.target);
+      destination = scene(active.target);
+      lastMeta = active.meta;
+      paint('settled', 1, reason, active);
+      if (!destroyed && token === generation && typeof options.onSettled === 'function') options.onSettled(scene(current), info('settled', 1, reason, active));
+    }
+    function finish(reason) {
+      alive();
+      if (job || pending) settle(job || pending, reason || 'finish');
+      return scene(current);
+    }
+    function tick(token, active) {
+      if (destroyed || token !== generation || job !== active) return;
+      frame = null;
+      try {
+        var elapsed = Math.max(0, now() - active.start);
+        var progress = Math.min(1, elapsed / active.duration);
+        if (progress >= 1) { settle(active, 'complete'); return; }
+        var eased = active.ease(progress);
+        if (destroyed || generation !== token || job !== active) return;
+        if (!Number.isFinite(eased)) throw new TypeError('ease must return a finite number');
+        eased = Math.max(0, Math.min(1, eased));
+        var next = new Map();
+        active.from.forEach(function (from, id) {
+          if (destroyed || generation !== token || job !== active) return;
+          var value = active.interpolate ? active.interpolate(clone(from), clone(active.to.get(id)), eased, id,
+            { progress: progress, meta: active.meta, entering: active.entering.includes(id), exiting: active.exiting.includes(id) }) : interpolateNumbers(from, active.to.get(id), eased);
+          next.set(id, clone(value, id));
+        });
+        if (destroyed || generation !== token || job !== active) return;
+        current = next;
+        active.progress = progress;
+        paint('transition', progress, 'frame', active);
+        if (!destroyed && generation === token && job === active) frame = raf(function () { tick(token, active); });
+      } catch (error) {
+        // Never erase a replacement transition created by a reentrant author callback.
+        if (generation === token) invalidate();
+        throw error;
+      }
+    }
+    function to(input, settings) {
+      alive();
+      settings = settings || {};
+      var target = scene(input);
+      var duration = settings.duration === undefined ? (options.duration === undefined ? 320 : options.duration) : settings.duration;
+      if (!Number.isFinite(duration) || duration < 0) throw new RangeError('duration must be a finite nonnegative number');
+      var custom = settings.interpolate || options.interpolate;
+      if (custom !== undefined && typeof custom !== 'function') throw new TypeError('interpolate must be a function');
+      var ease = settings.ease || options.ease || function (t) { return t; };
+      if (typeof ease !== 'function') throw new TypeError('ease must be a function');
+      var from = scene(current), aligned = new Map(), entering = [], exiting = [];
+      var preparationGeneration = generation;
+      var enter = settings.enter || options.enter, exit = settings.exit || options.exit;
+      target.forEach(function (value, id) {
+        if (!from.has(id)) { entering.push(id); from.set(id, enter ? clone(enter(id, clone(value)), id) : clone(value)); }
+        aligned.set(id, clone(value));
+      });
+      Array.from(from).forEach(function (pair) {
+        if (!target.has(pair[0])) {
+          exiting.push(pair[0]);
+          if (exit) aligned.set(pair[0], clone(exit(pair[0], clone(pair[1])), pair[0]));
+          else from.delete(pair[0]); // Explicit default: membership switches immediately, never by index.
+        }
+      });
+      if (destroyed || generation !== preparationGeneration) return api;
+      if (!custom) from.forEach(function (value, id) { compatible(value, aligned.get(id), id); });
+      // Validate first; an invalid request must not interrupt the current animation.
+      var token = invalidate();
+      destination = scene(target);
+      var active = { from: from, to: aligned, target: target, duration: duration, start: now(), progress: 0, ease: ease,
+        interpolate: custom, entering: entering, exiting: exiting, meta: settings.meta === undefined ? options.meta : settings.meta };
+      job = active;
+      pending = active;
+      lastMeta = active.meta;
+      try {
+        if (typeof options.onStart === 'function') options.onStart(scene(current), scene(target), info('start', 0, 'to', active));
+      } catch (error) {
+        if (generation === token) invalidate();
+        throw error;
+      }
+      if (destroyed || generation !== token || job !== active) return api;
+      if (reduced || stableDepth || duration === 0 || equalScene(current, target)) {
+        settle(active, reduced ? 'reduced-motion' : stableDepth ? 'stable-frame' : duration === 0 ? 'immediate' : 'unchanged');
+        return api;
+      }
+      current = scene(from);
+      try { paint('transition', 0, 'start', active); }
+      catch (error) {
+        if (generation === token) invalidate();
+        throw error;
+      }
+      if (!destroyed && generation === token && job === active) frame = raf(function () { tick(token, active); });
+      return api;
+    }
+    function withStableFrame(callback) {
+      alive();
+      if (typeof callback !== 'function') throw new TypeError('callback is required');
+      stableDepth += 1;
+      try {
+        finish('export');
+        if (job || pending) throw new Error('Stable frame was interrupted by an author callback; finish the retained target before exporting');
+        return callback(scene(current));
+      }
+      finally { stableDepth -= 1; }
+    }
+    function mediaChange(event) {
+      reduced = !!event.matches;
+      if (!destroyed && reduced) finish('reduced-motion');
+    }
+    function beforePrint() { if (!destroyed) withStableFrame(function () {}); }
+    function afterPrint() { if (!destroyed) paint(visiblePhase, visibleProgress, 'afterprint', job); }
+    if (media) {
+      if (media.addEventListener) media.addEventListener('change', mediaChange);
+      else if (media.addListener) media.addListener(mediaChange);
+    }
+    if (eventTarget && eventTarget.addEventListener) {
+      eventTarget.addEventListener('beforeprint', beforePrint);
+      eventTarget.addEventListener('afterprint', afterPrint);
+    }
+    var api = {
+      to: to, transition: to, finish: finish,
+      cancel: function () {
+        alive();
+        var active = job;
+        invalidate();
+        if (active) paint('cancelled', active.progress, 'cancel', active);
+        return scene(current);
+      },
+      snapshot: function () { return scene(current); }, target: function () { return scene(destination); },
+      isRunning: function () { return !!job; }, withStableFrame: withStableFrame,
+      destroy: function () {
+        if (destroyed) return;
+        invalidate(); pending = null; destroyed = true;
+        if (media) {
+          if (media.removeEventListener) media.removeEventListener('change', mediaChange);
+          else if (media.removeListener) media.removeListener(mediaChange);
+        }
+        if (eventTarget && eventTarget.removeEventListener) {
+          eventTarget.removeEventListener('beforeprint', beforePrint);
+          eventTarget.removeEventListener('afterprint', afterPrint);
+        }
+      }
+    };
+    try { paint('settled', 1, 'initial', null); }
+    catch (error) { api.destroy(); throw error; }
+    return api;
+  }
+  function captureFocus(root, attribute) {
+    attribute = attribute || 'data-focus-key';
+    var active = root && root.ownerDocument && root.ownerDocument.activeElement;
+    if (!active || !root.contains(active) || !active.hasAttribute(attribute)) return null;
+    var token = { key: active.getAttribute(attribute), attribute: attribute };
+    if (typeof active.selectionStart === 'number') {
+      token.start = active.selectionStart; token.end = active.selectionEnd; token.direction = active.selectionDirection;
+    }
+    return token;
+  }
+  function restoreFocus(root, token) {
+    if (!root || !token) return false;
+    var nodes = Array.from(root.querySelectorAll('*'));
+    if (root.getAttribute) nodes.unshift(root);
+    var matches = nodes.filter(function (node) { return node.getAttribute(token.attribute) === token.key; });
+    if (matches.length !== 1 || typeof matches[0].focus !== 'function' || matches[0].disabled) return false;
+    var node = matches[0];
+    node.focus({ preventScroll: true });
+    if (typeof token.start === 'number' && node.setSelectionRange) {
+      try { node.setSelectionRange(token.start, token.end, token.direction); } catch (_) { /* non-text controls */ }
+    }
+    return root.ownerDocument.activeElement === node;
+  }
+  function preserveFocus(root, render) {
+    var token = captureFocus(root);
+    var result = render();
+    restoreFocus(root, token);
+    return result;
+  }
+  return { version: '1.0.1', create: create, captureFocus: captureFocus, restoreFocus: restoreFocus, preserveFocus: preserveFocus };
+});
+
+/* Original optional focus-state helper. No Lieflat source copied. */
+(function(root){
+  'use strict';
+  function createChartFocus(ids){
+    let valid=validate(ids),previews=new Map(),pinned=null;
+    function validate(values){if(!Array.isArray(values)||Array.from(values).some(x=>typeof x!=='string'||!x.length)||new Set(values).size!==values.length)throw new TypeError('Unique nonempty string IDs required');return new Set(values);}
+    function state(){const preview=Array.from(previews.values()).at(-1)||null;return Object.freeze({preview,pinned,active:pinned||preview});}
+    function choose(id){if(id!==null&&!valid.has(id))throw new RangeError('Unknown focus ID');return id;}
+    return Object.freeze({
+      state,
+      preview(id,source='default'){if(typeof source!=='string'||!source.length)throw new TypeError('Preview source must be a nonempty string');choose(id);previews.delete(source);if(id!==null)previews.set(source,id);return state();},
+      toggle(id){choose(id);if(id===null)throw new TypeError('Pin requires ID');pinned=pinned===id?null:id;return state();},
+      clear(){previews.clear();pinned=null;return state();},
+      reconcile(ids){const next=validate(ids);valid=next;for(const [source,id] of previews)if(!valid.has(id))previews.delete(source);if(!valid.has(pinned))pinned=null;return state();},
+      apply(elements,getIds,dimClass='dim'){
+        if(typeof getIds!=='function')throw new TypeError('getIds function required');
+        const active=state().active;
+        const rows=Array.from(elements,el=>{const keys=getIds(el);if(!Array.isArray(keys)||Array.from(keys).some(k=>!valid.has(k)))throw new RangeError('Mark IDs must be declared');if(!el.classList||typeof el.classList.toggle!=='function')throw new TypeError('Element classList required');return [el,!!active&&!keys.includes(active)];});
+        rows.forEach(([el,dim])=>el.classList.toggle(dimClass,dim));return state();
+      }
+    });
+  }
+  root.createChartFocus=createChartFocus;
+  if(typeof module!=='undefined'&&module.exports)module.exports={createChartFocus};
+})(typeof globalThis!=='undefined'?globalThis:this);
+
+</script><script>
+const source={"synthetic":true,"period":"连续四个观测日（未提供实际日期）","threshold":0.95,"routes":[{"id":"A","name":"城北医院与社区联合配送","days":[[120,116],[150,139],[130,121],[160,144]]},{"id":"B","name":"城西工业园大型客户专线","days":[[300,294],[280,271],[320,307],[310,295]]},{"id":"C","name":"南部乡镇跨站接驳配送","days":[[60,52],[80,74],[75,63],[65,60]]},{"id":"D","name":"东部商圈高峰即时配送","days":[[200,180],[220,207],[210,199],[230,214]]},{"id":"E","name":"中央仓周边短距离配送","days":[[80,80],[90,89],[100,98],[110,107]]}],"fields":["订单","准点订单"],"formula":"合计准点订单 / 合计订单；迟到订单 = 订单 - 准点订单","limitations":"合成样本；未提供成本、可行性或迟到时长，不表示投资优先级。"};
+const $=id=>document.getElementById(id), pct=n=>(100*n).toFixed(1)+'%';
+const rows=source.routes.map(r=>({...r,total:r.days.reduce((s,d)=>s+d[0],0),on:r.days.reduce((s,d)=>s+d[1],0)})).map(r=>({...r,late:r.total-r.on,rate:r.on/r.total}));
+const allDays=[0,1,2,3].map(i=>rows.reduce((a,r)=>[a[0]+r.days[i][0],a[1]+r.days[i][1]],[0,0]));
+const dailyMax=Math.max(...allDays.map(d=>d[0]-d[1]));
+const lateMax=Math.ceil(Math.max(...rows.map(r=>r.late))/10)*10;
+const focus=createChartFocus(rows.map(r=>r.id));let sort='late';const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+const ns='http://www.w3.org/2000/svg';function el(tag,attrs,text){let n=document.createElementNS(ns,tag);Object.entries(attrs||{}).forEach(([k,v])=>n.setAttribute(k,v));if(text!==undefined)n.textContent=text;return n}
+function add(parent,tag,attrs,text){let n=el(tag,attrs,text);parent.appendChild(n);return n}
+const axes=$('axes');add(axes,'text',{x:15,y:26},'线路 · 四日订单量');add(axes,'text',{x:360,y:26},'迟到订单（单）');add(axes,'text',{x:770,y:26},'准点率（%）');
+const rateX=v=>770+(v-.8)/.2*250;
+[0,20,40,60].filter(t=>t<=lateMax).forEach(v=>{let x=360+v/lateMax*300;add(axes,'line',{x1:x,x2:x,y1:50,y2:410,class:'rule'});add(axes,'text',{x,y:48,'text-anchor':'middle'},v)});
+[.8,.85,.9,.95,1].forEach(v=>{let x=rateX(v);add(axes,'line',{x1:x,x2:x,y1:62,y2:410,stroke:v===.95?'#a64628':'#dce0dd','stroke-dasharray':v===.95?'5 4':'1 0'});add(axes,'text',{x,y:48,'text-anchor':'middle'},Math.round(v*100))});add(axes,'text',{x:rateX(.95),y:430,'text-anchor':'middle'},'95% 目标');
+const nodes=new Map();rows.forEach(r=>{let g=add($('marks'),'g',{class:'route '+(r.rate>=.95?'good':''),tabindex:0,role:'button','data-id':r.id,'aria-pressed':'false','aria-label':r.id+' '+r.name+'，迟到'+r.late+'单，准点率'+pct(r.rate)+'，按Enter钉住'});add(g,'rect',{x:2,y:-28,width:1060,height:61,rx:4,class:'wash'});add(g,'text',{x:15,y:-5,'font-weight':600},r.id+'  '+r.name);add(g,'text',{x:36,y:18,'font-size':13},r.total+' 单 · '+(r.rate<.95?'未达目标':'达标'));add(g,'rect',{x:360,y:-12,width:r.late/lateMax*300,height:22,class:'bar'});add(g,'text',{x:370+r.late/lateMax*300,y:5,'font-weight':600},r.late);add(g,'circle',{cx:rateX(r.rate),cy:0,r:6,class:'rate'});add(g,'text',{x:rateX(r.rate),y:25,'text-anchor':'middle'},pct(r.rate));nodes.set(r.id,g);
+g.onpointerenter=()=>{focus.preview(r.id,'pointer');renderFocus()};g.onpointerleave=()=>{focus.preview(null,'pointer');renderFocus()};g.onfocus=()=>{focus.preview(r.id,'keyboard');renderFocus()};g.onblur=()=>{focus.preview(null,'keyboard');renderFocus()};g.onclick=()=>{focus.toggle(r.id);renderFocus()};g.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();g.onclick()}if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();let ordered=order(),index=ordered.findIndex(x=>x.id===r.id);nodes.get(ordered[(index+(e.key==='ArrowDown'?1:ordered.length-1))%ordered.length].id).focus()}};
+});
+function order(){return [...rows].sort(sort==='late'?(a,b)=>b.late-a.late:sort==='rate'?(a,b)=>a.rate-b.rate:(a,b)=>a.id.localeCompare(b.id))}
+function scene(){return Object.fromEntries(order().map((r,i)=>[r.id,{y:95+i*68}]))}
+const motion=ChartMotion.create({scene:scene(),duration:650,ease:t=>t*t*(3-2*t),paint(s,info){s.forEach((v,id)=>nodes.get(id).setAttribute('transform','translate(0 '+v.y+')'));$('motionState').textContent=info.phase==='transition'?'线路重排中 · 数值不变':reduced.matches?'系统减少动态：已即时呈现':$('static').checked?'静态对照已开启':'几何追踪已开启'}});
+function renderFocus(){const {pinned,preview}=focus.state();let id=pinned||preview,r=rows.find(r=>r.id===id),days=r?r.days:allDays;nodes.forEach((g,key)=>{g.classList.toggle('selected',key===id);g.setAttribute('aria-pressed',String(key===pinned))});$('status').textContent=r?(pinned?'已钉住：':'正在预览：')+r.id+' '+r.name+'。全线路与分母保持不变。':'全线路总览。选择任意线路查看四日证据；Esc 清除预览和钉住。';$('detailTitle').textContent=r?r.id+' / '+r.name:'全部线路 / 四日合计';let total=days.reduce((s,d)=>s+d[0],0),on=days.reduce((s,d)=>s+d[1],0),late=total-on;let max=Math.max(...days.map(d=>d[0]-d[1]));let peaks=days.map((d,i)=>d[0]-d[1]===max?'第 '+(i+1)+' 日':null).filter(Boolean).join('、');$('detailSummary').textContent='迟到 '+late+' 单 · 准点 '+on+' / '+total+' 单（'+pct(on/total)+'）。'+peaks+'迟到最多：'+max+' 单，占该范围迟到单 '+pct(max/late)+'。';$('days').innerHTML=days.map((d,i)=>'<div class="day"><strong>第 '+(i+1)+' 日</strong><div class="track"><div class="fill" style="width:'+((d[0]-d[1])/dailyMax*100)+'%"></div></div><div><span class="big">'+(d[0]-d[1])+'</span> 单迟到</div><div class="sub">准点率 '+pct(d[1]/d[0])+(d[1]/d[0]<.95?' · 未达标':' · 达标')+'<br>准点 '+d[1]+' / 订单 '+d[0]+'</div></div>').join('');$('dayScale').textContent='日迟到条形统一尺度：0–'+dailyMax+' 单。'+(r?'迟到单占比的分母为当前线路四日迟到订单。':'当前为所有线路逐日加总。')}
+$('sort').onchange=e=>{sort=e.target.value;motion.to(scene(),{duration:$('static').checked?0:650})};$('static').onchange=()=>{motion.finish();motion.to(scene(),{duration:0})};reduced.addEventListener('change',()=>{motion.to(scene(),{duration:$('static').checked?0:650})});
+function clear(){focus.clear();renderFocus()}$('clear').onclick=clear;document.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();clear()}});
+const risk=rows.filter(r=>r.rate<.95).sort((a,b)=>b.late-a.late);$('summary').textContent='未达标线路为 '+risk.map(r=>r.id+'（'+r.late+' 单迟到，'+pct(r.rate)+'）').join('、')+'。按负担看 '+risk[0].id+' 最多；按准点率看 '+[...rows].sort((a,b)=>a.rate-b.rate)[0].id+' 最低。';
+$('records').innerHTML=rows.flatMap(r=>r.days.map((d,i)=>'<tr><td>'+r.id+' '+r.name+' / 第'+(i+1)+'日</td><td>'+d[0]+'</td><td>'+d[1]+'</td><td>'+(d[0]-d[1])+'</td><td>'+pct(d[1]/d[0])+'</td></tr>')).join('');$('download').onclick=()=>{const url=URL.createObjectURL(new Blob([JSON.stringify(source,null,2)],{type:'application/json'}));const a=document.createElement('a');a.href=url;a.download='source.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+let wasOpen;addEventListener('beforeprint',()=>{wasOpen=$('dataDetails').open;$('dataDetails').open=true});addEventListener('afterprint',()=>{$('dataDetails').open=wasOpen});renderFocus();window.chartAudit={rows,motion,nodes,scene,clear,focus};
+</script></html>

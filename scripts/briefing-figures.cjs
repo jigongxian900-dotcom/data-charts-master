@@ -477,10 +477,13 @@ function referenceTable(table, className='briefing-table') {
   assert.ok(Array.isArray(table.headers) && table.headers.length > 1);
   const focus=table.focusColumn;
   assert.ok(focus===undefined||(Number.isInteger(focus)&&focus>0&&focus<table.headers.length),'Focus a named value column');
+  assert.ok(table.totalRow===undefined||table.totalRow.length===table.headers.length,'Reconcile the same columns in the total row');
   const shade=index=>index===focus?' class="read-column"':'';
+  const cells=([label,...values])=>'<tr><th scope="row">'+h(label)+'</th>'+
+    values.map((cell,index)=>'<td'+shade(index+1)+'>'+h(cell)+'</td>').join('')+'</tr>';
   return '<table class="'+className+'"><thead><tr>'+table.headers.map((t,index)=>'<th scope="col"'+shade(index)+'>'+h(t)+'</th>').join('')+
-    '</tr></thead><tbody>'+table.rows.map(([label,...cells])=>'<tr><th scope="row">'+h(label)+'</th>'+
-    cells.map((cell,index)=>'<td'+shade(index+1)+'>'+h(cell)+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+    '</tr></thead><tbody>'+table.rows.map(cells).join('')+'</tbody>'+
+    (table.totalRow?'<tfoot>'+cells(table.totalRow)+'</tfoot>':'')+'</table>';
 }
 
 // A common zero is the target. Coordinates represent the signed gaps, not regional contribution.

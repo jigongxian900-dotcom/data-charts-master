@@ -21,3 +21,4 @@ test('snapshots are immutable detached',()=>{const c=createChartFocus(['A']);con
 test('sparse source ID array rejected',()=>{assert.throws(()=>createChartFocus(Array(1)));});
 test('sparse mark ID array rejected atomically',()=>{const c=createChartFocus(['A','B']);c.toggle('A');const a=mark(['B']);assert.throws(()=>c.apply([a,mark(Array(1))],keys));assert.equal(a.classes.size,0);});
 console.log(JSON.stringify({scope:'Independent deterministic Node contract audit; not browser visual or overall skill evaluation',passed:results.filter(x=>x.pass).length,total:results.length,results},null,2));if(results.some(x=>!x.pass))process.exitCode=1;
+

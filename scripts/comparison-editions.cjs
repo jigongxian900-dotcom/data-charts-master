@@ -14,7 +14,7 @@ const tag=(step,group=0)=>' data-ev-step="'+step+'" data-ev-group="'+group+'"';
 function matches(spec,medium){
   if(Object.hasOwn(spec,'designSystem'))return spec.designSystem==='comparison-edition';
   if(medium==='deck'?spec.delivery!=='briefing':!['a4','report'].includes(spec.format))return false;
-  const explicit=['figures','slots','slides','heroChart','layout','edition','direction','reportStyle','evidenceSpread','timing','order','sharedFigures','presentationLook'];
+  const explicit=['chapters','figures','slots','slides','heroChart','layout','edition','direction','reportStyle','evidenceSpread','timing','order','sharedFigures','presentationLook'];
   if(explicit.some(key=>Object.hasOwn(spec,key)))return false;
   const qs=spec.questions;
   if(!Array.isArray(qs)||qs.length!==2||!qs.every(q=>q&&named(q.table)&&supportsIntent(q.intent)&&q.intent!=='lookup'))return false;

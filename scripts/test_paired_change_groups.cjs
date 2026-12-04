@@ -19,3 +19,4 @@ test('tiny positive not silently rounded to zero',()=>assert.equal(g([{a:Number.
 test('invalid metric descriptors rejected',()=>{for(const first of [null,{}, {label:' ',value:r=>1},{label:'甲',value:1}])assert.throws(()=>g([],{...opts,first}));});
 test('late invalid value cannot mutate source',()=>{const rows=[{a:1,b:2},{a:3,b:null}],before=JSON.stringify(rows);assert.throws(()=>g(rows,opts));assert.equal(JSON.stringify(rows),before)});
 const report={scope:'Independent Node contract audit only; not visual acceptance',passed:results.filter(x=>x.pass).length,total:results.length,results};require('fs').writeFileSync(__dirname+'/independent-contract-results.json',JSON.stringify(report,null,2));console.log(JSON.stringify(report,null,2));if(report.passed!==report.total)process.exitCode=1;
+

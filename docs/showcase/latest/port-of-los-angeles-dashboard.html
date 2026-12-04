@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>洛杉矶港集装箱吞吐</title>
+<style>*{box-sizing:border-box}
+:root{color-scheme:light;--paper:#f8f9fc;--surface:#fff;--ink:#17243c;--muted:#4a5a6f;--rule:#ccd5e2;--accent:#254575;--secondary:#637389;--wash:#ebf0fa}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.55 "Microsoft YaHei UI","PingFang SC","Segoe UI",sans-serif}
+.shell{width:min(1320px,calc(100% - 72px));margin:auto}
+.top{display:flex;align-items:baseline;justify-content:space-between;border-bottom:1px solid var(--rule);padding:19px 0 11px}
+.top nav{display:flex;gap:23px}
+.top a{color:var(--accent);text-decoration:none;font-weight:650}
+.top .wordmark{font-size:21px;letter-spacing:.06em}
+h1,h2,p,dl,dd{margin:0}
+h1{font-size:clamp(31px,4vw,55px);letter-spacing:-.04em;line-height:1.1;padding-bottom:7px}
+h2{font-size:23px;line-height:1.2;margin:0 0 4px}
+.heading{display:flex;justify-content:space-between;align-items:end;gap:16px;padding:24px 0 14px}
+.subtle{color:var(--muted);font-size:14px}
+#filters{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+#filters label{display:flex;gap:5px;align-items:center;font-size:14px}
+button,select{font:inherit;color:inherit;border-radius:3px;border:1px solid var(--rule);background:var(--surface);padding:5px 9px;min-height:35px}
+button{cursor:pointer}
+button:hover,select:hover{border-color:var(--accent)}
+a,button:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline-offset:3px}
+button:focus-visible,select:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--accent)}
+#kpis{display:grid;grid-template-columns:1.25fr 1fr 1fr;gap:16px;border-block:1px solid var(--rule);padding:13px 0 12px;font-variant-numeric:tabular-nums}
+#kpis>div{padding-inline-start:18px;border-inline-start:1px solid var(--rule)}
+#kpis>div:first-child{border:0;padding-inline-start:0}
+#kpis p{font-size:14px;color:var(--muted)}
+#kpis strong{font-size:clamp(27px,4vw,55px);line-height:1.24;font-weight:760;letter-spacing:-.04em}
+#kpis>div:first-child strong{color:var(--accent)}
+#kpis span{margin-inline-start:6px}
+.evidence{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(285px,1fr);gap:29px;border-bottom:1px solid var(--rule);padding:22px 0 18px}
+.trends,.mix{min-width:0}
+.mix{border-inline-start:1px solid var(--rule);padding-inline-start:22px}
+.trend-wrap{max-width:100%;overflow-x:auto;margin-top:11px}
+.trend-wrap svg{display:block;width:100%;height:auto;min-width:450px}
+.axis{stroke:var(--rule);stroke-width:1.2}
+.trend{stroke:var(--accent);fill:none;stroke-width:3.2}
+.trend.previous{stroke:var(--secondary);stroke-width:2.2;stroke-dasharray:5 4}
+.current{fill:var(--accent)}
+.previous-point{fill:var(--surface);stroke:var(--secondary);stroke-width:2}
+.svg-label{font-size:15px;fill:var(--muted)}
+.svg-value{font-size:17px;fill:var(--ink);font-weight:750}
+.tap{cursor:pointer}
+.tap text{pointer-events:none}
+.tap:focus-visible .focus-ring,.tap[aria-pressed=true] .focus-ring{stroke:var(--accent);stroke-width:1.8}
+.focus-ring{fill:none;stroke:transparent}
+#mix{margin-top:9px}
+.mix-row{width:100%;display:grid;grid-template-columns:minmax(106px,1fr) 1.25fr;align-items:center;text-align:left;padding:7px 0 7px 7px;gap:8px;background:transparent;border:none;border-bottom:1px solid var(--rule)}
+.mix-row[aria-pressed=true]{background:var(--wash)}
+.mix-copy{display:block;font-size:14px;line-height:1.35}
+.mix-copy strong{display:block;font-size:18px;font-variant-numeric:tabular-nums}
+.track{display:block;background:none;overflow:hidden}
+.track i{height:8px;display:block;background:var(--accent);margin:3px 0 0}
+.track i:nth-child(2){height:4px;background:var(--secondary)}
+.track i{transition:width .22s ease}
+#finding{margin:10px 0 0;font-size:15px;font-weight:650;color:var(--ink)}
+#finding:empty{display:none}
+.section{padding:20px 0 21px;border-bottom:1px solid var(--rule);scroll-margin-top:12px}
+.section-title{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:9px}
+.table-wrap{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}
+th,td{padding:7px 12px;text-align:left;border-bottom:1px solid var(--rule);white-space:nowrap}
+thead{background:var(--surface)}
+td:nth-child(n+3),th:nth-child(n+3){text-align:right}
+.sources ul{margin:6px 0 4px;padding-inline-start:20px}
+.sources a{color:var(--accent)}
+@media(max-width:860px){.shell{width:calc(100% - 34px)}.heading{display:block}#filters{margin-top:11px}.evidence{grid-template-columns:1fr}.mix{border-inline-start:0;padding-inline-start:0}.trends{min-width:0}}
+@media(max-width:490px){#kpis{grid-template-columns:1fr 1fr}#kpis>div:first-child{grid-column:1/-1}.top nav{gap:11px}.scope{word-break:break-word}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header class="shell top"><a class="wordmark" href="#overview">见数</a><nav aria-label="看板导航"><a href="#overview">总览</a><a href="#detail">明细</a><a href="#sources">来源</a></nav></header>
+<main class="shell">
+<section id="overview" class="heading">
+<div><h1>洛杉矶港集装箱吞吐</h1><p id="scope" class="subtle" aria-live="polite"></p></div>
+<form id="filters"><label>期间 <select id="window" aria-label="期间"></select></label><label>类别 <select id="category" aria-label="类别"></select></label><button type="button" id="reset">清空筛选</button></form>
+</section>
+<section id="kpis" aria-label="当前范围指标"></section>
+<section class="evidence" aria-label="关联图表">
+<article class="trends"><h2>两期走势</h2><p class="subtle" id="trend-context"></p><div class="trend-wrap" id="trend"></div></article>
+<article class="mix"><h2>规模构成</h2><p class="subtle" id="mix-context"></p><div id="mix"></div><p id="finding" aria-live="polite"></p></article>
+</section>
+<section id="detail" class="section"><div class="section-title"><div><h2>原值明细</h2><p class="subtle" id="detail-context"></p></div><button type="button" id="export">导出当前范围</button></div><div class="table-wrap" id="rows"></div></section>
+<section id="sources" class="section sources"><h2>数据来源</h2><ul id="source-list"></ul></section>
+</main>
+<script type="application/json" id="facts">{"mode":"linked-period","title":"洛杉矶港集装箱吞吐","periods":["2024","2025"],"slots":[{"id":"m01","label":"1月"},{"id":"m02","label":"2月"},{"id":"m03","label":"3月"},{"id":"m04","label":"4月"},{"id":"m05","label":"5月"},{"id":"m06","label":"6月"},{"id":"m07","label":"7月"},{"id":"m08","label":"8月"},{"id":"m09","label":"9月"},{"id":"m10","label":"10月"},{"id":"m11","label":"11月"},{"id":"m12","label":"12月"}],"windows":[{"id":"year","label":"全年","slots":["m01","m02","m03","m04","m05","m06","m07","m08","m09","m10","m11","m12"]},{"id":"q1","label":"第一季度","slots":["m01","m02","m03"]},{"id":"q2","label":"第二季度","slots":["m04","m05","m06"]},{"id":"q3","label":"第三季度","slots":["m07","m08","m09"]},{"id":"q4","label":"第四季度","slots":["m10","m11","m12"]}],"categories":[{"id":"import-loaded","label":"进口重箱"},{"id":"import-empty","label":"进口空箱"},{"id":"export-loaded","label":"出口重箱"},{"id":"export-empty","label":"出口空箱"}],"allCategoryLabel":"全部箱型","unit":"TEU","displayDivisor":10000,"displayUnit":"万 TEU","sources":[{"label":"洛杉矶港 2024 年集装箱统计","url":"https://portoflosangeles.org/business/statistics/container-statistics/historical-teu-statistics-2024"},{"label":"洛杉矶港 2025 年集装箱统计","url":"https://portoflosangeles.org/business/statistics/container-statistics/historical-teu-statistics-2025"}],"records":[["2024","m01","import-loaded",441763.05],["2024","m01","import-empty",179],["2024","m01","export-loaded",126553.75],["2024","m01","export-empty",287156.5],["2024","m02","import-loaded",408764.1],["2024","m02","import-empty",139],["2024","m02","export-loaded",132754.5],["2024","m02","export-empty",239776.5],["2024","m03","import-loaded",379541.55],["2024","m03","import-empty",1018.45],["2024","m03","export-loaded",144717.8],["2024","m03","export-empty",218139.25],["2024","m04","import-loaded",416928.85],["2024","m04","import-empty",253],["2024","m04","export-loaded",133046.25],["2024","m04","export-empty",220109],["2024","m05","import-loaded",390662.7],["2024","m05","import-empty",467.85],["2024","m05","export-loaded",125962.75],["2024","m05","export-empty",235800],["2024","m06","import-loaded",428752.8],["2024","m06","import-empty",545],["2024","m06","export-loaded",122515],["2024","m06","export-empty",275944.25],["2024","m07","import-loaded",501280.9],["2024","m07","import-empty",358.45],["2024","m07","export-loaded",114888.75],["2024","m07","export-empty",323072.25],["2024","m08","import-loaded",509362.7],["2024","m08","import-empty",1336.6],["2024","m08","export-loaded",121743.75],["2024","m08","export-empty",328154],["2024","m09","import-loaded",497803.05],["2024","m09","import-empty",2083.85],["2024","m09","export-loaded",114702.25],["2024","m09","export-empty",340117.25],["2024","m10","import-loaded",462740.25],["2024","m10","import-empty",512.25],["2024","m10","export-loaded",122715.75],["2024","m10","export-empty",319057.5],["2024","m11","import-loaded",458164.7],["2024","m11","import-empty",238.85],["2024","m11","export-loaded",124117],["2024","m11","export-empty",301794.5],["2024","m12","import-loaded",460915.5],["2024","m12","import-empty",397],["2024","m12","export-loaded",110483.75],["2024","m12","export-empty",349820.5],["2025","m01","import-loaded",483831.25],["2025","m01","import-empty",144],["2025","m01","export-loaded",113270.75],["2025","m01","export-empty",326999],["2025","m02","import-loaded",413236.25],["2025","m02","import-empty",33],["2025","m02","export-loaded",109156.25],["2025","m02","export-empty",278972.5],["2025","m03","import-loaded",385530.5],["2025","m03","import-empty",1062.25],["2025","m03","export-loaded",122974.75],["2025","m03","export-empty",268836.2],["2025","m04","import-loaded",439230],["2025","m04","import-empty",654.15],["2025","m04","export-loaded",128394],["2025","m04","export-empty",274528.5],["2025","m05","import-loaded",355950.25],["2025","m05","import-empty",413.6],["2025","m05","export-loaded",120196],["2025","m05","export-empty",240058.75],["2025","m06","import-loaded",470449.75],["2025","m06","import-empty",148],["2025","m06","export-loaded",126144.25],["2025","m06","export-empty",295597.75],["2025","m07","import-loaded",543727.8],["2025","m07","import-empty",503],["2025","m07","export-loaded",121507],["2025","m07","export-empty",354099.5],["2025","m08","import-loaded",504514.25],["2025","m08","import-empty",456.65],["2025","m08","export-loaded",127378.75],["2025","m08","export-empty",326005.5],["2025","m09","import-loaded",460043.75],["2025","m09","import-empty",276],["2025","m09","export-loaded",114693],["2025","m09","export-empty",308040.5],["2025","m10","import-loaded",429279.75],["2025","m10","import-empty",21],["2025","m10","export-loaded",123764.25],["2025","m10","export-empty",295359.25],["2025","m11","import-loaded",406421],["2025","m11","import-empty",69.5],["2025","m11","export-loaded",113706.25],["2025","m11","export-empty",262052.25],["2025","m12","import-loaded",424498.75],["2025","m12","import-empty",12],["2025","m12","export-loaded",108074.75],["2025","m12","export-empty",259002.25]]}</script>
+<script>'use strict';
+
+(() => {
+  const config=JSON.parse(document.getElementById('facts').textContent);
+  const [prior,current]=config.periods;
+  const id=name=>document.getElementById(name);
+  const windows=new Map(config.windows.map(item=>[item.id,item]));
+  const categories=new Map(config.categories.map(item=>[item.id,item.label]));
+  const slots=new Map(config.slots.map(item=>[item.id,item.label]));
+  const facts=new Map(config.records.map(([period,slot,category,value])=>[period+'/'+slot+'/'+category,value]));
+  const allLabel=config.allCategoryLabel||'全部类别';
+  const divisor=config.displayDivisor||1;
+  const unit=config.displayUnit||config.unit;
+  const format=new Intl.NumberFormat('zh-CN',{minimumFractionDigits:2,maximumFractionDigits:2});
+  const original=new Intl.NumberFormat('zh-CN',{maximumFractionDigits:10});
+  const h=value=>String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[char]);
+  const number=value=>Number.isFinite(value)?format.format(value/divisor):'—';
+  const raw=value=>Number.isFinite(value)?original.format(value):'—';
+  const signed=value=>Number.isFinite(value)?(value>0?'+':value<0?'−':'')+number(Math.abs(value)):'—';
+  const pct=(old,value)=>Number.isFinite(value)&&old>0
+    ?new Intl.NumberFormat('zh-CN',{style:'percent',minimumFractionDigits:2,maximumFractionDigits:2,signDisplay:'exceptZero'}).format((value-old)/old):'—';
+  const selected={window:config.windows[0].id,category:'all',slot:null};
+  const delta=(a,b)=>Number.isFinite(a)&&Number.isFinite(b)?b-a:null;
+  const read=(period,slot,category)=>facts.get(period+'/'+slot+'/'+category)??null;
+  const total=(period,periodSlots,keys)=>{
+    const reads=periodSlots.flatMap(slot=>keys.map(category=>read(period,slot,category)));
+    return reads.every(Number.isFinite)?reads.reduce((sum,value)=>sum+value,0):null;
+  };
+  const svgText=(x,y,copy,cls='svg-label',anchor='start')=>'<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" class="'+cls+'">'+h(copy)+'</text>';
+  const svgLine=(x1,y1,x2,y2)=>'<line class="axis" x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'"/>';
+  const options=entries=>entries.map(([key,name])=>'<option value="'+h(key)+'">'+h(name)+'</option>').join('');
+
+  id('window').innerHTML=options(config.windows.map(item=>[item.id,item.label]));
+  id('category').innerHTML=options([['all',allLabel],...categories]);
+  id('source-list').innerHTML=(config.sources||[]).map(origin=>'<li><a href="'+h(origin.url)+'">'+h(origin.label)+'</a></li>').join('');
+
+  function trend(periodSlots,keys){
+    const group=periodSlots.map(slot=>({slot,old:total(prior,[slot],keys),value:total(current,[slot],keys)}));
+    const all=group.flatMap(row=>[row.old,row.value]).filter(Number.isFinite);
+    if(!all.length)return '<p class="subtle">当前范围暂无原值。</p>';
+    const min=Math.min(...all),max=Math.max(...all),space=Math.max(max-min,Math.abs(max)*.08,1);
+    const order=10**Math.floor(Math.log10(space/3));
+    const step=[1,2,2.5,5,10].map(value=>value*order).find(value=>value>=space/3);
+    const lo=Math.floor((min-space*.09)/step)*step,hi=Math.ceil((max+space*.14)/step)*step;
+    const x=index=>64+555*index/Math.max(1,group.length-1),y=value=>207-(value-lo)/(hi-lo)*158;
+    const position=(row,i,key)=>x(i)+','+y(row[key]);
+    const trace=key=>{
+      let prev=null;
+      return group.map((row,i)=>{
+        const start=prev===null;
+        prev=row[key];
+        return Number.isFinite(prev)?(start?'M':'L')+position(row,i,key):'';
+      }).join(' ');
+    };
+    const counts=group.length;
+    const active=selected.slot||group.at(-1).slot;
+    const plot=svgLine(63,207,683,207)+svgText(0,52,number(hi))+svgText(0,211,number(lo))+
+      '<path class="trend previous" d="'+trace('old')+'"/><path class="trend" d="'+trace('value')+'"/>'+
+      group.map((row,i)=>{
+        const xx=x(i),label=slots.get(row.slot),color=row.slot===active;
+        const old=Number.isFinite(row.old)?'<circle class="previous-point" cx="'+xx+'" cy="'+y(row.old)+'" r="4"/>':'';
+        const now=Number.isFinite(row.value)?'<circle class="current" cx="'+xx+'" cy="'+y(row.value)+'" r="4.8"/>':'';
+        const direct=color&&Number.isFinite(row.value)?svgText(xx+11,y(row.value)+5,number(row.value),'svg-value'):'';
+        const month=counts<=7||i%2===0||i===counts-1?svgText(xx,232,label,'svg-label','middle'):'';
+        const readable=label+'，'+current+' '+number(row.value)+'，'+prior+' '+number(row.old);
+        return '<g class="tap" role="button" tabindex="0" aria-label="'+h(readable)+'" aria-pressed="'+(row.slot===selected.slot)+
+          '" data-slot="'+h(row.slot)+'"><rect x="'+(xx-14)+'" width="28" y="42" height="187" fill="transparent"/>'+
+          '<circle class="focus-ring" cx="'+xx+'" cy="'+(Number.isFinite(row.value)?y(row.value):215)+'" r="9"/>'+old+now+direct+month+'</g>';
+      }).join('');
+    return '<svg role="group" aria-label="点击期间查看其指标和明细" viewBox="0 0 704 245">'+plot+'</svg>';
+  }
+
+  function mix(activeSlots){
+    const values=[...categories].map(([key,name])=>({key,name,a:total(prior,activeSlots,[key]),b:total(current,activeSlots,[key])}));
+    const recorded=values.flatMap(item=>[item.a,item.b]).filter(Number.isFinite);
+    const minimum=Math.min(0,...recorded),maximum=Math.max(0,...recorded);
+    const range=maximum-minimum||1;
+    const bar=value=>{
+      if(!Number.isFinite(value))return '<i></i>';
+      const start=(Math.min(0,value)-minimum)/range*100;
+      return '<i style="width:'+(Math.abs(value)/range*100)+'%;margin-inline-start:'+start+'%"></i>';
+    };
+    return values.sort((a,b)=>(b.b??-Infinity)-(a.b??-Infinity)).map(({key,name,a,b})=>
+      '<button class="mix-row" type="button" data-category="'+h(key)+'" aria-pressed="'+(selected.category===key)+'" aria-label="'+
+      h(name+'，'+current+' '+number(b)+'，'+prior+' '+number(a))+'"><span class="mix-copy">'+h(name)+'<strong>'+h(number(b))+
+      '</strong>'+h(prior+' '+number(a))+'</span><span class="track" aria-hidden="true">'+
+      [b,a].map(bar).join('')+'</span></button>'
+    ).join('');
+  }
+
+  function detail(activeSlots,keys){
+    const headers=['期间','类别',prior+'（'+config.unit+'）',current+'（'+config.unit+'）','净变化（'+config.unit+'）'];
+    return '<table><thead><tr>'+headers.map(value=>'<th scope="col">'+h(value)+'</th>').join('')+'</tr></thead><tbody>'+
+      activeSlots.flatMap(slot=>keys.map(key=>{
+        const old=read(prior,slot,key),value=read(current,slot,key);
+        const change=delta(old,value);
+        return '<tr><th scope="row">'+h(slots.get(slot))+'</th><td>'+h(categories.get(key))+'</td><td>'+raw(old)+'</td><td>'+
+          raw(value)+'</td><td>'+(change>0?'+':'')+raw(change)+'</td></tr>';
+      })).join('')+'</tbody></table>';
+  }
+
+  function scope(){
+    const window=windows.get(selected.window);
+    const activeSlots=selected.slot?[selected.slot]:window.slots;
+    const keys=selected.category==='all'?[...categories.keys()]:[selected.category];
+    return {window,activeSlots,keys,text:[window.label,selected.slot?slots.get(selected.slot):null,categories.get(selected.category)||allLabel].filter(Boolean).join(' · ')};
+  }
+
+  function finding({activeSlots,keys},change){
+    if(!Number.isFinite(change)||change===0)return '';
+    const byCategory=keys.length>1;
+    const names=byCategory?categories:slots;
+    const moves=(byCategory?keys:activeSlots).map(key=>{
+      const time=byCategory?activeSlots:[key],group=byCategory?[key]:keys;
+      return {key,change:delta(total(prior,time,group),total(current,time,group))};
+    });
+    if(moves.length<2)return '';
+    const lead=moves.filter(item=>item.change!==null&&Math.sign(item.change)===Math.sign(change))
+      .sort((a,b)=>Math.abs(b.change)-Math.abs(a.change))[0];
+    if(!lead)return '';
+    return names.get(lead.key)+'的'+(change>0?'增量':'减量')+'最大，'+signed(lead.change)+' '+unit+'。';
+  }
+
+  function paint(){
+    const view=scope(),old=total(prior,view.activeSlots,view.keys),value=total(current,view.activeSlots,view.keys);
+    id('window').value=selected.window;
+    id('category').value=selected.category;
+    id('scope').textContent=current+' 对照 '+prior+' · '+view.text;
+    const metric=(key,value,read)=>'<strong data-kpi="'+key+'" title="'+h(raw(value)+' '+config.unit)+'">'+read+'</strong><span>'+h(unit)+'</span>';
+    const change=delta(old,value);
+    id('kpis').innerHTML='<div><p>'+h(current)+' · 本期规模</p>'+metric('current',value,number(value))+
+      '</div><div><p>'+h(prior)+' · 基期规模</p>'+metric('base',old,number(old))+
+      '</div><div><p>同范围净变化</p>'+metric('delta',change,signed(change))+
+      '<p data-kpi="rate">'+h(pct(old,value))+'</p></div>';
+    id('trend-context').textContent=[view.window.label,categories.get(selected.category)||allLabel,unit+' · 实线 '+current+'，虚线 '+prior].join(' · ');
+    id('mix-context').textContent=[selected.slot?slots.get(selected.slot):view.window.label,unit+' · 深色 '+current+'，灰色 '+prior].join(' · ');
+    id('trend').innerHTML=trend(view.window.slots,view.keys);
+    id('mix').innerHTML=mix(view.activeSlots);
+    id('finding').textContent=finding(view,change);
+    id('rows').innerHTML=detail(view.activeSlots,view.keys);
+    id('detail-context').textContent=view.text+' · '+view.activeSlots.length*view.keys.length+' 条两期配对';
+  }
+  id('window').addEventListener('change',event=>{selected.window=event.target.value;selected.slot=null;paint();});
+  id('category').addEventListener('change',event=>{selected.category=event.target.value;paint();});
+  id('reset').addEventListener('click',()=>{Object.assign(selected,{window:config.windows[0].id,category:'all',slot:null});paint();});
+  function pickTime(mark){
+    const slot=mark.dataset.slot;
+    selected.slot=selected.slot===slot?null:slot;
+    paint();
+    id('trend').querySelector('[data-slot="'+slot+'"]')?.focus({preventScroll:true});
+  }
+  id('trend').addEventListener('click',event=>{const mark=event.target.closest('[data-slot]');if(mark)pickTime(mark);});
+  id('trend').addEventListener('keydown',event=>{
+    const mark=event.target.closest('[data-slot]');
+    if(mark&&(event.key==='Enter'||event.key===' ')){event.preventDefault();pickTime(mark);}
+  });
+  id('mix').addEventListener('click',event=>{
+    const mark=event.target.closest('[data-category]');
+    if(!mark)return;
+    const key=mark.dataset.category;
+    selected.category=selected.category===key?'all':key;
+    paint();
+    id('mix').querySelector('[data-category="'+key+'"]')?.focus({preventScroll:true});
+  });
+  id('filters').addEventListener('submit',event=>event.preventDefault());
+  id('export').addEventListener('click',()=>{
+    const view=scope();
+    const quote=value=>{
+      const text=String(value??'');
+      const safe=typeof value==='string'&&/^[=+\-@]/.test(text)?"'"+text:text;
+      return '"'+safe.replaceAll('"','""')+'"';
+    };
+    const rows=[['期间','类别',prior,current,'单位'],...view.activeSlots.flatMap(slot=>view.keys.map(key=>
+      [slots.get(slot),categories.get(key),read(prior,slot,key),read(current,slot,key),config.unit]))];
+    const url=URL.createObjectURL(new Blob(['\ufeff'+rows.map(row=>row.map(quote).join(',')).join('\n')],{type:'text/csv;charset=utf-8'}));
+    const link=document.createElement('a');
+    link.href=url;
+    link.download='当前范围.csv';
+    link.click();
+    setTimeout(()=>URL.revokeObjectURL(url),1000);
+  });
+  paint();
+})();
+</script>
+</body>
+</html>

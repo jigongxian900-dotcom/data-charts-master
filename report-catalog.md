@@ -26,6 +26,7 @@
 | 经营月报 | 核对当月结果、主要差距和累计方向 | 主卡领读，辅助卡给对照或累计，再用主要分项解释本月差距。 | [蔚来交付月报](examples/period-reports/operations-monthly.html) · [预测差额样板](examples/period-reports/monthly.html) · [原件与制作](examples/period-reports/README.md) |
 | 双年同窗月度简报 | 判断哪月实绩最高、哪月同比增量最大，以及这一月对累计的影响 | 同月用一个主读数。异月用并置读数和共享月轴，播放沿实际趋势定位峰值，再将同期原值的间距接到差额。并列用整窗概览。 | [异月光伏](examples/editorial-monthly/solar.html) · [同月餐饮](examples/editorial-monthly/food.html) · [复建](examples/editorial-monthly/README.md) |
 | 连续复盘 | 先读判断，再追到差额、时点和对象 | 主图建立全景，后续章节按关系换构图，保留重点对象与邻组对照。 | [园区充电](examples/report-layouts/report.html) · [章节与联动](references/report-layouts.md#每章要证明的关系决定构图) |
+| 专业长报告 | 连续读完技术评测或经营复盘，跳到可复核的证据 | 技术报告按机制、条件、测量和复测展开。商业报告按结果、分部、利润和现金展开。 | [可重建的技术长稿、商业长稿和演示](references/professional-reports.md#运行和核对) |
 | 规模与增量 | 先辨认主要分项，再看哪些分项拉动当期 | 封面用可对账的结构，正文切换两期原值与正负增量，末章回看同一对象的时间轨迹。 | [美国电力结构](examples/source-change/power.html) · [输入与制作](examples/source-change/README.md) |
 | 深读与核查 | 需要从主结论回查边界、对象或原始资料 | 先列证据及范围，旁注解释条件，按章节回到相应主图。 | [晚间自助柜](examples/report-layouts/editorial-pickup.html) · [整篇对标](references/report-layouts.md#整篇报告对标) |
 

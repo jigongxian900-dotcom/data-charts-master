@@ -59,9 +59,14 @@ GIF 是实物界面录制。点任一画面进入可操作页面；下面三案�
 
 [下载练习题和输入](docs/showcase/retail-style/brief.md) · [查看 A/B 方法与数据出处](docs/showcase/retail-style/method.md) · [下载图表计划 JSON](docs/showcase/retail-style/retail-plan.json)
 
-## 5.81.1 技能更新
+## Jee Charts 5.83.3
 
-年度复盘把两期规模、同月走势与差额放在一个阅读区。季度和经营交叉矩阵先读两期原值，可切到净变化或变动率。自读报告和 16:9 演示会核对主图每一行的对象与读数。打开 [年度复盘制作方法](references/annual-review.md)、[完整图表目录](catalog.html)、[报告版式](report-catalog.md)和[演示版式](presentation-catalog.md)。
+[打开最新作品 ↗](https://jigongxian900-dotcom.github.io/data-charts-master/showcase/#latest) · [浏览九类 121 个图表条目 ↗](https://jigongxian900-dotcom.github.io/data-charts-master/chart-library/catalog.html#inventory)
+
+新增连续技术报告入口。用同条件对照模型能力、部署速度和推理费用，五个有序推理档位用独立柱呈现，关键读数可点选。新作品包括 MiniMax M4、DeepSeek V4.1 Flash、微软 FY2026 经营复盘与动态演示，以及洛杉矶港经营看板与年度复盘。
+
+[模型技术报告](references/model-technical-report.md) · [本地图表目录](catalog.html) · [报告版式](report-catalog.md) · [演示版式](presentation-catalog.md)
+
 
 ## 安装与第一次使用
 
