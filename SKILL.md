@@ -1,31 +1,43 @@
 ---
 name: jee-charts
-description: 按业务或研究问题设计数据图表、KPI、看板、流程与架构图、交互 HTML 报告、16:9 演示和社媒信息图。用于把数据关系做成清楚、好读的成品。
+description: 当用户要把表格、PDF、截图或网页中的经营数据做成图表、流程图、HTML 报告、16:9 演示、看板或社媒信息图时使用。支持改进现有数据可视化。不用于纯取数、纯文字分析或已有 PPTX 的常规编辑。
 metadata:
-  version: "5.66.30"
+  version: "5.81.1"
+  keywords:
+    - Jee Charts
+    - 见数
+    - data charts master
 ---
 
 # Jee Charts
 
-1. **先定交付。** 现场汇报默认 16:9（1600 × 900，约 5–8 分钟），自读稿按需要用一页简报或连续报告，社媒默认 3:4。看板聚焦读者需要筛选和采取的动作。按[制作路线](#制作路线)打开对应入口。
-2. **先核数据。** 写下读者要回答的问题以及对象、期间、单位、基准、分母。把缺测、实际为零、目标和预测各自标明。缺报会改变判断时，算清变化到哪一点会改变决定。分项归因先对账，路径和漏斗先确认同批及真实去向。[业务选图](references/business-question-selection.md)
-3. **让图先说出关系。** 指定一个标记代表什么、哪个属性编码数值、比较用哪把尺。先用真数画可读的主图。两种表达都适合时，用同一份数据做两个读法不同的候选，遮标题检查哪一个更容易读出比较。再按图的轮廓、占幅和直接标注排标题、主数与导语。[图型目录](references/chart-catalog.md) · [复杂组合](references/composition-reasoning.md)
-4. **整套有统一的视觉语言。** 内容决定图形与构图。全套沿用字级、数字与单位的关系、颜色的职责和相同对象的笔触。先看封面和最密的证据页，再检查通栏、分栏、主辅图和收尾的阅读节奏。图表使用贴图读数、短刻度与必要基准线，关闭绘图区背景网格。[风格与构图](references/briefing-style-library.md) · [配色](references/color-system.md)
-5. **跟着证据走。** 先让人认清对象与标尺，再让读数随图形落定。双图先解释、后补证时依次出现。同尺直接对比时同步。翻到重点页自动播一次，最后保持完整画面，由观众翻页。需要按记录查证时，用稳定 ID 同步所选图形、标签和明细。[动效](references/interaction-motion-design.md) · [原始点追踪](references/structure-density.md)
-6. **实看再交。** 正常速度打开成品，从首屏看完。检查标题是否能由主图验证，主数字、单位和必要口径是否读得出。试关键操作、反向操作、无结果、离线和减少动态。交付只留观点、证据、必要来源和行动。保留输入与复算资料，换题验证可复用做法。[验收](references/production-gate.md)
+## 先定成品
 
-## 制作路线
+| 用户要完成什么 | 交付 |
+| --- | --- |
+| 给了材料，只说「帮我看看」 | 完整的自读 HTML 报告。开头给最重要的发现，接着展示证据。 |
+| 要做年度复盘、经营年报或全年分析 | 走[年度复盘](references/annual-review.md)。先交代两期规模和走势，再拆同环比、结构与例外。 |
+| 要做周报或月报 | 按[周期报告](references/report-layouts.md#经营周报与月报)起稿。先按指标关系排并列卡或主指标卡，再展开本期的变化、差距及复核事项。 |
+| 要上台讲 | 完整 16:9 演示。每页讲一件事，讲者翻页。 |
+| 要反复跟踪状态 | 看板。当前范围的读数、图和判断随筛选一起变。 |
+| 指定单图、流程图、简报、社媒或 PPTX | 按指定形式走[制作入口](references/production-routes.md)。给 PPT 插图时交可用图件。 |
 
-| 成品或问题 | 从哪里做 |
-|---|---|
-| 单图、图组和独立 SVG | [查图谱](docs/index.html)后按[基础图生成](references/html-delivery.md)、[同题不同图形](references/chart-shapes.md)或[自定义图](references/custom-renderers.md)制作 |
-| KPI 首屏与经营看板 | [KPI 与组合](references/dashboard-chart-patterns.md) · [可重建案例](examples/dashboard-atlas/README.md) |
-| 16:9 现场汇报 | [主辅图、两期封面、跨页和选稿](references/briefing-production.md) · [演示与输入](examples/briefing/README.md) |
-| 一页简报、连续报告 | [整页版式](references/report-layouts.md) · [同源组合构建](references/composed-outputs.md) |
-| 流程、架构与动效图解 | [图形和动效图谱](references/diagram-atlas.md) · [流程制作](references/workflow-diagrams.md) |
-| 密集点、层级、时序矩阵 | [分布与记录](references/structure-density.md) · [可操作实物](examples/structure-density/index.html) |
-| 科研与高密度数据 | 先核样本、统计量、单位和区间，再按[图型目录](references/chart-catalog.md)与[渲染器选法](references/chart-engines.md)制作 |
+## 从材料到成品
 
-原生 PowerPoint 需要能输出 PPTX 的生产工具。按需要保持形状或数据可编辑，在 PowerPoint 修改副本、保存并重开验证。[格式验收](references/capability-evidence.md)
+1. **定证据。** 核对来源、期间、单位、范围和分母。缺报和真零分开。缺口会改变判断、手头又补不齐时，只问一个关键问题。报告和演示按[数据叙事工作流](references/data-story-and-insights.md#数据叙事工作流)定主线，每组关键图配一句能复核的解释。按[图文分工](references/data-story-and-insights.md#标题正文和图注)安排原值、解释和口径。[整理材料](references/start-from-materials.md)
+2. **定表达。** 按读者此刻要判断结果、理解过程或核对原值，先选[读法](references/design-language.md#三种读法共用一条视觉主线)，再用[图、表和组合](references/chart-choice.md#先选图还是先选表)决定主证据。两期同口径时先看[同表候选](references/chart-choice.md#同一张两期表怎么选图)。其余题目从[AntV 九类索引](catalog.html#inventory)或[业务问题目录](catalog.html#business-tasks)找可运行实物。打开能承载这个比较的图，按[AntV 选图做法](references/chart-choice.md#按-antv-的思路找商业图)核对字段和尺度。需要新图式时按数据关系组合。候选都成立时，同源同幅实看，选最清楚、最适合交付尺寸的一种。
+3. **定版。** 按[审美约束](references/art-direction.md#起稿的审美约束)定首眼证据和本页图文位置，用[风格实物](catalog.html#style-shelf)和[配色表](references/color-system.md#首稿默认候选)定构图、字级和颜色角色，再走[制作入口](references/production-routes.md)。新做自读报告试[两套完整读法](references/first-draft.md)，演示试[两套完整讲法](references/briefing-production.md#整套演示选稿)。主图与读数在原幅能同时看到，跨页直接比较时共尺。[图表引擎](references/chart-engines.md)
+4. **定动作。** 按[证据表](references/motion-catalog.md#按证据编排动画)写首帧、关键变化和落点。参照先到，图形到位时显示对应读数；解释两组证据时先定谁先读。按真实记录接续形变，换口径说明新尺子。入页自动一次，关键读数可停留，最后留整图。连续操作停在最新选择，支持减少动态。
+5. **实看再交。** 从[首稿实渲](references/first-draft.md)或[演示实渲](references/briefing-production.md#整套演示选稿)选稿。先遮住标题和分析，从主图指出对象、比较基准和差距，再通读整套并复算。按[视觉验收清单](references/art-direction.md#视觉验收清单)查主次、字级和留白。**禁用难读小字和绘图区网格线。** 走[成品验收](references/production-gate.md)，原速试入场、期间切换、跳页、返回和原值。交付可直接打开的文件、一句发现和必要来源。
 
-已有 jee-charts-master 或 data-charts-master 安装时，按[安装迁移](docs/usage.md#从旧技能名迁移)切到 `jee-charts`。
+## 专项制作
+
+库存、门店转档、工单、活跃净增、情景测算与等时圈走[经营图表制作入口](references/specialty-figures.md#原始经营记录怎样长成图和版面)。从同一组计算结果提取题目、主图和读数，给日期、矩阵或地图留足画幅。分布、层级和关系也从[经营专项图](references/specialty-figures.md)找样例。区域比率、点位总量和地理流向按[地图制作](references/geospatial-maps.md#联动地图)核对边界、尺度和地理口径。流程和关系按[图解索引](references/diagram-atlas.md)选图。
+
+## 缺少合适做法时
+
+选图、构图或动效卡住时，在技能目录运行 `node scripts/inspiration.cjs find "<具体制作问题>"`。按返回的数据条件挑一条做法，从见数的制作入口起稿。需要读原作时按 [灵感库](references/inspiration-use.md)取公开源码，做完用自己的数据回查。
+
+## 跑一次
+
+在技能目录运行 `node scripts/comparison-editions.cjs examples/question-figure/two-readings.json out`。打开 `out/report.html` 或 `out/deck.html`，看同一份材料怎样按用途改变排法。

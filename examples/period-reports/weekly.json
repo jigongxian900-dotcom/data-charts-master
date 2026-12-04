@@ -1,0 +1,36 @@
+{
+  "format": "report",
+  "layout": "weekly",
+  "reportStyle": "auto",
+  "evidenceSpread": true,
+  "palette": "glacier-blue",
+  "chapter": "能源价格周报",
+  "scope": "2026 年 11 月 30 日当周",
+  "title": "美国柴油均价连降五周",
+  "titlePhrases": ["柴油均价", "连降五周"],
+  "lead": "上周为 5.695 美元/加仑。自 10 月 26 日的 6.352 美元/加仑起，累计回落 87.8 美分。",
+  "headerMetrics": [
+    {"value": "5.474", "label": "美元/加仑 · 本周"},
+    {"value": "−22.1", "label": "美分/加仑 · 较上周"}
+  ],
+  "heroChart": "price",
+  "figures": [
+    {
+      "id": "price",
+      "kind": "line",
+      "title": "美国公路柴油零售价",
+      "unit": "美元/加仑",
+      "domain": [5.3, 6.5],
+      "digits": 3,
+      "labels": ["10/26", "11/02", "11/09", "11/16", "11/23", "11/30"],
+      "data": [6.352, 6.292, 6.127, 5.937, 5.695, 5.474],
+      "focus": "11/30",
+      "allReadings": true
+    }
+  ],
+  "order": [
+    ["@", "11 月 23 日当周降幅最大", "当周回落 24.2 美分。本周降幅收窄至 22.1 美分。"]
+  ],
+  "provenance": "美国能源信息署 · 美国 2 号公路柴油零售周均价",
+  "source": "https://www.eia.gov/dnav/pet/hist/LeafHandler.ashx?f=W&n=pet&s=EMD_EPD2D_PTE_NUS_DPG"
+}

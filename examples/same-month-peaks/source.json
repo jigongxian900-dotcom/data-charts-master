@@ -1,0 +1,9 @@
+{
+  "source": "https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_1_02_e",
+  "released": "2026-10-23",
+  "scope": "EIA Electric Power Monthly 1.2.E, estimated small-scale solar photovoltaic net generation, U.S. residential sector. January to August of 2025 and 2026. 2026 preliminary. Reported totals may differ from sum of independently rounded monthly values.",
+  "unit": "thousand MWh",
+  "fields": ["month", "2025", "2026"],
+  "months": [[1,3711,4122],[2,3977,4354],[3,5466,6027],[4,5976,6592],[5,6277,7178],[6,6383,7203],[7,6693,7273],[8,6276,6949]],
+  "reportedYtd": {"2025":44758,"2026":49698}
+}

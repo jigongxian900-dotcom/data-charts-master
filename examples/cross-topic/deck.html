@@ -1,0 +1,389 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2000–2024 年美国发电结构如何变化</title>
+<style>
+.viewport{position:fixed;inset:0;display:grid;place-items:center;background:var(--stage-surround,var(--paper,transparent))}
+.frame{position:relative;width:calc(1600px * var(--scale));height:calc(900px * var(--scale));background:var(--paper)}
+.stage{width:1600px;height:900px;zoom:var(--scale)}
+@supports not (zoom:1){.stage{transform:scale(var(--scale));transform-origin:0 0}}
+.scene{width:1600px;height:900px;position:relative;overflow:hidden;background:var(--paper);color:var(--ink)}
+.scene[hidden]{display:none}
+.variant-marks.enter{animation:arrive .38s ease-out}
+@media(prefers-reduced-motion:reduce){.variant-marks.enter{animation:none}}
+.moving .draw{stroke-dasharray:1;stroke-dashoffset:1;animation:draw var(--duration,1s) cubic-bezier(.32,.05,.28,1) var(--delay,0s) both}
+.moving .trace{clip-path:inset(0 100% 0 0);animation:trace var(--duration,1.2s) cubic-bezier(.30,.07,.23,1) var(--delay,0s) both}
+.moving .stack-absolute,.moving .paired-value{animation:turnCaption .19s ease .65s both}
+.moving .turn-window{animation:turnTrace 2.40s linear both}
+.moving .turn-evidence{animation:turnCaption .22s ease 1.03s both}
+.moving .turn-tail{animation:turnCaption .2s ease 2.39s both}
+.cross-axis{stroke:var(--muted);stroke-width:1.5;stroke-dasharray:4 6}
+@keyframes turnTrace{from{width:0}43%,79%{width:var(--at-cross)}to{width:var(--at-end)}}
+@keyframes turnCaption{from{opacity:0}to{opacity:1}}
+.moving .arrive{animation:arrive var(--duration,.46s) cubic-bezier(.2,.65,.25,1) var(--delay,0s) both}
+.moving .lineage{animation:lineage var(--duration,.65s) cubic-bezier(.22,.61,.31,1) var(--delay,0s) both;transform-box:fill-box;transform-origin:center}
+.moving .from-left{animation:from-left var(--duration,.65s) cubic-bezier(.22,.61,.31,1) var(--delay,0s) both;transform-box:fill-box;transform-origin:left center}
+.moving .from-right{animation:from-right var(--duration,.65s) cubic-bezier(.22,.61,.31,1) var(--delay,0s) both;transform-box:fill-box;transform-origin:right center}
+.moving .from-base{animation:from-base var(--duration,.6s) cubic-bezier(.22,.61,.31,1) var(--delay,0s) both;transform-box:fill-box;transform-origin:bottom}
+.moving .from-top{animation:from-top var(--duration,.6s) cubic-bezier(.22,.61,.31,1) var(--delay,0s) both;transform-box:fill-box;transform-origin:top}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes trace{to{clip-path:inset(0 0 0 0)}}
+@keyframes arrive{from{opacity:0}to{opacity:1}}
+@keyframes lineage{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes from-left{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+@keyframes from-right{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0)}}
+@keyframes from-base{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0)}}
+@keyframes from-top{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+.dockbar{position:fixed;z-index:3;inset:auto 0 0;display:flex;justify-content:center;height:47px;pointer-events:none}
+.dockbar .dock{display:flex;gap:8px;align-items:center;background:#221b22;color:#fff2e6;padding:6px 11px;font-size:14px;transform:translateY(calc(100% + 2px));transition:transform .2s ease;pointer-events:auto}
+.dockbar.shown .dock,.dockbar:focus-within .dock,.dockbar:hover .dock{transform:none}
+.dockbar button,.tray button{border:0;background:transparent;padding:6px 9px;color:inherit}
+.dockbar button:disabled{opacity:.35;cursor:default}
+.step-count{min-width:53px;text-align:center;font-variant-numeric:tabular-nums}
+.peek{position:fixed;right:14px;top:14px;z-index:3;border:0;background:#221b22;color:#fff2e6;font-size:16px;padding:6px 13px;opacity:0;transition:opacity .2s ease}
+.peek:hover,.peek:focus-visible,.peek.revealed{opacity:1}
+.visually-hidden{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+dialog.tray{border:0;background:#302631;color:#fff2e6;width:min(1160px,92vw);max-height:88dvh;padding:25px 30px 28px}
+dialog.tray::backdrop{background:#1e161ede}
+.tray header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:17px;border-bottom:1px solid #6d5b68;margin-bottom:20px}
+.tray h2{font-size:26px}
+.tray p,.tray a{font-size:16px}
+.tray a{display:inline-block;margin:7px 16px 7px 0}
+.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.gallery button{text-align:left;border:1px solid #695667;min-height:68px;padding:9px 13px;font-size:16px}
+.gallery button:hover,.gallery button[aria-current=true]{background:#573e52}
+.gallery b{display:block;font-size:12px;color:#f7bdad}
+.gallery .thumb-frame{display:block;width:100%;aspect-ratio:16/9;position:relative;overflow:hidden;margin-bottom:6px;pointer-events:none}
+.gallery .thumb-frame .scene{position:absolute;inset:0;zoom:var(--thumb-scale,.205);display:block}
+@supports not (zoom:1){.gallery .thumb-frame .scene{transform:scale(var(--thumb-scale,.205));transform-origin:0 0}}
+.thumb-frame .scene .chooser{display:none}
+@media(max-width:760px){.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.dockbar .dock{gap:2px}.dockbar button{padding-inline:4px}.peek{opacity:1}}
+@media(prefers-reduced-motion:reduce){.moving *{animation:none!important;transition:none!important;clip-path:none}.dockbar .dock,.peek{transition:none}}
+@page{size:1600px 900px;margin:0}
+@media print{.viewport{background:transparent}}
+@media print{html,body{width:1600px;height:auto;overflow:visible}.viewport,.frame,.stage{display:block;position:static;width:1600px;height:auto;transform:none;zoom:1}.scene,.scene[hidden]{display:block;width:1600px;height:900px;break-after:page;print-color-adjust:exact}.scene:last-child{break-after:auto}.moving *{animation:none!important;transition:none!important;clip-path:none}.dockbar,.peek,.chooser,dialog{display:none!important}}
+
+:root{--paper:#f8f6ed;--ink:#172d29;--muted:#526660;--rule:#d9d9c9;--gas:#13705d;--coal:#9b4b36;--wind:#267a9b;--solar:#a27b23;--nuclear:#675a92;--hydro:#617f63;--other:#88887d;font:24px/1.44 "Microsoft YaHei","PingFang SC",sans-serif;background:var(--paper);color:var(--ink)}*{box-sizing:border-box}body{margin:0;overflow:hidden}button{font:inherit;cursor:pointer}button:focus-visible,a:focus-visible{outline:2px solid #ffcb70;outline-offset:4px}.stage:focus{outline:0}.scene{padding:52px 75px 48px;--faint:#e2e0d4}.scene.dark{--ink:#f4f3e5;--muted:#b5c8bc;--rule:#527067;--faint:#3a564e;--gas:#6be0bd;--coal:#efa98d;--wind:#92d7ed;--solar:#f4cc6b;--nuclear:#d1bdf0;--hydro:#9ec9a1;--other:#a9b3aa;background:#14352f}.slidehead{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--rule);color:var(--muted);padding-bottom:15px;font-size:19px}.slidehead strong{color:var(--ink);font-weight:700}.scene h1{font-size:66px;margin:22px 0 8px;line-height:1.13;letter-spacing:-.055em}.scene h2{font-size:57px;margin:27px 0 8px;line-height:1.12;letter-spacing:-.055em}.dek{margin:0;font-size:23px;color:var(--muted)}.foot{position:absolute;left:75px;right:75px;bottom:41px;display:flex;justify-content:space-between;gap:18px;border-top:1px solid var(--rule);padding-top:12px;font-size:17px;color:var(--muted)}.foot span:last-child{white-space:nowrap}
+.cover{display:grid;grid-template-columns:1fr 1fr;gap:42px;align-items:center;height:648px}.cover h1{font-size:93px;line-height:1.1;margin:0 0 27px;letter-spacing:-.07em}.cover .dek{font-size:29px;max-width:550px}.cover svg{width:100%;overflow:visible}.splot{display:block;width:100%;height:auto;overflow:visible}.splot text{font:21px "Microsoft YaHei","PingFang SC",sans-serif;fill:var(--muted);font-variant-numeric:tabular-nums}.splot .direct{font-size:26px;font-weight:bold;fill:var(--label)}.splot .loud{font-size:34px;font-weight:bold}.splot .small{font-size:18px}.splot .tick{stroke:var(--rule);stroke-width:2;shape-rendering:crispEdges}.splot .axis{stroke:var(--rule);stroke-width:2}.splot .under{opacity:.18}.splot .line{fill:none;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}.plotwrap{margin-top:29px}.statline{margin-top:33px;padding:16px 0;border-top:1px solid var(--rule);display:flex;gap:35px;align-items:baseline}.statline strong{font-size:57px;line-height:1;color:var(--gas);letter-spacing:-.05em}.statline span{font-size:23px;color:var(--muted)}.split{display:grid;grid-template-columns:450px 1fr;gap:56px;align-items:center;margin-top:68px}.stat{font-size:110px;letter-spacing:-.08em;line-height:1;font-weight:750;color:var(--gas);font-variant-numeric:tabular-nums}.stat .unit{font-size:35px;letter-spacing:0;margin-left:12px}.stat.coal{color:var(--coal)}.split p{font-size:25px;color:var(--muted);margin:16px 0 0}.stacklegend{display:flex;flex-wrap:wrap;gap:12px 24px;margin-top:10px;font-size:19px;color:var(--muted)}.stacklegend i{display:inline-block;width:13px;height:13px;margin-right:7px}.scopegrid{display:grid;grid-template-columns:1fr 1fr;gap:70px;margin-top:90px}.scopegrid section{border-top:1px solid var(--rule);padding-top:21px}.scopegrid h3{font-size:32px;margin:0 0 16px}.scopegrid p{font-size:24px;max-width:550px;color:var(--muted)}.scopegrid .stat{font-size:74px}.closing{display:grid;grid-template-columns:680px 1fr;gap:68px;align-items:center;margin-top:62px}.closing h2{font-size:70px;margin:0 0 21px}.closing p{font-size:26px;margin:0;color:var(--muted);max-width:610px}.deck-title{font-size:19px;font-weight:600}.dockbar .dock{transform:none;border-radius:8px 8px 0 0;background:#1f2b26;font-size:14px;gap:11px}.dockbar{left:auto;right:22px;height:38px}.dockbar button{padding:4px 5px}.dockbar .step-count{font-size:13px}.peek{display:none}.tray h2{margin:0}.tray a{color:#efddaf}.tray{font-size:17px}.tray header button{border:1px solid #aa9ba6;border-radius:4px}.tray .records{max-height:47vh;overflow:auto}.tray table{width:100%;border-collapse:collapse;font-size:14px;text-align:right;font-variant-numeric:tabular-nums}.tray th,.tray td{padding:5px 6px;border-bottom:1px solid #675863}.tray th:first-child,.tray td:first-child{text-align:left}
+@media(max-width:640px){.dockbar{right:0;left:0}.dockbar .dock{gap:5px}.dockbar button{font-size:12px}}
+</style>
+<div class="viewport"><div class="frame"><main class="stage" tabindex="-1" aria-label="演示文稿"></main></div></div>
+<div class="dockbar"><nav class="dock" aria-label="放映操作"><button data-action="prev" id="prev" aria-label="上一页">←</button><span class="step-count" id="count"></span><button data-action="next" id="next" aria-label="下一页">→</button><button data-action="overview">总览</button><button data-action="replay">重播</button><button data-action="auto" id="auto" aria-pressed="false">连播</button><button data-action="full">全屏</button><button data-action="sources">资料</button></nav></div>
+<button class="peek" type="button" tabindex="-1" aria-hidden="true"></button><p class="visually-hidden" id="announcement" aria-live="polite"></p>
+<dialog class="tray" id="overview"><header><h2>全部 10 页</h2><form method="dialog"><button>关闭</button></form></header><div class="gallery"></div></dialog>
+<dialog class="tray" id="sources"><header><h2>数据与口径</h2><form method="dialog"><button>关闭</button></form></header><p>美国能源信息署《月度能源回顾》表 7.2a。2000–2024 年全行业年度净发电量。百万 kWh ÷ 1,000 = TWh。太阳能按表中原系列，水电为常规水电。其他来源 = 全国总量减指定六类之和。</p><a id="eia">查看 EIA 原始表</a><a id="raw" download="eia-7-2a-2000-2024.json">下载本演示原始数据</a><div class="records" id="records"></div></dialog>
+<script type="application/json" id="source-data">{"source":"https://www.eia.gov/totalenergy/data/browser/index.php?tbl=T07.02A","scope":"EIA Monthly Energy Review, 7.2a, net generation across all sectors. Years 2000–2024, annual. Solar is the series as published in 7.2a. Selected sources do not exhaust all generation. Hydro is conventional hydro.","unit":"million kWh, divide by 1000 for TWh","years":[{"year":2000,"coal":1966264.596,"gas":601038.159,"nuclear":753892.94,"hydro":275572.597,"solar":493.375,"wind":5593.261,"total":3802105.043},{"year":2001,"coal":1903955.942,"gas":639129.119,"nuclear":768826.308,"hydro":216961.045,"solar":542.755,"wind":6737.331,"total":3736643.649},{"year":2002,"coal":1933130.354,"gas":691005.744,"nuclear":780064.087,"hydro":264328.831,"solar":554.831,"wind":10354.28,"total":3858452.246},{"year":2003,"coal":1973736.752,"gas":649907.539,"nuclear":763732.695,"hydro":275806.323,"solar":534.001,"wind":11187.466,"total":3883185.204},{"year":2004,"coal":1978300.549,"gas":710100.017,"nuclear":788528.387,"hydro":268417.308,"solar":575.155,"wind":14143.741,"total":3970555.264},{"year":2005,"coal":2012873.046,"gas":760960.254,"nuclear":781986.365,"hydro":270321.255,"solar":550.294,"wind":17810.549,"total":4055422.75},{"year":2006,"coal":1990511.135,"gas":816440.77,"nuclear":787218.636,"hydro":289246.416,"solar":507.706,"wind":26589.137,"total":4064702.228},{"year":2007,"coal":2016455.584,"gas":896589.791,"nuclear":806424.753,"hydro":247509.974,"solar":611.793,"wind":34449.927,"total":4156744.724},{"year":2008,"coal":1985801.247,"gas":882980.599,"nuclear":806208.435,"hydro":254831.385,"solar":864.315,"wind":55363.1,"total":4119387.76},{"year":2009,"coal":1755904.253,"gas":920978.681,"nuclear":798854.585,"hydro":273445.094,"solar":891.179,"wind":73886.132,"total":3950330.927},{"year":2010,"coal":1847290.279,"gas":987697.234,"nuclear":806968.301,"hydro":260203.069,"solar":1212.182,"wind":94652.246,"total":4125059.9},{"year":2011,"coal":1733430.005,"gas":1013688.929,"nuclear":790204.367,"hydro":319354.904,"solar":1817.696,"wind":120176.599,"total":4100140.927},{"year":2012,"coal":1514042.945,"gas":1225894.175,"nuclear":769331.249,"hydro":276240.219,"solar":4326.675,"wind":140821.715,"total":4047765.267},{"year":2013,"coal":1581114.716,"gas":1124835.56,"nuclear":789016.473,"hydro":268565.383,"solar":9035.62,"wind":167839.745,"total":4065964.068},{"year":2014,"coal":1581710.35,"gas":1126635.116,"nuclear":797165.982,"hydro":259366.622,"solar":17691.031,"wind":181655.282,"total":4093564.143},{"year":2015,"coal":1352398.197,"gas":1334668.003,"nuclear":797177.877,"hydro":249080.085,"solar":24892.904,"wind":190718.548,"total":4078713.773},{"year":2016,"coal":1239148.654,"gas":1379270.922,"nuclear":805693.948,"hydro":267812.153,"solar":36054.121,"wind":226992.562,"total":4077573.801},{"year":2017,"coal":1205835.276,"gas":1297702.528,"nuclear":804949.635,"hydro":300332.93,"solar":53286.865,"wind":254302.695,"total":4035442.895},{"year":2018,"coal":1149487.339,"gas":1471843.031,"nuclear":807084.477,"hydro":292523.989,"solar":63825.315,"wind":272667.454,"total":4180987.703},{"year":2019,"coal":964956.812,"gas":1588532.84,"nuclear":809409.262,"hydro":287873.731,"solar":71936.822,"wind":295882.484,"total":4130573.88},{"year":2020,"coal":773392.897,"gas":1626789.64,"nuclear":789878.863,"hydro":285273.895,"solar":89198.715,"wind":337938.049,"total":4009766.846},{"year":2021,"coal":897998.76,"gas":1579189.987,"nuclear":779644.595,"hydro":251584.842,"solar":115258.248,"wind":378196.775,"total":4109699.39},{"year":2022,"coal":831511.612,"gas":1687064.739,"nuclear":771537.176,"hydro":254788.667,"solar":143791.888,"wind":434297.358,"total":4230667.564},{"year":2023,"coal":675115.277,"gas":1806062.912,"nuclear":774873.169,"hydro":245002.338,"solar":165530.349,"wind":421141.335,"total":4183270.479},{"year":2024,"coal":652155.921,"gas":1869902.146,"nuclear":781865.31,"hydro":242896.054,"solar":219833.913,"wind":451904.357,"total":4308634.298}]}</script>
+<script>
+const D=JSON.parse(document.querySelector('#source-data').textContent);
+const K=['coal','gas','nuclear','hydro','wind','solar','other'];
+const names={coal:'煤电',gas:'天然气',nuclear:'核电',hydro:'常规水电',wind:'风电',solar:'太阳能',other:'其他来源',total:'全国合计'};
+const paint=k=>k==='total'?'var(--ink)':'var(--'+k+')';
+const Y=D.years.map(o=>({...o,other:o.total-K.slice(0,-1).reduce((s,k)=>s+o[k],0)}));
+const A=Y[0],B=Y.at(-1),find=y=>Y.find(o=>o.year===y);
+const t=(o,k)=>o[k]/1000, pct=(o,k)=>o[k]/o.total*100;
+const f=(n,d=0)=>n.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d});
+const signed=(n,d=0)=>(n>=0?'+':'−')+f(Math.abs(n),d);
+const ch=k=>t(B,k)-t(A,k), share=(o,k)=>f(pct(o,k),1)+'%';
+const crossing=Y.find(o=>o.gas>o.coal),peak=Y.reduce((a,b)=>b.coal>a.coal?b:a);
+const S=[];
+function slide(label,body,{dark=false,motion='idle',note='数据来源 · EIA 月度能源回顾 7.2a'}={}){
+ const page=S.length+1;
+ S.push(`<section class="scene ${dark?'dark':''}" data-label="${label}" data-layout="evidence" data-motion="${motion}" ${page>1?'hidden':''}><div class="slidehead"><strong>美国发电结构</strong><span>2000–2024 年 · 年度净发电</span></div>${body}<div class="foot"><span>${note}</span><span>${String(page).padStart(2,'0')} / 10</span></div></section>`);
+}
+const head=(s,d)=>'<h2>'+s+'</h2><p class="dek">'+d+'</p>';
+const svg=(w,h,label,body)=>`<svg class="splot" viewBox="0 0 ${w} ${h}" role="img" aria-label="${label}">${body}</svg>`;
+const text=(x,y,s,a='start',c='',k='')=>`<text x="${x}" y="${y}" text-anchor="${a}" class="${c}" ${k?'style="--label:'+paint(k)+'"':''}>${s}</text>`;
+const dot=(x,y,k,r=6)=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${paint(k)}"/>`;
+const line=(x,y,x2,y2,c='axis')=>`<line x1="${x}" y1="${y}" x2="${x2}" y2="${y2}" class="${c}"/>`;
+const rect=(x,y,w,h,k,c='')=>`<rect class="${c}" x="${x}" y="${y}" width="${w}" height="${h}" fill="${paint(k)}"/>`;
+const afterBar=label=>`<g class="paired-value">${label}</g>`;
+function trend({keys,lo=0,hi, ticks, width=1430,height=410, pins=[], years=[2000,2005,2010,2015,2020,2024], stop=2024, tail=true, animation=true,turn=false}){
+ const x0=100,x1=width-(tail?190:40),y0=34,y1=height-55;
+ const x=year=>x0+(year-2000)/24*(x1-x0);
+ const y=value=>y1-(value-lo)/(hi-lo)*(y1-y0);
+ const floor=line(x0,y1,x1,y1)+ticks.map(v=>line(x0-8,y(v),x0,y(v),'tick')+text(x0-15,y(v)+7,f(v),'end','small')).join('');
+ const axis=years.map(v=>line(x(v),y1,x(v),y1+8,'tick')+text(x(v),y1+33,v,'middle','small')).join('');
+ const plots=keys.map(k=>{
+  const d=Y.filter(o=>o.year<=stop).map((o,i)=>(i?'L':'M')+x(o.year)+','+y(t(o,k))).join(' ');
+  const p=`<path class="line" d="${d}" stroke="${paint(k)}"/>`;
+  const end=find(stop),value=t(end,k);
+  if(turn)return `<g class="under">${p}</g><g clip-path="url(#turning-year)">${p}</g><g class="turn-tail">${dot(x(stop),y(value),k,6)}${text(x(stop)+15,y(value)+7,names[k]+' '+f(value),'start','direct',k)}</g>`;
+  return (animation?'<g class="under">'+p+'</g><g class="trace">'+p+'</g>':p)+dot(x(stop),y(value),k,6)+(tail?text(x(stop)+15,y(value)+7,names[k]+' '+f(value),'start','direct',k):'');
+ }).join('');
+ const points=pins.map(({year,k,dx=0,dy=-13,label,anchor='middle'})=>{
+  const xx=x(year),yy=y(t(find(year),k));
+  return dot(xx,yy,k,7)+text(xx+dx,yy+dy,label||year,anchor,'direct',k);
+ }).join('');
+ let marker=points,clip='';
+ if(turn){
+  const at=x(crossing.year),span=x1-x0+12;
+  clip=`<defs><clipPath id="turning-year"><rect class="turn-window" x="${x0-6}" y="0" width="${span}" height="${height}" style="--at-cross:${at-x0+8}px;--at-end:${span}px"/></clipPath></defs>`;
+  marker=`<g class="turn-evidence">${line(at,y0+6,at,y1,'cross-axis')}${points}</g>`;
+ }
+ return svg(width,height,keys.map(k=>names[k]).join('、')+'年度净发电量，TWh',clip+floor+axis+plots+marker);
+}
+const coverGraphic=trend({keys:['coal','gas'],hi:2200,ticks:[0,1000,2000],width:660,height:400,tail:false,years:[2000,2024]});
+slide('哪种电源改写了结构？',`<div class="cover"><div><h1>美国的电，<br>由什么发出来？</h1><p class="dek">从 2000 到 2024 年，哪种电源取代煤电成为最大的发电来源？</p></div><div>${coverGraphic}<div class="stacklegend"><span><i style="background:var(--coal)"></i>煤电</span><span><i style="background:var(--gas)"></i>天然气</span><span>净发电量 · TWh</span></div></div></div>`,{dark:true,motion:'trace'});
+const stacked=[A,B].map((o,j)=>{
+ let left=152;
+ const y=84+j*142;
+ const parts=K.map(k=>{
+  const w=pct(o,k)*11.9;
+  const box=rect(left,y,w,62,k,'from-left')+(w>150?`<text class="stack-absolute" x="${left+w/2}" y="${y+39}" text-anchor="middle" style="fill:white;font-size:23px;font-weight:700">${names[k]} ${share(o,k)}</text>`:'');
+  left+=w;return box;
+ }).join('');
+ return text(125,y+41,o.year,'end','loud')+parts;
+}).join('');
+slide('端点反差 · 煤电与天然气',head('最大的单一电源换了位置','同为全国净发电量的占比，两年的分母各为当年全国合计。')+`<div class="plotwrap">${svg(1430,370,'2000 年和 2024 年发电结构百分比',stacked+text(152,335,'0%','start','small')+text(1342,335,'100%','end','small'))}<div class="stacklegend">${K.map(k=>'<span><i style="background:'+paint(k)+'"></i>'+names[k]+'</span>').join('')}</div></div>`,{motion:'bars'});
+slide('规模 · 全国净发电',head('结构更替发生在一个扩大了的总盘子里','全国年度净发电量 · TWh')+`<div class="plotwrap">${trend({keys:['total'],lo:0,hi:4700,ticks:[0,1000,2000,3000,4000],height:380,pins:[{year:2000,k:'total',dx:10,dy:-20,label:f(t(A,'total')),anchor:'start'}]})}</div><div class="statline"><strong>${signed(ch('total'))} TWh</strong><span>2024 年比 2000 年多 ${f(ch('total')/t(A,'total')*100,1)}%</span></div>`,{motion:'trace'});
+const priorCross=find(crossing.year-1);
+const leadBefore=t(priorCross,'coal')-t(priorCross,'gas'),leadAfter=t(crossing,'gas')-t(crossing,'coal');
+slide('转折 · 天然气首次超过煤电',head(crossing.year+' 年，天然气首次超过煤电',priorCross.year+' 年煤电领先 '+f(leadBefore)+' TWh，'+crossing.year+' 年天然气领先 '+f(leadAfter)+' TWh。')+`<div class="plotwrap">${trend({keys:['coal','gas'],hi:2200,ticks:[0,500,1000,1500,2000],height:440,years:[2000,2005,2010,2016,2020,2024],turn:true,pins:[{year:crossing.year,k:'gas',dx:16,dy:-59,label:f(t(crossing,'gas'))+' 天然气',anchor:'start'},{year:crossing.year,k:'coal',dx:-15,dy:46,label:f(t(crossing,'coal'))+' 煤电',anchor:'end'}]})}</div>`,{motion:'trace'});
+slide('收缩 · 煤电峰值到末年',head('煤电在高点后缩减约三分之二','煤电净发电量 · TWh')+`<div class="split"><div><div class="stat coal">${signed(t(B,'coal')-t(peak,'coal'))}<span class="unit">TWh</span></div><p>${peak.year} 年 ${f(t(peak,'coal'))} → 2024 年 ${f(t(B,'coal'))}</p></div><div>${trend({keys:['coal'],hi:2200,ticks:[0,1000,2000],width:900,height:390,years:[2000,2007,2016,2024],tail:false,pins:[{year:peak.year,k:'coal',label:peak.year+' 年高点',dy:-12}]})}</div></div>`,{motion:'trace'});
+slide('扩张 · 风电和太阳能',head('风电与太阳能合计增加约 '+f(ch('wind')+ch('solar'))+' TWh','两类发电量按同一尺度显示，2024 年风电约为太阳能的 '+f(t(B,'wind')/t(B,'solar'),1)+' 倍。')+`<div class="plotwrap">${trend({keys:['wind','solar'],hi:500,ticks:[0,100,200,300,400,500],height:438})}</div>`,{motion:'trace'});
+const rangeBars=['nuclear','hydro'].map((k,idx)=>{
+ const y=46+idx*185, xa=172, scale=1.4, a=t(A,k),b=t(B,k);
+ return text(0,y+48,names[k],'start','direct',k)+rect(xa,y,a*scale,36,k,'under')+rect(xa,y+49,b*scale,36,k,'from-left')+text(xa+a*scale+14,y+27,f(a)+' · 2000年','start','small')+afterBar(text(xa+b*scale+14,y+76,f(b)+' · 2024年','start','direct',k));
+}).join('');
+slide('相对稳定 · 核电与常规水电',head('核电小幅增加，常规水电略减','两年的端点净发电量 · TWh。两类使用同一零基线。')+`<div class="plotwrap">${svg(1430,410,'核电、常规水电的端点对照',line(172,32,172,333)+rangeBars+text(172,360,'0','middle','small'))}</div>`,{motion:'bars'});
+const keys=[...K].sort((a,b)=>ch(b)-ch(a));
+const base=735,sc=.38;
+const contribution=keys.map((k,i)=>{
+ const y=25+i*57,change=ch(k),value=Math.abs(change),dir=change>=0?1:-1;
+ return text(4,y+24,names[k],'start','direct',k)+rect(base+(dir<0?-value*sc:0),y,value*sc,30,k,dir>0?'from-left':'from-right')+afterBar(text(base+dir*(value*sc+13),y+24,signed(change),dir>0?'start':'end','direct',k));
+}).join('');
+slide('贡献 · 全国净变化的构成',head('天然气增加最多，煤电下降最多','2024 年相较 2000 年各电源净发电量变化 · TWh')+`<div class="plotwrap">${svg(1430,430,'七类发电来源的增减贡献',line(base,8,base,415)+contribution+text(base,429,'0','middle','small'))}</div>`,{motion:'bars',note:'其他来源为全国合计扣除图中六类后的差额。各项加总可能因显示舍入而不同。'});
+slide('边界 · 净发电量与完整口径',head('这里比较的是一年内发了多少电','全国合计涵盖表 7.2a 各部门的净发电量。')+`<div class="scopegrid"><section><h3>先读发电量，再读占比</h3><div class="stat">${share(B,'gas')}</div><p>2024 年天然气净发电 ${f(t(B,'gas'))} TWh，占全国 ${f(t(B,'total'))} TWh 的这一比例。装机容量需另查容量表。</p></section><section><h3>六类之外仍有发电来源</h3><div class="stat">${f(t(B,'other'))}<span class="unit">TWh</span></div><p>2024 年其余来源的合计差额。太阳能沿用 EIA 原表系列，水电仅含常规水电。</p></section></div>`);
+const closingGraphic=[A,B].map((o,i)=>{
+ const y=100+i*150,k=i?'gas':'coal',w=pct(o,k)*8;
+ return text(0,y-18,o.year+' 年 · '+names[k],'start','direct',k)+rect(0,y,w,45,k,'from-left')+afterBar(text(w+15,y+34,share(o,k),'start','direct loud',k));
+}).join('');
+slide('结论 · 最大单一电源易位',`<div class="closing"><div><h2>从煤电过半，<br>到天然气居首</h2><p>煤电的份额下降，风电和太阳能的贡献扩大。全国净发电比 2000 年增加 ${f(ch('total'))} TWh。</p></div><div>${svg(640,380,'最大单一发电来源的份额，2000 年煤电和 2024 年天然气',closingGraphic)}</div></div>`,{dark:true,motion:'bars'});
+document.querySelector('.stage').innerHTML=S.join('');
+document.querySelector('#eia').href=D.source;
+document.querySelector('#raw').href=URL.createObjectURL(new Blob([JSON.stringify(D,null,2)],{type:'application/json'}));
+document.querySelector('#records').innerHTML='<table><thead><tr><th>年份</th>'+[...K,'total'].map(k=>'<th>'+names[k]+'</th>').join('')+'</tr></thead><tbody>'+Y.map(o=>'<tr><th>'+o.year+'</th>'+[...K,'total'].map(k=>'<td>'+f(t(o,k),3)+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+</script>
+<script>
+(() => {
+  'use strict';
+  const $ = (s, el=document) => el.querySelector(s);
+  const $$ = (s, el=document) => [...el.querySelectorAll(s)];
+  const scenes = $$('.stage .scene');
+  const stage = $('.stage');
+  const dock = $('.dockbar');
+  const nav = $('.peek');
+  const gallery = $('#overview');
+  const sources = $('#sources');
+  const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
+  const variants = JSON.parse($('#variants')?.textContent ?? '{}');
+  let current = -1;
+  let dockTimer;
+  let playTimer;
+  let playing = false;
+  let gesture;
+
+  function fit() {
+    const scale = Math.min(window.innerWidth/1600, window.innerHeight/900);
+    document.documentElement.style.setProperty('--scale', scale);
+    if(gallery.open) sizeThumbnails();
+  }
+
+  function playMotion(scene) {
+    scene.classList.remove('moving');
+    if (motionPreference.matches || scene.dataset.motion === 'idle') return;
+    void scene.offsetWidth;
+    scene.classList.add('moving');
+  }
+
+  function schedule() {
+    clearTimeout(playTimer);
+    if (!playing) return;
+    playTimer = setTimeout(() => {
+      if (current === scenes.length-1) {
+        auto(false);
+      } else {
+        show(current+1);
+      }
+    }, scenes[current].dataset.motion === 'idle' ? 7600 : 9400);
+  }
+
+  function auto(run) {
+    playing = run;
+    $('#auto').textContent = playing ? '停连播' : '连播';
+    $('#auto').setAttribute('aria-pressed', String(playing));
+    if (playing) schedule();
+    else clearTimeout(playTimer);
+  }
+
+  function show(index) {
+    if (!Number.isFinite(index)) return;
+    const i = Math.max(0,Math.min(scenes.length-1,Math.trunc(index)));
+    if (i === current) return;
+    const old = scenes[current];
+    if (old) {
+      if (old.contains(document.activeElement)) stage.focus({preventScroll:true});
+      old.hidden = true;
+      old.classList.remove('moving');
+    } else {
+      scenes.forEach((scene,j)=>{scene.hidden = j!==i;});
+    }
+    current = i;
+    const scene = scenes[i];
+    scene.hidden = false;
+    syncSurround(scene);
+    $('#count').textContent = String(i+1).padStart(2,'0')+' / '+scenes.length;
+    $('#announcement').textContent = `第 ${i+1} 页，${scene.dataset.label}`;
+    $('#prev').disabled = i===0;
+    $('#next').disabled = i===scenes.length-1;
+    history.replaceState(null,'','#'+(i+1));
+    playMotion(scene);
+    schedule();
+  }
+
+  function syncSurround(scene) {
+    const canvas = stage.closest('.viewport');
+    if (canvas) canvas.style.setProperty('--stage-surround', getComputedStyle(scene).backgroundColor);
+  }
+
+  function copyThumb(scene) {
+    const clone=scene.cloneNode(true);
+    clone.hidden=false;
+    clone.classList.remove('moving');
+    clone.inert=true;
+    $$('button,a',clone).forEach(el=>{
+      const inert=document.createElement('span');
+      inert.className=el.className;
+      inert.append(...el.childNodes);
+      el.replaceWith(inert);
+    });
+    $$('[id]',clone).forEach(el=>el.removeAttribute('id'));
+    const wrapper=document.createElement('span');
+    wrapper.className='thumb-frame';
+    wrapper.setAttribute('aria-hidden','true');
+    wrapper.append(clone);
+    return wrapper;
+  }
+
+  function sizeThumbnails() {
+    $$('.thumb-frame',gallery).forEach(el=>el.style.setProperty('--thumb-scale',el.clientWidth/1600));
+  }
+
+  function openGallery() {
+    if(gallery.open){gallery.close();return;}
+    closePlayback();
+    const list = $('.gallery',gallery);
+    list.replaceChildren();
+    scenes.forEach((scene, index) => {
+      const button=document.createElement('button');
+      button.type='button';
+      button.setAttribute('aria-current',String(index===current));
+      button.setAttribute('aria-label',`第 ${index+1} 页 ${scene.dataset.label}`);
+      button.append(copyThumb(scene));
+      const number=document.createElement('b');
+      number.textContent=String(index+1).padStart(2,'0');
+      button.append(number,scene.dataset.label);
+      button.addEventListener('click',()=>{gallery.close();show(index);stage.focus({preventScroll:true})});
+      list.append(button);
+    });
+    gallery.showModal();
+    sizeThumbnails();
+    $('[aria-current="true"]',gallery)?.focus({preventScroll:true});
+  }
+
+  function closePlayback() {
+    auto(false);
+  }
+
+  function setVariant(button) {
+    const [name, value] = button.dataset.variant.split(':');
+    if (button.getAttribute('aria-pressed') === 'true') return;
+    const config = variants[name]?.[value];
+    if (!config) return;
+    closePlayback();
+    const scene = scenes[current];
+    scene.classList.remove('moving');
+    scene.dataset.state=value;
+    $$('.chooser button',scene).forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+    for (const [selector,text] of Object.entries(config.text ?? {})) {
+      const node = $(selector,scene);
+      if (node) node.textContent=text;
+    }
+    for (const [selector,markup] of Object.entries(config.html ?? {})) {
+      const node = $(selector,scene);
+      if (node) node.innerHTML=markup;
+    }
+    syncSurround(scene);
+    if (config.replay) playMotion(scene);
+  }
+
+  async function fullScreen() {
+    try{
+      if (document.fullscreenElement) await document.exitFullscreen();
+      else await document.documentElement.requestFullscreen();
+    }catch{
+      $('#announcement').textContent = '当前窗口未启用全屏。';
+      wakeDock();
+    }
+  }
+
+  function wakeDock() {
+    dock.classList.add('shown');
+    nav.classList.add('revealed');
+    clearTimeout(dockTimer);
+    dockTimer=setTimeout(()=>{dock.classList.remove('shown');nav.classList.remove('revealed')},2500);
+  }
+
+  document.addEventListener('click',event=>{
+    const button=event.target.closest('button');
+    if(!button) return;
+    if(button.hasAttribute('data-go')){closePlayback();show(Number(button.dataset.go));return;}
+    if(button.hasAttribute('data-variant')){setVariant(button);return;}
+    const action=button.dataset.action;
+    if(action==='prev'||action==='next'){closePlayback();show(current+(action==='next'?1:-1));}
+    if(action==='replay'){closePlayback();playMotion(scenes[current]);}
+    if(action==='overview')openGallery();
+    if(action==='sources'&&sources){closePlayback();sources.showModal();}
+    if(action==='auto')auto(!playing);
+    if(action==='full')fullScreen();
+  });
+
+  window.addEventListener('keydown',event=>{
+    if (gallery.open||sources?.open||event.altKey||event.ctrlKey||event.metaKey) return;
+    const key=event.key.toLowerCase();
+    if (key==='o'||key==='c'){event.preventDefault();openGallery();}
+    else if (key==='r'){closePlayback();playMotion(scenes[current]);}
+    else if (key==='f'){fullScreen();}
+    else if (key==='p'){auto(!playing);wakeDock();}
+    else if (key==='?'||key==='escape'){wakeDock();}
+    else if (['arrowright','arrowleft','pagedown','pageup','home','end',' '].includes(key)) {
+      if (event.target.closest('input,select,textarea,button,a') && key===' ') return;
+      event.preventDefault();
+      closePlayback();
+      show(key==='home'?0:key==='end'?scenes.length-1:current+(['arrowright','pagedown',' '].includes(key)?1:-1));
+    }
+  });
+
+  window.addEventListener('pointermove',event=>{if(event.clientY>window.innerHeight-55||event.clientY<48&&event.clientX>window.innerWidth-100)wakeDock()});
+  stage.addEventListener('pointerdown',event=>{
+    if(event.pointerType==='touch'&&!event.target.closest('button,a'))gesture={x:event.clientX,y:event.clientY,id:event.pointerId};
+  });
+  stage.addEventListener('pointerup',event=>{
+    if(gesture?.id!==event.pointerId)return;
+    const dx=event.clientX-gesture.x,dy=event.clientY-gesture.y;gesture=null;
+    if(Math.abs(dx)>44&&Math.abs(dx)>Math.abs(dy)*1.2){closePlayback();show(current+(dx<0?1:-1))}
+    else wakeDock();
+  });
+  stage.addEventListener('pointercancel',()=>{gesture=null});
+  window.addEventListener('resize',fit);
+  function openFromAddress(){
+    show(Math.min(scenes.length,Math.max(1,Number.parseInt(location.hash.slice(1),10)||1))-1);
+  }
+  window.addEventListener('hashchange',()=>{closePlayback();openFromAddress()});
+  motionPreference.addEventListener('change',()=>{if(motionPreference.matches)scenes[current].classList.remove('moving')});
+  window.addEventListener('beforeprint',closePlayback);
+  fit();
+  openFromAddress();
+})();
+
+</script>
+</html>

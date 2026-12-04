@@ -1,0 +1,17 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><title>合成数据：稳定对象与状态接线</title>
+<style>body{font:16px system-ui;max-width:720px;margin:40px auto;padding:0 20px;color:#17232c}button{padding:8px;margin:4px}button[aria-pressed=true]{background:#234e70;color:white}svg{width:100%;height:160px}text{font:14px system-ui}.bar{fill:#287a86}#status{min-height:1.5em}</style>
+<h1>合成示例：两期对象比较</h1><p>相同单位、相同尺度。切换期别可追踪对象，选择对象仅高亮，不改变数据。</p>
+<div id="periods" aria-label="选择期别"><button data-period="0" aria-pressed="true">第一期</button><button data-period="1" aria-pressed="false">第二期</button></div>
+<div id="items" aria-label="选择对象"><button data-id="A" aria-pressed="false">对象 A</button><button data-id="B" aria-pressed="false">对象 B</button></div>
+<p id="status" role="status"></p><svg viewBox="0 0 600 160" role="img" aria-label="两对象数量对比，最大刻度 100"><g data-mark="A"><text x="0" y="48">对象 A</text><rect class="bar" x="100" y="25" height="30"></rect><text class="value" x="510" y="47"></text></g><g data-mark="B"><text x="0" y="108">对象 B</text><rect class="bar" x="100" y="85" height="30"></rect><text class="value" x="510" y="107"></text></g></svg>
+<script src="chart-motion.js"></script><script>
+// 示例数据为合成值，所有期共享 0–100 尺度；value 和 width 使用相同插值。
+const data=[{A:30,B:70},{A:80,B:40}], state={period:0,selected:null};
+const target=p=>Object.fromEntries(Object.entries(data[p]).map(([id,value])=>[id,{value,width:value*4}]));
+const motion=ChartMotion.create({scene:target(0),duration:700,paint(scene,info){
+  for(const [id,g] of scene){const group=document.querySelector(`[data-mark="${id}"]`);group.querySelector('rect').setAttribute('width',g.width);group.querySelector('.value').textContent=g.value.toFixed(1);}
+  document.querySelector('#status').textContent=info.phase==='transition'?'视图切换中：数值为过渡值，并非实测':`第 ${state.period+1} 期 · 稳定值`;
+}});
+document.querySelector('#periods').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;state.period=Number(b.dataset.period);document.querySelectorAll('[data-period]').forEach(x=>x.setAttribute('aria-pressed',String(x===b)));motion.to(target(state.period));});
+document.querySelector('#items').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;state.selected=state.selected===b.dataset.id?null:b.dataset.id;document.querySelectorAll('[data-id]').forEach(x=>x.setAttribute('aria-pressed',String(x.dataset.id===state.selected)));document.querySelectorAll('[data-mark]').forEach(g=>g.querySelector('rect').style.fill=g.dataset.mark===state.selected?'#ad4b25':'#287a86');});
+</script></html>

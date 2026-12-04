@@ -1,0 +1,310 @@
+{
+  "title": "维基媒体基金会｜筹款与新捐赠者",
+  "series": "维基媒体基金会 · 2024–25 财年筹款复盘",
+  "delivery": "briefing",
+  "face": "mixed",
+  "palette": "tidal",
+  "provenance": "2024–25 财年为 2024 年 7 月 1 日至 2025 年 6 月 30 日。同比为报告公布值。捐赠者人数为报告约数。筹款收入为非 GAAP 口径。实验为复盘建议。",
+  "sources": [
+    {
+      "label": "筹款报告 · 金额、笔数、人数及同比",
+      "url": "https://meta.wikimedia.org/wiki/Fundraising/2024-25_Report#Key_Statistics"
+    },
+    {
+      "label": "筹款报告 · 定期捐赠",
+      "url": "https://meta.wikimedia.org/wiki/Fundraising/2024-25_Report#Recurring_donations"
+    },
+    {
+      "label": "筹款报告 · 常驻捐赠菜单",
+      "url": "https://meta.wikimedia.org/wiki/Fundraising/2024-25_Report#Donate_Links"
+    },
+    {
+      "label": "筹款报告 · 活动横幅",
+      "url": "https://meta.wikimedia.org/wiki/Fundraising/2024-25_Report#Banners"
+    },
+    {
+      "label": "2023–24 筹款报告 · 基期筹款收入",
+      "url": "https://meta.wikimedia.org/wiki/Fundraising/2023-24_Report#Donation_Totals_by_Sources"
+    },
+    {
+      "label": "审计问答 · 总收入与捐赠收入",
+      "url": "https://meta.wikimedia.org/wiki/Wikimedia_Foundation_reports/Financial/Audits/2024-2025_-_frequently_asked_questions#Financial_Statements"
+    }
+  ],
+  "slides": [
+    {
+      "layout": "cover",
+      "eyebrow": "2024–25 财年 · 筹款复盘",
+      "title": "筹款多了，\n新捐赠者呢？",
+      "lead": "下一轮，先验证哪条入口能带来更多首次捐赠？",
+      "heroNumber": {
+        "value": 8,
+        "unit": "%",
+        "label": "筹款收入同比增长",
+        "context": "2024 年 7 月 — 2025 年 6 月"
+      },
+      "foot": "来源｜维基媒体基金会 2024–25 筹款报告 · 金额为非 GAAP 口径"
+    },
+    {
+      "layout": "overview",
+      "eyebrow": "筹款表现",
+      "title": "捐赠笔数增加，单笔金额小幅上升",
+      "lead": "全年超过 1,800 万笔捐赠，笔数同比增长 7%。",
+      "kpis": [
+        {
+          "label": "筹款收入",
+          "value": 184.5,
+          "unit": "百万美元",
+          "digits": 1,
+          "comparison": "同比 +8%",
+          "proof": {
+            "kind": "columns",
+            "data": [
+              [
+                "2023–24",
+                170.5
+              ],
+              [
+                "2024–25",
+                184.5
+              ]
+            ]
+          }
+        },
+        {
+          "label": "捐赠者人数（约）",
+          "value": 770,
+          "unit": "万人",
+          "comparison": "人数同比 −2.4%",
+          "proof": {
+            "kind": "columns",
+            "data": [
+              [
+                "2023–24",
+                790
+              ],
+              [
+                "2024–25",
+                770
+              ]
+            ]
+          }
+        },
+        {
+          "label": "单笔平均捐赠",
+          "value": 10.15,
+          "unit": "美元",
+          "digits": 2,
+          "comparison": "同比 +1%，多 0.10 美元",
+          "proof": {
+            "kind": "paired",
+            "prior": 10.05,
+            "current": 10.15,
+            "priorLabel": "2023–24 基期",
+            "currentLabel": "2024–25",
+            "unit": "",
+            "relativeToPrior": true,
+            "scale": [
+              0,
+              0.25
+            ]
+          }
+        },
+        {
+          "label": "定期捐赠收入占比",
+          "value": 23,
+          "unit": "%",
+          "comparison": "定期捐赠收入同比 +19%",
+          "proof": {
+            "kind": "share",
+            "part": 23,
+            "total": 100,
+            "unit": "%",
+            "wholeLabel": "全部筹款收入",
+            "partLabel": "定期捐赠"
+          }
+        }
+      ],
+      "foot": "来源｜维基媒体基金会 2023–24、2024–25 筹款报告 · 人数为约数，同比为报告公布值"
+    },
+    {
+      "layout": "split",
+      "eyebrow": "捐赠者变化",
+      "title": "新捐赠者\n降得更快",
+      "lead": "捐赠者总数约 790 万 → 770 万人。新捐赠者约 260 万 → 230 万人。",
+      "figures": [
+        {
+          "kind": "difference",
+          "id": "donor-declines",
+          "title": "人数同比降幅",
+          "unit": "%",
+          "scaleMax": 12,
+          "data": [
+            [
+              "新捐赠者",
+              10.2
+            ],
+            [
+              "全部捐赠者",
+              2.4
+            ]
+          ]
+        }
+      ],
+      "foot": "来源｜维基媒体基金会 2024–25 筹款报告 · 人数为约数，降幅为报告公布值"
+    },
+    {
+      "layout": "feature",
+      "eyebrow": "入口选择",
+      "title": "先测移动端常驻捐赠入口",
+      "lead": "移动端的捐赠链接目前收在菜单里。非活动期只调整入口的可见性，两组使用同一捐赠页。",
+      "figures": [
+        {
+          "id": "mobile-path",
+          "kind": "flowCompare",
+          "title": "移动网页 · 常驻入口",
+          "end": "进入捐赠页",
+          "data": [
+            [
+              "现行入口",
+              [
+                "展开菜单",
+                "点菜单里的捐赠链接"
+              ]
+            ],
+            [
+              "试验方案",
+              [
+                "点可见捐赠入口"
+              ]
+            ]
+          ]
+        }
+      ],
+      "foot": "维基媒体基金会 2024–25 筹款报告 · Donate Links"
+    },
+    {
+      "layout": "actions",
+      "eyebrow": "下一轮验证",
+      "title": "首捐确有净增，再扩大试验",
+      "lead": "在非活动期做移动网页随机试验。按预计流量和最小实用增量先定样本量。",
+      "actions": [
+        {
+          "action": "同批读者随机分组，只改入口位置",
+          "subject": "筹款产品",
+          "check": "对照组沿用折叠菜单，实验组使用可见导航"
+        },
+        {
+          "action": "七天后算首捐净增",
+          "subject": "筹款分析",
+          "check": "各组按所有入口去重，以实际分组人数为分母"
+        },
+        {
+          "action": "达到扩量门槛再推广",
+          "subject": "筹款负责人",
+          "check": "95% 置信区间下限高于预设最小增量，净筹款额与阅读中断率均过线"
+        }
+      ],
+      "foot": "正文结束｜后附经营读数及审计口径",
+      "tone": "dark",
+      "reviewMetric": {
+        "label": "扩量主指标",
+        "name": "每千人净增首捐",
+        "scope": "分组后七天内，实验组每千名读者的首捐人数减去对照组的对应人数。"
+      }
+    },
+    {
+      "layout": "reference",
+      "eyebrow": "附页 A · 经营读数",
+      "title": "2024–25 筹款报告的同比读数",
+      "table": {
+        "headers": [
+          "筹款报告指标",
+          "2023–24 财年",
+          "2024–25 财年",
+          "公布同比"
+        ],
+        "rows": [
+          [
+            "筹款收入",
+            "1.705 亿美元",
+            "1.845 亿美元",
+            "+8%"
+          ],
+          [
+            "捐赠笔数",
+            "—",
+            "超过 1,800 万笔",
+            "+7%"
+          ],
+          [
+            "捐赠者总数",
+            "约 790 万人",
+            "约 770 万人",
+            "−2.4%"
+          ],
+          [
+            "新捐赠者",
+            "约 260 万人",
+            "约 230 万人",
+            "−10.2%"
+          ],
+          [
+            "单笔平均捐赠",
+            "10.05 美元",
+            "10.15 美元",
+            "+1%"
+          ],
+          [
+            "定期捐赠收入",
+            "—",
+            "占筹款收入 23%",
+            "+19%"
+          ],
+          [
+            "常驻捐赠链接产生的捐赠",
+            "—",
+            "电脑端和移动端合计",
+            "超过 +98%"
+          ]
+        ]
+      },
+      "foot": "筹款收入基期取自 2023–24 筹款报告。其余按 2024–25 报告的可比读数；— 表示本表未列。",
+      "lead": "活动横幅贡献筹款收入的 34%。跨渠道排资源，先补同口径触达人数、首捐人数和成本。"
+    },
+    {
+      "layout": "reference",
+      "eyebrow": "附页 B · 财务口径",
+      "title": "筹款报告与审计收入各有统计范围",
+      "table": {
+        "headers": [
+          "指标",
+          "2023–24 财年",
+          "2024–25 财年",
+          "来源"
+        ],
+        "rows": [
+          [
+            "筹款收入",
+            "1.705 亿美元",
+            "1.845 亿美元",
+            "筹款报告 · 非 GAAP"
+          ],
+          [
+            "捐赠收入",
+            "1.747 亿美元",
+            "1.895 亿美元",
+            "审计问答 · 含捐赠基金拨款"
+          ],
+          [
+            "总收入",
+            "1.854 亿美元",
+            "2.086 亿美元",
+            "审计问答 · 含投资及其他收入"
+          ]
+        ]
+      },
+      "foot": "总收入上年值以原文的本年 2.086 亿美元减同比增量 0.232 亿美元计算。"
+    }
+  ]
+}

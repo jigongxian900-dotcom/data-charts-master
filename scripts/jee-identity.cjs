@@ -2,7 +2,7 @@
 const {h,svg,tx,dot,line,area,seriesPath}=require('./editorial-charts.cjs');
 const assert=require('node:assert/strict');
 
-const identityTokens='--paper:#f7f4ec;--ink:#1d2834;--muted:#4e5559;--surface:#eeebe2;--grid:#c4c1b9;--accent:#304d75;--accent2:#8e493a;--neutral:#777f83;'+
+const identityTokens='--paper:#F3F4F6;--ink:#1d2834;--muted:#4e5559;--surface:#EAEBED;--grid:#c4c1b9;--accent:#304d75;--accent2:#8e493a;--neutral:#777f83;'+
   '--cat-0:#304d75;--cat-1:#8e493a;--cat-2:#586865;--cat-3:#777f83;--cat-4:#535c77;--cat-5:#8a704e';
 const finite=Number.isFinite;
 const fnum=(f,v)=>new Intl.NumberFormat('zh-CN',{
@@ -59,7 +59,7 @@ function bridge(f){
 }
 
 function trend(f){
-  if(f.series||f.endGap||f.changeFocus||f.reference!==undefined||f.variants||f.linkedPeriods||f.baselineStems||f.dailyRays)return '';
+  if(f.series||f.focusObservation!==undefined||f.endGap||f.changeFocus||f.reference!==undefined||f.variants||f.linkedPeriods||f.baselineStems||f.dailyRays)return '';
   const data=f.data, labels=f.labels;
   if(!Array.isArray(data)||!Array.isArray(labels)||data.length!==labels.length||
     data.length<3||data.length>9||!data.every(v=>finite(v)||v===null)||new Set(labels).size!==labels.length)return '';
@@ -102,13 +102,14 @@ function trend(f){
 }
 
 function bars(f){
-  if(f.netChange||f.periods||f.recordScale||f.fold||f.variants||f.forceLabel||f.keyRead)return '';
+  if(f.briefingCompact||f.netChange||f.periods||f.recordScale||f.fold||f.variants||f.forceLabel||f.keyRead)return '';
   if(!Array.isArray(f.data)||f.data.length<2||f.data.length>6||!f.data.every(r=>r.length===2&&finite(r[1])&&[...String(r[0])].length<=10))return '';
   const values=f.data.map(r=>r[1]), lo=f.scaleMin??Math.min(0,...values), hi=f.scaleMax??Math.max(0,...values);
   if(lo>0||hi<0||values.some(v=>v<lo||v>hi))return '';
   const plot=span(lo,hi,270,795),zero=plot(0),height=58+f.data.length*69;
   const focal=lo<0?values.reduce((a,b)=>Math.abs(b)>Math.abs(a)?b:a,0):Math.max(...values);
   const ordered=f.ordered?f.data:f.data.slice().sort((a,b)=>b[1]-a[1]);
+  const step=finite(f.proofStep)&&f.proofStep>=0?f.proofStep*1000:325;
   const rows=ordered.map(([label,value],i)=>{
     const x=plot(value), yy=63+i*69;
     const focused=f.highlight?f.highlight.includes(label):value===focal;
@@ -119,7 +120,7 @@ function bars(f){
       'style="--jee-from:'+(value<0?'right':'left')+'"');
     const readout='<g class="jee-comparison-read">'+
       tx(x+(value<0?-15:15),yy+7,caption,'jee-read '+scope,align)+'</g>';
-    return tx(12,yy+8,label,'jee-name')+beat(i,body+readout);
+    return tx(12,yy+8,label,'jee-name')+reveal(130+i*step,body+readout);
   }).join('');
   return svg({title:f.title},950,height,tx(zero,27,'0','jee-axis','middle')+
     line(zero,34,zero,height-14,'jee-reference')+rows);

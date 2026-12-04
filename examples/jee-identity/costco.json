@@ -1,0 +1,219 @@
+{
+  "title": "Costco 的利润，从哪里来",
+  "series": "Costco · 2026 财年",
+  "delivery": "briefing",
+  "visualIdentity": "jee",
+  "presentationLook": "signature",
+  "signature": {
+    "labels": [
+      "商品毛利增加",
+      "会员费增加",
+      "销管费用增加"
+    ],
+    "values": [
+      2942,
+      584,
+      -2224
+    ],
+    "unit": "百万美元",
+    "totalLabel": "营业利润净增",
+    "total": 1302
+  },
+  "provenance": "Costco 2026 财年 Form 10-K，合并损益表及经营讨论。各财年均为 52 周。金额为百万美元。",
+  "sources": [
+    {
+      "label": "Costco 2026 财年 Form 10-K",
+      "url": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000093/cost-20260830.htm"
+    }
+  ],
+  "slides": [
+    {
+      "layout": "cover",
+      "title": "多赚的利润，\n从哪里来？",
+      "lead": "Costco 2026 财年经营复盘。"
+    },
+    {
+      "layout": "feature",
+      "title": "商品毛利贡献最大，销管费用增加 22.24 亿美元",
+      "lead": "会员费增加 5.84 亿美元，营业利润净增 13.02 亿美元。",
+      "figures": [
+        {
+          "kind": "waterfall",
+          "id": "operating",
+          "title": "营业利润，从 2025 到 2026",
+          "unit": "百万美元",
+          "data": [
+            [
+              "2025 营业利润",
+              0,
+              10383
+            ],
+            [
+              "商品毛利",
+              10383,
+              13325
+            ],
+            [
+              "会员费",
+              13325,
+              13909
+            ],
+            [
+              "销管费用",
+              13909,
+              11685
+            ],
+            [
+              "2026 营业利润",
+              0,
+              11685
+            ]
+          ],
+          "holdAfter": "销管费用"
+        }
+      ]
+    },
+    {
+      "layout": "feature",
+      "title": "营业利润连续两年增长",
+      "lead": "2026 财年升至 116.85 亿美元。各财年均为 52 周。",
+      "readout": [
+        "+12.5%",
+        "较 2025 财年"
+      ],
+      "figures": [
+        {
+          "kind": "years",
+          "id": "income3",
+          "title": "三年营业利润",
+          "unit": "百万美元",
+          "focus": "2026 财年",
+          "data": [
+            [
+              "2024 财年",
+              9285
+            ],
+            [
+              "2025 财年",
+              10383
+            ],
+            [
+              "2026 财年",
+              11685
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "feature",
+      "title": "剔除油价影响后，毛利率同比升 10 个基点",
+      "lead": "按披露口径看，毛利率从 11.12% 降到 11.09%。右图两项均以 2025 财年为基期。",
+      "figures": [
+        {
+          "kind": "line",
+          "id": "gross-margin",
+          "title": "商品毛利率",
+          "unit": "%",
+          "digits": 2,
+          "labels": [
+            "2024 财年",
+            "2025 财年",
+            "2026 财年"
+          ],
+          "data": [
+            10.92,
+            11.12,
+            11.09
+          ],
+          "domain": [
+            10.8,
+            11.2
+          ]
+        },
+        {
+          "kind": "bar",
+          "id": "gas-adjustment",
+          "title": "2026 财年毛利率同比",
+          "unit": "基点",
+          "signed": true,
+          "ordered": true,
+          "data": [
+            [
+              "报告口径",
+              -3
+            ],
+            [
+              "剔除油价变动",
+              10
+            ]
+          ],
+          "scaleMin": -12,
+          "scaleMax": 12,
+          "entryDelayMs": 950
+        }
+      ]
+    },
+    {
+      "layout": "split",
+      "title": "提价解释了部分会费增长",
+      "lead": "会员费由 5,323 增至 5,907 百万美元。",
+      "readout": [
+        "+584",
+        "百万美元"
+      ],
+      "figures": [
+        {
+          "kind": "donut",
+          "id": "fee-growth-mix",
+          "title": "会员费收入增量来源",
+          "focus": "提价贡献",
+          "data": [
+            [
+              "提价贡献",
+              30
+            ],
+            [
+              "其余来源",
+              70
+            ]
+          ],
+          "percentDigits": 0,
+          "approximate": true,
+          "shareOnly": true
+        }
+      ]
+    },
+    {
+      "layout": "actions",
+      "title": "下次财报，沿三条线复核利润",
+      "lead": "2026 财年营业利润净增 1,302 百万美元。",
+      "actions": [
+        {
+          "subject": "商品与财务",
+          "action": "并列核对报告毛利率与剔除油价影响后的毛利率。",
+          "baseline": {
+            "value": "−3 / +10 基点",
+            "label": "披露同比 / 调整后同比"
+          }
+        },
+        {
+          "subject": "会员业务",
+          "action": "跟踪会费收入增量、提价贡献和续费。",
+          "baseline": {
+            "value": "+584 百万美元",
+            "label": "会员费收入同比增量"
+          }
+        },
+        {
+          "subject": "费用管理",
+          "action": "复核费用率，并与商品毛利增量对账。",
+          "baseline": {
+            "value": "9.25% → 9.15%",
+            "label": "销管费用占净销售额比重"
+          }
+        }
+      ]
+    }
+  ]
+}

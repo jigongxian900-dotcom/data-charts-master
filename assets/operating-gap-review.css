@@ -40,7 +40,7 @@ h2{font:720 clamp(20px,2.4vw,33px)/1.24 var(--sans);letter-spacing:-.025em}
 .brief-heading{padding:26px 0 22px}
 .brief-heading p{color:var(--sub);font-size:18px;margin-top:8px}
 .brief-proof{display:grid;grid-template-columns:minmax(0,.83fr) minmax(0,1.1fr);gap:29px;align-items:stretch}
-.feature-number{background:#f3eae5;padding:17px 25px 23px;min-width:0;display:flex;flex-direction:column;justify-content:center}
+.feature-number{background:#EBECEE;padding:17px 25px 23px;min-width:0;display:flex;flex-direction:column;justify-content:center}
 .feature-number .big{color:var(--rust-quiet);font:600 clamp(70px,8.1vw,111px)/1 "Segoe UI",var(--sans);letter-spacing:-.09em}
 .feature-number .big small{font-size:.43em;letter-spacing:-.05em;margin-left:.13em}
 .feature-number>p{font-size:16px;font-weight:670;margin-top:4px}
@@ -72,11 +72,11 @@ h2{font:720 clamp(20px,2.4vw,33px)/1.24 var(--sans);letter-spacing:-.025em}
 .market-table caption{text-align:left;color:var(--sub);font-size:13px;padding:8px 11px;border-top:1px solid var(--rule)}
 .print-caption{display:none}
 .market-table th,.market-table td{padding:8px 10px}
-.market-table thead{background:#efece6}
+.market-table thead{background:#EBECEE}
 .market-table thead th{font-size:13px;font-weight:670}
 .market-table tbody th{font-weight:630}
 .market-table tbody button{background:none;padding:0;border:0;text-align:left;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#747c83}
-.market-table .selected{background:#f5e8e4}
+.market-table .selected{background:#E9EAEC}
 .market-table .selected button,.market-table .selected .deficit,.negative{color:var(--rust-quiet);font-weight:700}
 .scroll-hint{display:none}
 .deficit div{display:grid;grid-template-columns:minmax(48px,1fr) 2.4em;gap:6px;align-items:center}
@@ -108,7 +108,7 @@ h2{font:720 clamp(20px,2.4vw,33px)/1.24 var(--sans);letter-spacing:-.025em}
 .composition-turn{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px;padding-block:23px 31px}
 .composition-turn p:not(.section-label){margin-top:9px;color:var(--sub);max-width:33em}
 .section-label{font-size:13px;color:var(--rust);font-weight:700;margin-bottom:5px}
-.paired-reading{display:grid;grid-template-columns:1fr 1fr;border-block:1px solid var(--rule);align-items:center;background:#f0eee9}
+.paired-reading{display:grid;grid-template-columns:1fr 1fr;border-block:1px solid var(--rule);align-items:center;background:#EDEEF0}
 .paired-reading>div{padding:17px 19px}
 .paired-reading>div+div{border-left:1px solid var(--rule);color:var(--rust)}
 .paired-reading strong{display:block;font:680 clamp(31px,4vw,52px)/1.18 "Segoe UI",var(--sans);letter-spacing:-.055em}
@@ -148,7 +148,7 @@ h2{font:720 clamp(20px,2.4vw,33px)/1.24 var(--sans);letter-spacing:-.025em}
 .opening-proof .track-labels{font-size:1.13cqw;color:#f0f1f1}
 .opening-proof .focus-track{margin-top:1.42cqw}
 .slide-comparison{display:grid;grid-template-columns:1fr 1.25fr;align-self:stretch;align-items:center;gap:2.6cqw}
-.market-trajectory{padding:1.7cqw 2cqw;background:#edece7;border-top:2px solid var(--ink)}
+.market-trajectory{padding:1.7cqw 2cqw;background:#EBECEE;border-top:2px solid var(--ink)}
 .market-trajectory p{font-size:1.48cqw;font-weight:650}
 .market-trajectory p:last-child{border-top:1px solid var(--rule);margin-top:1.15cqw;padding-top:.66cqw;font-weight:500;color:var(--sub)}
 .market-trajectory strong{font:680 5.2cqw/1 "Segoe UI",var(--sans);display:block;letter-spacing:-.055em;margin:.75cqw 0 .3cqw}
@@ -159,15 +159,15 @@ h2{font:720 clamp(20px,2.4vw,33px)/1.24 var(--sans);letter-spacing:-.025em}
 .signed-row>span{font-size:1.58cqw;font-weight:650}
 .signed-row>b{font-size:2.65cqw;line-height:1.1}
 .signed-row>b.down{color:var(--rust)}
-.signed-plot{grid-column:1/-1;position:relative;height:1.4cqw;background:#e9e7df}
+.signed-plot{grid-column:1/-1;position:relative;height:1.4cqw;background:#E6E7E9}
 .signed-plot::before{content:"";position:absolute;left:50%;top:-.14cqw;height:1.68cqw;border-left:1px solid var(--sub)}
 .signed-plot i{position:absolute;height:100%;background:var(--blue)}
 .signed-plot.up i{left:50%}
 .signed-plot.down i{right:50%;background:var(--rust)}
 .signed-chart>p{text-align:center;font-size:1.22cqw;line-height:1;color:var(--sub);margin-top:-.65cqw}
 .review-lanes{display:grid;grid-template-columns:1fr 1fr;gap:2.5cqw;align-self:stretch;align-content:center}
-.review-lanes section{padding:1.1cqw 1.4cqw;background:#eeece6;border-top:3px solid var(--blue)}
-.review-lanes section+section{background:#f2e7e3;border-color:var(--rust)}
+.review-lanes section{padding:1.1cqw 1.4cqw;background:#EBECEE;border-top:3px solid var(--blue)}
+.review-lanes section+section{background:#E8E9EB;border-color:var(--rust)}
 .review-lanes h3{font-size:1.62cqw;margin-bottom:.63cqw}
 .review-lanes dl>div{display:flex;justify-content:space-between;align-items:baseline;gap:1.15cqw;
  border-top:1px solid #d3cec3;padding:.55cqw 0;font-size:1.55cqw}
@@ -175,7 +175,7 @@ h2{font:720 clamp(20px,2.4vw,33px)/1.24 var(--sans);letter-spacing:-.025em}
 .review-lanes section+section dd{color:var(--rust-quiet)}
 .review-lanes p{color:var(--sub);font-size:1.3cqw;border-top:1px solid #d3cec3;padding-top:.63cqw}
 .review-lanes .no-watch{padding:.66cqw 0}
-.slide-4{background:#edece7;grid-template-rows:auto auto auto auto minmax(0,1fr)}
+.slide-4{background:#EBECEE;grid-template-rows:auto auto auto auto minmax(0,1fr)}
 .slide-decisions{align-self:stretch;align-content:start;display:grid;grid-template-columns:1fr 1fr;gap:2.3cqw;padding-top:2.5cqw}
 .slide-decisions article{border-top:3px solid var(--rust);padding:1.5cqw 1.4cqw 1.8cqw 0}
 .slide-decisions article+article{border-color:var(--blue)}
@@ -200,7 +200,7 @@ h2{font:720 clamp(20px,2.4vw,33px)/1.24 var(--sans);letter-spacing:-.025em}
  .contents{gap:8px 14px}.section-title{align-items:baseline}
  .brief-action,.brief-contrast{grid-template-columns:1fr;gap:6px}
  .market-table th:first-child{position:sticky;left:0;background:var(--paper)}
- .market-table .selected th:first-child{background:#f5e8e4}
+ .market-table .selected th:first-child{background:#E9EAEC}
  .scroll-hint{display:block;color:var(--sub);font-size:13px;margin-top:8px}
  .market-layout{margin-top:6px}
  .review dl div{grid-template-columns:7em 1fr}

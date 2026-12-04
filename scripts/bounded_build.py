@@ -11,6 +11,7 @@ ROUTES = {
     'attainment-states': ('scripts/motion_builder.py', 'attainment'),
     'metric-cards': ('scripts/kpi-builder/kpi_builder.py', None),
     'svg-scenes': ('scripts/scene-builder/scene_html.py', None),
+    'matched-months-brief': ('scripts/build_editorial_monthly.cjs', None),
 }
 
 def sha(path):
@@ -60,12 +61,20 @@ def main():
         if not builder.is_file(): raise ValueError('builder missing: '+relative)
         receipt['builder'] = relative
         receipt['builder_sha256'] = sha(builder)
-        dependencies = (['assets/chart-motion.js', 'scripts/scene-builder/scene-template.html'] if intent == 'svg-scenes' else ['assets/chart-motion.js', 'assets/retained-motion.js'] if required_chart_type else ['scripts/kpi-builder/template.html'])
+        if intent == 'matched-months-brief':
+            dependencies = ['assets/brief-styles.json', 'assets/editorial-monthly.css', 'assets/editorial-monthly.js', 'assets/evidence-timeline.js']
+        elif intent == 'svg-scenes':
+            dependencies = ['assets/chart-motion.js', 'scripts/scene-builder/scene-template.html']
+        elif required_chart_type:
+            dependencies = ['assets/chart-motion.js', 'assets/retained-motion.js']
+        else:
+            dependencies = ['scripts/kpi-builder/template.html', 'assets/color-system.json', 'assets/chart-viewport-motion.js']
         receipt['dependency_sha256'] = {name: sha(a.skill_dir/name) for name in dependencies}
         input_path = a.output_dir/'payload.json'
         input_path.write_text(json.dumps(payload, ensure_ascii=False, allow_nan=False), encoding='utf-8')
         output = a.output_dir/'index.html'
-        build_command = [sys.executable, str(builder.resolve()), str(input_path.resolve()), str(output.resolve())]
+        interpreter = 'node' if builder.suffix == '.cjs' else sys.executable
+        build_command = [interpreter, str(builder.resolve()), str(input_path.resolve()), str(output.resolve())]
         if intent == 'svg-scenes': build_command += ['--runtime', str((a.skill_dir/'assets/chart-motion.js').resolve())]
         run = subprocess.run(build_command, capture_output=True, text=True, encoding='utf-8', errors='replace')
         (a.output_dir/'builder.log').write_text(run.stdout+'\n'+run.stderr, encoding='utf-8')

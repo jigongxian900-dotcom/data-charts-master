@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>规模、进度与连续达标 · 见数</title>
+<style>
+ :root{--paper:#fbf8f5;--ink:#30262d;--muted:#6e6067;--grid:#e4d9dc;--accent:#a51d36}
+ *{box-sizing:border-box}
+ html{scroll-padding-top:22px}
+ body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.6 "Microsoft YaHei",sans-serif}
+ main{width:min(1140px,calc(100% - 78px));margin:auto}
+ .top{border-top:5px solid var(--accent);padding:17px 0 20px}
+ nav{display:flex;flex-wrap:wrap;gap:8px 22px;font-size:14px}
+ a{color:var(--accent);text-underline-offset:4px}
+ h1,h2{font-family:"Songti SC","SimSun",Georgia,serif;line-height:1.15;margin:0}
+ h1{font-size:clamp(38px,6vw,65px);margin:21px 0 8px}
+ h2{font-size:clamp(24px,3.5vw,39px)}
+ p{margin:6px 0}
+ .scope,figcaption,footer{color:var(--muted);font-size:14px}
+ section{border-top:1px solid var(--grid);padding:22px 0 32px}
+ .section-head{display:flex;justify-content:space-between;align-items:end;gap:14px;flex-wrap:wrap}
+ select{font:inherit;color:var(--ink);background:white;border:1px solid var(--muted);padding:4px 8px;margin-left:8px}
+ :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+ .content{display:grid;grid-template-columns:minmax(0,2.2fr) minmax(210px,1fr);gap:20px;margin-top:15px}
+ figure{margin:0;background:#fffdfb;border:1px solid var(--grid);padding:10px 13px}
+ figure svg{display:block;width:100%;height:auto}
+ figcaption{border-top:1px solid var(--grid);padding:6px 1px 2px}
+ aside{border-top:2px solid var(--accent);padding:9px 0}
+ aside h3{font-size:19px;line-height:1.4;margin:0}
+ .stat{font:700 37px/1.12 Georgia,"SimSun",serif;letter-spacing:-.02em;margin:9px 0}
+ .station-stat{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:5px 0;border-bottom:1px solid var(--grid)}
+ .station-stat span{font:500 16px "Microsoft YaHei",sans-serif;letter-spacing:0}
+ summary{cursor:pointer;font-weight:650;padding:7px 0}
+ table{border-collapse:collapse;width:100%;max-width:690px;font-size:14px}
+ td,th{padding:5px 9px;text-align:left;border-bottom:1px solid var(--grid)}
+ footer{border-top:1px solid var(--grid);padding:15px 0 30px}
+ @media(max-width:750px){main{width:calc(100% - 32px)}.content{grid-template-columns:1fr}.stat{font-size:28px}}
+</style>
+</head>
+<body>
+<main>
+<header class="top">
+  <nav aria-label="查阅"><a href="../../catalog.html">图表目录</a><a href="#index-compare">指数对照</a><a href="#target-gap">逐期目标偏差</a><a href="#status-strip">达标条码</a></nav>
+  <h1>规模、进度与连续达标</h1>
+  <p class="scope">城市配送 · 2026 年 · 三个独立的合成样例</p>
+</header>
+<section id="index-compare">
+  <div class="section-head">
+    <h2>规模不同，哪站增长更快？</h2>
+    <label>共同基期<select id="base"><option value="0">1 月</option><option value="2">3 月</option><option value="3">4 月</option></select></label>
+  </div>
+  <div class="content">
+    <figure><svg id="index-plot" viewBox="0 0 600 234" role="img" aria-label="两站签收件数的基期指数趋势"></svg><figcaption>各站当月件数 ÷ 各站基期件数 × 100。虚线为 100。</figcaption></figure>
+    <aside><h3>8 月相对基期</h3><div id="index-stat" class="stat" aria-live="polite"></div><p id="index-note"></p></aside>
+  </div>
+  <details><summary>查看每月原值与指数</summary><table id="index-data"></table></details>
+</section>
+<section id="target-gap">
+  <div class="section-head">
+    <h2>哪几个月没到当月目标？</h2>
+    <label>查看月份<select id="months"></select></label>
+  </div>
+  <div class="content">
+    <figure><svg id="gap-plot" viewBox="0 0 600 234" role="img" aria-label="逐月实际签收率和当月目标的差，单位为百分点"></svg><figcaption>上方为超过目标，下方为低于目标。空框表示当月实际值或目标缺报。</figcaption></figure>
+    <aside><h3 id="gap-focus"></h3><p id="gap-stat" class="stat" aria-live="polite"></p><p id="gap-note"></p></aside>
+  </div>
+  <details><summary>查看逐月实际与目标</summary><table id="gap-data"></table></details>
+</section>
+<section id="status-strip">
+  <div class="section-head">
+    <h2>未达标是零星出现，还是连着发生？</h2>
+    <label>查看站点<select id="stations"><option value="0">北站</option><option value="1">西站</option></select></label>
+  </div>
+  <div class="content">
+    <figure><svg id="strip-plot" viewBox="0 0 600 143" role="img" aria-label="站点 8 月 1 日至 14 日逐日达标状态"></svg><figcaption>上方为达标，下方为未达标；空框为缺报。日目标均为 95%。</figcaption></figure>
+    <aside><h3 id="strip-focus"></h3><p id="strip-stat" class="stat" aria-live="polite"></p><p id="strip-note"></p></aside>
+  </div>
+  <details><summary>查看逐日原值与状态</summary><table id="strip-data"></table></details>
+</section>
+<footer>月度签收率为当月准时签收件数 ÷ 有效签收件数。日条码取 8 月前 14 天，缺报打断连续判定。</footer>
+</main>
+<script>
+"use strict";
+const $ = id => document.getElementById(id);
+const ns = "http://www.w3.org/2000/svg";
+const reduce = matchMedia("(prefers-reduced-motion: reduce)");
+const months = ["1 月","2 月","3 月","4 月","5 月","6 月","7 月","8 月"];
+const teams = ["北站","西站"];
+const volume = [[8230,8300,8100,9200,9560,9740,10180,10510], [2860,3010,null,3290,3430,3190,3500,3650]];
+const rates = [92.1,91.1,null,92.8,94.3,92.9,91.5,92.4];
+const goals = [92,92,92,93,93,94,94,95];
+const daily = [[95.4,95.3,95.8,null,94.0,93.1,93.9,95.4,95.2,95.1,94.9,95.6,96.0,94.6], [94.4,94.8,95.2,95.3,95.4,95.1,null,93.8,94.1,95.6,95.9,95.0,95.6,95.1]];
+const colors = ["#a51d36","#2d7377"];
+const ink = "#30262d", muted = "#6e6067", grid = "#e4d9dc";
+const monthX = i => 81 + i * 61;
+const show = (v, digits=0) => v===null ? "未报" : Number(v).toLocaleString("zh-CN",{maximumFractionDigits:digits});
+const diff = (v, goal) => v===null || goal===null ? null : Math.round((v-goal)*10)/10;
+const signed = v => (v>0?"+":"")+show(v,1);
+function svg(root, tag, attrs, text) {
+  const element=document.createElementNS(ns,tag);
+  for(const [key,value] of Object.entries(attrs))element.setAttribute(key,value);
+  if(text!==undefined)element.textContent=text;
+  root.append(element);
+  return element;
+}
+function line(root,x1,y1,x2,y2,stroke=grid,dashed=false) {
+  return svg(root,"line",{x1,y1,x2,y2,stroke,"stroke-width":1,"stroke-dasharray":dashed?"4 4":"none"});
+}
+function text(root,x,y,label,anchor="start",color=muted) {
+  svg(root,"text",{x,y,"text-anchor":anchor,fill:color,"font-family":"Microsoft YaHei, sans-serif","font-size":13},label);
+}
+function table(id, headings, rows) {
+  const head=document.createElement("thead"), body=document.createElement("tbody");
+  for(const [rowsForSection,section,tag] of [[[headings],head,"th"],[rows,body,"td"]]){
+    for(const values of rowsForSection){
+      const tr=document.createElement("tr");
+      for(const value of values){
+        const cell=document.createElement(tag);
+        if(tag==="th")cell.scope="col";
+        cell.textContent=value;tr.append(cell);
+      }
+      section.append(tr);
+    }
+  }
+  $(id).replaceChildren(head,body);
+}
+function flash(layer) {
+  if(!reduce.matches)layer.animate([{opacity:.28},{opacity:1}],{duration:270,easing:"ease-out"});
+}
+function renderIndex(transition=false) {
+  const base=Number($("base").value), root=$("index-plot");
+  const indexed=volume.map(row=>row.map(v=>row[base]>0&&v!==null ? v/row[base]*100 : null));
+  const y=v=>189-(v-80)*2.65;
+  root.replaceChildren();
+  for(const tick of [80,90,100,110,120,130,140]){
+    line(root,64,y(tick),522,y(tick),tick===100?"#86747e":grid,tick===100);
+    text(root,55,y(tick)+4,tick,"end");
+  }
+  months.forEach((month,i)=>text(root,monthX(i),217,month,"middle"));
+  line(root,monthX(base),23,monthX(base),190,"#96737d",true);
+  const layer=svg(root,"g",{});
+  indexed.forEach((row,g)=>{
+    let path="",connected=false;
+    row.forEach((value,i)=>{
+      if(value===null){connected=false;return}
+      path+=(connected?"L":"M")+monthX(i)+","+y(value)+" ";connected=true;
+    });
+    if(path)svg(layer,"path",{d:path,stroke:colors[g],"stroke-width":2.8,"stroke-dasharray":g===1?"6 4":"none",fill:"none"});
+    row.forEach((v,i)=>{
+      if(v===null)return;
+      const point=svg(layer,"circle",{cx:monthX(i),cy:y(v),r:i===7?4.4:2.8,fill:colors[g],"data-team":g,"data-month":i});
+      svg(point,"title",{},teams[g]+" "+months[i]+" · 指数 "+show(v,1)+" · "+show(volume[g][i])+" 件");
+    });
+  });
+  teams.forEach((name,g)=>{
+    line(root,533,24+g*23,546,24+g*23,colors[g],g===1);
+    text(root,552,28+g*23,name,"start",colors[g]);
+  });
+  $("index-stat").replaceChildren(...indexed.map((row,g)=>{
+    const item=document.createElement("div"), name=document.createElement("span"), measure=document.createElement("strong");
+    item.className="station-stat";name.textContent=teams[g];
+    measure.textContent=row.at(-1)===null?"无指数":signed(row.at(-1)-100)+"%";
+    item.append(name,measure);return item;
+  }));
+  $("index-note").textContent="基期 "+months[base]+" · "+volume.map((row,g)=>teams[g]+" "+(row[base]>0?show(row[base])+" 件":"缺少有效基值")).join("；")+"。";
+  table("index-data",["期间","北站原值（件）","北站指数","西站原值（件）","西站指数"],
+    months.map((m,i)=>[m,show(volume[0][i]),indexed[0][i]===null?"—":show(indexed[0][i],1),show(volume[1][i]),indexed[1][i]===null?"—":show(indexed[1][i],1)]));
+  if(transition)flash(layer);
+}
+function renderGap(transition=false) {
+  const active=Number($("months").value), root=$("gap-plot");
+  const y=v=>102-v*25;
+  root.replaceChildren();
+  for(const tick of [-3,-2,-1,0,1,2,3]){
+    line(root,65,y(tick),520,y(tick),tick===0?"#86747e":grid);
+    text(root,57,y(tick)+4,tick,"end");
+  }
+  text(root,58,16,"百分点","end");
+  const layer=svg(root,"g",{});
+  const activeX=monthX(active);
+  svg(layer,"rect",{x:activeX-21,y:20,width:42,height:183,fill:"#f2e6e7"});
+  rates.forEach((value,i)=>{
+    const x=monthX(i), d=diff(value,goals[i]);
+    const fill=i===active?colors[0]:d>=0?colors[1]:"#997881";
+    if(d===null)svg(root,"rect",{x:x-6,y:y(0)-6,width:12,height:12,fill:"#fffdfb",stroke:"#806d75","stroke-dasharray":"3 2","data-status":"missing"});
+    else{
+      if(d===0)svg(root,"circle",{cx:x,cy:y(0),r:4,fill,"data-status":"zero"});
+      else svg(root,"rect",{x:x-8,y:Math.min(y(d),y(0)),width:16,height:Math.abs(y(d)-y(0)),fill,"data-status":d>0?"above":"below"});
+      if(i===active)text(root,x,d>=0?y(d)-8:y(d)+16,signed(d),"middle",ink);
+    }
+    text(root,x,222,months[i],"middle",i===active?ink:muted);
+  });
+  const d=diff(rates[active],goals[active]);
+  $("gap-focus").textContent=months[active]+" · "+(d===null?"未报":d<0?"低于目标":d>0?"超过目标":"达到目标");
+  $("gap-stat").textContent=d===null?"缺实际值":signed(d)+" 个百分点";
+  $("gap-note").textContent="实际 "+(rates[active]===null?"未报":show(rates[active],1)+"%")+" · 目标 "+show(goals[active],1)+"%。";
+  table("gap-data",["期间","实际","目标","偏差（百分点）"],
+    months.map((m,i)=>[m,rates[i]===null?"未报":show(rates[i],1)+"%",show(goals[i],1)+"%",diff(rates[i],goals[i])===null?"—":signed(diff(rates[i],goals[i]))]));
+  if(transition)flash(layer);
+}
+function renderStrip(transition=false) {
+  const group=Number($("stations").value), root=$("strip-plot"), values=daily[group];
+  root.replaceChildren();
+  const x=i=>87+i*36;
+  line(root,78,61,563,61,"#86747e");
+  text(root,68,45,"达标","end");text(root,68,92,"未达标","end");
+  const layer=svg(root,"g",{});
+  let run=0, longest=0, ends=[], observed=0, pass=0;
+  const rows=values.map((value,i)=>{
+    const status=value===null?"未报":value>=95?"达标":"未达标";
+    const xPos=x(i);
+    const mark=status==="未报"
+      ?svg(layer,"rect",{x:xPos-6,y:55,width:12,height:12,fill:"#fffdfb",stroke:"#806d75","stroke-dasharray":"3 2"})
+      :svg(layer,"rect",{x:xPos-7,y:status==="达标"?35:64,width:14,height:23,fill:status==="达标"?colors[1]:colors[0]});
+    mark.setAttribute("data-status",status);
+    svg(mark,"title",{},(i+1)+" 日 · "+status+(value===null?"":" · "+show(value,1)+"%"));
+    text(root,xPos,120,i+1,"middle");
+    if(value!==null)observed++;
+    if(status==="达标")pass++;
+    run=status==="未达标"?run+1:0;
+    if(run>longest){longest=run;ends=[]}
+    if(run&&run===longest)ends.push(i);
+    return [i+1,value===null?"未报":show(value,1)+"%",status];
+  });
+  for(const end of ends){
+    const left=x(end-longest+1),right=x(end);
+    line(layer,left-4,100,right+4,100,colors[0]).setAttribute("data-streak","longest");
+  }
+  $("strip-focus").textContent=teams[group]+" · 最长连续未达标";
+  $("strip-stat").textContent=longest+" 天";
+  const spans=ends.map(end=>longest===1?String(end+1):(end-longest+2)+"–"+(end+1));
+  const span=spans.length?spans.join("、")+" 日。":"";
+  $("strip-note").textContent=span+observed+" 天已报，"+pass+" 天达标；"+(values.length-observed)+" 天未报。";
+  table("strip-data",["8 月日期","准时签收率","状态"],rows);
+  if(transition)flash(layer);
+}
+months.forEach((name,i)=>$("months").append(new Option(name,i)));
+$("months").value="7";
+$("base").onchange=()=>renderIndex(true);
+$("months").onchange=()=>renderGap(true);
+$("stations").onchange=()=>renderStrip(true);
+renderIndex();renderGap();renderStrip();
+</script>
+</body>
+</html>

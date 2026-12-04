@@ -1,0 +1,144 @@
+{
+  "designSystem": "finish-line",
+  "title": "终点线上的五毫秒",
+  "series": "巴黎 2024 · 男子 100 米决赛",
+  "provenance": "世界田联决赛成绩、巴黎奥运会田径官方成绩册《男子 100 米决赛分段分析》。反应时间与终点判读以秒计。",
+  "sources": [
+    {
+      "label": "世界田联 · 男子 100 米决赛成绩",
+      "url": "https://worldathletics.org/results/olympic-games/2024/the-xxxiii-olympic-games-7153115/men/100-metres/final/result"
+    },
+    {
+      "label": "巴黎奥运会 · 田径成绩册（男子 100 米决赛分段分析）",
+      "url": "https://iaafmedia.s3.amazonaws.com/misc/olympics/OG2024_ATHLETICS.pdf"
+    },
+    {
+      "label": "世界田联 · 2024 技术规则 19.23.1",
+      "url": "https://worldathletics.org/download/download?filename=3e00c833-d628-4ec7-a2b6-090748942573.pdf&urlslug=Competition+and+Technical+Rules+%E2%80%93+2024+Edition"
+    }
+  ],
+  "timing": {
+    "finishMetres": 100,
+    "rows": [
+      {
+        "rank": 1,
+        "label": "莱尔斯",
+        "code": "USA",
+        "published": "9.79",
+        "precise": "9.784",
+        "reaction": "0.178"
+      },
+      {
+        "rank": 2,
+        "label": "汤普森",
+        "code": "JAM",
+        "published": "9.79",
+        "precise": "9.789",
+        "reaction": "0.176"
+      },
+      {
+        "rank": 3,
+        "label": "科尔利",
+        "code": "USA",
+        "published": "9.81",
+        "precise": null,
+        "reaction": "0.108"
+      },
+      {
+        "rank": 4,
+        "label": "辛比内",
+        "code": "RSA",
+        "published": "9.82",
+        "precise": null,
+        "reaction": "0.149"
+      },
+      {
+        "rank": 5,
+        "label": "雅各布斯",
+        "code": "ITA",
+        "published": "9.85",
+        "precise": null,
+        "reaction": "0.114"
+      },
+      {
+        "rank": 6,
+        "label": "特博戈",
+        "code": "BOT",
+        "published": "9.86",
+        "precise": null,
+        "reaction": "0.178"
+      },
+      {
+        "rank": 7,
+        "label": "贝德纳雷克",
+        "code": "USA",
+        "published": "9.88",
+        "precise": null,
+        "reaction": "0.163"
+      },
+      {
+        "rank": 8,
+        "label": "塞维尔",
+        "code": "JAM",
+        "published": "9.91",
+        "precise": null,
+        "reaction": "0.171"
+      }
+    ],
+    "checkpoints": [
+      {
+        "metres": 30,
+        "first": "3.90",
+        "second": "3.84",
+        "firstRank": 8,
+        "secondRank": 1
+      },
+      {
+        "metres": 60,
+        "first": "6.44",
+        "second": "6.41",
+        "firstRank": 3,
+        "secondRank": 1
+      },
+      {
+        "metres": 90,
+        "first": "8.93",
+        "second": "8.92",
+        "firstRank": 2,
+        "secondRank": 1
+      }
+    ]
+  },
+  "slides": [
+    {
+      "kind": "cover",
+      "title": "谁先冲线？",
+      "lead": ""
+    },
+    {
+      "kind": "precision",
+      "title": "金银牌之间，只有五毫秒",
+      "lead": "百米成绩进位到百分秒。莱尔斯的 9.784 秒和汤普森的 9.789 秒，都记作 9.79 秒。"
+    },
+    {
+      "kind": "field",
+      "title": "八人全部跑进十秒",
+      "lead": "首尾相差 0.12 秒。此页按公布成绩比较，保留到百分秒。"
+    },
+    {
+      "kind": "reaction",
+      "title": "起跑反应最快的人，拿了铜牌",
+      "lead": "科尔利的起跑反应用时 0.108 秒，比莱尔斯快 70 毫秒。"
+    },
+    {
+      "kind": "checkpoints",
+      "title": "从第八到第二，莱尔斯追到最后十米",
+      "lead": "汤普森始终先过前三个计时点。90 米处，他的领先只剩 0.01 秒。"
+    },
+    {
+      "kind": "closing",
+      "title": "最后十米，冠军换了人",
+      "lead": ""
+    }
+  ]
+}

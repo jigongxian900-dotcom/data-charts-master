@@ -1,0 +1,15 @@
+{
+  "progress": [
+    {"date":"2026-05-06","plan":42,"actual":41},
+    {"date":"2026-05-13","plan":60,"actual":52},
+    {"date":"2026-05-20","plan":78,"actual":68},
+    {"date":"2026-05-27","plan":90,"actual":null}
+  ],
+  "limits":{"investigate":5,"escalate":10},
+  "tasks":[
+    {"id":"site","name":"场地确认","duration":2,"after":[]},
+    {"id":"cooling","name":"冷机联调","duration":4,"after":["site"]},
+    {"id":"probe","name":"探头校准","duration":2,"after":["site"]},
+    {"id":"accept","name":"验收记录","duration":2,"after":["cooling","probe"]}
+  ]
+}

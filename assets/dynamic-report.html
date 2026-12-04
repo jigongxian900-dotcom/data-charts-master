@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>区域经营分析 · @@DATE@@</title>
+<style>@@STYLE@@</style>
+</head>
+<body>
+<header class="mast shell">
+  <div class="mast-brand">区域经营分析 <time>@@DATE@@</time></div>
+  <nav aria-label="报告章节"><a href="#markets">市场差额</a><a href="#growth">增长来源</a><a href="#stores">同店观察</a><a href="#review">下次复盘</a></nav>
+</header>
+<main class="shell">
+  <section class="lead">
+    <div><h1>@@HEADING@@</h1><p>@@BLURB@@</p></div>
+    @@HERO@@
+  </section>
+  <section class="section market-section" id="markets">
+    <header class="section-head"><div><h2>各市场差额与同比</h2><p id="rank-caption"></p></div>
+      <div class="measure" role="group" aria-label="比较指标">
+        <button type="button" data-measure="gap">目标缺口</button>
+        <button type="button" data-measure="contribution">同比增量</button>
+        <button type="button" data-measure="sameStoreGrowth">同店同比</button>
+      </div>
+    </header>
+    <div class="chart-layout">
+      <div class="rank-wrap" role="region" aria-label="市场排名" tabindex="0"><svg id="rank" width="760" role="group" aria-label="选择市场查看明细"></svg></div>
+      <aside class="selected-reading" id="selection">
+        <span class="selected-word">当前市场</span>
+        <div aria-live="polite"><h3 id="market-name"></h3>
+          <div id="market-key"><b></b><span></span></div>
+          <dl id="market-facts"></dl>
+        </div>
+        <label class="comparison-label">对照市场<select id="compare"><option value="">选择市场</option></select></label>
+        <p id="compare-result" aria-live="polite" hidden></p>
+        <div class="compare-ruler" id="compare-ruler" aria-hidden="true" hidden><i></i><b></b><b></b></div>
+      </aside>
+    </div>
+  </section>
+  @@GROWTH@@
+  <section class="section stores-section" id="stores">
+    <header class="section-head"><div><h2>@@STORES@@</h2><p>横轴为营业额同比，@@METRIC@@。@@RISKNAMES@@</p></div></header>
+    <div class="chart-layout scatter-layout">
+      <div class="scatter-wrap" role="region" aria-label="全量与同店增速" tabindex="0"><svg id="scatter" width="760" viewBox="0 0 760 359" role="group" aria-label="选择市场查看两组同比"></svg></div>
+      <aside class="store-reading" aria-live="polite">
+        <h3 id="scatter-name"></h3>
+        <div id="scatter-facts"></div>
+        <p id="scatter-comment"></p>
+      </aside>
+    </div>
+  </section>
+  @@ACTIONS@@
+  <footer class="source">
+    <p>@@SOURCE@@ · @@PERIOD@@</p>
+    @@MATERIALS@@
+  </footer>
+</main>
+<script type="application/json" id="report-model">@@DATA@@</script>
+<script>@@MOTION@@</script>
+<script>@@SCRIPT@@</script>
+</body>
+</html>

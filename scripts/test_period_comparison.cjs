@@ -1,0 +1,21 @@
+'use strict';
+const assert=require('node:assert/strict');const path=require('node:path');
+const modulePath=process.env.PERIOD_COMPARISON_MODULE||path.join(__dirname,'../assets/period-comparison.js');
+const {comparePeriods:c}=require(modulePath);const results=[];
+function test(name,fn){try{fn();results.push({name,pass:true});}catch(e){results.push({name,pass:false,error:e.message});}}
+test('positive baseline fraction not percentage',()=>{assert.deepEqual(c(80,100),{previous:80,current:100,delta:20,relativeChange:.25,rateStatus:'defined',direction:'up'});});
+test('positive decline to zero and negative',()=>{assert.equal(c(100,0).relativeChange,-1);assert.equal(c(100,-20).relativeChange,-1.2);assert.equal(c(100,-20).direction,'down')});
+test('negative baseline magnitude and sign',()=>{assert.deepEqual(c(-20,-10),{previous:-20,current:-10,delta:10,relativeChange:null,rateStatus:'negative-baseline',direction:'up'});assert.equal(c(-10,-20).delta,-10);assert.equal(c(-10,10).delta,20);});
+test('zero baseline positive negative and zero',()=>{for(const now of [5,-5,0]){const r=c(0,now);assert.equal(r.delta,now);assert.equal(r.relativeChange,null);assert.equal(r.rateStatus,'zero-baseline');}});
+test('negative zero baseline and delta normalization',()=>{const r=c(-0,-0);assert.ok(Object.is(r.previous,-0));assert.equal(r.rateStatus,'zero-baseline');assert.ok(Object.is(r.delta,0));assert.equal(r.direction,'flat');assert.equal(c(-0,2).rateStatus,'zero-baseline');});
+test('explicit missing either or both',()=>{for(const [a,b] of [[null,1],[1,null],[null,null],[-2,null]]){const r=c(a,b);assert.equal(r.delta,null);assert.equal(r.relativeChange,null);assert.equal(r.rateStatus,'missing');assert.equal(r.direction,'unknown');}});
+test('missing does not hide invalid other value',()=>{assert.throws(()=>c(null,undefined),TypeError);assert.throws(()=>c(NaN,null),TypeError);});
+test('types and nonfinite rejected on both arguments',()=>{for(const bad of [undefined,'0',true,false,{},[],NaN,Infinity,-Infinity,1n]){assert.throws(()=>c(bad,1),TypeError);assert.throws(()=>c(1,bad),TypeError);}});
+test('absolute difference overflow rejected',()=>{assert.throws(()=>c(-Number.MAX_VALUE,Number.MAX_VALUE),RangeError);assert.throws(()=>c(Number.MAX_VALUE,-Number.MAX_VALUE),RangeError);});
+test('relative overflow rejected',()=>assert.throws(()=>c(Number.MIN_VALUE,1),RangeError));
+test('finite extremes and tiny values',()=>{assert.equal(c(Number.MAX_VALUE,Number.MAX_VALUE).delta,0);assert.equal(c(Number.MIN_VALUE,2*Number.MIN_VALUE).relativeChange,1);assert.equal(c(-Number.MIN_VALUE,0).delta,Number.MIN_VALUE);});
+test('frozen result and strict mutation rejected',()=>{for(const r of [c(1,2),c(null,1)]){assert.ok(Object.isFrozen(r));assert.throws(()=>{r.delta=9},TypeError);assert.throws(()=>{r.newField=9},TypeError);}});
+test('independent results do not share state',()=>{const a=c(5,10),b=c(5,10);assert.notEqual(a,b);assert.deepEqual(a,b);c(100,1);assert.equal(a.delta,5)});
+test('different unit examples no performance inference',()=>{const rain=c(40,10),temperature=c(-5,3),currency=c(1250,1500),latency=c(200,100);assert.equal(rain.relativeChange,-.75);assert.equal(temperature.delta,8);assert.equal(temperature.relativeChange,null);assert.equal(currency.relativeChange,.2);assert.equal(latency.relativeChange,-.5);assert.equal(rain.direction,latency.direction);assert.equal('improved' in rain,false)});
+test('positive unit rescale preserves rate',()=>{const a=c(120,150),b=c(120000,150000);assert.equal(a.relativeChange,b.relativeChange);assert.equal(b.delta,a.delta*1000)});
+const report={scope:'Independent bounded numeric contract audit; not visualization or causal validation',passed:results.filter(r=>r.pass).length,total:results.length,results};console.log(JSON.stringify(report,null,2));if(report.passed!==report.total)process.exitCode=1;

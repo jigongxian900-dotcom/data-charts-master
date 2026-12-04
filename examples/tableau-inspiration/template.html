@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>见数 · 可视化灵感索引</title>
+<style>
+:root { color-scheme: light; --paper:#f5f1e8; --ink:#272820; --sub:#56564d; --rule:#d1c8b5; --accent:#8e3024; font-family:"Microsoft YaHei","PingFang SC",sans-serif; color:var(--ink); background:var(--paper) }
+* { box-sizing:border-box }
+body { margin:0 }
+main { max-width:1200px; margin:auto; padding:48px clamp(20px,5vw,72px) 70px }
+h1,h2,h3,p,dd { margin:0 }
+h1,h2 { font-family:"Noto Serif CJK SC","Source Han Serif SC","Songti SC","SimSun",Georgia,serif }
+h1 { font-size:clamp(32px,5.8vw,68px); letter-spacing:-.035em; line-height:1.13; margin:14px 0 }
+h2 { font-size:clamp(23px,3vw,34px); margin-bottom:14px }
+h3 { font-size:1rem; line-height:1.45 }
+p,dd { line-height:1.72 }
+small,.minor { color:var(--sub); font-size:.82rem }
+a { color:var(--accent); text-underline-offset:.21em }
+a:hover { text-decoration-thickness:2px }
+:focus-visible { outline:2px solid #8e3024; outline-offset:4px }
+header { border-top:4px solid var(--ink); padding:24px 0 28px }
+header .minor { letter-spacing:.12em }
+section { margin-top:34px }
+.extended { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,285px),1fr)); gap:0 24px; margin-bottom:26px }
+.extended article { border-top:1px solid var(--rule); padding:13px 0 }
+.extended article p { margin:.45rem 0; font-size:.89rem }
+.extended article[hidden] { display:none }
+.jump { display:flex; flex-wrap:wrap; gap:6px 20px; margin-top:14px; font-size:.88rem }
+#collections { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr)); border-top:1px solid var(--rule); border-bottom:1px solid var(--rule) }
+#collections article { padding:18px 18px 18px 0 }
+#collections article + article { border-inline-start:1px solid var(--rule); padding-inline-start:18px }
+#collections h3 { margin:.3rem 0 }
+#collections p { margin:.55rem 0; font-size:.9rem }
+.controls { display:flex; gap:16px; flex-wrap:wrap; align-items:end; margin-bottom:16px }
+.controls label { display:grid; gap:6px; color:var(--sub); font-size:.88rem }
+.controls label:first-child { flex:1 1 250px }
+input,select { max-width:100%; min-width:0; border:1px solid #9a907d; color:var(--ink); background:#fffdf8; padding:9px 12px; border-radius:0; font:inherit }
+.focus { border-left:3px solid var(--accent); background:#ece4d6; padding:14px 18px }
+.focus dl { display:grid; gap:8px }
+dt { color:var(--sub); font-weight:600; font-size:.82rem; margin-bottom:3px }
+dd { font-size:.92rem }
+#count { margin:16px 0 7px }
+.cases article { display:grid; grid-template-columns:minmax(175px,1fr) 2.2fr; gap:18px; border-top:1px solid var(--rule); padding:16px 0 }
+.cases article[hidden] { display:none }
+.cases .question { font-weight:700 }
+.cases .by { margin-top:6px }
+.cases details { margin-top:9px }
+summary { cursor:pointer; font-size:.85rem; color:var(--accent); width:fit-content }
+.cases dl { margin:10px 0 0; display:grid; gap:9px }
+.source-links { display:flex; flex-wrap:wrap; gap:6px 14px; font-size:.8rem; margin-top:9px }
+#palettes { display:grid; grid-template-columns:repeat(auto-fit,minmax(126px,1fr)); gap:10px; margin:14px 0 0 }
+#palettes article { border:1px solid var(--rule); padding:10px 9px }
+#palettes svg { width:100%; display:block; height:24px; margin-bottom:8px }
+footer { margin-top:35px; padding-top:14px; border-top:1px solid var(--rule) }
+@media (max-width:650px) { main { padding-top:22px } #collections { grid-template-columns:1fr } #collections article + article { border-inline-start:0; border-top:1px solid var(--rule); padding-inline-start:0 } .cases article { grid-template-columns:1fr; gap:8px } }
+</style>
+</head>
+<body>
+<main>
+<header>
+<p class="minor">见数 / 设计参考</p>
+<h1>可视化灵感索引</h1>
+<p>从读者要判断的问题出发，查原作、数据条件和可以迁移的做法。</p>
+<nav class="jump" aria-label="本页内容"><a href="#learning-heading">教程与设计图鉴</a><a href="#collections-heading">Tableau 图鉴</a><a href="#case-heading">按关系找案例</a><a href="#palette-heading">原版七套色板</a><a href="../variants/index.html">图型变体与配色对照</a><a href="../motion-gallery/index.html">十二图动效展厅</a><a href="../motion-composition/index.html">两组动效组合</a><a href="../workflow/index.html">流程图与实绩</a></nav>
+</header>
+<section aria-labelledby="learning-heading">
+<h2 id="learning-heading">教程与设计图鉴</h2>
+<div class="controls"><label>搜索教程<input id="learning-query" type="search" placeholder="如 阶梯线、分箱、区间、热图"></label></div>
+<p class="minor" id="learning-count" role="status"></p>
+<div class="extended" id="learning"></div>
+</section>
+<section aria-labelledby="collections-heading">
+<h2 id="collections-heading">同类图鉴与手册</h2>
+<div class="extended" id="extended"></div>
+</section>
+<section aria-labelledby="source-collections-heading">
+<h2 id="source-collections-heading">三个研究起点</h2>
+<div id="collections" aria-label="三本图集"></div>
+</section>
+<section>
+<h2 id="case-heading">按数据关系找案例</h2>
+<div class="controls">
+<label>搜索案例<input id="query" type="search" placeholder="如 达成率、分母、趋势、KPI"></label>
+<label>数据关系<select id="relation"><option value="">全部关系</option></select></label>
+</div>
+<div class="focus" id="relation-note" hidden></div>
+<p class="minor" id="count" role="status"></p>
+<div class="cases" id="cases"></div>
+</section>
+<section>
+<h2 id="palette-heading">原版七套色板</h2>
+<p>左至右为底色、主文字、主强调、次强调、参照。同一色板可配快读、复盘、叙事和图件核查。</p>
+<div id="palettes"></div>
+</section>
+<footer><p class="minor">原作核验包括静态预览与文字资料。卡片记录各项证据。</p><div class="source-links" id="discovery"></div></footer>
+</main>
+<script type="application/json" id="data">__ATLAS_DATA__</script>
+<script>
+const data=JSON.parse(document.getElementById("data").textContent);
+const $=id=>document.getElementById(id);
+function node(tag, value, className) {
+  const element=document.createElement(tag);
+  if (value) element.textContent=value;
+  if (className) element.className=className;
+  return element;
+}
+function link(url, value) {
+  const a=node("a",value);
+  a.href=url;
+  return a;
+}
+function fact(label, text) {
+  const group=node("div");
+  group.append(node("dt",label),node("dd",text));
+  return group;
+}
+function sources(primary, source) {
+  const row=node("div",null,"source-links");
+  row.append(link(primary,"打开原作"));
+  if (source && source!==primary) row.append(link(source,"相关来源"));
+  return row;
+}
+for (const [target,collection] of [["learning",data.learning_collections],["extended",data.extended_collections],["collections",data.collections]]) {
+  for (const item of collection) {
+    const article=node("article");
+    article.append(node("small",item.step),node("h3",item.title),node("p",item.author,"minor"),
+      node("p",item.lesson),node("p",item.action),node("small",item.evidence),
+      sources(item.primary_url,item.source_url));
+    $(target).append(article);
+  }
+}
+const learningCards=Array.from($("learning").children,article=>({
+  article, keywords:article.textContent.toLowerCase()
+}));
+function searchLearning() {
+  const words=$("learning-query").value.toLowerCase().trim().split(/\s+/u).filter(Boolean);
+  let total=0;
+  for (const {article,keywords} of learningCards) {
+    const matches=words.every(word=>keywords.includes(word));
+    article.hidden=!matches;
+    if (matches) total+=1;
+  }
+  $("learning-count").textContent=total ? `${total} 项学习资料` : "没有匹配教程。可缩短搜索词。";
+}
+$("learning-query").addEventListener("input",searchLearning);
+searchLearning();
+for (const relation of data.relations) {
+  const option=node("option",relation.label);
+  option.value=relation.id;
+  $("relation").append(option);
+}
+const index=new Map(data.relations.map(relation=>[relation.id,relation]));
+const notes=$("relation-note");
+const count=$("count");
+const catalog=$("cases");
+const cards=data.cases.map(item=>{
+  const article=node("article");
+  const identity=node("div");
+  identity.append(node("h3",item.title),node("p",item.author,"minor by"),sources(item.primary_url,item.source_url));
+  const detail=node("div");
+  const expandable=node("details");
+  const list=node("dl");
+  list.append(fact("输入条件",item.data_relation),fact("迁移边界",item.fallback),fact("观察证据",item.evidence));
+  expandable.append(node("summary","查看条件、边界与证据"),list);
+  detail.append(node("p",item.business_question,"question"),node("p",item.mechanism),expandable);
+  article.append(identity,detail);
+  catalog.append(article);
+  const keywords=[item.title,item.author,item.business_question,item.data_relation,item.mechanism,item.fallback,
+    ...item.relations.map(id=>index.get(id).label)].join(" ").toLowerCase();
+  return {article,keywords,relations:item.relations};
+});
+function update() {
+  const id=$("relation").value;
+  const selected=index.get(id);
+  notes.hidden=!selected;
+  if (selected) {
+    const list=node("dl");
+    list.append(fact(selected.question,selected.data_contract),fact("优先试",selected.encoding),fact("容易选错",selected.fallback));
+    notes.replaceChildren(list);
+  }
+  const words=$("query").value.toLowerCase().trim().split(/\s+/u).filter(Boolean);
+  let total=0;
+  for (const card of cards) {
+    const show=(!id||card.relations.includes(id))&&words.every(word=>card.keywords.includes(word));
+    card.article.hidden=!show;
+    if (show) total+=1;
+  }
+  count.textContent=total ? `${total} 个案例` : "没有匹配案例。可切换关系或缩短搜索词。";
+}
+$("query").addEventListener("input",update);
+$("relation").addEventListener("change",update);
+update();
+const ns="http://www.w3.org/2000/svg";
+for (const palette of data.palettes) {
+  const article=node("article");
+  const svg=document.createElementNS(ns,"svg");
+  svg.setAttribute("viewBox","0 0 100 24");
+  svg.setAttribute("preserveAspectRatio","none");
+  svg.setAttribute("role","img");
+  svg.setAttribute("aria-label","底色、主文字、强调、次强调、参照色");
+  [palette.paper,palette.ink,palette.accent,palette.accent2,palette.neutral].forEach((color,i)=>{
+    const rect=document.createElementNS(ns,"rect");
+    rect.setAttribute("x",i*20);
+    rect.setAttribute("width",20);
+    rect.setAttribute("height",24);
+    rect.setAttribute("fill",color);
+    svg.append(rect);
+  });
+  article.append(svg,node("h3",palette.name),node("small",palette.accent));
+  $("palettes").append(article);
+}
+for (const item of data.discovery) $("discovery").append(link(item.url,item.title));
+</script>
+</body>
+</html>

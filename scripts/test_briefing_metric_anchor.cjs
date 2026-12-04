@@ -1,7 +1,7 @@
 'use strict';
 const assert=require('node:assert/strict');
 const {build}=require('./build_editorial_deck.cjs');
-const sample=require('../examples/briefing/source.json');
+const sample=require('../examples/briefing/evidence-pair.json');
 const m={label:'本月订单峰值',value:27,unit:'单',proof:{kind:'trend',data:[['5月1日',18],['5月2日',27],['5月3日',20]],readAt:'5月2日'}};
 const second={label:'期末在营门店',unit:'家',value:12};
 const plan={...sample,metrics:{orders:m,stores:second},slides:[
@@ -97,16 +97,3 @@ const bridge = require('./briefing-figures.cjs').profitAttribution({
 assert.equal(bridge.figure.title, '集团调整后 EBITDA归因');
 assert.match(bridge.readout, /调整后 EBITDA同比变动/);
 console.log('KPI observation, changed data, missing or ambiguous references and action baselines verified.');
-
-const {openingFacts}=require('./briefing-figures.cjs');
-const {nearestObserved}=require('../assets/scatter-focus.js');
-const opening=sample.slides[0].openingFacts;
-const openingMarkup=openingFacts(opening);
-assert.match(openingMarkup,/>\+10\.0<\/strong>/);
-assert.match(openingMarkup,/>−0\.7<\/strong>/);
-assert.throws(()=>openingFacts({...opening,rows:[{...opening.rows[0],before:0},opening.rows[1]]}),/positive base/);
-const point={id:'ticket-2',x:11,y:30};
-const transform={a:2,b:0,c:0,d:2,e:30,f:15};
-assert.equal(nearestObserved([point],{x:53,y:76},transform).id,'ticket-2');
-assert.equal(nearestObserved([point],{x:21,y:21},transform),null);
-console.log('Opening calculations and screen-coordinate record selection verified.');

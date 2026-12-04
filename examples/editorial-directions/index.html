@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>见数 · 三种报告风格</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#f7f6f2;color:#292621;font:16px/1.5 "Microsoft YaHei",sans-serif}
+  main{max-width:1740px;margin:auto;padding:30px clamp(18px,4vw,52px)}
+  header{border-top:2px solid #292621;display:flex;align-items:end;justify-content:space-between;gap:14px;padding:14px 0 22px}
+  h1{font:700 clamp(33px,5vw,62px)/1.08 "Noto Serif CJK SC",SimSun,serif;margin:0}
+  p{margin:0;color:#5e5954}
+  .gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+  figure{margin:0;min-width:0}
+  figcaption{display:flex;justify-content:space-between;gap:8px;align-items:baseline;padding:7px 0;font-size:15px}
+  strong{font-size:21px}
+  a{color:inherit;text-underline-offset:.22em}
+  .screen{height:clamp(200px,27vw,430px);overflow:hidden;position:relative;border:1px solid #c8c3bb}
+  iframe{width:1360px;height:1000px;transform-origin:0 0;position:absolute;border:0}
+  @media(max-width:740px){.gallery{grid-template-columns:1fr}header{display:block}.screen{height:60vw}}
+</style>
+</head>
+<body>
+<main>
+  <header><h1>见数的三种报告风格</h1><p>同一份纽约公共交通票款数据</p></header>
+  <div class="gallery">
+    <figure><figcaption><strong>胶印红</strong><a href="print-red.html" target="_blank" rel="noopener">打开报告 ↗</a></figcaption><div class="screen"><iframe title="胶印红" src="print-red.html"></iframe></div></figure>
+    <figure><figcaption><strong>午夜青</strong><a href="midnight-cyan.html" target="_blank" rel="noopener">打开报告 ↗</a></figcaption><div class="screen"><iframe title="午夜青" src="midnight-cyan.html"></iframe></div></figure>
+    <figure><figcaption><strong>工装蓝</strong><a href="shop-blue.html" target="_blank" rel="noopener">打开报告 ↗</a></figcaption><div class="screen"><iframe title="工装蓝" src="shop-blue.html"></iframe></div></figure>
+  </div>
+  <p><a href="kpi-deck.html" target="_blank" rel="noopener">打开分组 KPI 演示 ↗</a></p>
+</main>
+<script>
+const resize=new ResizeObserver(entries=>{
+  for(const {target} of entries)target.firstElementChild.style.transform='scale('+(target.clientWidth/1360)+')';
+});
+document.querySelectorAll('.screen').forEach(element=>resize.observe(element));
+</script>
+</body>
+</html>

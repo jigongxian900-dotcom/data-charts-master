@@ -1,0 +1,63 @@
+{
+  "format": "report",
+  "reportStyle": "chronicle",
+  "palette": "saddle-orange",
+  "evidenceSpread": true,
+  "chapter": "德国自行车市场",
+  "scope": "2017–2025 年 · 德国全年销售",
+  "title": "德国自行车销量再降，电助力车仍过半",
+  "lead": "2025 年售出约 380 万辆，比 2024 年少约 10 万辆。其中电助力车约 200 万辆，占当年销量约 53%。",
+  "heroChart": "volume-share",
+  "figures": [
+    {
+      "id": "volume-share",
+      "kind": "volumeShare",
+      "title": "2023 年起，电助力车占销量一半以上",
+      "totalLabel": "自行车总销量",
+      "partLabel": "电助力车",
+      "unit": "万辆",
+      "data": [
+        ["2017", 390, 70],
+        ["2018", 420, 100],
+        ["2019", 430, 140],
+        ["2020", 500, 200],
+        ["2021", 470, 200],
+        ["2022", 460, 220],
+        ["2023", 400, 210],
+        ["2024", 390, 210],
+        ["2025", 380, 200]
+      ]
+    }
+  ],
+  "evidenceKpis": [
+    {
+      "kind": "columns",
+      "label": "全年总销量",
+      "unit": "万辆",
+      "emphasis": true,
+      "context": "2020 年高点为 500 万辆。",
+      "data": [["2017",390],["2018",420],["2019",430],["2020",500],["2021",470],["2022",460],["2023",400],["2024",390],["2025",380]]
+    },
+    {
+      "kind": "goal",
+      "label": "电助力车销量占比",
+      "unit": "%",
+      "actual": 52.6,
+      "target": 50,
+      "maximum": 100,
+      "direction": "higher",
+      "referenceLabel": "半数",
+      "context": "2025 年售出约 200 万辆。"
+    },
+    {
+      "kind": "trend",
+      "label": "自行车销售额",
+      "unit": "亿欧元",
+      "context": "上年为 63.3 亿欧元。",
+      "data": [["2017",27.2],["2018",30.7],["2019",40],["2020",64.4],["2021",65.6],["2022",73.6],["2023",70.6],["2024",63.3],["2025",58.5]]
+    }
+  ],
+  "closing": "销量采用 ZIV 公布的取整值。图中占比由同年的电助力车销量除以总销量估算。",
+  "provenance": "ZIV《德国自行车产业 2025 年市场数据》，第 14、16 页",
+  "source": "https://www.ziv-zweirad.de/wp-content/uploads/2026/03/Marktdaten-Fahrradwirtschaft-2025.pdf#page=17"
+}

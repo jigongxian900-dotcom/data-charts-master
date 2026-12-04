@@ -1,0 +1,157 @@
+.kit{
+  --paper:#E9EAEC;--ink:#231f20;--muted:#625755;--rule:#c3b2a2;
+  --base:#854a45;--accent:#9b3829;--ghost:#d7c8b8;--counter:#e1d5c5;
+  --title:"Noto Serif SC","Songti SC",SimSun,serif;
+  --body:"Noto Sans SC","Microsoft YaHei",sans-serif;--digits:"Bahnschrift","Arial",sans-serif;
+  --slow:.88s;--hold:.56s;
+  margin:0;overflow:hidden;background:var(--paper);color:var(--ink);font-family:var(--body)
+}
+.kit[data-style="narrative"]{
+  --paper:#13252b;--ink:#f7ead1;--muted:#b4c7c6;--rule:#5c7174;
+  --base:#a8cfcb;--accent:#ffc08c;--ghost:#344e51;--counter:#21393d;
+  --slow:1.12s;--hold:.66s
+}
+.kit[data-style="audit"]{
+  --paper:#ecf1f4;--ink:#172a3b;--muted:#465d6f;--rule:#a1b5c4;
+  --base:#47738d;--accent:#9d372b;--ghost:#c6d3dd;--counter:#dce6ec;
+  --title:"Noto Sans SC","Microsoft YaHei",sans-serif;--slow:.76s;--hold:.44s
+}
+.kit,.kit *{box-sizing:border-box}
+.kit .scene{font:400 22px/1.46 var(--body)}
+.kit .scene[data-tone="counter"]{background:var(--counter)}
+.kit .page-head{position:absolute;left:84px;right:90px;top:69px;z-index:1;pointer-events:none}
+.kit .page-head .topic{margin:0;color:var(--accent);font:660 21px/1.3 var(--body);letter-spacing:.08em}
+.kit .page-head h2{margin:21px 0 0;font:620 66px/1.14 var(--title);letter-spacing:-.057em;text-wrap:balance}
+.kit .page-head h2 span{display:block}
+.kit .page-head .note{margin:21px 0 0;color:var(--muted);font-size:24px;line-height:1.5;max-width:920px}
+.kit .dominant{position:absolute;z-index:2;font-variant-numeric:tabular-nums}
+.kit .dominant b{display:block;font:620 min(var(--hero-size,111px),calc(924px / var(--digit-count,8)))/.96 var(--digits);letter-spacing:-.069em;color:var(--accent)}
+.kit .dominant span{display:block;margin-top:14px;color:var(--muted);font-size:22px;font-weight:600}
+.kit .chart-area{position:absolute;top:293px;left:82px;right:85px;bottom:104px}
+.kit .chart-area .plot{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.kit .plot text{fill:var(--ink);font-family:var(--body);font-variant-numeric:tabular-nums}
+.kit .plot .sm{font-size:23px;fill:var(--muted)}
+.kit .plot .label{font-size:25px;font-weight:650}
+.kit .plot .read{font:660 34px var(--digits);letter-spacing:-.035em}
+.kit .plot .major{font:650 62px var(--digits);fill:var(--accent);letter-spacing:-.065em}
+.kit .plot .gloss{stroke:var(--rule);fill:none;stroke-width:1.15}
+.kit .plot .main{fill:var(--accent)}
+.kit .plot .data{fill:var(--base)}
+.kit .plot .context{fill:var(--ghost)}
+.kit .plot .ink{fill:var(--ink)}
+.kit .plot .evidence-line{stroke:var(--base);fill:none;stroke-width:5.5;stroke-linecap:round;stroke-linejoin:round}
+.kit .plot .bar-dot,.kit .plot .bar-tick,.kit .plot .slender-bar{display:none}
+.kit[data-style="narrative"] .plot .broad-bar,.kit[data-style="audit"] .plot .broad-bar{display:none}
+.kit[data-style="narrative"] .plot .bar-dot,.kit[data-style="narrative"] .plot .slender-bar,
+.kit[data-style="audit"] .plot .bar-tick,.kit[data-style="audit"] .plot .slender-bar{display:inline}
+.kit .plot .point{stroke:var(--paper);stroke-width:2}
+.kit .plot .paper-label{fill:var(--paper);font-weight:660}
+.kit .plot .upper{transform-box:fill-box;transform-origin:left center}
+.kit .frame-foot{position:absolute;bottom:27px;left:84px;right:85px;display:flex;justify-content:space-between;gap:30px;padding-top:14px;border-top:1px solid var(--rule);color:var(--muted);font-size:16px}
+.kit .frame-foot time{font-variant-numeric:tabular-nums}
+.kit .scene-trajectory .page-head,.kit .scene-structure .page-head,.kit .scene-ledger .page-head,
+.kit .scene-bridge .page-head,.kit .scene-parallel .page-head{right:451px}
+.kit .scene-trajectory .dominant,.kit .scene-structure .dominant,.kit .scene-ledger .dominant,
+.kit .scene-bridge .dominant,.kit .scene-parallel .dominant{right:85px;top:74px;text-align:right}
+.kit .scene-poster .page-head{width:687px;top:121px}
+.kit .scene-poster .page-head h2{font-size:104px;max-width:680px;margin-top:30px}
+.kit .scene-poster .page-head .note{max-width:490px}
+.kit .scene-poster .dominant{left:84px;top:627px}
+.kit .scene-poster .chart-area{left:752px;top:186px;right:86px;bottom:175px}
+.kit .scene-compare .page-head,.kit .scene-rank .page-head{width:530px;top:150px}
+.kit .scene-compare .page-head h2,.kit .scene-rank .page-head h2{font-size:68px}
+.kit .scene-compare .dominant,.kit .scene-rank .dominant{left:84px;top:570px}
+.kit .scene-compare .chart-area,.kit .scene-rank .chart-area{left:646px;top:160px;right:80px;bottom:174px}
+.kit .scene-decision .page-head{top:158px;right:661px}
+.kit .scene-decision .page-head h2{font-size:87px}
+.kit .scene-decision .dominant{left:880px;right:86px;top:192px;text-align:right}
+.kit .scene-decision .dominant b{--hero-size:153px}
+.kit .scene-decision .actions{position:absolute;left:86px;right:86px;top:568px;display:flex;gap:23px}
+.kit .scene-decision .actions p{flex:1;margin:0;padding:20px 7px 15px;border-top:1px solid var(--rule);font-size:25px;line-height:1.45}
+.kit[data-style="briefing"] .page-head h2{font-family:var(--body);font-size:68px;font-weight:790;letter-spacing:-.064em}
+.kit[data-style="briefing"] .scene-ledger .page-head{top:82px}
+.kit[data-style="narrative"] .scene-trajectory .page-head{top:96px}
+.kit[data-style="narrative"] .scene-trajectory .chart-area{top:310px}
+.kit[data-style="audit"] .page-head h2{font-size:61px;letter-spacing:-.056em}
+.kit[data-style="audit"] .scene-poster .dominant b{--hero-size:110px}
+.kit[data-style="audit"] .chart-area{border-block:1px solid var(--rule)}
+.kit[data-style="audit"] .scene-ledger .dominant b{--hero-size:101px}
+/* Meeting: a colored metric field, then wide evidence that reads across the room. */
+.kit[data-style="briefing"]{
+  --paper:#F2F3F5;--ink:#24201d;--muted:#665650;--rule:#beb0a5;
+  --base:#776d62;--accent:#a72932;--counter:#eee5dc;--signal:#8e2730
+}
+.kit[data-style="briefing"] .scene-poster:before{
+  content:"";position:absolute;inset:0 auto 0 0;width:565px;background:var(--signal)
+}
+.kit[data-style="briefing"] .scene-poster .page-head{left:634px;right:84px;width:auto;top:88px}
+.kit[data-style="briefing"] .scene-poster .page-head h2{font-size:80px;max-width:none}
+.kit[data-style="briefing"] .scene-poster .page-head .note{max-width:760px}
+.kit[data-style="briefing"] .scene-poster .dominant{left:80px;top:365px;width:438px}
+.kit[data-style="briefing"] .scene-poster .dominant b{--hero-size:130px;color:#fff8ec}
+.kit[data-style="briefing"] .scene-poster .dominant span,.kit[data-style="briefing"] .scene-poster .frame-foot span{color:#fff8ec}
+.kit[data-style="briefing"] .scene-poster .chart-area{left:623px;top:382px;bottom:91px}
+.kit[data-style="briefing"] :is(.scene-compare,.scene-rank) .page-head{top:64px;width:740px}
+.kit[data-style="briefing"] :is(.scene-compare,.scene-rank) .dominant{top:113px;left:auto;right:83px;text-align:right}
+.kit[data-style="briefing"] :is(.scene-compare,.scene-rank) .chart-area{left:154px;right:131px;top:348px;bottom:76px}
+.kit[data-style="briefing"] .scene-decision .page-head h2{font-size:84px}
+.kit[data-style="briefing"] .scene-decision .actions p{border-top:5px solid var(--accent)}
+/* Narrative: open landscape across the page, asymmetry, and a restrained accent. */
+.kit[data-style="narrative"] .scene-poster .page-head{left:90px;top:80px;right:89px;width:auto}
+.kit[data-style="narrative"] .scene-poster .page-head h2{font-size:90px;max-width:800px}
+.kit[data-style="narrative"] .scene-poster .dominant{left:auto;right:91px;top:173px;text-align:right}
+.kit[data-style="narrative"] .scene-poster .dominant b{--hero-size:133px}
+.kit[data-style="narrative"] .scene-poster .chart-area{left:125px;right:100px;top:329px;bottom:86px}
+.kit[data-style="narrative"] .scene-poster .chart-area .plot{overflow:hidden}
+.kit[data-style="narrative"] .scene-poster .plot .evidence-line{stroke-width:7}
+.kit[data-style="narrative"] .scene-decision .actions p{padding-right:17px}
+/* Audit: reserve a margin index and align the entire evidence table to one spine. */
+.kit[data-style="audit"]{--paper:#edf2f7;--ink:#17273e;--base:#3b5d87;--accent:#253c9b;--counter:#e3ebf4}
+.kit[data-style="audit"] .scene:before{content:"";position:absolute;left:180px;top:73px;bottom:82px;border-left:1px solid var(--rule)}
+.kit[data-style="audit"] .scene .page-head{left:221px;top:75px}
+.kit[data-style="audit"] .scene .page-head .topic{position:absolute;left:-146px;top:11px;width:108px;font-size:18px}
+.kit[data-style="audit"] .scene .page-head h2{margin-top:0}
+.kit[data-style="audit"] .scene-poster .page-head{top:75px;width:790px}
+.kit[data-style="audit"] .scene-poster .page-head h2{font-size:73px}
+.kit[data-style="audit"] .scene-poster .dominant{top:234px;left:auto;right:100px;text-align:right}
+.kit[data-style="audit"] .scene .chart-area{left:221px;right:88px;top:302px;bottom:91px}
+.kit[data-style="audit"] .scene-poster .chart-area{top:380px}
+.kit[data-style="audit"] :is(.scene-rank,.scene-compare) .page-head{width:636px}
+.kit[data-style="audit"] :is(.scene-rank,.scene-compare) .dominant{top:92px;left:auto;right:86px;text-align:right}
+.kit[data-style="audit"] .scene-decision .actions{left:223px;top:394px;display:block}
+.kit[data-style="audit"] .scene-decision .actions p{padding:20px 5px;font-size:27px}
+.kit[data-style="audit"] .scene-decision .page-head h2{font-size:72px}
+.kit[data-style="audit"] .scene-decision .dominant{top:112px}
+.kit[data-style="audit"] .frame-foot{left:221px}
+.kit .bridge-slope,.kit .bridge-recon{display:none}
+.kit[data-style=narrative] .bridge-standard,.kit[data-style=audit] .bridge-standard{display:none}
+.kit[data-style=narrative] .bridge-slope,.kit[data-style=audit] .bridge-recon{display:inline}
+.kit .tray{background:var(--paper);color:var(--ink)}
+.kit .tray header,.kit .gallery button{border-color:var(--rule)}
+.kit .gallery button:hover,.kit .gallery button[aria-current=true]{background:var(--counter)}
+.kit .gallery b{color:var(--accent)}
+.kit .style-choices{padding-block:12px;display:flex;gap:14px;flex-wrap:wrap}
+.kit .style-choices button{border:1px solid var(--rule);color:var(--ink);background:transparent;text-decoration:none;padding:6px 11px}
+.kit .style-choices button[aria-pressed="true"]{border-color:var(--accent);color:var(--accent)}
+.kit button:focus-visible,.kit a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.kit .moving .headline-data{animation:mark-settle .28s ease var(--number-at,var(--fact-at,.85s)) both}
+.kit[data-style=narrative] .scene-bridge:has(.bridge-slope){--number-at:calc(.18s + var(--slow))}
+.kit[data-style=audit] .scene-bridge:has(.bridge-recon){--number-at:calc(.38s + var(--slow))}
+.kit .moving .score-bar{animation:band-in var(--slow) cubic-bezier(.29,.05,.2,1) var(--at,.2s) both}
+.kit .moving .score-label{animation:mark-settle .32s ease calc(var(--at,.2s) + var(--slow) + .04s) both}
+.kit .moving .receipt{animation:receipt-in .55s cubic-bezier(.2,.6,.26,1) var(--at,.2s) both}
+.kit .moving .path-line{animation:path-in var(--slow) linear .18s both}
+.kit .moving .plot-pin{animation:mark-settle .28s ease calc(.18s + var(--slow) * var(--arrival,1)) both}
+.kit .moving .bridge-rise{animation:bridge-up .50s cubic-bezier(.2,.55,.3,1) var(--at,0s) both}
+.kit .moving .bridge-rise.down{animation-name:bridge-down}
+.kit .moving .bridge-note{animation:mark-settle .22s ease calc(var(--at,0s) + .50s) both}
+.kit .moving .paired-bar.negative{animation-name:negative-band}
+@keyframes mark-settle{from{opacity:0}to{opacity:1}}
+@keyframes receipt-in{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@keyframes path-in{from{clip-path:inset(-12px 100% -12px -12px)}to{clip-path:inset(-12px -12px -12px -12px)}}
+@keyframes band-in{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes negative-band{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0)}}
+@keyframes bridge-up{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0)}}
+@keyframes bridge-down{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+@media(prefers-reduced-motion:reduce){.kit .scene *{animation:none!important;clip-path:none!important}}
+@media print{.kit .moving *{animation:none!important;clip-path:none!important}}

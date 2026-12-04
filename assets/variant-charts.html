@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>@@TITLE@@</title>
+<style>
+@@THEME@@
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Microsoft YaHei","PingFang SC",sans-serif}
+main{max-width:1280px;margin:auto;padding:32px clamp(16px,5vw,65px) 58px}
+h1,h2,p{margin:0}h1{font:700 clamp(31px,4.7vw,56px)/1.13 "Noto Serif CJK SC","SimSun",Georgia,serif;margin:10px 0 5px}
+h2{font-size:clamp(21px,3vw,31px);line-height:1.25;margin:5px 0 8px}h3{margin:0}
+header{border-top:4px solid var(--ink);padding:12px 0 12px}.meta{font-size:.83rem;color:var(--muted)}
+nav,.controls{display:flex;gap:8px 12px;flex-wrap:wrap;align-items:center}nav{margin-top:8px}
+nav a,a{color:var(--ink);text-underline-offset:3px}
+#view-colors{border:0;border-top:1px solid var(--rule);padding:8px 0 2px;margin:0;font-size:.9rem}
+button,input,select{font:inherit;color:var(--ink)}button{padding:6px 11px;border:1px solid var(--muted);border-radius:2px;cursor:pointer}
+button[aria-pressed=true]{color:var(--paper);background:var(--ink);border-color:var(--ink)}
+button:disabled{opacity:.62;cursor:default}
+input[type=number]{width:100px;background:var(--paper);border:1px solid var(--muted);padding:5px}
+input[type=range]{accent-color:var(--accent);width:min(210px,56vw)}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.chart{border-top:1px solid var(--muted);padding:16px 0 28px;margin-top:16px;scroll-margin-top:16px}
+.chart .question{color:var(--muted);margin-bottom:12px}.figure{margin:0;background:var(--paper);border:1px solid var(--rule);padding:10px 12px 13px}
+.svg-box{overflow-x:auto}svg{display:block;width:100%;height:auto;min-width:550px}
+svg text{font-family:inherit;fill:var(--ink);font-size:12px}
+svg .tick{fill:var(--muted)}.grid{stroke:var(--rule);stroke-width:1}.axis{stroke:var(--muted);stroke-width:1}
+.line{fill:none;stroke-width:2.5;stroke-linejoin:round}.a{stroke:var(--first)}.b{stroke:var(--second);stroke-dasharray:5 4}
+.dot-a{fill:var(--first);stroke:var(--paper);stroke-width:1.4}.dot-b{fill:var(--paper);stroke:var(--second);stroke-width:2}
+.band-pos{fill:var(--above);opacity:.3}.band-neg{fill:var(--below);opacity:.28}
+.hatch{fill:none;stroke:var(--below);stroke-width:1.2;opacity:.9}.shape{stroke:var(--first);fill:var(--first);fill-opacity:.17;stroke-width:1.4}
+.dist-1 .shape{stroke:var(--second);fill:var(--second)}.dist-1 .line{stroke:var(--second);stroke-dasharray:5 4}
+.dist-0 .line{stroke:var(--first)}.marker{stroke:var(--ink);stroke-dasharray:3 3;stroke-width:1.15;opacity:.7}
+.is-marked{stroke:var(--ink);stroke-width:2.4}.exception{fill:var(--ink);font-weight:700;font-size:13px}
+.state-jump{stroke:var(--muted);stroke-width:1;stroke-dasharray:2 4;opacity:.7}
+.state-alert{fill:var(--paper);stroke:var(--second);stroke-width:2}
+.scan{stroke:var(--accent);stroke-width:1.8;stroke-dasharray:3 3;opacity:.85}
+.lead{padding:8px 6px 3px;font-weight:700;font-size:1rem}
+.chart{--first:var(--accent);--second:color-mix(in srgb,var(--accent) 46%,var(--ink));--above:var(--accent);--below:var(--second)}
+.chart[data-mode=contrast],body[data-color=contrast] .chart{--second:var(--series);--below:var(--series)}
+body[data-color=mono] .chart{--second:color-mix(in srgb,var(--accent) 46%,var(--ink));--below:var(--second)}
+.legend{display:flex;gap:5px 22px;flex-wrap:wrap;color:var(--ink);font-size:.83rem;padding:3px 5px 0}
+.controls{margin:11px 0}.controls label{display:inline-flex;align-items:center;gap:7px}
+.status{padding:9px 12px;border-left:3px solid var(--accent);min-height:48px;background:var(--paper);font-variant-numeric:tabular-nums}
+.source{font-size:.81rem;color:var(--muted);margin-top:8px}
+details{margin-top:10px}summary{cursor:pointer}.values{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;table-layout:fixed}
+.values td,.values th{border-bottom:1px solid var(--rule);text-align:right;padding:5px 8px;overflow-wrap:anywhere;font-size:.83rem}
+.values td:first-child,.values th:first-child{text-align:left}.selector{cursor:crosshair}
+@media print{main{padding:0}.controls,nav,#view-colors{display:none}.figure{break-inside:avoid}svg{min-width:0}.chart{margin-top:14px}svg *{print-color-adjust:exact}}
+</style>
+<body data-color="auto">
+<main>
+<header>
+<p class="meta">见数 · 图型扩充</p>
+<h1>@@TITLE@@</h1>
+<nav id="chapters" aria-label="图表目录"></nav>
+</header>
+<div id="view-colors" class="controls" role="group" aria-label="配色用法">
+<span>配色用法</span>
+<button data-color="auto" type="button" aria-pressed="true">按数据关系</button>
+<button data-color="mono" type="button" aria-pressed="false">同色系</button>
+<button data-color="contrast" type="button" aria-pressed="false">双色区分</button>
+<span class="meta">主题 @@ACCENT_NAME@@ · 切换只改变颜色角色，保留原有刻度、线型和读数。</span>
+</div>
+<div id="charts"></div>
+<p class="meta">@@ATTRIBUTION@@</p>
+<noscript><p>启用脚本可查看图表。原始数据内嵌在文件中。</p></noscript>
+</main>
+<script type="application/json" id="spec">@@DATA@@</script>
+<script>@@MOTION@@</script>
+<script>@@VIEWPORT@@</script>
+<script>
+const spec=JSON.parse(document.getElementById("spec").textContent);
+const ns="http://www.w3.org/2000/svg";
+const motion=matchMedia("(prefers-reduced-motion: reduce)");
+const width=960,left=64,right=935;
+const fmt=new Intl.NumberFormat("zh-CN",{maximumSignificantDigits:8});
+const display=v=>v===null?"未报":fmt.format(v);
+const exact=v=>v===null?"未报":String(v);
+const pct=v=>fmt.format(Math.round(v*1000)/10)+"%";
+const signed=v=>v>0?"+"+display(v):display(v);
+const day=s=>Date.parse(s+"T00:00:00Z");
+function node(tag,text,cls){
+  const n=document.createElement(tag);
+  if(text!==undefined) n.textContent=text;
+  if(cls) n.className=cls;
+  return n;
+}
+function mark(svg,tag,attributes,text){
+  const n=document.createElementNS(ns,tag);
+  for(const [k,v] of Object.entries(attributes)) n.setAttribute(k,v);
+  if(text!==undefined) n.textContent=text;
+  svg.append(n);
+  return n;
+}
+function line(svg,x1,y1,x2,y2,cls){
+  return mark(svg,"line",{x1,y1,x2,y2,class:cls});
+}
+function axisScale(low,high,start,end){
+  return n=>start+(n-low)/(high-low)*(end-start);
+}
+function ticks(low,high){
+  const rough=(high-low)/4;
+  const power=10**Math.floor(Math.log10(rough));
+  if(!power) return {min:low,max:high,points:[low,high]};
+  const step=([1,2,2.5,5,10].find(x=>x>=rough/power)||10)*power;
+  const min=Math.floor(low/step)*step,max=Math.ceil(high/step)*step;
+  return {min,max,points:Array.from({length:Math.round((max-min)/step)+1},(_,i)=>min+i*step)};
+}
+function frame(svg,y,values,top,bottom,format=display){
+  for(const value of values){
+    const j=y(value);
+    line(svg,left,j,right,j,"grid");
+    mark(svg,"text",{x:left-7,y:j+4,"text-anchor":"end",class:"tick"},format(value));
+  }
+  line(svg,left,top,left,bottom,"axis");
+  line(svg,left,bottom,right,bottom,"axis");
+}
+function dataTable(headers,rows){
+  const wrap=node("details");
+  wrap.append(node("summary","查看完整数据"));
+  const table=node("table",undefined,"values");
+  const col=table.createTHead().insertRow();
+  for(const title of headers){
+    const th=node("th",title);th.scope="col";col.append(th);
+  }
+  const body=table.createTBody();
+  for(const row of rows){
+    const tr=body.insertRow();
+    for(const value of row) tr.insertCell().textContent=value;
+  }
+  wrap.append(table);
+  return wrap;
+}
+function controlsButton(text,run){
+  const button=node("button",text);
+  button.type="button";
+  button.addEventListener("click",run);
+  return button;
+}
+function drawingReveal(svg,layer,key,top,bottom){
+  const defs=mark(svg,"defs",{});
+  const path=mark(defs,"clipPath",{id:key,clipPathUnits:"userSpaceOnUse"});
+  const rect=mark(path,"rect",{x:left-8,y:top,width:right-left+16,height:bottom-top});
+  const edge=line(svg,right,top,right,bottom,"scan");
+  edge.style.display="none";
+  const controller=ChartMotion.create({
+    scene:{trace:{x:right+8}},
+    paint(scene,info){
+      const {x}=scene.get("trace");
+      rect.setAttribute("width",x-left+8);
+      const showing=info.meta==="reveal"&&(info.phase==="transition"||info.phase==="start");
+      layer.setAttribute("clip-path","url(#"+key+")");
+      edge.setAttribute("x1",Math.min(x,right));edge.setAttribute("x2",Math.min(x,right));
+      edge.style.display=showing?"":"none";
+      svg.dataset.reveal=showing?"playing":"stable";
+    }
+  });
+  return {
+    play(){if(!motion.matches){
+      controller.to({trace:{x:left+20}},{duration:0});
+      controller.to({trace:{x:right+8}},{duration:800,meta:"reveal"});
+    }},
+    finish(){controller.finish();},
+    destroy(){controller.destroy();}
+  };
+}
+function makeChart(chart,i){
+  const section=node("section",undefined,"chart");
+  section.id="chart-"+(i+1);
+  section.dataset.mode=chart.kind==="gap"?"contrast":"mono";
+  const title=node("h2",chart.title);
+  section.append(node("p",chart.unit+" · "+({step:"生效状态与观察",gap:"双系列差带",distribution:"共箱分布与累计比例"})[chart.kind],"meta"),title,node("p",chart.question,"question"));
+  const figure=node("figure",undefined,"figure");
+  const lead=node("p",undefined,"lead");
+  const box=node("div",undefined,"svg-box");
+  const svg=mark(box,"svg",{viewBox:"0 0 960 280",role:"img","aria-label":chart.title});
+  const legend=node("figcaption",undefined,"legend");
+  figure.append(lead,box,legend);
+  const controls=node("div",undefined,"controls");
+  const status=node("p",undefined,"status");
+  status.setAttribute("role","status");
+  section.append(figure,controls,status,node("p",chart.source,"source"));
+  document.getElementById("charts").append(section);
+  const anchor=node("a",({step:"状态与观测",gap:"领先与缺报",distribution:"分布与尾部"})[chart.kind]);
+  anchor.href="#"+section.id;
+  document.getElementById("chapters").append(anchor);
+  return {section,svg,legend,controls,status,lead};
+}
+function timeChart(chart,view){
+  const {section,svg,legend,controls,status,lead}=view;
+  const {rows,series,unit}=chart,isStep=chart.kind==="step";
+  const paired=rows.filter(([,a,b])=>a!==null&&b!==null);
+  if(isStep){
+    const excess=paired.filter(([,a,b])=>b>a);
+    lead.textContent=paired.length===0?"没有可判定的观测。":
+      paired.length+" 个观测可核对 · "+excess.length+" 次超过上限"+
+      (excess.length?" · 最大超过 "+display(Math.max(...excess.map(([,a,b])=>b-a)))+" "+unit:"");
+  }else{
+    const first=paired[0],end=paired.at(-1);
+    lead.textContent="有效配对 "+paired.length+"/"+rows.length+" · "+series[0]+"－"+series[1]+" 从 "+
+      signed(first[1]-first[2])+" 到 "+signed(end[1]-end[2])+" "+unit;
+  }
+  const top=22,bottom=232,last=isStep?chart.end:rows.at(-1)[0];
+  const xa=axisScale(day(rows[0][0]),day(last),left,right);
+  const values=rows.flatMap(r=>r.slice(1)).filter(v=>v!==null);
+  let low=Math.min(...values),high=Math.max(...values);
+  if(low===high){const pad=Math.max(Math.abs(low)*.1,1);low-=pad;high+=pad;}
+  const axis=ticks(low,high);
+  const ya=axisScale(axis.min,axis.max,bottom,top);
+  frame(svg,ya,axis.points,top,bottom);
+  const shape=mark(svg,"g",{"aria-hidden":"true"});
+  let previous=left-78;
+  const labelTime=rows[0][0].slice(0,4)===last.slice(0,4)?s=>s.slice(5):s=>s;
+  for(const key of [...new Set([...rows.map(r=>r[0]),last])]){
+    const x=xa(day(key));
+    if(x-previous<76||right-x<76&&key!==last) continue;
+    mark(svg,"text",{x,y:bottom+21,"text-anchor":key===last?"end":key===rows[0][0]?"start":"middle",class:"tick"},labelTime(key));
+    previous=x;
+  }
+  if(isStep){
+    for(let i=0;i<rows.length;i++){
+      const [key,a]=rows[i], end=rows[i+1]?.[0]||last, next=rows[i+1]?.[1];
+      if(a===null) continue;
+      const startX=xa(day(key)),endX=xa(day(end)),y=ya(a);
+      const d="M"+startX+" "+y+"H"+endX;
+      if(next!==null&&next!==undefined&&next!==a) line(shape,endX,y,endX,ya(next),"state-jump");
+      mark(shape,"path",{d,class:"line a","data-interval":key,"data-end":end});
+    }
+  }else{
+    const defs=mark(svg,"defs",{});
+    const patternId=section.id+"-negative";
+    const pattern=mark(defs,"pattern",{id:patternId,width:7,height:7,patternUnits:"userSpaceOnUse",patternTransform:"rotate(36)"});
+    line(pattern,0,0,0,7,"hatch");
+    for(let i=1;i<rows.length;i++){
+      const [start,a0,b0]=rows[i-1],[end,a1,b1]=rows[i];
+      if([a0,b0,a1,b1].includes(null)) continue;
+      const x0=xa(day(start)), x1=xa(day(end)), d0=a0-b0, d1=a1-b1;
+      const fill=(points,negative)=>{
+        mark(shape,"polygon",{points,class:negative?"band-neg":"band-pos","data-from":start,"data-to":end});
+        if(negative) mark(shape,"polygon",{points,fill:"url(#"+patternId+")"});
+      };
+      if(d0*d1<0){
+        const t=d0/(d0-d1),x=x0+(x1-x0)*t,y=ya(a0+(a1-a0)*t);
+        fill(x0+","+ya(a0)+" "+x+","+y+" "+x0+","+ya(b0),d0<0);
+        fill(x+","+y+" "+x1+","+ya(a1)+" "+x1+","+ya(b1),d1<0);
+      }else if(d0||d1){
+        fill(x0+","+ya(a0)+" "+x1+","+ya(a1)+" "+x1+","+ya(b1)+" "+x0+","+ya(b0),(d0||d1)<0);
+      }
+    }
+    for(const index of [1,2]){
+      let path="",connected=false;
+      for(const row of rows){
+        if(row[index]===null){connected=false;continue;}
+        path+=(connected?"L":"M")+xa(day(row[0]))+" "+ya(row[index]);
+        connected=true;
+      }
+      if(path) mark(shape,"path",{d:path,class:index===1?"line a":"line b"});
+    }
+  }
+  let lastAlertX=-Infinity;
+  for(const [key,a,b] of rows){
+    const x=xa(day(key));
+    if(!isStep&&a!==null) mark(shape,"circle",{cx:x,cy:ya(a),r:4.5,class:"dot-a","data-date":key});
+    if(b!==null){
+      const y=ya(b);
+      if(isStep&&a!==null&&b>a){
+        if(x>lastAlertX+48 && x<right-34 && y>=top+14){
+          mark(shape,"text",{x:x+7,y:y-8,class:"exception"},"越线");
+          lastAlertX=x;
+        }
+        mark(shape,"polygon",{points:x+","+(y-6)+" "+(x+5)+","+(y+4)+" "+(x-5)+","+(y+4),class:"state-alert","data-date":key});
+      }else mark(shape,"circle",{cx:x,cy:y,r:4.5,class:"dot-b","data-date":key});
+    }
+  }
+  const reveal=drawingReveal(svg,shape,section.id+"-trace",3,bottom+10);
+  const entrance=ChartViewport.create({element:svg,enter(_reason,done){reveal.play();done();},finish(){reveal.finish();},threshold:.33});
+  const cursor=line(svg,left,top,left,bottom,"marker");
+  const locator=ChartMotion.create({scene:{date:{x:left}},duration:350,paint(scene,info){
+    const {x}=scene.get("date");
+    cursor.setAttribute("x1",x);cursor.setAttribute("x2",x);
+    cursor.dataset.phase=info.phase;
+  }});
+  const label=node("label","观测日期 ");
+  const range=node("input");
+  range.type="range";range.min=0;range.max=rows.length-1;range.step=1;
+  const dateText=node("span");
+  label.append(range,dateText);
+  let timer=null,cursorIndex=0;
+  const replay=controlsButton("逐期播放",()=>{
+    if(timer!==null){stop();return;}
+    entrance.interrupt();
+    update(0,false);
+    replay.textContent="暂停播放";
+    timer=setInterval(()=>{
+      const next=cursorIndex+1;
+      update(next);
+      if(next===rows.length-1) stop();
+    },590);
+  });
+  function stop(){
+    if(timer!==null) clearInterval(timer);
+    timer=null;replay.textContent="逐期播放";
+  }
+  function update(index,animated=true){
+    cursorIndex=index;
+    const [key,a,b]=rows[index],x=xa(day(key));
+    locator.to({date:{x}},{duration:animated&&!motion.matches?350:0});
+    for(const dot of shape.querySelectorAll("[data-date]"))
+      dot.classList.toggle("is-marked",dot.dataset.date===key);
+    range.value=index;range.setAttribute("aria-valuetext",key);dateText.textContent=key;
+    let sentence=key+" · "+series[0]+" "+exact(a)+(a===null?"":" "+unit)+" · "+series[1]+" "+exact(b)+(b===null?"":" "+unit);
+    if(a!==null&&b!==null){
+      const difference=isStep?b-a:a-b;
+      sentence+=" · "+(isStep?(difference>0?"超出上限 ":"距上限 "):series[0]+"－"+series[1]+" ")+
+        (isStep?display(Math.abs(difference)):signed(difference))+" "+unit;
+    }else sentence+=isStep&&a===null?" · 上限未知，无法判定":" · 缺少同期配对";
+    status.textContent=sentence;
+  }
+  range.addEventListener("input",()=>{entrance.interrupt();stop();update(+range.value);});
+  svg.classList.add("selector");
+  svg.addEventListener("click",event=>{
+    const pt=svg.createSVGPoint();pt.x=event.clientX;pt.y=event.clientY;
+    const px=pt.matrixTransform(svg.getScreenCTM().inverse()).x;
+    const at=rows.reduce((best,row,i)=>Math.abs(xa(day(row[0]))-px)<Math.abs(xa(day(rows[best][0]))-px)?i:best,0);
+    entrance.interrupt();stop();update(at);
+  });
+  function preference(){
+    const moveFocus=motion.matches&&document.activeElement===replay;
+    if(motion.matches) stop();
+    replay.disabled=motion.matches;
+    if(moveFocus) range.focus({preventScroll:true});
+    replay.title=motion.matches?"系统已启用减少动态，可用日期控件逐期查看":"从第一期开始";
+  }
+  motion.addEventListener("change",preference);
+  controls.append(label,replay);
+  legend.append(node("span","— "+series[0]),node("span",isStep?"○ "+series[1]+" · △ 高于当日上限":"┄ ○ "+series[1]),
+    node("span",isStep?"空白段＝上限未报":"实色＝"+series[0]+"领先 · 斜线＝"+series[1]+"领先"));
+  const column=isStep?"与上限比较":"差值（"+unit+"）";
+  const records=rows.map(([key,a,b])=>[key,exact(a),exact(b),
+    a===null||b===null?"不可判断":isStep?(b>a?"越线":b===a?"等于上限":"低于上限"):signed(a-b)]);
+  section.append(dataTable(["日期",...series.map(n=>n+"（"+unit+"）"),column],records));
+  preference();update(0,false);
+}
+function distribution(chart,view){
+  const {section,svg,legend,controls,status,lead}=view;
+  svg.setAttribute("viewBox","0 0 960 354");
+  const {bins,groups,unit}=chart,lo=bins[0],hi=bins.at(-1);
+  const xa=axisScale(lo,hi,left,right);
+  const compiled=groups.map(group=>{
+    const sorted=group.values.slice().sort((a,b)=>a-b);
+    const counts=bins.slice(1).map((upper,i)=>sorted.filter(v=>v>=bins[i]&&(i===bins.length-2?v<=upper:v<upper)).length);
+    return {sorted,counts};
+  });
+  lead.textContent=groups.map((group,i)=>group.label+" "+group.values.length+" 条 · 最大值 "+display(compiled[i].sorted.at(-1))+" "+unit).join("；");
+  let mode="share";
+  let reveal=null,thresholdMotion=null,guides=[];
+  const entrance=ChartViewport.create({element:svg,enter(_reason,done){reveal?.play();done();},finish(){reveal?.finish();},threshold:.35});
+  const isEqual=bins.slice(1).every((v,i)=>Math.abs((v-bins[i])-(bins[1]-bins[0]))<=Math.abs(bins[1]-bins[0])*1e-9);
+  const start=bins[Math.floor(bins.length/2)];
+  const box=node("input");box.type="number";box.min=lo;box.max=hi;box.value=start;box.step="any";
+  const boxLabel=node("label","累计阈值（"+unit+"） ");boxLabel.append(box);
+  const modes=[["share","组内比例"],["count","实际频数"],["ecdf","累计比例"]];
+  const buttons=modes.map(([id,text])=>controlsButton(text,()=>{
+    if(mode===id) return;
+    entrance.interrupt();
+    mode=id;redraw();reveal.play();
+  }));
+  controls.append(...buttons,boxLabel);
+  function redraw(){
+    buttons.forEach((b,i)=>b.setAttribute("aria-pressed",String(modes[i][0]===mode)));
+    const diff=(i)=>bins[i+1]-bins[i];
+    const metric=(group,n,i)=>mode==="share"?(n/group.sorted.length)/(isEqual?1:diff(i)):n/(isEqual?1:diff(i));
+    const topValue=Math.max(...compiled.flatMap(group=>group.counts.map((n,i)=>metric(group,n,i))));
+    const axis=mode==="ecdf"?{max:1,points:[0,.25,.5,.75,1]}:ticks(0,topValue);
+    reveal?.destroy();
+    thresholdMotion?.destroy();
+    svg.replaceChildren();
+    guides=[];
+    const dataLayer=mark(svg,"g",{class:"distribution-marks"});
+    for(const [index,group] of compiled.entries()){
+      const top=32+index*155,bottom=top+103;
+      const ya=axisScale(0,axis.max,bottom,top);
+      const format=mode==="ecdf"||mode==="share"&&isEqual?pct:display;
+      frame(svg,ya,axis.points,top,bottom,format);
+      mark(svg,"text",{x:left,y:top-10},groups[index].label+" · n = "+group.sorted.length);
+      const layer=mark(dataLayer,"g",{class:"dist-"+index});
+      if(mode==="ecdf"){
+        let d="M"+xa(lo)+" "+ya(0);
+        const n=group.sorted.length;
+        for(let i=0;i<n;i++){
+          const v=group.sorted[i];
+          if(i+1===n||group.sorted[i+1]!==v) d+="H"+xa(v)+"V"+ya((i+1)/n);
+        }
+        mark(layer,"path",{d:d+"H"+xa(hi),class:"line","data-series":index});
+      }else for(const [i,n] of group.counts.entries()){
+        const x=xa(bins[i]),y=ya(metric(group,n,i));
+        mark(layer,"rect",{x,y,width:xa(bins[i+1])-x,height:bottom-y,class:"shape","data-bin":i,"data-count":n});
+      }
+      guides.push(line(svg,left,top,left,bottom,"marker threshold-marker"));
+      let previous=left-70;
+      for(const v of bins){
+        const x=xa(v);
+        if(x-previous<62||right-x<62&&v!==hi) continue;
+        mark(svg,"text",{x,y:bottom+19,"text-anchor":v===hi?"end":v===lo?"start":"middle",class:"tick"},display(v));
+        previous=x;
+      }
+    }
+    svg.append(dataLayer,...guides);
+    reveal=drawingReveal(svg,dataLayer,section.id+"-trace",12,305);
+    svg.append(...guides);
+    thresholdMotion=ChartMotion.create({scene:{threshold:{x:left}},duration:360,paint(scene,info){
+      const {x}=scene.get("threshold");
+      for(const guide of guides){
+        guide.setAttribute("x1",x);guide.setAttribute("x2",x);guide.dataset.phase=info.phase;
+      }
+    }});
+    legend.textContent=mode==="ecdf"?"纵轴：小于或等于横轴读数的组内比例。":
+      (mode==="share"?"纵轴：组内比例":"纵轴：实际频数")+(isEqual?"。":"密度（每 "+unit+"）；面积代表对应量。")+
+      "各组共享尺度和箱界，左闭右开，最后一箱包含右端。";
+    setThreshold(false);
+  }
+  function setThreshold(animated){
+    const threshold=box.value!==""&&box.validity.valid?+box.value:null;
+    for(const guide of guides) guide.style.display=threshold===null?"none":"";
+    if(threshold!==null) thresholdMotion.to({threshold:{x:xa(threshold)}},{duration:animated&&!motion.matches?360:0});
+    status.textContent=threshold===null?"请输入 "+display(lo)+"–"+display(hi)+" "+unit+"之间的阈值。":
+      "≤ "+exact(threshold)+" "+unit+" · "+compiled.map((g,i)=>{
+        const n=g.sorted.filter(v=>v<=threshold).length;
+        return groups[i].label+" "+n+"/"+g.sorted.length+"（"+pct(n/g.sorted.length)+"）";
+      }).join(" · ");
+  }
+  box.addEventListener("input",()=>{entrance.interrupt();setThreshold(true);});
+  section.append(dataTable(["组别","观测值（"+unit+"）"],groups.flatMap(group=>group.values.map(v=>[group.label,exact(v)]))));
+  redraw();
+}
+for(const [i,chart] of spec.charts.entries()){
+  const view=makeChart(chart,i);
+  if(chart.kind==="distribution") distribution(chart,view);
+  else timeChart(chart,view);
+}
+const colorButtons=Array.from(document.querySelectorAll("#view-colors button"));
+for(const button of colorButtons) button.addEventListener("click",()=>{
+  document.body.dataset.color=button.dataset.color;
+  colorButtons.forEach(b=>b.setAttribute("aria-pressed",String(b===button)));
+});
+</script>
+</body>
+</html>

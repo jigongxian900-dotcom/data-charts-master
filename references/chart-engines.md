@@ -1,17 +1,26 @@
-# 图表引擎怎么选
+# 什么时候需要图表引擎
 
-### 什么时候借用外部图表能力
+先用[数据关系选图](chart-choice.md)。没有框架要求时，用[见数的离线成品](production-routes.md)。已有应用先沿用它的技术栈。只有真实的数据量、任务或部署条件需要时，再接下面的能力。
 
-先检查现有图能否回答题目，然后按实际操作、数据量或几何缺口选择。只把所需部件接到同一份数据与选中状态。正式报告仍用共享标题、数字、标注和色彩角色。
+| 读者要做什么 | 成熟能力 | 交付要验什么 |
+| --- | --- | --- |
+| 多图共用一份数据，筛选后一起变 | Apache ECharts [dataset](https://echarts.apache.org/handbook/en/concepts/dataset/) 管数据，事件传筛选。跨图变形可用 [Universal Transition](https://echarts.apache.org/handbook/en/basics/release-note/5-2-0/#universal-transition)。 | 图、指标和标题使用同一状态。只有同一对象同一量才能连续变形。 |
+| 营运记录量大，散点有严重遮挡 | 先用[六边形分箱](../examples/structure-density/index.html#hexbin)。现有 Plotly.js 应用可沿用其[二维分箱](https://plotly.com/javascript/2d-histogram/)。 | 分箱边界固定，逐格能查记录，保留缺报和样本量。 |
+| 用同一份量尺分面，框选后查另一张图 | AntV G2 的[标记](https://g2.antv.antgroup.com/en/manual/core/mark/overview)和[框选过滤](https://g2.antv.antgroup.com/en/manual/core/interaction/brush-filter)。已采用 AntV 的应用可按任务使用 S2 或 L7。 | 框选的是原记录 ID，重置能回到同一份全量数据。分面的比较单位一致。 |
+| React 业务页按容器排图，几张图按日期同步 | Recharts [容器适配](https://recharts.github.io/en-US/guide/sizes/)和 [ComposedChart](https://recharts.github.io/api/ComposedChart/) 的同步设置。 | 尺寸变化后仍看得清，按实际日期配对，空值不滑到邻期。 |
+| 在 React 里快速比较不同密度的样图 | Nivo [图表组件](https://nivo.rocks/components/)和[热力图 SVG/Canvas](https://nivo.rocks/heatmap/)。 | 需要文本和矢量时验 SVG。换 Canvas 后也保留可用的原数读取。 |
+| 图形要按真实关系自由组合，选中对象保持身份 | D3 [数据绑定](https://d3js.org/d3-selection/joining)、[最近点](https://d3js.org/d3-delaunay/delaunay)和[过渡控制](https://d3js.org/d3-transition/control-flow)。 | 同一 ID 才能接续，打断从当前画面继续，图例和读数随选择移动。 |
+| 高频趋势在当前窗里挤成细带 | Chart.js [降采样](https://www.chartjs.org/docs/latest/configuration/decimation.html)提供保峰思路。离线可用[见数密集趋势](../examples/dense-trend/README.md)。 | 总览保峰和缺口，放大后能查每条原数。切换时间范围时上下图量尺明确。 |
 
-| 遇到的缺口 | 借用方法 | 交付前核对 |
-|---|---|---|
-| 点很密，用户点不到某条记录 | [D3 最近点](https://d3js.org/d3-delaunay/delaunay)。先试[原始点追踪](structure-density.md#从热点查一条记录)，规模增大后再用空间索引 | 屏幕距离、稳定 ID、重合点及键盘选择 |
-| 复杂看板需要缩放、连续刷新或跨视图联动 | [ECharts 事件](https://echarts.apache.org/handbook/en/concepts/event/)；共用一份状态保存时间、筛选和选中 ID | 换期后图、KPI、摘要一致；切换单位时说明新尺 |
-| 同组数据要在不同维度分面，或转去透视和地图 | [AntV 分面](https://g2.antv.antgroup.com/en/manual/core/composition/facet-rect/)的组合方式。现有项目按需走 S2 或 L7 | 面板的共同尺度与样本范围，地理底图和数据来源 |
-| 科研需要刷选样本、保留观察窗口 | [Plotly 交互状态](https://plotly.com/javascript/uirevision/)；统计和呈现各自留原样本、分位数或区间定义 | 同口径刷新可保留视域，改变量或单位后复位 |
-| React 业务页的多张趋势有缺报 | [Recharts 同步](https://recharts.github.io/api/ComposedChart/)；按实际日期值对齐 | 缺报不会被挪用成邻期，空值和零分开 |
-| 同一数据需要更合适的外形 | 看 [Nivo 样张](https://nivo.rocks/components/)，拿已有候选做同尺实渲 | 比较从图上读得出什么，保持内容与主题一致 |
-| 高频监控折线太密、绘图卡顿 | [Chart.js 降采样](https://www.chartjs.org/docs/latest/configuration/decimation.html) 的显示策略 | 峰值、缺口和精确查询回到原始记录；Canvas 补可访问读数 |
+在作品里只保留需要的库。交付要求离线时，用可内联资源并在断网下实测。运行统计和数据变换留在可复算的输入里。一并检查键盘操作、减少动态和导出，以实际使用的宿主为准。
 
-各引擎的技术样例用于参考。离线交付在断网下检查图和操作，另查稳定终态、减少动态和所需的导出格式。
+## 用本地 ECharts 生成单文件
+
+当图需要特定坐标体系、实时应用集成或引擎自定义能力时，使用 [ECharts 系列选项](https://echarts.apache.org/en/llms.txt)组织数据。输入 JSON 保留 `title`、`description`、`source` 和 `option`。地图另以 `maps` 按名称提供 GeoJSON。对照读数由输入定义，引擎负责绘制。
+
+```text
+node scripts/build_engine_figure.cjs input.json output.html echarts.min.js
+node scripts/build_engine_figure.cjs input.json output.html echarts.min.js --renderers renderers.js
+```
+
+自定义系列另给经审阅的本地脚本，在 `window.JeeEChartsRenderers` 注册具名绘制函数，并在系列中填写对应的 `renderer`。引擎要使用有权使用的本地发行包，并核对实际版本。建页后检查一次图形与原值、一次更新、下载、绘图区网格和减少动态。

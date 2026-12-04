@@ -1,0 +1,445 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>声音的两面 · 见数</title><style>.viewport{position:fixed;inset:0;display:grid;place-items:center;background:var(--stage-surround,var(--paper,transparent))}
+.frame{position:relative;width:calc(1600px * var(--scale));height:calc(900px * var(--scale));background:var(--paper)}
+.stage{width:1600px;height:900px;zoom:var(--scale)}
+@supports not (zoom:1){.stage{transform:scale(var(--scale));transform-origin:0 0}}
+.scene{width:1600px;height:900px;position:relative;overflow:hidden;background:var(--paper);color:var(--ink)}
+.scene[hidden]{display:none}
+.variant-marks.enter{animation:arrive .38s ease-out}
+@media(prefers-reduced-motion:reduce){.variant-marks.enter{animation:none}}
+.moving .draw{stroke-dasharray:1;stroke-dashoffset:1;animation:draw var(--duration,1s) cubic-bezier(.32,.05,.28,1) var(--delay,0s) both}
+.moving .trace{clip-path:inset(0 100% 0 0);animation:trace var(--duration,1.2s) cubic-bezier(.30,.07,.23,1) var(--delay,0s) both}
+.moving .arrive{animation:arrive var(--duration,.46s) cubic-bezier(.2,.65,.25,1) var(--delay,0s) both}
+.moving .lineage{animation:lineage var(--duration,.65s) cubic-bezier(.22,.61,.31,1) var(--delay,0s) both;transform-box:fill-box;transform-origin:center}
+.moving .from-left{animation:from-left var(--duration,.65s) cubic-bezier(.22,.61,.31,1) var(--delay,0s) both;transform-box:fill-box;transform-origin:left center}
+.moving .from-right{animation:from-right var(--duration,.65s) cubic-bezier(.22,.61,.31,1) var(--delay,0s) both;transform-box:fill-box;transform-origin:right center}
+.moving .from-base{animation:from-base var(--duration,.6s) cubic-bezier(.22,.61,.31,1) var(--delay,0s) both;transform-box:fill-box;transform-origin:bottom}
+.moving .from-top{animation:from-top var(--duration,.6s) cubic-bezier(.22,.61,.31,1) var(--delay,0s) both;transform-box:fill-box;transform-origin:top}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes trace{to{clip-path:inset(0 0 0 0)}}
+@keyframes arrive{from{opacity:0}to{opacity:1}}
+@keyframes lineage{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes from-left{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+@keyframes from-right{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0)}}
+@keyframes from-base{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0)}}
+@keyframes from-top{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+.dockbar{position:fixed;z-index:3;inset:auto 0 0;display:flex;justify-content:center;height:47px;pointer-events:none}
+.dockbar .dock{display:flex;gap:8px;align-items:center;background:#221b22;color:#fff2e6;padding:6px 11px;font-size:14px;transform:translateY(calc(100% + 2px));transition:transform .2s ease;pointer-events:auto}
+.dockbar.shown .dock,.dockbar:focus-within .dock,.dockbar:hover .dock{transform:none}
+.dockbar button,.tray button{border:0;background:transparent;padding:6px 9px;color:inherit}
+.dockbar button:disabled{opacity:.35;cursor:default}
+.step-count{min-width:53px;text-align:center;font-variant-numeric:tabular-nums}
+.peek{position:fixed;right:14px;top:14px;z-index:3;border:0;background:#221b22;color:#fff2e6;font-size:16px;padding:6px 13px;opacity:0;transition:opacity .2s ease}
+.peek:hover,.peek:focus-visible,.peek.revealed{opacity:1}
+.visually-hidden{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+dialog.tray{border:0;background:#302631;color:#fff2e6;width:min(1160px,92vw);max-height:88dvh;padding:25px 30px 28px}
+dialog.tray::backdrop{background:#1e161ede}
+.tray header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:17px;border-bottom:1px solid #6d5b68;margin-bottom:20px}
+.tray h2{font-size:26px}
+.tray p,.tray a{font-size:16px}
+.tray a{display:inline-block;margin:7px 16px 7px 0}
+.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.gallery button{text-align:left;border:1px solid #695667;min-height:68px;padding:9px 13px;font-size:16px}
+.gallery button:hover,.gallery button[aria-current=true]{background:#573e52}
+.gallery b{display:block;font-size:12px;color:#f7bdad}
+.gallery .thumb-frame{display:block;width:100%;aspect-ratio:16/9;position:relative;overflow:hidden;margin-bottom:6px;pointer-events:none}
+.gallery .thumb-frame .scene{position:absolute;inset:0;zoom:var(--thumb-scale,.205);display:block}
+@supports not (zoom:1){.gallery .thumb-frame .scene{transform:scale(var(--thumb-scale,.205));transform-origin:0 0}}
+.thumb-frame .scene .chooser{display:none}
+@media(max-width:760px){.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.dockbar .dock{gap:2px}.dockbar button{padding-inline:4px}.peek{opacity:1}}
+@media(prefers-reduced-motion:reduce){.moving *{animation:none!important;transition:none!important;clip-path:none}.dockbar .dock,.peek{transition:none}}
+@page{size:1600px 900px;margin:0}
+@media print{.viewport{background:transparent}}
+@media print{html,body{width:1600px;height:auto;overflow:visible}.viewport,.frame,.stage{display:block;position:static;width:1600px;height:auto;transform:none;zoom:1}.scene,.scene[hidden]{display:block!important;width:1600px;height:900px;break-after:page;print-color-adjust:exact}.scene:last-child{break-after:auto}.moving *{animation:none!important;transition:none!important;clip-path:none!important}.moving .draw,.moving .kpi-trace,.moving .kpi-ring-fill{stroke-dashoffset:0!important}.dockbar,.peek,.chooser,dialog{display:none!important}}
+
+:root{--paper:#f3efe4;--ink:#28251f;--signal:#b6442d;--fine:#a79e8e;--soft:#625b51;--scale:1;--folio-sans:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;--folio-serif:"Noto Serif CJK SC","Source Han Serif SC","Songti SC",SimSun,serif;--folio-digits:Georgia,"Times New Roman",serif}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--folio-sans)}button,a{font:inherit}a{color:inherit}button{cursor:pointer}button:focus-visible,a:focus-visible{outline:3px solid var(--signal);outline-offset:2px}.folio .stage{position:relative}.folio h1,.folio p,.folio figure,.folio h2{margin:0}
+.folio .scene{isolation:isolate}.folio h1{font-family:var(--folio-serif);font-size:77px;font-weight:700;line-height:1.18;letter-spacing:-.045em;text-wrap:balance}
+.folio-series{position:absolute;left:76px;top:38px;font-size:23px;font-weight:600;letter-spacing:.075em;color:var(--soft)}
+.folio .scene footer{position:absolute;left:76px;bottom:33px;right:74px;display:flex;align-items:baseline;justify-content:space-between;gap:25px;color:var(--soft);font-size:21px;line-height:1.4}
+.folio .scene footer>span:last-child{flex:none;font-family:var(--folio-digits);font-size:23px;font-variant-numeric:tabular-nums}
+.folio .measure{white-space:nowrap}
+.folio-head{position:absolute;left:74px;right:75px;top:110px}
+.folio .lead{font-size:31px;line-height:1.62;letter-spacing:.005em;text-wrap:pretty}
+.folio-head .lead{margin-top:21px;color:var(--soft)}
+.sleeve-copy{position:absolute;left:70px;top:274px;width:730px}
+.sleeve-copy h1{font-size:136px;line-height:1.08;letter-spacing:-.085em}
+.sleeve-copy .lead{margin:64px 0 0 7px;font-size:31px;line-height:1.7}
+.record{width:100%;height:100%;display:block;overflow:visible}
+.record-number{fill:var(--ink);font:67px var(--folio-digits);letter-spacing:-3.3px;font-variant-numeric:lining-nums}
+.record-name{font:600 19px var(--folio-sans);fill:var(--ink);letter-spacing:1.2px}
+.disc-anchor,.disc-layer{position:absolute;aspect-ratio:1}
+.folio-sleeve .disc-anchor{left:802px;top:64px;width:744px}
+.folio-composition .disc-anchor{left:94px;top:227px;width:572px}
+.disc-layer{top:0;left:0;width:500px;transform-origin:0 0;pointer-events:none;will-change:transform;z-index:1}
+.disc-layer[hidden]{display:none}.stage.has-disc .scene:not([hidden]) .disc-anchor{visibility:hidden}
+.folio-composition .folio-head h1{font-size:72px}
+.composition-copy{position:absolute;left:756px;right:78px;top:302px}
+.parts{width:100%;font-variant-numeric:tabular-nums}
+.parts-head,.part-row{display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr) minmax(0,.62fr);align-items:baseline;column-gap:12px}
+.parts-head{border-bottom:2px solid var(--ink);padding-bottom:13px;font:21px var(--folio-sans);color:var(--soft)}
+.parts-head span:nth-child(n+2),.part-row span:nth-child(n+2){text-align:right;white-space:nowrap}
+.part-row{padding:12px 0 8px;border-bottom:1px solid var(--fine);font:39px var(--folio-digits);line-height:1.2}
+.part-row span:first-child{font:29px var(--folio-sans)}.part-row.focus span:first-child{font-weight:700}
+.part-row i{width:12px;height:12px;display:inline-block;margin-right:13px}
+.composition-copy .lead{margin-top:33px;color:var(--soft);font-size:29px}
+.folio .time{position:absolute;left:102px;right:94px;top:328px}
+.time figcaption,.pair figcaption{font-size:25px;color:var(--soft);font-weight:600}
+.time svg{width:100%;height:408px;display:block;margin-top:9px;overflow:visible}
+.time-seg{fill:none;stroke:var(--ink);stroke-width:4;stroke-linecap:round}
+.time-value{font:39px var(--folio-digits);fill:var(--ink);font-variant-numeric:tabular-nums}
+.time-value.last{font-size:54px;fill:var(--signal)}.time-label{font:25px var(--folio-digits);fill:var(--soft)}.missing{font:20px var(--folio-sans);fill:var(--soft)}
+.folio .pair{position:absolute;left:85px;top:376px;width:1033px}
+.pair figcaption{display:flex;align-items:center;gap:45px;padding-bottom:16px;margin-bottom:17px;border-bottom:1px solid var(--fine)}
+.pair svg{display:block;width:100%;overflow:visible}
+.year-key{font:24px var(--folio-digits);display:flex;align-items:center;gap:10px}
+.year-key i{width:25px;height:10px;border:2px solid var(--ink);display:inline-block}
+.year-key i+i,.year-key i:nth-child(2){margin-left:15px;background:var(--ink);height:16px}
+.pair-name{font:600 34px var(--folio-sans);fill:var(--ink)}.pair-val{font:29px var(--folio-digits);fill:var(--ink);font-variant-numeric:tabular-nums}
+.current .pair-val{font-weight:bold}.multiple{position:absolute;left:1173px;right:70px;top:476px}
+.multiple p{color:var(--soft);font-size:25px}.multiple div{font:105px/1.25 var(--folio-digits);letter-spacing:-.055em;color:var(--signal);white-space:nowrap}.multiple div span{font:36px var(--folio-serif);margin-left:11px}
+.folio-closing .folio-head,.folio-strip .folio-head{top:131px}
+.closing-proof{position:absolute;left:74px;right:78px;top:265px}
+.big-read{display:flex;align-items:baseline;line-height:1;color:var(--signal)}
+.big-read strong{font:normal 282px/.98 var(--folio-digits);letter-spacing:-.087em}
+.big-read span{font:94px var(--folio-digits);margin-left:20px}
+.big-label{font-size:30px;letter-spacing:.04em;margin-top:14px!important}
+.closing-proof .lead{position:absolute;left:800px;top:134px;max-width:593px;padding-top:25px;border-top:2px solid var(--ink);font-size:33px;line-height:1.63}
+.folio-strip .disc-anchor,.folio-closing .disc-anchor{left:895px;top:285px;width:470px}
+.scene:has(.closing-proof + .disc-anchor) .closing-proof .lead{position:static;max-width:740px;border:0}
+.closing-proof:not(:has(.big-read)) .lead{position:static;max-width:950px;font-size:56px}
+.folio .tray,.folio .dockbar .dock,.folio .peek{background:var(--ink);color:var(--paper)}.folio .gallery button[aria-current=true],.folio .gallery button:hover{background:#49443c}.folio .gallery b{color:#eac7aa}
+.folio .peek{opacity:0}.folio .peek:hover,.folio .peek:focus-visible,.folio .peek.revealed{opacity:1}
+.folio .folio-composition{isolation:auto}.folio-composition .folio-head{z-index:2;pointer-events:none}
+.folio-composition[data-arriving-disc] .folio-head h1{background:var(--paper);width:fit-content;max-width:100%}
+.folio-composition.moving[data-arriving-disc] .folio-head{animation:folio-caption .32s ease-out .44s both}
+@keyframes folio-caption{from{opacity:0}to{opacity:1}}
+.folio .ratio-anchor,.ratio-layer{position:absolute;left:63px;top:361px;width:920px;height:270px}
+.ratio-anchor svg,.ratio-layer svg{width:100%;height:100%;display:block;overflow:visible}
+.ratio-unit,.ratio-base{font:600 27px var(--folio-sans);fill:var(--ink)}
+.ratio-amount{font:78px var(--folio-digits);letter-spacing:-3px}
+.ratio-amount tspan{font-size:43px;letter-spacing:0}.scale-limit{font:25px var(--folio-digits);fill:var(--soft)}
+.ratio-history{font:25px var(--folio-sans);fill:var(--soft)}
+.ratio-layer{z-index:1;pointer-events:none}.ratio-layer[hidden]{display:none}
+.ratio-mark{stroke-linejoin:round}.stage.has-ratio .scene:not([hidden]) .ratio-end{visibility:hidden}
+.ratio-table{position:absolute;top:386px;left:1041px;width:475px}
+.rt-head,.rt-row{display:grid;grid-template-columns:1.1fr 1fr 1.04fr;gap:10px;align-items:baseline}
+.rt-head span:nth-child(n+2),.rt-row span:nth-child(2),.rt-row b{text-align:right;font-variant-numeric:tabular-nums}
+.rt-head{padding-bottom:13px;border-bottom:2px solid var(--ink);font-size:23px;color:var(--soft)}
+.rt-row{font:31px var(--folio-digits);padding:18px 0 12px;border-bottom:1px solid var(--fine)}
+.rt-row span:first-child{font:600 27px var(--folio-sans);white-space:nowrap}.rt-row i{display:inline-block;width:11px;height:11px;margin-right:13px}
+.ratio-unavailable{position:absolute;top:437px;left:88px;font-size:43px}
+@keyframes folio-stamp{0%{transform:translateY(12px);opacity:.12}100%{transform:none;opacity:1}}
+@keyframes folio-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes folio-grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@keyframes folio-set{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+.moving .part-row{animation:folio-stamp .42s cubic-bezier(.18,.65,.2,1) calc(.16s + var(--i)*.10s) both}
+.moving .time-seg{stroke-dasharray:1;animation:folio-draw .42s cubic-bezier(.31,.48,.38,.99) var(--d) both}
+.moving .time-point{animation:folio-stamp .4s ease-out var(--d) both}
+.moving .pair-bar{transform-box:fill-box;transform-origin:left center;animation:folio-grow .62s cubic-bezier(.23,.74,.24,1) var(--d) both}
+.moving .multiple,.moving .closing-proof .lead{animation:folio-stamp .48s ease-out .36s both}
+.moving .big-read{animation:folio-set .82s cubic-bezier(.23,.71,.22,1) both}
+@media(prefers-reduced-motion:reduce){.folio .moving *{animation:none!important;clip-path:none!important;stroke-dashoffset:0}}
+@media print{.folio .disc-layer{display:none}.folio .stage.has-disc .disc-anchor{visibility:visible!important}}
+@media print{.folio .ratio-layer{display:none}.folio .stage.has-ratio .ratio-end{visibility:visible!important}}
+</style></head><body class="folio"><main class="viewport"><div class="frame"><div class="stage" tabindex="-1"><section class="scene folio-sleeve" data-motion="active" data-label="声音的两面"><div class="folio-series">美国录制音乐市场 · 2024</div><div class="sleeve-copy"><h1>声音的两面</h1><p class="lead">一亿份订阅的时代，<br>黑胶唱片还有多大市场？</p></div><div class="disc-anchor" data-disc="market"><svg class="record" viewBox="0 0 500 500" role="img" aria-label="流媒体占84.2%"><path fill="#28251f" d="M250 250 L250.000 2.000 A248 248 0 1 1 42.090 114.807 Z"/><path fill="#b6442d" d="M250 250 L42.090 114.807 A248 248 0 0 1 181.916 11.529 Z"/><path fill="#af8965" d="M250 250 L181.916 11.529 A248 248 0 0 1 217.500 4.139 Z"/><path fill="#808478" d="M250 250 L217.500 4.139 A248 248 0 0 1 250.000 2.000 Z"/><g fill="none" stroke="#fff8e8" stroke-opacity=".18" stroke-width=".82"><circle cx="250" cy="250" r="205"/><circle cx="250" cy="250" r="208"/><circle cx="250" cy="250" r="212"/><circle cx="250" cy="250" r="225"/><circle cx="250" cy="250" r="230"/><circle cx="250" cy="250" r="233"/></g><circle cx="250" cy="250" r="112" fill="var(--paper)"/><circle cx="250" cy="190" r="4" fill="var(--ink)"/><text x="250" y="263" text-anchor="middle" class="record-number">84.2<tspan font-size="28">%</tspan></text><text x="250" y="300" text-anchor="middle" class="record-name">流媒体</text></svg></div><footer><span></span><span>01 / 07</span></footer></section><section class="scene folio-composition" data-motion="active" data-label="每 100 美元收入，约 84 美元来自流媒体" hidden><div class="folio-series">美国录制音乐市场 · 2024</div><header class="folio-head"><h1>每 <span class="measure">100 美元</span>收入，约 <span class="measure">84 美元</span>来自流媒体</h1></header><div class="disc-anchor" data-disc="market"><svg class="record" viewBox="0 0 500 500" role="img" aria-label="流媒体占84.2%"><path fill="#28251f" d="M250 250 L250.000 2.000 A248 248 0 1 1 42.090 114.807 Z"/><path fill="#b6442d" d="M250 250 L42.090 114.807 A248 248 0 0 1 181.916 11.529 Z"/><path fill="#af8965" d="M250 250 L181.916 11.529 A248 248 0 0 1 217.500 4.139 Z"/><path fill="#808478" d="M250 250 L217.500 4.139 A248 248 0 0 1 250.000 2.000 Z"/><g fill="none" stroke="#fff8e8" stroke-opacity=".18" stroke-width=".82"><circle cx="250" cy="250" r="205"/><circle cx="250" cy="250" r="208"/><circle cx="250" cy="250" r="212"/><circle cx="250" cy="250" r="225"/><circle cx="250" cy="250" r="230"/><circle cx="250" cy="250" r="233"/></g><circle cx="250" cy="250" r="112" fill="var(--paper)"/><circle cx="250" cy="190" r="4" fill="var(--ink)"/><text x="250" y="263" text-anchor="middle" class="record-number">84.2<tspan font-size="28">%</tspan></text><text x="250" y="300" text-anchor="middle" class="record-name">流媒体</text></svg></div><div class="composition-copy"><div class="parts"><div class="parts-head"><span>构成</span><span>百万美元</span><span>占比</span></div><div class="part-row focus" style="--i:0"><span><i style="background:#28251f"></i>流媒体</span><span>14,877.7</span><span>84.2%</span></div><div class="part-row" style="--i:1"><span><i style="background:#b6442d"></i>实体唱片</span><span>2,014.5</span><span>11.4%</span></div><div class="part-row" style="--i:2"><span><i style="background:#af8965"></i>同步授权</span><span>412.6</span><span>2.3%</span></div><div class="part-row" style="--i:3"><span><i style="background:#808478"></i>数字下载</span><span>369.7</span><span>2.1%</span></div></div><p class="lead">全市场收入约 <span class="measure">176.7 亿美元</span>。流媒体的收入中，约 <span class="measure">79%</span> 来自付费订阅服务。</p></div><footer><span></span><span>02 / 07</span></footer></section><section class="scene folio-trajectory" data-motion="active" data-label="付费订阅首次达到一亿份" hidden><div class="folio-series">美国录制音乐市场 · 2024</div><header class="folio-head"><h1>付费订阅首次达到一亿份</h1><p class="lead">四年增加 <span class="measure">2,450 万份</span>。<span class="measure">2024 年</span>比上年增加 <span class="measure">320 万份</span>。</p></header><figure class="time"><figcaption>百万份</figcaption><svg viewBox="0 0 1220 388" role="img" aria-label="2020 75.5百万份，2021 84.0百万份，2022 91.6百万份，2023 96.8百万份，2024 100.0百万份"><path class="time-seg" pathLength="1" style="--d:0.22999999999999998s" d="M74 275 L340.25 206.30612244897958"/><path class="time-seg" pathLength="1" style="--d:0.35s" d="M340.25 206.30612244897958 L606.5 144.88571428571433"/><path class="time-seg" pathLength="1" style="--d:0.47s" d="M606.5 144.88571428571433 L872.75 102.86122448979594"/><path class="time-seg" pathLength="1" style="--d:0.59s" d="M872.75 102.86122448979594 L1139 77"/><text class="time-label" x="74" y="359" text-anchor="middle">2020</text><g class="time-point" style="--d:0.16s"><circle cx="74" cy="275" r="6" fill="var(--ink)"/><text class="time-value" x="74" y="251" text-anchor="middle">75.5</text></g><text class="time-label" x="340.25" y="359" text-anchor="middle">2021</text><g class="time-point" style="--d:0.28s"><circle cx="340.25" cy="206.30612244897958" r="6" fill="var(--ink)"/><text class="time-value" x="340.25" y="182.30612244897958" text-anchor="middle">84.0</text></g><text class="time-label" x="606.5" y="359" text-anchor="middle">2022</text><g class="time-point" style="--d:0.4s"><circle cx="606.5" cy="144.88571428571433" r="6" fill="var(--ink)"/><text class="time-value" x="606.5" y="120.88571428571433" text-anchor="middle">91.6</text></g><text class="time-label" x="872.75" y="359" text-anchor="middle">2023</text><g class="time-point" style="--d:0.52s"><circle cx="872.75" cy="102.86122448979594" r="6" fill="var(--ink)"/><text class="time-value" x="872.75" y="78.86122448979594" text-anchor="middle">96.8</text></g><text class="time-label" x="1139" y="359" text-anchor="middle">2024</text><g class="time-point" style="--d:0.64s"><circle cx="1139" cy="77" r="10" fill="var(--signal)"/><text class="time-value last" x="1139" y="53" text-anchor="middle">100.0</text></g></svg></figure><footer><span>年均订阅数。家庭方案按一份计，不含受限订阅。</span><span>03 / 07</span></footer></section><section class="scene folio-composition" data-motion="active" data-label="实体唱片收入，七成来自黑胶" hidden><div class="folio-series">美国录制音乐市场 · 2024</div><header class="folio-head"><h1>实体唱片收入，七成来自黑胶</h1></header><div class="disc-anchor" data-disc="physical"><svg class="record" viewBox="0 0 500 500" role="img" aria-label="黑胶占71.6%"><path fill="#b6442d" d="M250 250 L250.000 2.000 A248 248 0 1 1 7.565 302.240 Z"/><path fill="#544f48" d="M250 250 L7.565 302.240 A248 248 0 0 1 226.368 3.129 Z"/><path fill="#af8965" d="M250 250 L226.368 3.129 A248 248 0 0 1 250.000 2.000 Z"/><g fill="none" stroke="#fff8e8" stroke-opacity=".18" stroke-width=".82"><circle cx="250" cy="250" r="205"/><circle cx="250" cy="250" r="208"/><circle cx="250" cy="250" r="212"/><circle cx="250" cy="250" r="225"/><circle cx="250" cy="250" r="230"/><circle cx="250" cy="250" r="233"/></g><circle cx="250" cy="250" r="112" fill="var(--paper)"/><circle cx="250" cy="190" r="4" fill="var(--ink)"/><text x="250" y="263" text-anchor="middle" class="record-number">71.6<tspan font-size="28">%</tspan></text><text x="250" y="300" text-anchor="middle" class="record-name">黑胶</text></svg></div><div class="composition-copy"><div class="parts"><div class="parts-head"><span>构成</span><span>百万美元</span><span>占比</span></div><div class="part-row focus" style="--i:0"><span><i style="background:#b6442d"></i>黑胶</span><span>1,442.9</span><span>71.6%</span></div><div class="part-row" style="--i:1"><span><i style="background:#544f48"></i>CD</span><span>541.1</span><span>26.9%</span></div><div class="part-row" style="--i:2"><span><i style="background:#af8965"></i>其他实体</span><span>30.6</span><span>1.5%</span></div></div><p class="lead">黑胶约占全市场收入的 <span class="measure">8.2%</span>。只看实体唱片，黑胶占 <span class="measure">71.6%</span>。</p></div><footer><span></span><span>04 / 07</span></footer></section><section class="scene folio-paired" data-motion="active" data-label="按张数，黑胶是 CD 的 1.33 倍" hidden><div class="folio-series">美国录制音乐市场 · 2024</div><header class="folio-head"><h1>按张数，黑胶是 CD 的 <span class="measure">1.33 倍</span></h1><p class="lead"><span class="measure">2024 年</span>黑胶出货 <span class="measure">4,360 万张</span>，CD 为 <span class="measure">3,290 万张</span>。两者相差 <span class="measure">1,070 万张</span>。</p></header><figure class="ratio-anchor" data-ratio-group="4" data-end="408.0932117527862" data-domain="3"><svg viewBox="0 0 920 270" role="img" aria-label="2024年，黑胶为CD的1.33倍"><text x="60" y="31" class="ratio-unit">2024 · 按张数 · 黑胶 / CD</text><path d="M60 147 H848" stroke="var(--fine)" fill="none" stroke-width="2"/><path d="M60 141 V153 M848 141 V153" stroke="var(--fine)" stroke-width="2"/><text x="60" y="194" class="scale-limit" text-anchor="middle">0</text><text x="848" y="194" class="scale-limit" text-anchor="middle">3×</text><path d="M322.6666666666667 149 l-7 11 h14 z" fill="var(--ink)"/><text x="322.6666666666667" y="211" class="ratio-base" text-anchor="middle">CD = 1</text><g class="ratio-end" transform="translate(408.0932117527862 0)"><g class="ratio-mark" fill="#b6442d"><circle r="12" cy="147" stroke="var(--paper)" stroke-width="3"/><text class="ratio-amount" y="112" text-anchor="middle">1.33<tspan>×</tspan></text></g></g></svg></figure><aside class="ratio-table"><div class="rt-head"><span>百万张</span><span>2023</span><span>2024</span></div><div class="rt-row"><span><i style="background:#b6442d"></i>黑胶</span><span>43.2</span><b>43.6</b></div><div class="rt-row"><span><i style="background:#544f48"></i>CD</span><span>32.4</span><b>32.9</b></div></aside><footer><span></span><span>05 / 07</span></footer></section><section class="scene folio-paired" data-motion="active" data-label="换成收入，差距扩大到 2.67 倍" hidden><div class="folio-series">美国录制音乐市场 · 2024</div><header class="folio-head"><h1>换成收入，差距扩大到 <span class="measure">2.67 倍</span></h1><p class="lead">按 <span class="measure">2024 年</span>每张出货摊算，黑胶的估算零售收入约 <span class="measure">33.09 美元</span>，CD 约 <span class="measure">16.45 美元</span>。</p></header><figure class="ratio-anchor" data-ratio-group="4" data-end="760.4282634140332" data-domain="3"><svg viewBox="0 0 920 270" role="img" aria-label="2024年，黑胶为CD的2.67倍，按张数为1.33倍"><text x="60" y="31" class="ratio-unit">2024 · 按收入 · 黑胶 / CD</text><path d="M60 147 H848" stroke="var(--fine)" fill="none" stroke-width="2"/><path d="M60 141 V153 M848 141 V153" stroke="var(--fine)" stroke-width="2"/><text x="60" y="194" class="scale-limit" text-anchor="middle">0</text><text x="848" y="194" class="scale-limit" text-anchor="middle">3×</text><path d="M322.6666666666667 149 l-7 11 h14 z" fill="var(--ink)"/><text x="322.6666666666667" y="211" class="ratio-base" text-anchor="middle">CD = 1</text><g class="ratio-previous" data-value="1.325227963525836"><path d="M408.0932117527862 147 H760.4282634140332" stroke="#b6442d" stroke-width="3" opacity=".52"/><circle cx="408.0932117527862" cy="147" r="7" fill="var(--paper)" stroke="#b6442d" stroke-width="2.5"/><text class="ratio-history" x="408.0932117527862" y="249" text-anchor="middle">按张数 1.33×</text></g><g class="ratio-end" transform="translate(760.4282634140332 0)"><g class="ratio-mark" fill="#b6442d"><circle r="12" cy="147" stroke="var(--paper)" stroke-width="3"/><text class="ratio-amount" y="112" text-anchor="middle">2.67<tspan>×</tspan></text></g></g></svg></figure><aside class="ratio-table"><div class="rt-head"><span>百万美元</span><span>2023</span><span>2024</span></div><div class="rt-row"><span><i style="background:#b6442d"></i>黑胶</span><span>1,350.2</span><b>1,442.9</b></div><div class="rt-row"><span><i style="background:#544f48"></i>CD</span><span>537.1</span><b>541.1</b></div></aside><footer><span></span><span>06 / 07</span></footer></section><section class="scene folio-closing" data-motion="active" data-label="实体唱片新增的收入，九成来自黑胶" hidden><div class="folio-series">美国录制音乐市场 · 2024</div><header class="folio-head"><h1>实体唱片新增的收入，九成来自黑胶</h1></header><div class="closing-proof"><div class="big-read"><strong>90.4</strong><span>%</span></div><p class="big-label">黑胶占实体唱片收入净增量</p><p class="lead">2023 至 <span class="measure">2024 年</span>，实体唱片收入净增 <span class="measure">1.025 亿美元</span>，其中黑胶增加 <span class="measure">9,270 万美元</span>。</p></div><footer><span>来源：美国唱片业协会（RIAA）<span class="measure">2024 年</span>度收入报告，图 4 及年度统计表。收入为估算零售价值，出货量已扣除退货。</span><span>07 / 07</span></footer></section></div></div></main><div class="dockbar"><nav class="dock"><button id="prev" data-action="prev">上一页</button><span id="count"></span><button id="next" data-action="next">下一页</button><button data-action="overview">总览</button><button data-action="full">全屏</button><button data-action="sources">来源</button></nav></div><button class="peek" data-action="overview" aria-label="查看页面总览">总览</button><span class="visually-hidden" id="announcement" aria-live="polite"></span><dialog class="tray" id="overview"><header><h2>全套演示</h2><form method="dialog"><button>关闭</button></form></header><div class="gallery"></div></dialog><dialog class="tray" id="sources"><header><h2>数据出处</h2><form method="dialog"><button>关闭</button></form></header><p>来源：美国唱片业协会（RIAA）2024 年度收入报告，图 4 及年度统计表。收入为估算零售价值，出货量已扣除退货。</p><a href="https://www.riaa.com/wp-content/uploads/2025/03/RIAA-2024Year-End-Revenue-Report.pdf" target="_blank" rel="noopener">RIAA · 2024 年度收入报告及统计表</a></dialog><script id="source-data" type="application/json">{"designSystem":"record-folio","delivery":"briefing","categoryColors":{"流媒体":"#28251f","实体唱片":"#b6442d","黑胶":"#b6442d","CD":"#544f48","同步授权":"#af8965","数字下载":"#808478","其他实体":"#af8965"},"title":"声音的两面","series":"美国录制音乐市场 · 2024","provenance":"来源：美国唱片业协会（RIAA）2024 年度收入报告，图 4 及年度统计表。收入为估算零售价值，出货量已扣除退货。","sources":[{"label":"RIAA · 2024 年度收入报告及统计表","url":"https://www.riaa.com/wp-content/uploads/2025/03/RIAA-2024Year-End-Revenue-Report.pdf"}],"charts":{"market":{"kind":"composition","unit":"百万美元","digits":1,"focus":"流媒体","rows":[["流媒体",14877.7],["实体唱片",2014.5],["同步授权",412.6],["数字下载",369.7]]},"subscriptions":{"kind":"trajectory","unit":"百万份","digits":1,"rows":[["2020",75.5],["2021",84],["2022",91.6],["2023",96.8],["2024",100]]},"physical":{"kind":"composition","unit":"百万美元","digits":1,"focus":"黑胶","rows":[["黑胶",1442.9],["CD",541.1],["其他实体",30.6]]},"units":{"measureLabel":"按张数","kind":"paired","compareTo":"CD","unit":"百万张","digits":1,"periods":["2023","2024"],"rows":[["黑胶",43.2,43.6],["CD",32.4,32.9]]},"value":{"measureLabel":"按收入","kind":"paired","compareTo":"CD","unit":"百万美元","digits":1,"periods":["2023","2024"],"rows":[["黑胶",1350.2,1442.9],["CD",537.1,541.1]]}},"slides":[{"kind":"sleeve","title":"声音的两面","lead":"一亿份订阅的时代，\n黑胶唱片还有多大市场？","chart":"market"},{"kind":"composition","title":"每 100 美元收入，约 84 美元来自流媒体","lead":"全市场收入约 176.7 亿美元。流媒体的收入中，约 79% 来自付费订阅服务。","chart":"market"},{"kind":"trajectory","title":"付费订阅首次达到一亿份","lead":"四年增加 2,450 万份。2024 年比上年增加 320 万份。","chart":"subscriptions","note":"年均订阅数。家庭方案按一份计，不含受限订阅。"},{"kind":"composition","title":"实体唱片收入，七成来自黑胶","lead":"黑胶约占全市场收入的 8.2%。只看实体唱片，黑胶占 71.6%。","chart":"physical"},{"kind":"paired","title":"按张数，黑胶是 CD 的 1.33 倍","lead":"2024 年黑胶出货 4,360 万张，CD 为 3,290 万张。两者相差 1,070 万张。","chart":"units"},{"kind":"paired","title":"换成收入，差距扩大到 2.67 倍","lead":"按 2024 年每张出货摊算，黑胶的估算零售收入约 33.09 美元，CD 约 16.45 美元。","chart":"value"},{"kind":"closing","title":"实体唱片新增的收入，九成来自黑胶","lead":"2023 至 2024 年，实体唱片收入净增 1.025 亿美元，其中黑胶增加 9,270 万美元。","readout":{"value":"90.4","unit":"%","label":"黑胶占实体唱片收入净增量"}}]}</script><script>(() => {
+  'use strict';
+  const $ = (s, el=document) => el.querySelector(s);
+  const $$ = (s, el=document) => [...el.querySelectorAll(s)];
+  const scenes = $$('.stage .scene');
+  const stage = $('.stage');
+  const dock = $('.dockbar');
+  const nav = $('.peek');
+  const autoplayControl = $('#auto');
+  const gallery = $('#overview');
+  const sources = $('#sources');
+  const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
+  const variants = JSON.parse($('#variants')?.textContent ?? '{}');
+  let current = -1;
+  let dockTimer;
+  let playTimer;
+  let playing = false;
+  let gesture;
+
+  function fit() {
+    const scale = Math.min(window.innerWidth/1600, window.innerHeight/900);
+    document.documentElement.style.setProperty('--scale', scale);
+    if(gallery.open) sizeThumbnails();
+  }
+
+  function playMotion(scene) {
+    const replay = scene.classList.contains('moving');
+    scene.classList.remove('moving');
+    if (motionPreference.matches || scene.dataset.motion === 'idle') return;
+    // Resolve the old CSS animations before the class creates a fresh set on this scene.
+    if (replay) scene.getAnimations({subtree:true});
+    scene.classList.add('moving');
+  }
+
+  function schedule() {
+    clearTimeout(playTimer);
+    if (!playing) return;
+    playTimer = setTimeout(() => {
+      if (current === scenes.length-1) {
+        auto(false);
+      } else {
+        show(current+1);
+      }
+    }, scenes[current].dataset.motion === 'idle' ? 7600 : 9400);
+  }
+
+  function auto(run) {
+    playing = Boolean(autoplayControl && run);
+    if (autoplayControl) {
+      autoplayControl.textContent = playing ? '停连播' : '连播';
+      autoplayControl.setAttribute('aria-pressed', String(playing));
+    }
+    if (playing) schedule();
+    else clearTimeout(playTimer);
+  }
+
+  function show(index) {
+    if (!Number.isFinite(index)) return;
+    const i = Math.max(0,Math.min(scenes.length-1,Math.trunc(index)));
+    if (i === current) return;
+    const old = scenes[current];
+    if (old) {
+      if (old.contains(document.activeElement)) stage.focus({preventScroll:true});
+      old.hidden = true;
+      old.classList.remove('moving');
+    } else {
+      scenes.forEach((scene,j)=>{scene.hidden = j!==i;});
+    }
+    current = i;
+    const scene = scenes[i];
+    if(scene.dataset.chain && old?.dataset.chain===scene.dataset.chain && old.dataset.chainStep!==scene.dataset.chainStep)
+      scene.dataset.chainFrom=old.dataset.chainStep;
+    else delete scene.dataset.chainFrom;
+    scene.hidden = false;
+    syncSurround(scene);
+    $('#count').textContent = String(i+1).padStart(2,'0')+' / '+scenes.length;
+    $('#announcement').textContent = `第 ${i+1} 页，${scene.dataset.label}`;
+    $('#prev').disabled = i===0;
+    $('#next').disabled = i===scenes.length-1;
+    history.replaceState(null,'','#'+(i+1));
+    playMotion(scene);
+    schedule();
+  }
+
+  function syncSurround(scene) {
+    const canvas = stage.closest('.viewport');
+    if (canvas) canvas.style.setProperty('--stage-surround', getComputedStyle(scene).backgroundColor);
+  }
+
+  function copyThumb(scene) {
+    const clone=scene.cloneNode(true);
+    clone.hidden=false;
+    clone.classList.remove('moving');
+    clone.inert=true;
+    $$('button,a',clone).forEach(el=>{
+      const inert=document.createElement('span');
+      inert.className=el.className;
+      inert.append(...el.childNodes);
+      el.replaceWith(inert);
+    });
+    $$('[id]',clone).forEach(el=>el.removeAttribute('id'));
+    const wrapper=document.createElement('span');
+    wrapper.className='thumb-frame';
+    wrapper.setAttribute('aria-hidden','true');
+    wrapper.append(clone);
+    return wrapper;
+  }
+
+  function sizeThumbnails() {
+    $$('.thumb-frame',gallery).forEach(el=>el.style.setProperty('--thumb-scale',el.clientWidth/1600));
+  }
+
+  function openGallery() {
+    if(gallery.open){gallery.close();return;}
+    closePlayback();
+    const list = $('.gallery',gallery);
+    list.replaceChildren();
+    scenes.forEach((scene, index) => {
+      const button=document.createElement('button');
+      button.type='button';
+      button.setAttribute('aria-current',String(index===current));
+      button.setAttribute('aria-label',`第 ${index+1} 页 ${scene.dataset.label}`);
+      button.append(copyThumb(scene));
+      const number=document.createElement('b');
+      number.textContent=String(index+1).padStart(2,'0');
+      button.append(number,scene.dataset.label);
+      button.addEventListener('click',()=>{gallery.close();show(index);stage.focus({preventScroll:true})});
+      list.append(button);
+    });
+    gallery.showModal();
+    sizeThumbnails();
+    $('[aria-current="true"]',gallery)?.focus({preventScroll:true});
+  }
+
+  function closePlayback() {
+    auto(false);
+  }
+
+  function setVariant(button) {
+    const [name, value] = button.dataset.variant.split(':');
+    if (button.getAttribute('aria-pressed') === 'true') return;
+    const config = variants[name]?.[value];
+    if (!config) return;
+    closePlayback();
+    const scene = scenes[current];
+    scene.classList.remove('moving');
+    scene.dataset.state=value;
+    $$('.chooser button',scene).forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+    for (const [selector,text] of Object.entries(config.text ?? {})) {
+      const node = $(selector,scene);
+      if (node) node.textContent=text;
+    }
+    for (const [selector,markup] of Object.entries(config.html ?? {})) {
+      const node = $(selector,scene);
+      if (node) node.innerHTML=markup;
+    }
+    syncSurround(scene);
+    if (config.replay) playMotion(scene);
+  }
+
+  async function fullScreen() {
+    try{
+      if (document.fullscreenElement) await document.exitFullscreen();
+      else await document.documentElement.requestFullscreen();
+    }catch{
+      $('#announcement').textContent = '当前窗口未启用全屏。';
+      wakeDock();
+    }
+  }
+
+  function wakeDock() {
+    dock.classList.add('shown');
+    nav.classList.add('revealed');
+    clearTimeout(dockTimer);
+    dockTimer=setTimeout(()=>{dock.classList.remove('shown');nav.classList.remove('revealed')},2500);
+  }
+
+  document.addEventListener('click',event=>{
+    const button=event.target.closest('button');
+    if(!button) return;
+    if(button.hasAttribute('data-go')){closePlayback();show(Number(button.dataset.go));return;}
+    if(button.hasAttribute('data-variant')){setVariant(button);return;}
+    const action=button.dataset.action;
+    if(action==='prev'||action==='next'){closePlayback();show(current+(action==='next'?1:-1));}
+    if(action==='replay'){closePlayback();playMotion(scenes[current]);}
+    if(action==='overview')openGallery();
+    if(action==='sources'&&sources){closePlayback();sources.showModal();}
+    if(action==='auto')auto(!playing);
+    if(action==='full')fullScreen();
+  });
+
+  window.addEventListener('keydown',event=>{
+    if (gallery.open||sources?.open||event.altKey||event.ctrlKey||event.metaKey) return;
+    const key=event.key.toLowerCase();
+    if (key==='o'||key==='c'){event.preventDefault();openGallery();}
+    else if (key==='r'){closePlayback();playMotion(scenes[current]);}
+    else if (key==='f'){fullScreen();}
+    else if (key==='p'){auto(!playing);wakeDock();}
+    else if (key==='?'||key==='escape'){wakeDock();}
+    else if (['arrowright','arrowleft','pagedown','pageup','home','end',' '].includes(key)) {
+      if (event.target.closest('input,select,textarea,button,a') && key===' ') return;
+      event.preventDefault();
+      closePlayback();
+      show(key==='home'?0:key==='end'?scenes.length-1:current+(['arrowright','pagedown',' '].includes(key)?1:-1));
+    }
+  });
+
+  window.addEventListener('pointermove',event=>{if(event.clientY>window.innerHeight-55||event.clientY<48&&event.clientX>window.innerWidth-100)wakeDock()});
+  stage.addEventListener('pointerdown',event=>{
+    if(event.pointerType==='touch'&&!event.target.closest('button,a'))gesture={x:event.clientX,y:event.clientY,id:event.pointerId};
+  });
+  stage.addEventListener('pointerup',event=>{
+    if(gesture?.id!==event.pointerId)return;
+    const dx=event.clientX-gesture.x,dy=event.clientY-gesture.y;gesture=null;
+    if(Math.abs(dx)>44&&Math.abs(dx)>Math.abs(dy)*1.2){closePlayback();show(current+(dx<0?1:-1))}
+    else wakeDock();
+  });
+  stage.addEventListener('pointercancel',()=>{gesture=null});
+  window.addEventListener('resize',fit);
+  function openFromAddress(){
+    show(Math.min(scenes.length,Math.max(1,Number.parseInt(location.hash.slice(1),10)||1))-1);
+  }
+  window.addEventListener('hashchange',()=>{closePlayback();openFromAddress()});
+  motionPreference.addEventListener('change',()=>{if(motionPreference.matches)scenes[current].classList.remove('moving')});
+  window.addEventListener('beforeprint',closePlayback);
+  fit();
+  openFromAddress();
+  if (document.body.classList.contains('deck')) wakeDock();
+})();
+
+(() => {
+  'use strict';
+  const stage=document.querySelector('.stage');
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+  const layer=document.createElement('div');
+  layer.className='disc-layer';
+  layer.hidden=true;
+  stage.append(layer);
+  let previousKey='', previousAnchor=null, animation;
+  function showDisc() {
+    const anchor=stage.querySelector('.scene:not([hidden]) .disc-anchor');
+    if (!anchor) {
+      animation?.cancel(); if (!layer.hidden) layer.hidden=true; previousKey=''; previousAnchor=null;
+      stage.classList.remove('has-disc');
+      return;
+    }
+    if(anchor===previousAnchor) return;
+    const key=anchor.dataset.disc;
+    const continuous=key===previousKey && !layer.hidden;
+    const scene=anchor.closest('.scene');
+    scene.toggleAttribute('data-arriving-disc',continuous && previousAnchor.closest('.scene').classList.contains('folio-sleeve'));
+    const start=continuous?getComputedStyle(layer).transform:null;
+    animation?.cancel();
+    if (!continuous) layer.replaceChildren(anchor.querySelector('svg').cloneNode(true));
+    const target='translate('+anchor.offsetLeft+'px,'+anchor.offsetTop+'px) scale('+anchor.offsetWidth/500+')';
+    layer.style.transform=target;
+    layer.hidden=false;
+    stage.classList.add('has-disc');
+    if (!reduce.matches) {
+      if(continuous) animation=layer.animate([{transform:start},{transform:target}],{duration:850,easing:'cubic-bezier(.34,.01,.16,1)'});
+      else animation=layer.animate([{clipPath:'inset(0 0 0 16%)',translate:'18px 0'},{clipPath:'inset(0)',translate:'0 0'}],{duration:720,easing:'cubic-bezier(.18,.65,.22,1)'});
+    }
+    previousKey=key; previousAnchor=anchor;
+  }
+  // Keep only the dimensionless endpoint alive. Raw units and values stay inside their own page.
+  const pointer=document.createElement('div');
+  pointer.className='ratio-layer';pointer.hidden=true;pointer.setAttribute('aria-hidden','true');
+  pointer.innerHTML='<svg viewBox="0 0 920 270"><g></g></svg>';
+  const carrier=pointer.querySelector('g');
+  stage.append(pointer);
+  let lastRatio=null, ratioAnimation, epoch=0;
+  function showRatio(){
+    const anchor=stage.querySelector('.scene:not([hidden]) .ratio-anchor');
+    if(anchor===lastRatio)return;
+    const stamp=++epoch;
+    const linked=anchor && lastRatio && lastRatio.dataset.ratioGroup===anchor.dataset.ratioGroup;
+    const from=linked?getComputedStyle(carrier).transform:null;
+    ratioAnimation?.cancel();ratioAnimation=null;
+    if(!anchor){
+      pointer.hidden=true;lastRatio=null;stage.classList.remove('has-ratio');return;
+    }
+    const target='translateX('+anchor.dataset.end+'px)';
+    const final=anchor.querySelector('.ratio-mark');
+    const replace=()=>carrier.replaceChildren(final.cloneNode(true));
+    carrier.style.transform=target;stage.classList.add('has-ratio');pointer.hidden=false;
+    if(linked && !reduce.matches){
+      const old=carrier.querySelector('text');
+      if(old)old.style.opacity='0';
+      ratioAnimation=carrier.animate([{transform:from},{transform:target}],{duration:720,easing:'cubic-bezier(.27,.07,.23,1)'});
+      ratioAnimation.finished.then(()=>{if(stamp===epoch)replace();}).catch(()=>{});
+    }else replace();
+    lastRatio=anchor;
+  }
+  function sync(){showDisc();showRatio();}
+  new MutationObserver(sync).observe(stage,{subtree:true,attributes:true,attributeFilter:['hidden']});
+  reduce.addEventListener('change',()=>{if(reduce.matches){
+    animation?.cancel();ratioAnimation?.cancel();
+    if(lastRatio) carrier.replaceChildren(lastRatio.querySelector('.ratio-mark').cloneNode(true));
+  }});
+  sync();
+})();
+</script></body></html>

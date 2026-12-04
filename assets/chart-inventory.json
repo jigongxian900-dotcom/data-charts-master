@@ -1,0 +1,234 @@
+{
+  "relations": [
+    {"id": "comparison", "name": "比较", "intro": "谁更高，差多少，谁推动了变化", "charts": ["kpi-value", "kpi-compare", "mini-pair", "rankedbar", "grouped-bars", "dot", "dumbbell", "butterfly", "stacked", "grouped-radial-bar", "radar", "waterfall", "target-gap", "pareto", "rate-bridge", "margin-scale", "rank-spark-table", "arithmetic-tree", "operating-overview", "unit-bars", "keyword-counts", "decision-matrix", "scenario-grid", "exact-lookup"]},
+    {"id": "distribution", "name": "分布", "intro": "样本在哪里集中，长尾和例外在哪里", "charts": ["histogram", "box", "beeswarm", "ecdf", "ridgeline", "hexbin", "heatmap", "likert", "wind", "mini-count", "matrix-totals", "aging-profile"]},
+    {"id": "flow", "name": "流程", "intro": "沿哪一步推进，由谁经手，最后去了哪里", "charts": ["funnel", "sankey", "trace", "process", "swimlane", "workflow-proof", "blueprint", "journey", "procedure-chart", "work-backlog"]},
+    {"id": "map", "name": "地图", "intro": "位置、范围、覆盖和去向是否改变判断", "charts": ["choropleth", "symbol-map", "site-overlay", "bivariate-map", "flow-map", "cartogram", "catchment-map"]},
+    {"id": "proportion", "name": "占比", "intro": "总量怎么拆，每部分占哪个整体", "charts": ["donut", "percentstack", "waffle", "kpi-share", "mini-share", "treemap", "sunburst", "icicle", "circle-pack", "weighted-sector", "marimekko", "volume-share"]},
+    {"id": "interval", "name": "区间", "intro": "离目标多远，哪些值落在界限以内", "charts": ["bullet", "attainment-ring", "kpi-goal", "kpi-target-trend", "mini-goal", "forest", "actual-forecast", "control-chart"]},
+    {"id": "relation", "name": "关联", "intro": "哪些量同向，哪些对象相连或同时出现", "charts": ["scatter", "bubble", "quadrant-layered", "marginal-scatter", "regression-marginal", "scatter-matrix", "cluster-heatmap", "parallel-coordinates", "connected-scatter", "weighted-chord", "network", "set-intersections", "axis-transition", "requirement-traceability", "migration-matrix"]},
+    {"id": "time", "name": "时间", "intro": "什么时候发生，工期如何排，某个周期内哪里集中", "charts": ["gantt", "schedule-variance", "schedule-network", "fan", "clock", "rose", "calendar", "calendar-trend", "polar-heatmap", "mini-event", "mini-status", "mini-cells"]},
+    {"id": "trend", "name": "趋势", "intro": "一个读数随时间怎么变，何时转折或换位", "charts": ["line", "area", "kpi-spark", "mini-line", "mini-columns", "bump", "candles", "price-volume", "stream", "horizon", "smallmultiples", "actual-target", "cumulative-plan", "index-compare", "window", "state-observation", "cohort-triangle", "retention-curves", "period-pair", "available-inventory", "lifecycle-balance"]}
+  ],
+  "example_variants": {"grouped-bars": {"同表比原量、移动与净差": "examples/question-figure/paired-readings.html"}, "dumbbell": {"同表比原量、移动与净差": "examples/question-figure/paired-readings.html"}, "aging-profile": {"库存库龄": "examples/specialty-figures/index.html#stock-age-profile", "应收账龄": "examples/specialty-figures/index.html#receivables-profile"}, "set-intersections": {"两组定量维恩": "examples/specialty-figures/index.html#set-pair"}, "network": {"依赖弧图": "examples/diagram-atlas/index.html#arc-diagram", "树状归属": "examples/diagram-atlas/index.html#tree"}},
+  "business_tasks": [
+    ["先看哪些经营指标", "每个数带期间和单位。有可比历史、目标或分母时，再配相应的小图。", ["kpi-value", "kpi-spark", "kpi-compare", "kpi-goal", "kpi-share"]],
+    ["谁更高，前后差多少", "完整非负的两期原量可并列；同对象怎么移动看端点连线，先找净增净减看共零线。原值核对用对齐表。", ["rankedbar", "grouped-bars", "dumbbell", "butterfly", "unit-bars"], {"同表比三种画法": "examples/question-figure/paired-readings.html"}],
+    ["何时转向，是否持续", "沿真实时间排列。同比需要相同窗口，缺报要留断点。", ["line", "smallmultiples", "index-compare", "mini-status", "period-pair", "price-volume", "calendar-trend"]],
+    ["离目标或预警线还有多远", "使用同期目标或经核实的阈值。预测区间与已发生的实绩分开。", ["bullet", "attainment-ring", "target-gap", "actual-forecast", "forest"]],
+    ["哪一块占得多", "分项要互斥并能对上总体。跨期要同时交代总体变化。", ["donut", "percentstack", "treemap", "icicle", "volume-share", "circle-pack"], {"同表看份额与分母": "examples/expressive-forms/index.html"}],
+    ["谁拉动，谁拖累", "看分项大小用共零线条形。能从期初对到期末时，才用瀑布接起来。", ["rankedbar", "waterfall", "rate-bridge", "arithmetic-tree"]],
+    ["多数门店怎样，长尾多长", "按真实记录比较。各组用同一尺度和统计定义，样本量随图给出。", ["histogram", "box", "beeswarm", "ecdf"]],
+    ["哪些因素一起变", "配对在同一个对象与期间。点太密时用固定分箱。因果另找证据。", ["scatter", "marginal-scatter", "hexbin", "matrix-totals", "set-intersections", "keyword-counts"]],
+    ["哪期新客更容易留下", "按入组后经过的时间对齐。未成熟、缺报和实测零分别显示。", ["retention-curves", "cohort-triangle", "lifecycle-balance", "migration-matrix"]],
+    ["卡在哪一步，又去了哪", "同批次看漏斗，有实测边和流量看流带，有责任或真实连接看流程与网络。", ["funnel", "sankey", "trace", "swimlane", "network", "blueprint", "work-backlog"]],
+    ["哪里最需要覆盖", "用真实边界作底图。区域比例用色阶，总量用面积，方向用实测起终点。", ["choropleth", "symbol-map", "bivariate-map", "flow-map", "site-overlay", "catchment-map"]],
+    ["要对账，还要跟踪变化", "对账给表，查总体模式给图。互相联动时用同一对象、期间和筛选范围。", ["rank-spark-table", "margin-scale", "matrix-totals", "operating-overview", "exact-lookup"]],
+    ["项目会晚几天", "同一日轴比计划与已完成日期，关键路径另用真实依赖确认。", ["gantt", "schedule-variance", "schedule-network", "requirement-traceability"]],
+    ["库存和回款哪一块需要处理", "用批次和截止日核库龄、临期或账龄。预计可用量由期初、到货与需求重算。", ["aging-profile", "available-inventory"]],
+    ["价格和销量怎样组合才达标", "用同一利润公式逐格计算，保留假设和共同目标线。", ["scenario-grid"]]
+  ],
+  "sections": [
+    {
+      "id": "basics", "name": "基础图表",
+      "intro": "按大小、走势、构成、分布、关系和目标选出主图。",
+      "topics": [
+        ["大小与差距", [
+          ["rankedbar", "零基条形图", "同单位的类别量或有符号差额。长名称用横条，少量有序类别用竖柱。", "#chart-rankedbar", "排名图|柱状图|正负条形|零基柱"],
+          ["grouped-bars", "分组柱图", "少量对象和少量系列，同一度量、同一零基线。", "#chart-grouped-bars", "簇状柱|并列柱"],
+          ["dot", "位置点图", "一组可比观测，点的位置读数，适合看窄幅差异。", "#chart-dot", "Cleveland 点图"],
+          ["dumbbell", "成对位置图", "同对象的两期或两种测量，共尺保留两端。按对象读差用哑铃，按两期读走向用斜率。", "#chart-dumbbell", "哑铃图|两期端点"],
+          ["butterfly", "蝴蝶图", "互相对应的两组量，共用行和数轴，读左右相对大小。", "#chart-butterfly", "镜像条|人口金字塔"]
+        ]],
+        ["时间与构成", [
+          ["line", "折线图", "按真实时距排序的连续观测；多序列共单位，缺报处断线。", "#chart-line", "多折线|时间序列|趋势图"],
+          ["area", "面积图", "同单位非负连续量，面积从零起，适合读规模随时间变化。", "#chart-area", "零基面积"],
+          ["stacked", "绝对量堆叠", "每个对象都有互斥可加的构成；读总量及各分项。", "#chart-stacked", "堆叠条|堆叠柱"],
+          ["percentstack", "比例堆叠", "每组分母已知且各自闭合；同一 0–100% 尺比较结构。", "#chart-percentstack", "百分百堆叠|构成带"],
+          ["donut", "饼图与构成环", "单个有效总量和少量互斥分项；读整体份额，直标数值。", "#chart-donut", "环形图|饼图|薄环"],
+          ["waffle", "方格构成图", "已知分子和分母。说明每格代表人数，或说明归一化后的比例单位。", "#chart-waffle", "华夫格|单位网格"]
+        ]],
+        ["分布、关系与目标", [
+          ["scatter", "散点图", "每个对象有两项配对数值，可对齐到共同坐标。", "#chart-scatter", "相关|XY 点图"],
+          ["bubble", "气泡散点图", "配对的两项坐标加上第三项非负规模，圆面积与规模成正比。", "#chart-bubble", "气泡图"],
+          ["histogram", "直方图", "逐条观测或有边界的原始分箱。箱宽不等时，柱面积代表频数。", "#chart-histogram", "频数|分箱"],
+          ["box", "箱线图", "比较分组的样本分布，说明分位数、须和离群点规则。", "#chart-box", "盒须图|箱形图"],
+          ["heatmap", "热力矩阵", "两项离散维度及单元格读数，矩阵零值和缺报分开。", "#chart-heatmap", "交叉矩阵|热力图"],
+          ["bullet", "子弹图", "同单位下比较实际、目标与有依据的区间。比较多对象时对齐量尺。", "#chart-bullet", "目标子弹图|目标横条"],
+          ["attainment-ring", "单目标达成弧", "同单位实际和正目标，或单比例。超额时显示原数，留出合理量程。", "#chart-attainment-ring", "进度环|目标仪表|达成环"]
+        ]]
+      ]
+    },
+    {
+      "id": "kpis", "name": "KPI 卡片",
+      "intro": "同一个数可搭上不同的证据。先定指标职责，再决定是否放小图。",
+      "topics": [
+        ["读数与对照", [
+          ["kpi-value", "独立大数卡", "本期值、单位、期间与范围清楚。适用于只需看当前读数的指标。", "examples/kpi-brief/overview.html", "单数字|当前值|指标卡"],
+          ["kpi-compare", "同期与上期对照卡", "本期、上期、同期范围可比；百分比、百分点和绝对差分别计算。", "#chart-kpi-compare", "同比|环比|KPI对比"],
+          ["kpi-spark", "读数与趋势卡", "最后一期的读数配可比时段轨迹。连续水平选迷你线，离散期间量选迷你柱。", "#chart-kpi-spark", "KPI趋势卡|sparkline"],
+          ["kpi-target-trend", "KPI 目标趋势卡", "实际与目标都有可对齐的期间和单位，终点与目标差直接显示。", "#chart-kpi-target-trend", "目标进度|KPI目标"],
+          ["kpi-goal", "阈值与达标卡", "当前值、对照阈值和业务方向已知。状态文字和数值一起读。", "examples/report-kpis/market.html", "达标灯|告警KPI|目标缺口"],
+          ["kpi-share", "分子分母卡", "分项确实属于总体；从分项与总量复算份额并保留原值。", "examples/report-kpis/states.html", "渗透率|指标占比|份额KPI"]
+        ]]
+      ]
+    },
+    {
+      "id": "minis", "name": "迷你图",
+      "intro": "条内或卡内的一眼证据。主数字负责读值，小图补期间、关系或目标。",
+      "topics": [
+        ["趋势与基准", [
+          ["mini-line", "迷你折线", "短时序的形状、转折和末期；留起止日期，缺报断开。", "examples/report-kpis/retail.html", "微型折线|sparkline"],
+          ["mini-columns", "迷你柱", "离散期间的量。正负偏差共零，实测零与缺报各保留符号。", "examples/report-kpis/market.html", "sparkbar|迷你条|正负迷你柱"],
+          ["mini-pair", "迷你两期条", "同单位两项原量，适合在大数下就地读基期差，两个原值都显示。", "examples/report-kpis/final.html", "两期量对照"],
+          ["mini-goal", "迷你目标条", "单项实际对明确的阈值；目标短刻和实际条共享尺度，贴单位。", "examples/report-kpis/market.html", "mini bullet|小子弹图"],
+          ["mini-share", "迷你比例带", "一项占已知总体；按 0–100% 绘制并直标原分子和分母。", "examples/report-kpis/states.html", "小比例条"],
+          ["mini-status", "状态条码", "等间隔日期、状态阈值和观测完整性；达标、未达标与缺报分开。", "examples/comparison-patterns/index.html#status-strip", "达标条码|状态点阵"]
+        ]],
+        ["记录与分布", [
+          ["mini-event", "迷你事件带", "少量有时间戳的离散事件，位置按时距。保留观测起止。", "examples/report-kpis/final.html", "里程碑带"],
+          ["mini-count", "迷你计数刻痕", "少量真实的整数对象；每一笔对应一项，够空间时才用。", "examples/report-kpis/states.html", "tally|逐个计数"],
+          ["mini-cells", "表内热度条", "少量等粒度同单位的有序位置，色阶固定；原值在本行可读。", "examples/structure-density/index.html#matrix-totals", "微型热力|表内热度"]
+        ]]
+      ]
+    },
+    {
+      "id": "complex", "name": "复杂图表",
+      "intro": "一张图同时承载层级、路径、密度、空间、时间或多变量约束。",
+      "topics": [
+        ["经营流程与项目", [
+          ["decision-matrix", "加权决策矩阵", "有候选、逐项评分尺度与明确权重。用行对齐总分和分项结果，保留权重来源。", "examples/diagram-atlas/index.html#decision-matrix", "决策矩阵|方案比选|权重评分"],
+          ["blueprint", "服务蓝图", "同一阶段有客户动作、前台接触和后台支持。明确责任与可见分界。", "examples/diagram-atlas/index.html#blueprint", "service blueprint|服务流程|前后台"],
+          ["journey", "顾客旅程图", "按真实阶段归纳任务、接触点和证据。只有实际调研支持时才画情绪或满意度。", "examples/diagram-atlas/index.html#journey", "旅程地图|用户旅程|客户旅程"],
+          ["schedule-network", "项目关键路径网络", "输入任务、工期和真实前置关系。核对无环，并区分关键路径与有余量的任务。", "examples/diagram-atlas/index.html#schedule-network", "关键路径|CPM|工期网络"],
+          ["requirement-traceability", "需求与验收追踪矩阵", "需求、实现和验收记录以 ID 关联。保留缺少验收或无证据的格子。", "examples/diagram-atlas/index.html#requirement-traceability", "验收追踪|RTM|需求覆盖"],
+          ["procedure-chart", "文件流转规程图", "每个文件有提交人、处理动作和下一责任。路径来自实际规程或记录。", "examples/diagram-atlas/index.html#procedure-chart", "审批流转|文件规程|交接责任"]
+        ]],
+        ["层级与实体计数", [
+          ["circle-pack", "层级圆堆", "互斥的正数叶项。叶圆面积编码实际量，外轮廓标归属。需要准确比较相近的量时用条形图。", "examples/specialty-figures/index.html#circle-pack", "circle packing|圆堆图|打包气泡"],
+          ["unit-bars", "图标计数条", "每个图形对应固定整数单位。用相同符号和单元尺度比较多期或多组实物数量。", "examples/specialty-figures/index.html#unit-bars", "pictorial bar|象形条形图|象形柱|图标柱"]
+        ]],
+        ["变化、贡献与周期", [
+          ["waterfall", "增减瀑布图", "可加的分项把起点推到终点，起止总柱从零起，解释正负抵消。", "#chart-waterfall", "利润桥|桥接图"],
+          ["bump", "名次轨迹", "同批对象有连续报告期；缺报、并列与真实零分开。", "#chart-bump", "排名变动图|bump chart"],
+          ["candles", "开高低收图", "每期有开、高、低、收，数值有一致单位且满足高低边界。", "#chart-candles", "蜡烛图|K线|OHLC"],
+          ["stream", "堆叠面积图", "按真实时间排序的完整互斥系列。零基读总量，居中河流形读组间波动。", "#chart-stream", "河流图|streamgraph"],
+          ["clock", "24 小时事件环", "每项真实记录有同一时区的时刻。角度读时钟时间，复核重复事件。", "#chart-clock", "时钟图|事件环"],
+          ["rose", "等角玫瑰图", "等宽周期区间的观测量；按扇区面积编码强弱。", "#form-rose", "玫瑰图|极坐标周期"],
+          ["wind", "风玫瑰图", "真实方位与风速档，固定分档、方向起点和统计分母。", "#form-wind", "方向分布|风向"],
+          ["fan", "上线时间扇", "对象有可核实的上线时间与可加规模，位置/面积分别承担两项信息。", "#chart-fan", "上线扇|发布事件"],
+          ["calendar", "日历热力图", "实际日期及日级值。同一日历槽位，日期缺报可见。", "#chart-calendar", "日期热力|活动日历"],
+          ["gantt", "甘特图", "任务、起止日期与计划或实际状态；未完任务标明观察截止。", "examples/diagram-atlas/index.html#gantt", "进度计划|时间区间"],
+          ["weighted-sector", "双变量扇区", "指标可拆为份额与强度。角度和着墨面积各承担可复算的数量。", "#form-weighted-sector", "径向多变量|双编码"]
+        ]],
+        ["经营分布与多变量", [
+          ["beeswarm", "蜂群点图", "一条观测一个点。共用纵尺，同组横向避让，可查原值。", "examples/distribution-and-network/swarm.html#flipper-length", "蜂群|条带点图|beeswarm|swarm plot"],
+          ["ecdf", "经验累计分布", "各组有原始观测，使用阶梯累计；按各自有效样本量归一。", "#chart-ecdf", "ECDF|累计分布"],
+          ["ridgeline", "山脊分布", "多个组的连续分布，共用横轴和估计规则；避免遮掉峰与尾。", "#chart-ridgeline", "山脊图|ridge"],
+          ["hexbin", "六边形分箱", "大量真实配对点重叠；固定同一分箱网格及数值域。", "examples/structure-density/index.html#hexbin", "hexbin|双变量密度"],
+          ["forest", "试点效果区间图", "对照口径一致的效果估计、区间和样本。零线与推广门槛分别标明。", "#chart-forest", "点区间|置信区间"],
+          ["parallel-coordinates", "平行坐标", "同对象有多维可对齐值；明示每根轴的单位和归一化规则。", "#chart-parallel-coordinates", "多维变量|parallel coordinates"],
+          ["radar", "雷达图", "少量共同定义、同向且同范围的指标；看轮廓，精确值另直标。", "examples/diagram-atlas/index.html#radar", "蛛网图"],
+          ["connected-scatter", "轨迹散点", "同对象在连续时点的双变量配对；标转向和时间，缺项断开。", "#chart-connected-scatter", "连线散点|相图"],
+          ["quadrant-layered", "定量四象限", "两项配对坐标和有来源的两条阈值。额外规模可用面积编码。", "#chart-quadrant-layered", "气泡矩阵|优先级矩阵"],
+          ["likert", "发散李克特图", "共同有序量表；中立和缺答分别处理，显示样本数。", "#chart-likert", "发散堆叠|满意度"],
+          ["marginal-scatter", "散点与双边际频数", "每行的两项数可配对，主图看关系，边际频数单独看量值的分布。", "examples/specialty-figures/index.html#marginal-scatter", "联合分布|边际散点|joint plot"],
+          ["regression-marginal", "散点回归与双边际密度", "同批配对值可画样本拟合，边际密度报告估计方法。拟合只支持样本内描述。", "examples/specialty-figures/index.html#regression-marginal", "scatter regression|核密度|kde"],
+          ["cluster-heatmap", "聚类树与热力矩阵", "行列各有同尺度数值向量，明确距离与连接算法，再依树叶排序。", "examples/specialty-figures/index.html#cluster-heatmap", "聚类热图|树状图|cluster heatmap"],
+          ["scatter-matrix", "散点矩阵", "同一批样本每行对齐多项连续特征，逐对比较关系和单项分布。", "examples/specialty-figures/index.html#scatter-matrix", "Pearson矩阵|pair plot"],
+          ["grouped-radial-bar", "环形分组柱", "各组同尺度非负数，径向长度编码读数，角宽等分，组内并列比较。", "examples/specialty-figures/index.html#grouped-radial-bar", "极坐标柱|径向分组"],
+          ["polar-heatmap", "环形热力图", "角度是确实有周期的有序维度，圈层是比较对象；颜色读值，缺报单列。", "examples/specialty-figures/index.html#polar-heatmap", "径向热图|极坐标矩阵"],
+          ["horizon", "地平线图", "多组同尺度时序偏差共享折叠带宽，色相标方向、深浅标幅度。", "examples/specialty-figures/index.html#horizon", "horizon|折叠面积"]
+        ]],
+        ["层级、路径与地图", [
+          ["treemap", "矩形树图", "互斥、可加的非负叶级值和父子关系。以面积读份额。", "#chart-treemap", "面积树|treemap"],
+          ["sunburst", "多层旭日图", "互斥的正权重叶节点，内外环共享父层角域；看层级归属及总体份额。", "examples/specialty-figures/index.html#sunburst", "sunburst|多层环|层级构成"],
+          ["weighted-chord", "定量弦图", "同一单位的双边成对数量，外弧按组内全部关系，连接带按配对量。", "examples/specialty-figures/index.html#weighted-chord", "chord|弦图|双边强度"],
+          ["icicle", "冰柱图", "多级父子归属可守恒；同一层按长度对比，支持逐层找贡献。", "examples/structure-density/index.html#icicle", "层级分区|icicle"],
+          ["funnel", "同批漏斗", "同批对象、去重、阶段分母，归因流失须能核对这些对象。", "#chart-funnel", "漏斗图|阶段条|连续漏斗|转化率"],
+          ["sankey", "定量流带", "有真实连接边和量。对每个节点验带宽守恒，缺去向单列。", "#chart-sankey", "桑基图|alluvial|路径流|双侧流带"],
+          ["trace", "逐条归属轨迹", "逐条记录与已知归属，线对应真实一条记录，可停在单条核对。", "#chart-trace", "逐条去向|thread"],
+          ["network", "关系网络", "有稳定节点与真实边。可按箭头看直接上游下游，或查无向关联。", "examples/distribution-and-network/dependencies.html", "力导网络|关系图|依赖弧|有向网络|node-link"],
+          ["process", "流程图", "有明确状态或步骤及允许的转移；规则关系可与实际计数分开。", "#chart-process", "决策流程|步骤"],
+          ["swimlane", "泳道图", "有阶段顺序、任务归属及跨岗交接。", "#chart-swimlane", "跨职能流程"],
+          ["marimekko", "马赛克矩形图", "两维交叉总量；组宽表示组规模，组内分段面积代表联合数量。", "#chart-marimekko", "Mekko|交叉构成"],
+          ["cartogram", "格网地图", "地区 ID 可稳定映射到格子。每区一格，优先保证易读和可辨。", "#chart-cartogram", "方格地图|tile map"],
+          ["choropleth", "分级设色地图", "可核对的地区边界及率或密度。同一量度用同一分级阈值。", "examples/geospatial/index.html#coverage-rate", "区域热力地图|比率地图"],
+          ["symbol-map", "比例符号地图", "可核对的点位和非负总量，符号面积成比例。", "examples/geospatial/story.html#volume", "气泡地图|符号地图"],
+          ["bivariate-map", "双变量分级地图", "同一地理 ID 有两项实测数，各自固定分档；联合图例区分组合，缺一项单独标记。", "examples/geospatial/story.html#both", "双变量地图|九宫格地图"],
+          ["flow-map", "定量地理流向图", "实测起点、终点、方向与正流量；线宽对应流量。没有坐标轨迹时用区域代表点。", "examples/geospatial/story.html#routes", "迁移地图|连线地图|OD流向"]
+        ]]
+      ]
+    },
+    {
+      "id": "composites", "name": "组合图表",
+      "intro": "两种读法共用对象、时间或分母，让读者能把同一条证据接起来。",
+      "topics": [
+        ["经营账龄、存量与情景", [
+          ["aging-profile", "库龄、临期与应收账龄", "逐笔未结余额或当前在库批次，先定截止日和日期口径，再按金额分桶，缺日期单列。", "examples/specialty-figures/index.html#aging-profile", "库龄|临期|逾期|账龄|临期总额"],
+          ["available-inventory", "可用库存与补货时间轴", "由期初库存、逐日到货和需求重算。区分实绩与预计，保留安全库存和已知下穿日期。", "examples/specialty-figures/index.html#available-inventory", "缺货预测|安全库存|补货点|库存预计|到货时间"],
+          ["migration-matrix", "双期状态迁移矩阵", "按稳定对象 ID 连接两期档位，升档、降档、新入、退出和缺报分别计数。", "examples/specialty-figures/index.html#migration-matrix", "升降档|门店转档|客户迁移|状态转移|迁移热力"],
+          ["work-backlog", "工单积压与阶段累计流", "按期初余额、新开、完工、取消和净调入对账。阶段快照齐全时呈现各状态积压。", "examples/specialty-figures/index.html#work-backlog", "工单积压|累计流图|CFD|未结单|在制品|待办余额"],
+          ["lifecycle-balance", "会员活跃净增与生命周期", "同口径活动记录按稳定成员 ID 去重。首次活跃、持续活跃、回流、转沉默分别计数，与活跃净增对平。", "examples/specialty-figures/index.html#lifecycle-balance", "会员生命周期|活跃净增|用户回流|沉默|客户生命周期"],
+          ["scenario-grid", "双变量利润情景矩阵", "从同一利润公式逐格计算两项假设。用共同目标线标示达标组合，保留各格原值。", "examples/specialty-figures/index.html#scenario-grid", "敏感性分析|保本点|what if|价格销量|情景矩阵"],
+          ["catchment-map", "商圈与配送等时圈", "提供同一出发点、通行方式和路网轮廓。将带坐标的站点分到最先可达的时间圈。", "examples/specialty-figures/index.html#catchment-map", "等时圈|商圈覆盖|配送圈|isochrone|步行覆盖|道路时距"],
+          ["exact-lookup", "两期精确对账表", "保留同一对象的两期原值、差额和缺报说明。读者需要找精确数或逐行核对时使用。", "examples/question-figure/exact-lookup.html", "明细表|对账|查原值|原值核对|两期对账"]
+        ]],
+        ["复合证据", [
+          ["set-intersections", "多组交集矩阵", "同一批对象有稳定 ID 和完整成员关系。按互斥交集统计，保留同时未进入各组的对象。", "examples/specialty-figures/index.html#set-intersections", "UpSet|维恩|集合交集|去重触达|会员重叠"],
+          ["keyword-counts", "关键词图与精确频次", "同一语料和统一分词规则得到真实次数。词图读主题，右侧按精确次数排序。", "examples/specialty-figures/index.html#keyword-counts", "词云|关键词频次|VOC|意见关键词"],
+          ["price-volume", "K 线与成交量", "统一交易期，开高低收和成交量逐期对齐。上图看价格，下图看量，并查同一期原值。", "examples/specialty-figures/index.html#price-volume", "量价|成交量联动|OHLCV|蜡烛与成交量"],
+          ["period-pair", "投入与结果双轨趋势", "两个指标有相同的真实日期，各写单位和刻度。选择一期同时读两项，缺报保留断点。", "examples/specialty-figures/index.html#period-pair", "双指标联动|双时间序列|共用日期轴|投入与产出"],
+          ["calendar-trend", "日历热力与连续趋势", "带日期的经营量。按自然日保留缺报，日历查重复规律，折线看连续变化。", "examples/specialty-figures/index.html#calendar-trend", "日历联动|日历折线|客流高峰|工作日周期"],
+          ["schedule-variance", "计划与实际工期对照", "每项都有计划起止日，有实绩时记录实际起止日。按共同日期对齐，直接标完成日差。", "examples/specialty-figures/index.html#schedule-variance", "甘特对比|双层甘特|工期偏差|项目延期"],
+          ["site-overlay", "区域分级与点位叠图", "区域率须有分母和边界，点位需要稳定 ID 和有效经纬度。色阶读区域率，符号面积读点位规模。", "examples/specialty-figures/index.html#site-overlay", "双层地图|点面叠图|站点地图|点位覆盖"]
+        ]],
+        ["共用时间", [
+          ["smallmultiples", "共享尺小多图", "同类对象、同轴域和顺序。分面留足图幅，季节比较先对齐季节位置。", "#chart-smallmultiples", "小倍数|分面|同构柱"],
+          ["actual-target", "实际与目标轨迹", "每期都能对齐实际和目标，两者单位相同；目标不插补。", "#chart-actual-target", "计划与实际|同期对照"],
+          ["actual-forecast", "实绩与预测区间", "实际终点、预测起点与情景界限明确，未来区间单独区分。", "#chart-actual-forecast", "预测带|情景带"],
+          ["control-chart", "趋势与控制界限", "同口径时序和可解释的控制界限，必要时标注过程变更。", "#chart-control-chart", "过程监测|SPC"],
+          ["cumulative-plan", "累计实绩与计划", "相同起算点、期间和单位，可加的期间量与累计计划。", "#chart-cumulative-plan", "累计进度|S曲线"],
+          ["index-compare", "原值与同基期指数", "有正的同一基期；各组自己的基值为 100，保留独立原量和单位。", "examples/comparison-patterns/index.html#index-compare", "指数化|原值指数联动"],
+          ["window", "区间轨迹与端点对照", "有真实时间戳与观测，用两个有效点回答指定时窗内怎样变。", "examples/time-window/g17.html", "时窗|滚动区间"],
+          ["state-observation", "状态阶梯与观测点", "有状态生效范围和带日期的独立观测，在正确的状态区间上比较。", "examples/variants/index.html#chart-1", "阶段上限|阶梯线"],
+          ["volume-share", "规模柱与占比线", "各期子集和总体可核对。共用时间轴，量与占比各有单位和参照。", "examples/report-kpis/market.html#volume-share", "柱线组合|原量及比例|同轴联动"],
+          ["target-gap", "逐期实际与偏差", "同期目标，差值可按期复算。差值用零线，缺报不猜成达标。", "examples/comparison-patterns/index.html#target-gap", "逐期差值|目标偏差"]
+        ]],
+        ["共用对象与结构", [
+          ["pareto", "帕累托组合", "可加类别数量，从大到小排；柱读原量，累计线读覆盖份额。", "#chart-pareto", "二八图|累计贡献"],
+          ["rate-bridge", "构成与组内变化解释桥", "有各组样本分母和组内率。给出固定权重，分项可代数回加。", "examples/evidence-bridge/index.html", "反转解释|率归因"],
+          ["margin-scale", "规模与利润率", "同一对象有绝对规模和对应率；比较规模和效率时各有自己的刻度。", "#chart-margin-scale", "利润与规模|金额加比例"],
+          ["rank-spark-table", "排名与行内趋势", "同对象的当期排名及同口径可比时段，迷你线接着行名读。", "#chart-rank-spark-table", "趋势表|行内迷你图"],
+          ["arithmetic-tree", "指标分解树", "父子是可核对的确定运算，公式和单位保持一致。", "#chart-arithmetic-tree", "指标树|杜邦分解"],
+          ["cohort-triangle", "同期群三角", "随入组后的月龄对齐；分别说明未成熟、缺报和实际为零。", "#chart-cohort-triangle", "批次留存|队列三角"],
+          ["retention-curves", "分群留存曲线", "批次和月龄一致、各期分母可查。比较共同成熟窗口。", "#chart-retention-curves", "留存对照|同批曲线"],
+          ["matrix-totals", "时序矩阵与边际合计", "纵横两个维度，可加的单元格量值和覆盖范围。由格子追查合计与异常。", "examples/structure-density/index.html#matrix-totals", "行列合计|矩阵边际"],
+          ["axis-transition", "同对象换轴追踪", "稳定对象 ID；不同投影所需维度各有原值，切换时保留选中对象。", "examples/axis-transition/index.html", "视图联动|散点转排名"],
+          ["workflow-proof", "流程规则与实际路径", "有规则、角色和真实穿过各步的对象。规则和观测各自清楚。", "examples/workflow/index.html", "流程联动|路径核验"],
+          ["operating-overview", "经营看板组合", "同范围的关键结果、变化、驱动与证据，标题和图表随筛选一起变。", "#chart-operating-overview", "联动总览|经营驾驶舱"]
+        ]]
+      ]
+    }
+  ],
+  "atlas_variants": {
+    "dumbbell": {"slope": "斜率图"},
+    "bullet": {"multi-bullet": "多指标子弹组"},
+    "attainment-ring": {"radial-progress": "径向达成刻度"},
+    "smallmultiples": {"seasonal-smallmultiples": "季节性小多图"}
+  },
+  "form_variants": {
+    "smallmultiples": {"same-periods": "同构柱图"},
+    "kpi-value": {"milestones": "主次指标带"},
+    "donut": {"ring": "薄环构成"},
+    "attainment-ring": {"meter": "留口达成弧"},
+    "sankey": {"flow": "双侧定量流带"},
+    "funnel": {"funnel": "同批余量漏斗"},
+    "treemap": {"tiles": "计数面积拼版"},
+    "beeswarm": {"field": "逐记录点阵"},
+    "waffle": {"counted-share": "小比例人数图"},
+    "weighted-sector": {"weighted-sector": "双变量扇区"},
+    "wind": {"wind": "风玫瑰"},
+    "rose": {"clock": "时点玫瑰", "rose": "等角玫瑰"}
+  }
+}

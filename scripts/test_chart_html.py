@@ -43,11 +43,24 @@ class Contracts(unittest.TestCase):
             points=[m for m in ledger if m['shape']=='point']
             self.assertCountEqual([m['value'] for m in points],values)
             if kind=='line':
-                grid=[float(e.attrib['y1']) for e in root.iter('line') if e.attrib.get('stroke')=='var(--rule)']
-                top,bottom=min(grid),max(grid)
+                ticks_y=[float(e.attrib['y1']) for e in root.iter('line') if e.attrib.get('stroke')=='var(--rule)']
+                top,bottom=min(ticks_y),max(ticks_y)
                 for m in points:self.assertAlmostEqual(m['y'],bottom-(m['value']-lo)/(hi-lo)*(bottom-top))
             else:
                 for m in points:self.assertAlmostEqual(m['x'],16+(m['value']-lo)/(hi-lo)*248)
+
+    def test_line_chart_ticks_do_not_span_the_plot(self):
+        spec=next(c for c in self.spec['charts'] if c['kind']=='line')
+        for compact in [False,True]:
+            with self.subTest(compact=compact):
+                svg,_=chart.svg_chart(spec,compact=compact)
+                tick_lengths=[
+                    abs(float(e.attrib['x2'])-float(e.attrib['x1']))
+                    for e in ET.fromstring(svg).iter('line')
+                    if e.attrib.get('stroke')=='var(--rule)' and e.attrib['y1']==e.attrib['y2']
+                ]
+                self.assertGreaterEqual(len(tick_lengths),2)
+                self.assertTrue(all(length==4 for length in tick_lengths))
 
     def test_compact_ticks_keep_tiny_nonzero_and_disambiguate_large_base_small_span(self):
         lo,hi,ticks=chart.compact_ticks([1e-14,2e-14])

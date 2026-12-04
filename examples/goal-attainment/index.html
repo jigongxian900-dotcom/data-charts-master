@@ -1,0 +1,357 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>单目标进度｜圆环与仪表</title><style>.viewport{position:fixed;inset:0;display:grid;place-items:center}
+.frame{position:relative;width:calc(1600px * var(--scale));height:calc(900px * var(--scale));background:var(--paper)}
+.stage{width:1600px;height:900px;zoom:var(--scale)}
+@supports not (zoom:1){.stage{transform:scale(var(--scale));transform-origin:0 0}}
+.scene{width:1600px;height:900px;position:relative;overflow:hidden;background:var(--paper);color:var(--ink)}
+.scene[hidden]{display:none}
+.variant-marks.enter{animation:arrive .38s ease-out}
+@media(prefers-reduced-motion:reduce){.variant-marks.enter{animation:none}}
+.moving .draw{stroke-dasharray:1;stroke-dashoffset:1;animation:draw var(--duration,1s) cubic-bezier(.32,.05,.28,1) var(--delay,0s) both}
+.moving .trace{clip-path:inset(0 100% 0 0);animation:trace var(--duration,1.2s) cubic-bezier(.30,.07,.23,1) var(--delay,0s) both}
+.moving .arrive{animation:arrive var(--duration,.46s) cubic-bezier(.2,.65,.25,1) var(--delay,0s) both}
+.moving .lineage{animation:lineage var(--duration,.65s) cubic-bezier(.22,.61,.31,1) var(--delay,0s) both;transform-box:fill-box;transform-origin:center}
+.moving .from-left{animation:from-left var(--duration,.65s) cubic-bezier(.22,.61,.31,1) var(--delay,0s) both;transform-box:fill-box;transform-origin:left center}
+.moving .from-right{animation:from-right var(--duration,.65s) cubic-bezier(.22,.61,.31,1) var(--delay,0s) both;transform-box:fill-box;transform-origin:right center}
+.moving .from-base{animation:from-base var(--duration,.6s) cubic-bezier(.22,.61,.31,1) var(--delay,0s) both;transform-box:fill-box;transform-origin:bottom}
+.moving .from-top{animation:from-top var(--duration,.6s) cubic-bezier(.22,.61,.31,1) var(--delay,0s) both;transform-box:fill-box;transform-origin:top}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes trace{to{clip-path:inset(0 0 0 0)}}
+@keyframes arrive{from{opacity:0}to{opacity:1}}
+@keyframes lineage{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes from-left{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+@keyframes from-right{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0)}}
+@keyframes from-base{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0)}}
+@keyframes from-top{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+.dockbar{position:fixed;z-index:3;inset:auto 0 0;display:flex;justify-content:center;height:47px;pointer-events:none}
+.dockbar .dock{display:flex;gap:8px;align-items:center;background:#221b22;color:#fff2e6;padding:6px 11px;font-size:14px;transform:translateY(calc(100% + 2px));transition:transform .2s ease;pointer-events:auto}
+.dockbar.shown .dock,.dockbar:focus-within .dock,.dockbar:hover .dock{transform:none}
+.dockbar button,.tray button{border:0;background:transparent;padding:6px 9px;color:inherit}
+.dockbar button:disabled{opacity:.35;cursor:default}
+.step-count{min-width:53px;text-align:center;font-variant-numeric:tabular-nums}
+.peek{position:fixed;right:14px;top:14px;z-index:3;border:0;background:#221b22;color:#fff2e6;font-size:16px;padding:6px 13px;opacity:0;transition:opacity .2s ease}
+.peek:hover,.peek:focus-visible,.peek.revealed{opacity:1}
+.visually-hidden{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+dialog.tray{border:0;background:#302631;color:#fff2e6;width:min(1160px,92vw);max-height:88dvh;padding:25px 30px 28px}
+dialog.tray::backdrop{background:#1e161ede}
+.tray header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:17px;border-bottom:1px solid #6d5b68;margin-bottom:20px}
+.tray h2{font-size:26px}
+.tray p,.tray a{font-size:16px}
+.tray a{display:inline-block;margin:7px 16px 7px 0}
+.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.gallery button{text-align:left;border:1px solid #695667;min-height:68px;padding:9px 13px;font-size:16px}
+.gallery button:hover,.gallery button[aria-current=true]{background:#573e52}
+.gallery b{display:block;font-size:12px;color:#f7bdad}
+.gallery .thumb-frame{display:block;width:100%;aspect-ratio:16/9;position:relative;overflow:hidden;margin-bottom:6px;pointer-events:none}
+.gallery .thumb-frame .scene{position:absolute;inset:0;zoom:var(--thumb-scale,.205);display:block}
+@supports not (zoom:1){.gallery .thumb-frame .scene{transform:scale(var(--thumb-scale,.205));transform-origin:0 0}}
+.thumb-frame .scene .chooser{display:none}
+@media(max-width:760px){.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.dockbar .dock{gap:2px}.dockbar button{padding-inline:4px}.peek{opacity:1}}
+@media(prefers-reduced-motion:reduce){.moving *{animation:none!important;transition:none!important;clip-path:none}.dockbar .dock,.peek{transition:none}}
+@page{size:1600px 900px;margin:0}
+@media print{html,body{width:1600px;height:auto;overflow:visible}.viewport,.frame,.stage{display:block;position:static;width:1600px;height:auto;transform:none;zoom:1}.scene,.scene[hidden]{display:block;width:1600px;height:900px;break-after:page;print-color-adjust:exact}.scene:last-child{break-after:auto}.moving *{animation:none!important;transition:none!important;clip-path:none}.dockbar,.peek,.chooser,dialog{display:none!important}}
+
+:root{--paper:#f6f3eb;--ink:#172735;--muted:#4e6070;--data:#30536b;--accent:#a33327;--soft:#d8dedc;--axis:#85929b;--scale:1;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;overflow:hidden;background:#101922;font-family:"Noto Sans SC","Microsoft YaHei",sans-serif}
+button,a,select{font:inherit}
+button,select{cursor:pointer}
+:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+.deck .scene{letter-spacing:0}
+.scene.midnight{--paper:#182938;--ink:#fcf3e7;--muted:#c1ccd2;--data:#b2cad7;--accent:#ffac76;--soft:#344c5d;--axis:#7790a3}
+.scene.mist{--paper:#e8edef;--soft:#d2dce0}
+.scene h1,.scene h2,.scene p,.scene figure{margin:0}
+.slide-head{position:absolute;left:84px;top:70px;right:78px;z-index:1;pointer-events:none}
+.section-name{color:var(--muted);font-size:20px;font-weight:610;letter-spacing:.06em}
+.slide-head h2{font:760 61px/1.16 "Noto Serif SC","Songti SC",SimSun,serif;letter-spacing:-.048em;margin-top:21px}
+.slide-head .lead{margin-top:19px;font-size:23px;line-height:1.42;width:fit-content;max-width:1190px;color:var(--muted)}
+.scene figure{position:absolute;inset:0}
+.scene figure>svg{width:100%;height:100%;display:block}
+.scene .folio{position:absolute;left:84px;right:82px;bottom:25px;display:flex;justify-content:space-between;align-items:baseline;color:var(--muted);font-size:16px;font-variant-numeric:tabular-nums;pointer-events:none}
+.scene svg text{font:570 23px "Noto Sans SC","Microsoft YaHei",sans-serif;fill:var(--ink);font-variant-numeric:tabular-nums lining-nums}
+.scene svg .small{font-size:17px;fill:var(--muted)}
+.scene svg .cell{font-size:17px;font-weight:680}
+.scene svg .inverse{fill:#fffaf3}
+.scene svg .faint{fill:var(--muted);opacity:.9}
+.scene svg .value{font-size:23px;font-weight:760}
+.scene svg .number{font:670 43px/1 "Bahnschrift","Segoe UI",sans-serif;letter-spacing:-.045em}
+.scene svg .kpi{font:640 83px/1 "Bahnschrift","Segoe UI",sans-serif;letter-spacing:-.06em}
+.scene svg .mega{font:640 116px/1 "Bahnschrift","Segoe UI",sans-serif;letter-spacing:-.085em}
+.scene svg .peak-number{font:650 151px/1 "Bahnschrift","Segoe UI",sans-serif;letter-spacing:-.088em}
+.scene svg .incident-total{font:650 144px/1 "Bahnschrift","Segoe UI",sans-serif;letter-spacing:-.086em}
+.scene svg .gauge-number{font:640 184px/1 "Bahnschrift","Segoe UI",sans-serif;letter-spacing:-.087em}
+.scene svg .ring-reading{font:660 62px/1 "Bahnschrift","Segoe UI",sans-serif;letter-spacing:-.075em}
+.scene svg .display{font:630 190px/1 "Bahnschrift","Segoe UI",sans-serif;letter-spacing:-.092em}
+.scene svg .accent{fill:var(--accent)}
+.scene svg .baseline{stroke:var(--axis);stroke-width:1.2}
+.scene svg .deployment{stroke:var(--data);stroke-width:2;opacity:.50}
+.scene svg .mark{fill:var(--data)}
+.scene svg .softmark{fill:var(--soft)}
+.scene svg .hot{fill:var(--accent)}
+.scene svg .blank{fill:var(--soft)}
+.scene svg .open,.scene svg .beta{fill:var(--paper);stroke:var(--data);stroke-width:1.7}
+.scene svg .beta{stroke-dasharray:3 3;fill:none}
+.scene svg .series,.scene svg .thread{fill:none;stroke:var(--data);stroke-width:3.1;stroke-linejoin:round;stroke-linecap:round}
+.scene svg .thread{stroke-width:1.35;opacity:.54}
+.scene svg .leader,.scene svg .thick{stroke:var(--accent);stroke-width:2.2}
+.scene svg .evidence-link{stroke:var(--axis);stroke-width:1.4;stroke-dasharray:4 5}
+.scene svg .thick{stroke-width:9}
+.scene svg .retained{stroke:var(--axis);stroke-width:1.4;stroke-dasharray:6 7}
+.scene svg :is(.progress-track,.progress-active){fill:none;stroke-linecap:butt}
+.scene svg .progress-track{stroke:var(--soft)}
+.scene svg .progress-active{stroke:var(--accent)}
+.scene svg .small-ring{stroke-width:21}
+.scene svg .instrument{stroke-width:42}
+.scene svg .progress-stop{stroke:var(--ink);stroke-width:3}
+.moving .sort-tile{animation:sort-requests .70s cubic-bezier(.18,.62,.28,1) var(--delay) both}
+@keyframes sort-requests{from{transform:translate(var(--dx),var(--dy))}to{transform:none}}
+.cover-copy{position:absolute;left:83px;top:125px;width:695px;z-index:1}
+.cover-copy h1,.chapter-copy h2,.closing h2{font:760 116px/.99 "Noto Serif SC","Songti SC",SimSun,serif;letter-spacing:-.068em}
+.cover-copy h1{margin:36px 0 29px}
+.cover-copy p:last-child{font-size:26px;line-height:1.56;color:var(--muted);max-width:495px}
+.cover-caption{position:absolute;left:89px;top:672px;color:var(--muted);font-size:22px}
+.cover-caption b{font:660 56px/1 "Bahnschrift","Segoe UI",sans-serif;color:var(--ink);margin-right:13px}
+.contents-grid{position:absolute;top:313px;left:85px;right:84px;display:grid;grid-template-columns:1fr 1fr;gap:0 93px}
+.contents-grid button{background:none;border:0;border-top:1px solid var(--axis);padding:27px 0 26px;display:grid;grid-template-columns:63px 1fr 44px;gap:16px;align-items:baseline;text-align:start;color:var(--ink)}
+.contents-grid b,.contents-grid small{color:var(--muted);font-size:20px;font-weight:540}
+.contents-grid span{font-size:35px;font-weight:680}
+.contents-grid button:hover span{color:var(--accent)}
+.chapter-copy{position:absolute;left:84px;top:126px;right:84px}
+.chapter-copy .chapter-summary{position:absolute;top:60px;right:50px;width:300px;font-size:23px;line-height:1.58;color:var(--muted)}
+.chapter-copy h2{margin-top:224px;font-size:105px;line-height:1.10}
+.chapter-copy .opening-line{position:absolute;top:535px;left:2px;border-left:4px solid var(--accent);padding-left:18px;color:var(--muted);font-size:24px}
+.chart-control{position:absolute;top:216px;right:88px;z-index:2;color:var(--ink);display:flex;align-items:center;gap:12px;font-size:19px}
+.chart-control select{background:var(--paper);color:var(--ink);border:1px solid var(--axis);border-radius:2px;padding:6px 11px}
+.ownership-row{transition:opacity .2s ease}
+.ownership-row.deemphasized{opacity:.14}
+.ownership-row.focused .thread{stroke:var(--accent);opacity:.78;stroke-width:2}
+.repo-detail{position:absolute;top:664px;left:87px;width:554px;font-size:17px;line-height:1.57;color:var(--muted)}
+.repo-detail strong{display:block;margin-bottom:8px;color:var(--ink);font-size:23px;line-height:1.2}
+.closing{position:absolute;left:84px;top:95px;right:84px}
+.closing-reading{position:absolute;top:125px;left:0;white-space:nowrap;display:flex;align-items:baseline;gap:15px;color:var(--accent)}
+.closing-reading strong{font:630 302px/.99 "Bahnschrift","Segoe UI",sans-serif;letter-spacing:-.09em}
+.closing-reading span{font-size:36px;font-weight:700}
+.closing-proof{position:absolute;top:482px;left:15px;max-width:530px;color:var(--muted);font-size:25px;line-height:1.55}
+.closing-proof b{color:var(--ink)}
+.closing-message{position:absolute;top:170px;left:704px;right:0}
+.closing h2{font-size:65px;line-height:1.14;margin:0 0 25px;letter-spacing:-.047em}
+.closing-message>p{max-width:580px;color:var(--muted);font-size:22px;line-height:1.58}
+.closing-actions{margin-top:38px;display:flex;align-items:center;gap:30px}
+.closing-actions button,.closing-actions a{background:none;color:var(--ink);border:none;padding:0 0 5px;border-bottom:2px solid var(--accent);text-decoration:none;font-size:22px}
+.closing .source-note{position:absolute;left:713px;top:545px;max-width:620px;font-size:17px;line-height:1.5;color:var(--muted)}
+@media(prefers-reduced-motion:reduce){.ownership-row{transition:none}}
+@media print{.ownership-row.deemphasized{opacity:1}.chart-control,.repo-detail,.closing-actions{display:none}}
+
+.cover-graph{position:absolute;inset:0;width:100%;height:100%}</style></head><body><main class="viewport"><div class="frame"><div class="stage deck" tabindex="-1" aria-label="科技工作同题演示"><section class="scene mist" data-label="首屏圆环" data-layout="indicators" data-motion="evidence"><header class="slide-head"><p class="section-name">收入、注册、流量与目标</p><h2>经营读数一览</h2><p class="lead">四项独立运营样例。</p></header><figure><svg viewBox="0 0 1600 900" role="img" aria-label="四个独立示例指标。收入 121 千美元，日注册峰值 85，自然流量 37%，目标达成 73%。"><text x="84" y="376" class="label" text-anchor="start">月度经常性收入</text><g class="arrive" style="--delay:1.000s;--duration:0.380s"><text x="84" y="470" class="kpi accent" text-anchor="start">121</text><text x="84" y="729" class="small" text-anchor="start">千美元 · 六档方案</text></g><text x="448" y="376" class="label" text-anchor="start">六月最高日注册</text><g class="arrive" style="--delay:1.120s;--duration:0.380s"><text x="448" y="470" class="kpi accent" text-anchor="start">85</text><text x="448" y="729" class="small" text-anchor="start">人次 · 六月样例</text></g><text x="812" y="376" class="label" text-anchor="start">自然流量占比</text><g class="arrive" style="--delay:1.240s;--duration:0.380s"><text x="812" y="470" class="kpi accent" text-anchor="start">37%</text><text x="812" y="729" class="small" text-anchor="start">四个入口中的第一位</text></g><text x="1176" y="376" class="label" text-anchor="start">季度目标达成率</text><g class="arrive" style="--delay:1.360s;--duration:0.380s"><text x="1176" y="729" class="small" text-anchor="start">73 / 100 万美元</text></g><rect x="84" y="515.4" width="26" height="140.6" class="mark from-base"  style="--delay:0.000s;--duration:0.610s"></rect><rect x="129" y="556.1" width="26" height="99.9" class="mark from-base"  style="--delay:0.090s;--duration:0.610s"></rect><rect x="174" y="574.6" width="26" height="81.4" class="mark from-base"  style="--delay:0.180s;--duration:0.610s"></rect><rect x="219" y="596.8" width="26" height="59.2" class="mark from-base"  style="--delay:0.270s;--duration:0.610s"></rect><rect x="264" y="615.3" width="26" height="40.7" class="mark from-base"  style="--delay:0.360s;--duration:0.610s"></rect><rect x="309" y="630.1" width="26" height="25.900000000000002" class="mark from-base"  style="--delay:0.450s;--duration:0.610s"></rect><path d="M448 560.52304 L457.7241379310345 551.69299591156 L467.44827586206895 534.2783854538532 L477.17241379310343 526.9299952125539 L486.8965517241379 522.8496394933669 L496.62068965517244 532.6661792656046 L506.3448275862069 535.7155002568551 L516.0689655172414 544.9268580340133 L525.7931034482758 542.8232255647173 L535.5172413793103 554.5687410843263 L545.2413793103449 569.4216411329417 L554.9655172413793 571.4869790426919 L564.6896551724138 566.9665320053186 L574.4137931034483 553.5699510300059 L584.1379310344828 559.8259020907697 L593.8620689655172 551.1377655884166 L603.5862068965517 555.4724558009706 L613.3103448275863 565.5029396754667 L623.0344827586207 581.2079418542434 L632.7586206896551 584.1854232245014 L642.4827586206897 600.2702555740442 L652.2068965517242 614.0649300319591 L661.9310344827586 620.5303196879551 L671.6551724137931 611.7697214643514 L681.3793103448276 615.4936635476662 L691.1034482758621 602.5390341584596 L700.8275862068965 581.8967060380121 L710.551724137931 569.2897646128479 L720.2758620689656 559.1955627947325 L730 541.9029913818448" class="series draw" pathLength="1" style="--delay:0.220s;--duration:0.940s"></path><g class="arrive" style="--delay:0.910s;--duration:0.380s"><circle cx="486.8965517241379" cy="522.8496394933669" r="7" class="hot" ></circle></g><rect x="812" y="566" width="102.34" height="48" class="hot from-left"  style="--delay:0.110s;--duration:0.600s" fill-opacity="1"><title>自然 37%</title></rect><rect x="916.34" y="566" width="76.96" height="48" class="mark from-left"  style="--delay:0.280s;--duration:0.600s" fill-opacity="0.76"><title>付费 28%</title></rect><rect x="995.3" y="566" width="57.22" height="48" class="mark from-left"  style="--delay:0.450s;--duration:0.600s" fill-opacity="0.58"><title>推荐 21%</title></rect><rect x="1054.52" y="566" width="37.48" height="48" class="mark from-left"  style="--delay:0.620s;--duration:0.600s" fill-opacity="0.3999999999999999"><title>社交 14%</title></rect><path d="M1294 480 A88 88 0 0 1 1294 656 A88 88 0 0 1 1294 480" class="progress-track small-ring" ></path><path d="M1294 480 A88 88 0 1 1 1206.6939 579.0293" class="progress-active small-ring draw" pathLength="1" style="--delay:0.280s;--duration:0.840s"></path><g class="arrive" style="--delay:1.140s;--duration:0.320s"><text x="1294" y="586" class="ring-reading accent" text-anchor="middle">73%</text></g></svg></figure><footer class="folio"><span>独立运营样例</span><span>01 / 2</span></footer></section><section class="scene midnight" data-label="开口仪表" data-layout="attainment" data-motion="evidence" hidden><header class="slide-head"><p class="section-name">目标与实绩</p><h2>季度目标完成进度</h2><p class="lead">独立的季度经营样例。</p></header><figure><svg viewBox="0 0 1600 900" role="img" aria-label="季度目标 100 万美元，实际 73 万美元，完成率 73%，尚差 27 万美元。"><path d="M831.7645 683.229 A271 271 0 1 1 1344.2355 683.229" class="progress-track instrument" ></path><path d="M831.7645 683.229 A271 271 0 0 1 1296.0231 421.3123" class="progress-active instrument draw" pathLength="1" style="--delay:0.240s;--duration:1.060s"></path><line x1="803.3989" y1="692.996" x2="788.2706" y2="698.2051" class="baseline" /><text x="762.7416" y="712.9954" class="small" text-anchor="middle">0%</text><line x1="842.9512" y1="420.2084" x2="829.9254" y2="410.9172" class="baseline" /><text x="807.9443" y="401.2382" class="small" text-anchor="middle">25%</text><line x1="1088" y1="294" x2="1088" y2="278" class="baseline" /><text x="1088" y="257" class="small" text-anchor="middle">50%</text><line x1="1333.0488" y1="420.2084" x2="1346.0746" y2="410.9172" class="baseline" /><text x="1368.0557" y="401.2382" class="small" text-anchor="middle">75%</text><line x1="1372.6011" y1="692.996" x2="1387.7294" y2="698.2051" class="baseline" /><text x="1413.2584" y="712.9954" class="small" text-anchor="middle">100%</text><g class="arrive" style="--delay:1.340s;--duration:0.380s"><line x1="1296.0231" y1="421.3123" x2="1321.3543" y2="400.1622" class="progress-stop" /><text x="1088" y="591" class="gauge-number accent" text-anchor="middle">73%</text></g><text x="1088" y="680" class="label" text-anchor="middle">已完成</text><text x="87" y="427" class="small" text-anchor="start">实际 / 目标</text><g class="arrive" style="--delay:1.340s;--duration:0.380s"><text x="83" y="516" class="kpi" text-anchor="start">73 / 100</text><text x="92" y="559" class="label" text-anchor="start">万美元</text><text x="93" y="654" class="number accent" text-anchor="start">尚差 27 万美元</text></g></svg></figure><footer class="folio"><span>独立运营样例</span><span>02 / 2</span></footer></section></div></div></main><p id="announcement" class="visually-hidden" aria-live="polite"></p><button type="button" class="peek" data-action="overview" aria-label="打开总览">总览 O</button><nav class="dockbar" aria-label="放映控制"><div class="dock"><button type="button" id="prev" data-action="prev" aria-label="上一页">←</button><span class="step-count" id="count"></span><button type="button" id="next" data-action="next" aria-label="下一页">→</button><button type="button" data-action="overview">总览</button><button type="button" data-action="replay">重播</button><button type="button" id="auto" data-action="auto" aria-pressed="false">连播</button><button type="button" data-action="full">全屏</button></div></nav><dialog class="tray" id="overview" aria-labelledby="overview-title"><header><div><h2 id="overview-title">两种进度图</h2><p>方向键翻页 · R 重播 · F 全屏</p></div><form method="dialog"><button type="submit">关闭</button></form></header><div class="gallery"></div></dialog><script type="application/json" id="evidence">{"source":{"url":"https://larashero3-dotcom.github.io/lieflat-charts/examples/presentations/lenny-2026-survey.zh.html","raw":"https://raw.githubusercontent.com/larashero3-dotcom/lieflat-charts/main/examples/presentations/lenny-2026-survey.zh.html","sha256":"2051c5e30a182038f3cbc8b553002e42c48f8dccec46acb0c7ae44ab8cb2c81","note":"提取原演示各图的固定展示数据。样例之间相互独立，不能归到同一个调查样本。"},"goal":{"target":100,"actual":73,"unit":"万美元"},"mrr":[["FREE",38],["STARTER",27],["PRO",22],["TEAM",16],["SCALE",11],["ENT",7]],"signups":[57.592,63.99058267278254,76.60986561314994,81.93478607785951,84.89156558451677,77.77813096695324,75.5684780747427,68.89358113477296,70.41795248933532,61.9067093591838,51.143738309462535,49.647116635730484,52.92280289469663,62.63047026811167,58.09717239799303,64.39292348665461,61.25184362248511,53.98337704676328,42.60294068533093,40.445345489491714,28.789669873881003,18.79352896234851,14.108463994235501,20.456723576556996,17.758214820531744,27.145627421406083,42.103836204339025,51.23930100518267,58.553940003817075,71.08478885373562],"traffic":[["自然",37],["付费",28],["推荐",21],["社交",14]]}</script><script>(() => {
+  'use strict';
+  const $ = (s, el=document) => el.querySelector(s);
+  const $$ = (s, el=document) => [...el.querySelectorAll(s)];
+  const scenes = $$('.stage .scene');
+  const stage = $('.stage');
+  const dock = $('.dockbar');
+  const nav = $('.peek');
+  const gallery = $('#overview');
+  const sources = $('#sources');
+  const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
+  const variants = JSON.parse($('#variants')?.textContent ?? '{}');
+  let current = -1;
+  let dockTimer;
+  let playTimer;
+  let playing = false;
+  let gesture;
+
+  function fit() {
+    const scale = Math.min(window.innerWidth/1600, window.innerHeight/900);
+    document.documentElement.style.setProperty('--scale', scale);
+    if(gallery.open) sizeThumbnails();
+  }
+
+  function playMotion(scene) {
+    scene.classList.remove('moving');
+    if (motionPreference.matches || scene.dataset.motion === 'idle') return;
+    void scene.offsetWidth;
+    scene.classList.add('moving');
+  }
+
+  function schedule() {
+    clearTimeout(playTimer);
+    if (!playing) return;
+    playTimer = setTimeout(() => {
+      if (current === scenes.length-1) {
+        auto(false);
+      } else {
+        show(current+1);
+      }
+    }, scenes[current].dataset.motion === 'idle' ? 7600 : 9400);
+  }
+
+  function auto(run) {
+    playing = run;
+    $('#auto').textContent = playing ? '停连播' : '连播';
+    $('#auto').setAttribute('aria-pressed', String(playing));
+    if (playing) schedule();
+    else clearTimeout(playTimer);
+  }
+
+  function show(index) {
+    if (!Number.isFinite(index)) return;
+    const i = Math.max(0,Math.min(scenes.length-1,Math.trunc(index)));
+    if (i === current) return;
+    const old = scenes[current];
+    if (old) {
+      if (old.contains(document.activeElement)) stage.focus({preventScroll:true});
+      old.hidden = true;
+      old.classList.remove('moving');
+    } else {
+      scenes.forEach((scene,j)=>{scene.hidden = j!==i;});
+    }
+    current = i;
+    const scene = scenes[i];
+    scene.hidden = false;
+    $('#count').textContent = String(i+1).padStart(2,'0')+' / '+scenes.length;
+    $('#announcement').textContent = `第 ${i+1} 页，${scene.dataset.label}`;
+    $('#prev').disabled = i===0;
+    $('#next').disabled = i===scenes.length-1;
+    history.replaceState(null,'','#'+(i+1));
+    playMotion(scene);
+    schedule();
+  }
+
+  function copyThumb(scene) {
+    const clone=scene.cloneNode(true);
+    clone.hidden=false;
+    clone.classList.remove('moving');
+    clone.inert=true;
+    $$('button,a',clone).forEach(el=>{
+      const inert=document.createElement('span');
+      inert.className=el.className;
+      inert.append(...el.childNodes);
+      el.replaceWith(inert);
+    });
+    $$('[id]',clone).forEach(el=>el.removeAttribute('id'));
+    const wrapper=document.createElement('span');
+    wrapper.className='thumb-frame';
+    wrapper.setAttribute('aria-hidden','true');
+    wrapper.append(clone);
+    return wrapper;
+  }
+
+  function sizeThumbnails() {
+    $$('.thumb-frame',gallery).forEach(el=>el.style.setProperty('--thumb-scale',el.clientWidth/1600));
+  }
+
+  function openGallery() {
+    if(gallery.open){gallery.close();return;}
+    closePlayback();
+    const list = $('.gallery',gallery);
+    list.replaceChildren();
+    scenes.forEach((scene, index) => {
+      const button=document.createElement('button');
+      button.type='button';
+      button.setAttribute('aria-current',String(index===current));
+      button.setAttribute('aria-label',`第 ${index+1} 页 ${scene.dataset.label}`);
+      button.append(copyThumb(scene));
+      const number=document.createElement('b');
+      number.textContent=String(index+1).padStart(2,'0');
+      button.append(number,scene.dataset.label);
+      button.addEventListener('click',()=>{gallery.close();show(index);stage.focus({preventScroll:true})});
+      list.append(button);
+    });
+    gallery.showModal();
+    sizeThumbnails();
+    $('[aria-current="true"]',gallery)?.focus({preventScroll:true});
+  }
+
+  function closePlayback() {
+    auto(false);
+  }
+
+  function setVariant(button) {
+    const [name, value] = button.dataset.variant.split(':');
+    if (button.getAttribute('aria-pressed') === 'true') return;
+    const config = variants[name]?.[value];
+    if (!config) return;
+    closePlayback();
+    const scene = scenes[current];
+    scene.classList.remove('moving');
+    scene.dataset.state=value;
+    $$('.chooser button',scene).forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+    for (const [selector,text] of Object.entries(config.text ?? {})) {
+      const node = $(selector,scene);
+      if (node) node.textContent=text;
+    }
+    for (const [selector,markup] of Object.entries(config.html ?? {})) {
+      const node = $(selector,scene);
+      if (node) node.innerHTML=markup;
+    }
+    if (config.replay) playMotion(scene);
+  }
+
+  async function fullScreen() {
+    try{
+      if (document.fullscreenElement) await document.exitFullscreen();
+      else await document.documentElement.requestFullscreen();
+    }catch{
+      $('#announcement').textContent = '当前窗口未启用全屏。';
+      wakeDock();
+    }
+  }
+
+  function wakeDock() {
+    dock.classList.add('shown');
+    nav.classList.add('revealed');
+    clearTimeout(dockTimer);
+    dockTimer=setTimeout(()=>{dock.classList.remove('shown');nav.classList.remove('revealed')},2500);
+  }
+
+  document.addEventListener('click',event=>{
+    const button=event.target.closest('button');
+    if(!button) return;
+    if(button.hasAttribute('data-go')){closePlayback();show(Number(button.dataset.go));return;}
+    if(button.hasAttribute('data-variant')){setVariant(button);return;}
+    const action=button.dataset.action;
+    if(action==='prev'||action==='next'){closePlayback();show(current+(action==='next'?1:-1));}
+    if(action==='replay'){closePlayback();playMotion(scenes[current]);}
+    if(action==='overview')openGallery();
+    if(action==='sources'&&sources){closePlayback();sources.showModal();}
+    if(action==='auto')auto(!playing);
+    if(action==='full')fullScreen();
+  });
+
+  window.addEventListener('keydown',event=>{
+    if (gallery.open||sources?.open||event.altKey||event.ctrlKey||event.metaKey) return;
+    const key=event.key.toLowerCase();
+    if (key==='o'||key==='c'){event.preventDefault();openGallery();}
+    else if (key==='r'){closePlayback();playMotion(scenes[current]);}
+    else if (key==='f'){fullScreen();}
+    else if (key==='p'){auto(!playing);wakeDock();}
+    else if (key==='?'||key==='escape'){wakeDock();}
+    else if (['arrowright','arrowleft','pagedown','pageup','home','end',' '].includes(key)) {
+      if (event.target.closest('input,select,textarea,button,a') && key===' ') return;
+      event.preventDefault();
+      closePlayback();
+      show(key==='home'?0:key==='end'?scenes.length-1:current+(['arrowright','pagedown',' '].includes(key)?1:-1));
+    }
+  });
+
+  window.addEventListener('pointermove',event=>{if(event.clientY>window.innerHeight-55||event.clientY<48&&event.clientX>window.innerWidth-100)wakeDock()});
+  stage.addEventListener('pointerdown',event=>{
+    if(event.pointerType==='touch'&&!event.target.closest('button,a'))gesture={x:event.clientX,y:event.clientY,id:event.pointerId};
+  });
+  stage.addEventListener('pointerup',event=>{
+    if(gesture?.id!==event.pointerId)return;
+    const dx=event.clientX-gesture.x,dy=event.clientY-gesture.y;gesture=null;
+    if(Math.abs(dx)>44&&Math.abs(dx)>Math.abs(dy)*1.2){closePlayback();show(current+(dx<0?1:-1))}
+    else wakeDock();
+  });
+  stage.addEventListener('pointercancel',()=>{gesture=null});
+  window.addEventListener('resize',fit);
+  function openFromAddress(){
+    show(Math.min(scenes.length,Math.max(1,Number.parseInt(location.hash.slice(1),10)||1))-1);
+  }
+  window.addEventListener('hashchange',()=>{closePlayback();openFromAddress()});
+  motionPreference.addEventListener('change',()=>{if(motionPreference.matches)scenes[current].classList.remove('moving')});
+  window.addEventListener('beforeprint',closePlayback);
+  fit();
+  openFromAddress();
+})();
+</script></body></html>

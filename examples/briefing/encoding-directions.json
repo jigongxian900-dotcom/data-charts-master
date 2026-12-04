@@ -1,0 +1,13 @@
+{
+  "deck": "encoding-deck.json",
+  "directions": [
+    {"id": "levels", "pages": [
+      {"page": 1, "encoding": {"figure": "rework", "as": "connected-pair"}},
+      {"page": 2, "encoding": {"figure": "tasks", "as": "part-band"}}
+    ]},
+    {"id": "lengths", "pages": [
+      {"page": 1, "encoding": {"figure": "rework", "as": "delta-bars"}},
+      {"page": 2, "encoding": {"figure": "tasks", "as": "part-bars"}}
+    ]}
+  ]
+}

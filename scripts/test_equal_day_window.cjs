@@ -1,0 +1,22 @@
+'use strict';
+const assert=require('node:assert/strict');const path=require('node:path');
+const {checkEqualDayWindows:check}=require(process.env.EQUAL_DAY_WINDOW_MODULE||path.join(__dirname,'../assets/equal-day-window.js'));
+const results=[];function test(name,fn){try{fn();results.push({name,pass:true})}catch(e){results.push({name,pass:false,error:e.message})}}
+const win=(start,end)=>({start,end});const c26=win('2026-10-01','2026-10-26'),r26=win('2025-10-01','2025-10-26');
+test('26 and 26 inclusive passes',()=>assert.deepEqual(check(c26,r26),{ok:true,currentDays:26,referenceDays:26,errors:[]}));
+test('26 and 25 fails unequal not invalid',()=>{const r=check(c26,win('2025-10-01','2025-10-25'));assert.equal(r.ok,false);assert.equal(r.currentDays,26);assert.equal(r.referenceDays,25);assert.deepEqual(r.errors,[{code:'unequal_days',currentDays:26,referenceDays:25}])});
+test('25 and 26 reports both correct counts',()=>{const r=check(win('2026-10-02','2026-10-26'),r26);assert.equal(r.currentDays,25);assert.equal(r.referenceDays,26);assert.equal(r.ok,false)});
+test('one day is not empty',()=>{const r=check(win('2026-01-01','2026-01-01'),win('2025-12-31','2025-12-31'));assert.equal(r.ok,true);assert.equal(r.currentDays,1)});
+test('cross year inclusive',()=>{const r=check(win('2025-12-30','2026-01-02'),win('2024-12-30','2025-01-02'));assert.equal(r.ok,true);assert.equal(r.currentDays,4)});
+test('valid leap day accepted',()=>{const r=check(win('2024-02-28','2024-03-01'),win('2023-02-27','2023-03-01'));assert.equal(r.ok,true);assert.equal(r.currentDays,3)});
+test('nonleap February 29 rejected',()=>{const r=check(win('2023-02-29','2023-03-01'),r26);assert.equal(r.currentDays,null);assert.deepEqual(r.errors,[{code:'invalid_window',window:'current'}])});
+test('century leap rules',()=>{assert.equal(check(win('2000-02-29','2000-02-29'),win('2024-02-29','2024-02-29')).ok,true);assert.equal(check(win('1900-02-29','1900-02-29'),r26).ok,false)});
+test('normalization-prone invalid dates rejected',()=>{for(const s of ['2026-02-30','2026-04-31','2026-13-01','2026-00-01','2026-01-00'])assert.equal(check(win(s,s),r26).currentDays,null)});
+test('strict ISO date only',()=>{for(const s of ['2026-1-01','2026-01-1',' 2026-01-01','2026-01-01 ','2026-01-01T00:00:00Z','01/01/2026','',null,undefined,20260101])assert.equal(check(win(s,s),r26).currentDays,null)});
+test('reversed dates rejected',()=>{const r=check(win('2026-10-26','2026-10-01'),r26);assert.equal(r.ok,false);assert.equal(r.currentDays,null)});
+test('empty malformed windows rejected',()=>{for(const w of [null,undefined,{},[],{start:'2026-01-01'},'2026-01-01',42]){const r=check(w,r26);assert.equal(r.ok,false);assert.equal(r.currentDays,null);assert.equal(r.referenceDays,26)}});
+test('both invalid windows separately identified',()=>{const r=check({},null);assert.deepEqual(r.errors,[{code:'invalid_window',window:'current'},{code:'invalid_window',window:'reference'}]);assert.equal(r.currentDays,null);assert.equal(r.referenceDays,null)});
+test('UTC days across DST unaffected',()=>{const r=check(win('2026-03-07','2026-03-10'),win('2026-11-01','2026-11-04'));assert.equal(r.ok,true);assert.equal(r.currentDays,4)});
+test('frozen input unchanged independent outputs',()=>{const a=Object.freeze({...c26}),b=Object.freeze({...r26}),before=JSON.stringify([a,b]);const x=check(a,b),y=check(a,b);assert.notEqual(x,y);assert.notEqual(x.errors,y.errors);x.errors.push({code:'test'});assert.deepEqual(y.errors,[]);assert.equal(JSON.stringify([a,b]),before)});
+test('equal day count does not require same calendar month',()=>assert.equal(check(win('2026-03-01','2026-03-03'),win('2025-07-15','2025-07-17')).ok,true));
+const report={scope:'Independent bounded ISO equal-day contract audit; synthetic dates only, no business comparability or BI verification',passed:results.filter(r=>r.pass).length,total:results.length,results};console.log(JSON.stringify(report,null,2));if(report.passed!==report.total)process.exitCode=1;

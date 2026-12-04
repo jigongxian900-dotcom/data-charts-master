@@ -1,0 +1,364 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1"><title>旺季运转 · 见数经营图集</title><style>:root{--paper:#f4f6f9;--card:#fff;--ink:#142533;--muted:#516475;--line:#c8d1d9;--accent:#1f5099;--faint:#e4edf9;--risk:#9c3a32;--second:#63758a;--sans:"Noto Sans SC","Microsoft YaHei","PingFang SC",Arial,sans-serif;--serif:"Noto Serif SC","Songti SC",SimSun,Georgia,serif}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 var(--sans)}
+body[data-design=print]{--paper:#f9f2e6;--card:#fff8ec;--ink:#36251f;--muted:#675146;--line:#c7aa93;--accent:#873524;--faint:#f0dbcb;--risk:#893637;--second:#695a4a}
+body[data-design=pulse]{color-scheme:dark;--paper:#101a21;--card:#17252f;--ink:#eef2eb;--muted:#b7c6c8;--line:#415561;--accent:#d0ef9e;--faint:#273e3d;--risk:#ffad9a;--second:#9bb1c2}
+button,select{font:inherit;color:inherit}
+button,select,.cta{border:1px solid var(--line);background:var(--card);padding:7px 13px;min-height:34px}
+button,select{cursor:pointer}
+button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--card)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+a{color:inherit;text-underline-offset:4px}
+.shell{width:min(1360px,calc(100% - 80px));margin-inline:auto}
+.top,.foot{display:flex;align-items:center;justify-content:space-between;gap:18px;padding:14px 0;border-bottom:1px solid var(--line)}
+.top nav{display:flex;gap:26px}.top nav a,.wordmark{text-decoration:none;font-weight:700}
+.wordmark{font-size:23px}.wordmark small{margin-left:7px;font:750 10px var(--sans);letter-spacing:.13em}
+.foot{margin:36px auto 0;border-top:1px solid var(--line);border-bottom:0;color:var(--muted);font-size:13px}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;padding:26px 0 20px;align-items:end}
+.kicker{font-size:12px;letter-spacing:.07em;color:var(--accent);font-weight:750}
+.hero h1{font:800 clamp(37px,5.4vw,76px)/1.05 var(--sans);letter-spacing:-.064em;margin:4px 0 10px;text-wrap:balance}
+.hero p{margin:0;color:var(--muted);max-width:720px}
+.control{display:grid;gap:8px;justify-items:end}.control label{font-size:13px;color:var(--muted)}
+.variants,.tabs,.toolbar{display:flex;align-items:center;flex-wrap:wrap;gap:7px}.variants button{font-size:13px}
+.quick{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:10px 0;margin-bottom:13px;border-top:1px solid var(--line)}
+.quick strong{font-weight:730}
+.cta{display:inline-block;text-decoration:none;background:var(--accent);color:var(--card);border-color:var(--accent);font-weight:750;white-space:nowrap}
+.cards{display:grid;grid-template-columns:1.42fr 1fr 1fr 1fr;gap:12px;margin-bottom:16px}
+.metric{min-width:0;background:var(--card);padding:15px 17px 11px;border:1px solid var(--line);border-top:2px solid var(--line)}
+.metric.primary{border-top-color:var(--accent);background:var(--card)}
+.metric h2{margin:0;color:var(--muted);font-size:15px;font-weight:700}
+.metric .read{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px;margin:5px 0 4px}
+.metric .read strong{font:800 clamp(28px,3.4vw,49px)/1 var(--sans);letter-spacing:-.052em;font-variant-numeric:tabular-nums}
+.metric.primary .read strong{color:var(--accent)}.metric .read small{font-size:13px;color:var(--muted)}
+.compare-value{font-size:13px;font-variant-numeric:tabular-nums}
+.change{font-weight:800;color:var(--accent);margin-right:.35em}.change.attention{color:var(--risk)}
+.mini{height:53px;width:100%;margin-top:8px;display:block;overflow:visible}
+.mini-cap{font-size:11px;color:var(--muted)}
+.analysis{margin-top:16px;scroll-margin-top:14px}
+.panel{background:var(--card);border:1px solid var(--line);padding:clamp(16px,2.4vw,29px)}
+.panel header{display:flex;flex-wrap:wrap;align-items:start;justify-content:space-between;gap:9px 25px;margin-bottom:9px}
+.panel h2{font:750 clamp(22px,3.2vw,39px)/1.15 var(--sans);letter-spacing:-.041em;margin:5px 0 6px;text-wrap:balance}
+.panel .note,.fig-note,.data-note{color:var(--muted);margin:0;font-size:13px}
+.annotation{border-top:1px solid var(--line);padding:9px 0;margin-top:5px;display:flex;flex-wrap:wrap;gap:7px 18px;align-items:center}
+.annotation label{font-size:13px}.annotation output{font-size:13px;color:var(--muted)}
+figure{margin:0}
+.plot{width:100%;height:auto;display:block;overflow:visible}
+.plot text,.mini text{fill:var(--ink);font:600 15px var(--sans);font-variant-numeric:tabular-nums}
+.plot .muted{fill:var(--muted);font-size:13px;font-weight:500}
+.plot .em{fill:var(--accent);font-size:16px;font-weight:800}
+svg .axis{stroke:var(--line);stroke-width:1;fill:none}
+svg .guide{stroke:var(--line);stroke-width:1.15;stroke-dasharray:3 4;fill:none}
+svg .stroke{stroke:var(--accent);stroke-width:2.7;fill:none;stroke-linecap:round;stroke-linejoin:round}
+svg .past{stroke:var(--second);stroke-width:1.5;stroke-dasharray:3 3;fill:none}
+svg .solid{fill:var(--accent)}svg .context{fill:var(--faint)}svg .alert{fill:var(--risk)}
+svg .market-alt{fill:var(--second)}svg .market-alt-light{fill:var(--second);fill-opacity:.48}
+svg .point{fill:var(--card);stroke:var(--accent);stroke-width:2.6}
+svg .focus{fill:var(--accent);stroke:var(--card);stroke-width:2}
+.rows{display:grid;gap:0;margin-top:10px}.trend-row,.axis-row{display:grid;grid-template-columns:175px minmax(0,1fr) 180px;align-items:center;gap:18px;padding:7px 0;border-top:1px solid var(--line)}
+.axis-row p{margin:0;color:var(--muted);font-size:13px}
+.trend-row h3,.trend-row p{margin:0}.trend-row h3{font-size:16px}.trend-row p{color:var(--muted);font-size:13px}
+.trend-row .terminal{font-variant-numeric:tabular-nums}.trend-row strong{font-size:19px}
+.trend-row svg{max-height:86px}.shared-scale{padding:7px 0}
+.linked{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.9fr);gap:22px;align-items:start}
+.rank{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:13px}
+.rank th,.rank td{text-align:right;padding:11px 5px;border-bottom:1px solid var(--line)}.rank th:first-child,.rank td:first-child{text-align:left}
+.rank .amount-cell{min-width:90px}.amount-cell svg{display:block;width:100%;height:8px;margin-top:4px}
+.source{padding:10px 0 0;color:var(--muted);font-size:13px}.source summary{cursor:pointer;font-weight:700;padding:8px 0}
+.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap}
+[data-design=print] .hero h1,[data-design=print] .panel h2{font-family:var(--serif)}
+[data-design=print] .hero{border-top:6px double var(--line);margin-top:9px;padding:14px 0 12px}
+[data-design=print] .hero h1{font-size:clamp(37px,4.7vw,65px)}
+[data-design=print] .cards{grid-template-columns:1.3fr 1fr 1fr;gap:0;border-block:2px solid var(--ink)}
+[data-design=print] .metric{background:transparent;border:0;border-right:1px solid var(--line);padding-block:10px 7px}
+[data-design=print] .metric.primary{grid-row:1/3;padding-top:26px}
+[data-design=print] .primary .read strong{font-size:clamp(42px,5.4vw,77px)}
+[data-design=print] .primary .mini{height:86px}
+[data-design=print] .metric:last-child{grid-column:2 / -1;border-top:1px solid var(--line);border-right:0}
+[data-design=print] .metric .read strong{font-family:Georgia,var(--serif);font-weight:650}
+[data-design=print] .panel{border:0;border-top:2px solid var(--ink)}[data-design=print] .analysis{margin-top:17px}
+[data-design=print] #trend .plot{max-height:296px}
+@media(min-width:1100px){
+  [data-design=print] .cards{grid-template-columns:1.36fr 1fr 1fr 1fr}
+  [data-design=print] .metric.primary{grid-row:auto;padding-top:10px}
+  [data-design=print] .primary .read strong{font-size:clamp(45px,4vw,58px)}
+  [data-design=print] .primary .mini{height:53px}
+  [data-design=print] .metric:last-child{grid-column:auto;border-top:0}
+  [data-design=print] #trend{padding-block:20px}
+  [data-design=print] #trend .plot{max-height:260px}
+}
+[data-design=pulse] .cards{grid-template-columns:1.2fr 1fr 1fr 1fr;gap:0;border-block:1px solid var(--line)}
+[data-design=pulse] .metric{border-top:1px solid var(--line);border-left:3px solid var(--line)}
+[data-design=pulse] .metric.primary{border-left-color:var(--accent);background:var(--faint)}
+[data-design=pulse] .metric .read strong{font-family:"Bahnschrift",var(--sans);letter-spacing:-.025em}
+[data-design=pulse] .hero{border-bottom:0}[data-design=pulse] .quick{border-color:var(--accent)}
+[data-design=pulse] .panel{border-radius:0}
+.playing .trace{animation:trace .92s linear both}
+.playing .appear{animation:appear .26s ease-out var(--at,.8s) both}
+.playing .growth{animation:growth .55s cubic-bezier(.24,.73,.22,1) var(--at,0s) both}
+.playing .growth.reverse{animation-name:reverse-growth}
+@keyframes trace{from{clip-path:inset(-10px 100% -10px -10px)}to{clip-path:inset(-10px)}}@keyframes appear{from{opacity:0}to{opacity:1}}
+@keyframes growth{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+@keyframes reverse-growth{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.playing *{animation:none!important}}
+@media(max-width:920px){.shell{width:calc(100% - 38px)}.cards,[data-design=pulse] .cards{grid-template-columns:repeat(2,1fr)}.linked{grid-template-columns:1fr}.trend-row,.axis-row{grid-template-columns:121px 1fr 125px;gap:9px}}
+@media(max-width:620px){.hero{grid-template-columns:1fr}.control{justify-items:start}.top nav{gap:12px}[data-design=print] .cards{grid-template-columns:repeat(2,1fr)}[data-design=print] .metric.primary,[data-design=print] .metric:last-child{grid-row:auto;grid-column:1/-1}.trend-row{grid-template-columns:1fr 1fr}.trend-row svg{grid-column:1 / -1;grid-row:2}.trend-row .terminal{grid-column:2;grid-row:1}.foot{align-items:start;flex-direction:column}}
+</style></head>
+<body data-design="brief"><header class="shell top"><a href="#top" class="wordmark">见数 <small>JEE CHARTS</small></a><nav aria-label="页面导航">
+<a href="#trend">单图</a><a href="#compare">多趋势</a><a href="#drivers">增量拆解</a></nav></header>
+<main id="top" class="shell"></main><footer class="shell foot"><a href="https://doi.org/10.24432/C5BW33">Daqing Chen · UCI Online Retail</a><span>公开历史数据 · CC BY 4.0</span></footer>
+<script type="application/json" id="retail-source">{"source":{"name":"Daqing Chen · UCI Online Retail","url":"https://doi.org/10.24432/C5BW33","license":"CC BY 4.0","workbook_sha256":"43465a06f2ccf7c8b5bd2892bc7defb52f97487934fe93b16ae4c3936424676d"},"positive_rows":174826,"weeks":[{"start":"2011-09-05","end":"2011-09-11","amount":18744490,"orders":391,"units":110221,"unknown":2225000,"markets":{"United Kingdom":15072229,"Germany":353171,"France":710143,"Other":2608947},"days":[{"date":"2011-09-05","amount":3653514,"units":22873,"unknown":132044,"markets":{"United Kingdom":2571198,"Germany":0,"France":85100,"Other":997216},"orders":67},{"date":"2011-09-06","amount":2793917,"units":15068,"unknown":276635,"markets":{"United Kingdom":2281054,"Germany":89444,"France":0,"Other":423419},"orders":62},{"date":"2011-09-07","amount":3144793,"units":16319,"unknown":972151,"markets":{"United Kingdom":2536888,"Germany":0,"France":276376,"Other":331529},"orders":51},{"date":"2011-09-08","amount":2674909,"units":17453,"unknown":379379,"markets":{"United Kingdom":1975449,"Germany":121738,"France":133549,"Other":444173},"orders":75},{"date":"2011-09-09","amount":2956390,"units":17377,"unknown":464791,"markets":{"United Kingdom":2338100,"Germany":0,"France":205680,"Other":412610},"orders":61},{"date":"2011-09-10","amount":null},{"date":"2011-09-11","amount":3520967,"units":21131,"unknown":0,"markets":{"United Kingdom":3369540,"Germany":141989,"France":9438,"Other":0},"orders":75}]},{"start":"2011-09-12","end":"2011-09-18","amount":22375438,"orders":360,"units":120903,"unknown":1739477,"markets":{"United Kingdom":20318890,"Germany":159245,"France":306580,"Other":1590723},"days":[{"date":"2011-09-12","amount":2951000,"units":16938,"unknown":152060,"markets":{"United Kingdom":2951000,"Germany":0,"France":0,"Other":0},"orders":68},{"date":"2011-09-13","amount":5387056,"units":36492,"unknown":587493,"markets":{"United Kingdom":4093764,"Germany":18180,"France":7632,"Other":1267480},"orders":67},{"date":"2011-09-14","amount":2336179,"units":14185,"unknown":142384,"markets":{"United Kingdom":2110635,"Germany":29765,"France":32132,"Other":163647},"orders":68},{"date":"2011-09-15","amount":7449068,"units":29282,"unknown":490311,"markets":{"United Kingdom":7074645,"Germany":0,"France":266816,"Other":107607},"orders":80},{"date":"2011-09-16","amount":2677727,"units":15013,"unknown":367229,"markets":{"United Kingdom":2514438,"Germany":111300,"France":0,"Other":51989},"orders":50},{"date":"2011-09-17","amount":null},{"date":"2011-09-18","amount":1574408,"units":8993,"unknown":0,"markets":{"United Kingdom":1574408,"Germany":0,"France":0,"Other":0},"orders":27}]},{"start":"2011-09-19","end":"2011-09-25","amount":32868790,"orders":463,"units":169540,"unknown":2236796,"markets":{"United Kingdom":27096324,"Germany":600774,"France":616670,"Other":4555022},"days":[{"date":"2011-09-19","amount":4604993,"units":29236,"unknown":871,"markets":{"United Kingdom":1914235,"Germany":197449,"France":181905,"Other":2311404},"orders":69},{"date":"2011-09-20","amount":10820618,"units":43550,"unknown":486772,"markets":{"United Kingdom":10532560,"Germany":13848,"France":37766,"Other":236444},"orders":70},{"date":"2011-09-21","amount":4592658,"units":22303,"unknown":876707,"markets":{"United Kingdom":3845704,"Germany":94104,"France":101176,"Other":551674},"orders":75},{"date":"2011-09-22","amount":5857655,"units":33142,"unknown":130983,"markets":{"United Kingdom":4799938,"Germany":63623,"France":148170,"Other":845924},"orders":110},{"date":"2011-09-23","amount":3875400,"units":21813,"unknown":741463,"markets":{"United Kingdom":3128938,"Germany":231750,"France":71854,"Other":442858},"orders":64},{"date":"2011-09-24","amount":null},{"date":"2011-09-25","amount":3117466,"units":19496,"unknown":0,"markets":{"United Kingdom":2874949,"Germany":0,"France":75799,"Other":166718},"orders":75}]},{"start":"2011-09-26","end":"2011-10-02","amount":20662035,"orders":441,"units":120261,"unknown":1479022,"markets":{"United Kingdom":18486270,"Germany":271693,"France":387353,"Other":1516719},"days":[{"date":"2011-09-26","amount":2851609,"units":15315,"unknown":533,"markets":{"United Kingdom":2617412,"Germany":66804,"France":0,"Other":167393},"orders":65},{"date":"2011-09-27","amount":3500879,"units":21228,"unknown":582143,"markets":{"United Kingdom":3341759,"Germany":38120,"France":17120,"Other":103880},"orders":79},{"date":"2011-09-28","amount":4249435,"units":25351,"unknown":406110,"markets":{"United Kingdom":3616359,"Germany":33137,"France":59075,"Other":540864},"orders":85},{"date":"2011-09-29","amount":4589584,"units":27457,"unknown":148847,"markets":{"United Kingdom":4277518,"Germany":109038,"France":125168,"Other":77860},"orders":104},{"date":"2011-09-30","amount":4307075,"units":22525,"unknown":336231,"markets":{"United Kingdom":3469769,"Germany":24594,"France":185990,"Other":626722},"orders":73},{"date":"2011-10-01","amount":null},{"date":"2011-10-02","amount":1163453,"units":8385,"unknown":5158,"markets":{"United Kingdom":1163453,"Germany":0,"France":0,"Other":0},"orders":35}]},{"start":"2011-10-03","end":"2011-10-09","amount":31143084,"orders":488,"units":171433,"unknown":2028679,"markets":{"United Kingdom":26987202,"Germany":991430,"France":340926,"Other":2823526},"days":[{"date":"2011-10-03","amount":6191916,"units":25963,"unknown":365236,"markets":{"United Kingdom":6159676,"Germany":0,"France":32240,"Other":0},"orders":66},{"date":"2011-10-04","amount":4739349,"units":25336,"unknown":885020,"markets":{"United Kingdom":4613313,"Germany":0,"France":33930,"Other":92106},"orders":81},{"date":"2011-10-05","amount":7481926,"units":46265,"unknown":128983,"markets":{"United Kingdom":4829596,"Germany":374092,"France":193320,"Other":2084918},"orders":95},{"date":"2011-10-06","amount":6192858,"units":35388,"unknown":220353,"markets":{"United Kingdom":5476117,"Germany":354053,"France":15700,"Other":346988},"orders":120},{"date":"2011-10-07","amount":5284595,"units":30925,"unknown":423328,"markets":{"United Kingdom":4656060,"Germany":263285,"France":65736,"Other":299514},"orders":87},{"date":"2011-10-08","amount":null},{"date":"2011-10-09","amount":1252440,"units":7556,"unknown":5759,"markets":{"United Kingdom":1252440,"Germany":0,"France":0,"Other":0},"orders":39}]},{"start":"2011-10-10","end":"2011-10-16","amount":22142287,"orders":448,"units":117809,"unknown":2047254,"markets":{"United Kingdom":18113813,"Germany":615387,"France":667790,"Other":2745297},"days":[{"date":"2011-10-10","amount":4610218,"units":26120,"unknown":383346,"markets":{"United Kingdom":4039955,"Germany":24658,"France":37258,"Other":508347},"orders":99},{"date":"2011-10-11","amount":5171497,"units":28438,"unknown":561220,"markets":{"United Kingdom":4225859,"Germany":89099,"France":427971,"Other":428568},"orders":81},{"date":"2011-10-12","amount":3083905,"units":17637,"unknown":399466,"markets":{"United Kingdom":2439898,"Germany":116091,"France":125229,"Other":402687},"orders":86},{"date":"2011-10-13","amount":3574487,"units":18720,"unknown":318469,"markets":{"United Kingdom":2609872,"Germany":196711,"France":29572,"Other":738332},"orders":76},{"date":"2011-10-14","amount":3501123,"units":18125,"unknown":384753,"markets":{"United Kingdom":2597172,"Germany":188828,"France":47760,"Other":667363},"orders":71},{"date":"2011-10-15","amount":null},{"date":"2011-10-16","amount":2201057,"units":8769,"unknown":0,"markets":{"United Kingdom":2201057,"Germany":0,"France":0,"Other":0},"orders":35}]},{"start":"2011-10-17","end":"2011-10-23","amount":26461043,"orders":446,"units":152605,"unknown":1823028,"markets":{"United Kingdom":19605954,"Germany":919185,"France":370586,"Other":5565318},"days":[{"date":"2011-10-17","amount":4930991,"units":31359,"unknown":408118,"markets":{"United Kingdom":3455856,"Germany":318887,"France":0,"Other":1156248},"orders":87},{"date":"2011-10-18","amount":4435215,"units":29296,"unknown":738875,"markets":{"United Kingdom":3773480,"Germany":122527,"France":0,"Other":539208},"orders":84},{"date":"2011-10-19","amount":3493306,"units":19213,"unknown":403589,"markets":{"United Kingdom":2704139,"Germany":242061,"France":275696,"Other":271410},"orders":83},{"date":"2011-10-20","amount":6083729,"units":40904,"unknown":5748,"markets":{"United Kingdom":2916462,"Germany":102805,"France":94890,"Other":2969572},"orders":87},{"date":"2011-10-21","amount":6288924,"units":24762,"unknown":266698,"markets":{"United Kingdom":5527139,"Germany":132905,"France":0,"Other":628880},"orders":64},{"date":"2011-10-22","amount":null},{"date":"2011-10-23","amount":1228878,"units":7071,"unknown":0,"markets":{"United Kingdom":1228878,"Germany":0,"France":0,"Other":0},"orders":41}]},{"start":"2011-10-24","end":"2011-10-30","amount":24296725,"orders":519,"units":149657,"unknown":1928882,"markets":{"United Kingdom":20530278,"Germany":246737,"France":972999,"Other":2546711},"days":[{"date":"2011-10-24","amount":4476881,"units":25413,"unknown":777873,"markets":{"United Kingdom":4310509,"Germany":0,"France":0,"Other":166372},"orders":76},{"date":"2011-10-25","amount":3993001,"units":26567,"unknown":474814,"markets":{"United Kingdom":3679889,"Germany":95316,"France":0,"Other":217796},"orders":75},{"date":"2011-10-26","amount":3612249,"units":20755,"unknown":238817,"markets":{"United Kingdom":3224267,"Germany":8374,"France":0,"Other":379608},"orders":92},{"date":"2011-10-27","amount":4823071,"units":32878,"unknown":126569,"markets":{"United Kingdom":3452921,"Germany":43164,"France":97779,"Other":1229207},"orders":103},{"date":"2011-10-28","amount":3981054,"units":24023,"unknown":310809,"markets":{"United Kingdom":2805334,"Germany":99883,"France":855546,"Other":220291},"orders":77},{"date":"2011-10-29","amount":null},{"date":"2011-10-30","amount":3410469,"units":20021,"unknown":0,"markets":{"United Kingdom":3057358,"Germany":0,"France":19674,"Other":333437},"orders":96}]},{"start":"2011-10-31","end":"2011-11-06","amount":29322864,"orders":527,"units":158678,"unknown":3542588,"markets":{"United Kingdom":26103935,"Germany":263478,"France":477951,"Other":2477500},"days":[{"date":"2011-10-31","amount":5199757,"units":21444,"unknown":2009058,"markets":{"United Kingdom":4806492,"Germany":69553,"France":48532,"Other":275180},"orders":69},{"date":"2011-11-01","amount":2887315,"units":16581,"unknown":2234,"markets":{"United Kingdom":2513329,"Germany":0,"France":169281,"Other":204705},"orders":76},{"date":"2011-11-02","amount":4506667,"units":28561,"unknown":640397,"markets":{"United Kingdom":3815498,"Germany":15323,"France":57944,"Other":617902},"orders":85},{"date":"2011-11-03","amount":6272698,"units":33532,"unknown":259921,"markets":{"United Kingdom":5932706,"Germany":70997,"France":156398,"Other":112597},"orders":102},{"date":"2011-11-04","amount":6197767,"units":35285,"unknown":630478,"markets":{"United Kingdom":5721011,"Germany":0,"France":45796,"Other":430960},"orders":93},{"date":"2011-11-05","amount":null},{"date":"2011-11-06","amount":4258660,"units":23275,"unknown":500,"markets":{"United Kingdom":3314899,"Germany":107605,"France":0,"Other":836156},"orders":102}]},{"start":"2011-11-07","end":"2011-11-13","amount":35778729,"orders":634,"units":182667,"unknown":9725188,"markets":{"United Kingdom":32385551,"Germany":381035,"France":679828,"Other":2332315},"days":[{"date":"2011-11-07","amount":8416949,"units":31337,"unknown":5581925,"markets":{"United Kingdom":8148688,"Germany":51285,"France":28867,"Other":188109},"orders":92},{"date":"2011-11-08","amount":5440257,"units":26348,"unknown":1635705,"markets":{"United Kingdom":5215854,"Germany":0,"France":129877,"Other":94526},"orders":107},{"date":"2011-11-09","amount":6511273,"units":37057,"unknown":410480,"markets":{"United Kingdom":6294847,"Germany":39540,"France":94282,"Other":82604},"orders":119},{"date":"2011-11-10","amount":6873378,"units":38171,"unknown":49497,"markets":{"United Kingdom":5499533,"Germany":23328,"France":198403,"Other":1152114},"orders":127},{"date":"2011-11-11","amount":5283600,"units":29001,"unknown":1655058,"markets":{"United Kingdom":4489794,"Germany":266882,"France":216091,"Other":310833},"orders":102},{"date":"2011-11-12","amount":null},{"date":"2011-11-13","amount":3253272,"units":20753,"unknown":392523,"markets":{"United Kingdom":2736835,"Germany":0,"France":12308,"Other":504129},"orders":87}]},{"start":"2011-11-14","end":"2011-11-20","amount":37382427,"orders":687,"units":185609,"unknown":10239142,"markets":{"United Kingdom":32135491,"Germany":924324,"France":852433,"Other":3470179},"days":[{"date":"2011-11-14","amount":11153110,"units":47327,"unknown":5479710,"markets":{"United Kingdom":10655725,"Germany":52638,"France":150442,"Other":294305},"orders":106},{"date":"2011-11-15","amount":5830203,"units":30350,"unknown":1182683,"markets":{"United Kingdom":4920403,"Germany":80341,"France":70122,"Other":759337},"orders":107},{"date":"2011-11-16","amount":6217720,"units":33017,"unknown":1414444,"markets":{"United Kingdom":5197481,"Germany":328812,"France":155728,"Other":535699},"orders":130},{"date":"2011-11-17","amount":5892347,"units":31634,"unknown":452275,"markets":{"United Kingdom":4095623,"Germany":346896,"France":295802,"Other":1154026},"orders":136},{"date":"2011-11-18","amount":4941752,"units":23912,"unknown":1360427,"markets":{"United Kingdom":4246919,"Germany":95537,"France":96468,"Other":502828},"orders":108},{"date":"2011-11-19","amount":null},{"date":"2011-11-20","amount":3347295,"units":19369,"unknown":349603,"markets":{"United Kingdom":3019340,"Germany":20100,"France":83871,"Other":223984},"orders":100}]},{"start":"2011-11-21","end":"2011-11-27","amount":30250349,"orders":616,"units":155342,"unknown":5737232,"markets":{"United Kingdom":26565802,"Germany":626172,"France":475991,"Other":2582384},"days":[{"date":"2011-11-21","amount":4866988,"units":25759,"unknown":394882,"markets":{"United Kingdom":4464135,"Germany":66470,"France":34372,"Other":302011},"orders":100},{"date":"2011-11-22","amount":6187882,"units":33733,"unknown":1325638,"markets":{"United Kingdom":5625586,"Germany":101937,"France":79963,"Other":380396},"orders":134},{"date":"2011-11-23","amount":7593106,"units":39343,"unknown":553814,"markets":{"United Kingdom":6076107,"Germany":62201,"France":34838,"Other":1419960},"orders":130},{"date":"2011-11-24","amount":4895702,"units":26476,"unknown":1096191,"markets":{"United Kingdom":4089104,"Germany":383042,"France":220587,"Other":202969},"orders":112},{"date":"2011-11-25","amount":4653820,"units":18889,"unknown":2043324,"markets":{"United Kingdom":4341010,"Germany":12522,"France":106231,"Other":194057},"orders":83},{"date":"2011-11-26","amount":null},{"date":"2011-11-27","amount":2052851,"units":11142,"unknown":323383,"markets":{"United Kingdom":1969860,"Germany":0,"France":0,"Other":82991},"orders":57}]}]}</script><script>'use strict';
+const dataset=JSON.parse(document.getElementById('retail-source').textContent);
+const weeks=dataset.weeks;
+const app=document.getElementById('top');
+const number=new Intl.NumberFormat('zh-CN',{maximumFractionDigits:2});
+const n=(v)=>number.format(v);
+const fixed=(v,d=1)=>v.toFixed(d);
+const abbr=(cents)=>fixed(cents/1000000,2)+' 万';
+const pounds=(cents)=>'£'+new Intl.NumberFormat('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2}).format(cents/100);
+const md=date=>date.slice(5).replace('-','/');
+const range=(part)=>md(part[0].start)+'–'+md(part.at(-1).end);
+const signed=(v,d=1)=>(v>0?'+':'')+fixed(v,d);
+const change=(now,before)=>100*(now/before-1);
+const markets={'United Kingdom':'英国',Germany:'德国',France:'法国',Other:'其他市场'};
+const designs={
+  brief:{label:'商情简报',subtitle:'冷白与钴蓝',series:'line',attribution:'bridge'},
+  print:{label:'铜版图录',subtitle:'纸面与棕红',series:'columns',attribution:'structure'},
+  pulse:{label:'夜班监控',subtitle:'蓝黑与青柠',series:'rails',attribution:'bridge'},
+};
+const state={design:'brief',period:8,grain:'week',basis:'index',selected:null};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const sum=(items,key)=>items.reduce((v,item)=>v+item[key],0);
+function aggregate(items) {
+  const amount=sum(items,'amount'),orders=sum(items,'orders'),unknown=sum(items,'unknown');
+  return {amount,orders,unknown,aov:amount/orders,coverage:100*unknown/amount,
+    markets:Object.fromEntries(Object.keys(markets).map(k=>[k,items.reduce((v,w)=>v+w.markets[k],0)]))};
+}
+function blocks(){
+  const current=weeks.slice(state.period,state.period+4),prior=weeks.slice(state.period-4,state.period);
+  return {current,prior,now:aggregate(current),before:aggregate(prior),full:[...prior,...current]};
+}
+const text=(x,y,v,css='',anchor='start')=>`<text x="${x}" y="${y}" class="${css}" text-anchor="${anchor}">${esc(v)}</text>`;
+const line=(x1,y1,x2,y2,css='axis')=>`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="${css}"/>`;
+const rect=(x,y,w,h,css)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" class="${css}"/>`;
+const dot=(x,y,r,css='point')=>`<circle cx="${x}" cy="${y}" r="${r}" class="${css}"/>`;
+const path=(data,css)=>`<path class="${css}" d="${data}"/>`;
+const plot=(w,h,label,body,css='plot')=>`<svg viewBox="0 0 ${w} ${h}" class="${css}" role="img" aria-label="${esc(label)}">${body}</svg>`;
+function trace(values,x,y){
+  return values.map((v,i)=>v===null?'':((i&&values[i-1]!==null?'L':'M')+x(i)+' '+y(v))).join(' ');
+}
+const beat=(markup,at,css='appear')=>`<g class="${css}" style="--at:${at}s">${markup}</g>`;
+const button=(key,val,caption)=>`<button type="button" data-setting="${key}" data-value="${val}" aria-pressed="${state[key]===val}">${caption}</button>`;
+
+function spark(metric,current,prior){
+  const values=current.map(w=>metric.read(w));
+  const baseline=prior.map(w=>metric.read(w));
+  const max=Math.max(...values,...baseline);
+  const left=10,right=310,bottom=47;
+  const minimum=metric.key==='aov'&&designs[state.design].series!=='columns'?Math.min(...values,...baseline,metric.previous)*.97:0;
+  const x=i=>left+(right-left)*i/(values.length-1), y=v=>bottom-(v-minimum)/(max-minimum||1)*36;
+  if(metric.key==='coverage'){
+    const rate=metric.value, width=310*rate/100;
+    return plot(330,57,'本期顾客编号缺失金额占全部记账额的比例',
+      rect(10,17,310,14,'context')+rect(10,17,width,14,'alert')+
+      line(10+310*metric.previous/100,9,10+310*metric.previous/100,38,'guide')+
+      line(10,42,320,42)+'<title>细线为前四周占比，色块为本期缺标金额占比</title>','mini');
+  }
+  if(metric.key==='orders'||designs[state.design].series==='columns'){
+    return plot(330,57,metric.label+' · 本期四周，零起点柱',
+      line(10,bottom,320,bottom)+values.map((v,i)=>rect(21+i*79,y(v),51,bottom-y(v),i===3?'solid':'context')).join(''),'mini');
+  }
+  const previous=metric.key==='amount'?path(trace(baseline,x,y),'past'):'';
+  const baselineRule=metric.key==='aov'?line(left,y(metric.previous),right,y(metric.previous),'guide'):'';
+  return plot(330,57,metric.label+' · 本期四周',
+    previous+baselineRule+path(trace(values,x,y),'stroke')+dot(x(3),y(values[3]),4,'focus'),'mini');
+}
+function kpis(set){
+  const {now,before,current,prior}=set;
+  const metrics=[
+    {key:'amount',label:'正向商品记账额',unit:'万英镑',format:v=>fixed(v/1000000,2),read:w=>w.amount,hint:'四个周值 · 虚线为前四周同周序'},
+    {key:'orders',label:'正向订单',unit:'单',format:n,read:w=>w.orders,hint:'四个周值 · 统一从零'},
+    {key:'aov',label:'单均记账额',unit:'英镑／单',format:v=>fixed(v/100,2),read:w=>w.amount/w.orders,hint:'局部线尺度 · 虚线为前四周单均'},
+    {key:'coverage',label:'顾客编号缺失金额占比',unit:'%',format:v=>fixed(v,2),read:w=>100*w.unknown/w.amount,hint:'色段为本期占比 · 刻线为前四周'},
+  ];
+  return metrics.map((m,i)=>{
+    const value=now[m.key],previous=before[m.key],coverage=m.key==='coverage';
+    const delta=coverage?signed(value-previous,2)+' 个百分点':signed(change(value,previous))+'%';
+    const point=coverage||m.key==='aov';
+    const hint=state.design==='print'&&!coverage?'四个周值 · 统一从零':m.hint;
+    return `<article class="metric ${i===0?'primary':''}" data-metric="${m.key}"><h2>${m.label}</h2>
+      <p class="read"><strong>${m.format(value)}</strong><small>${m.unit}</small></p>
+      <div class="compare-value"><span class="change ${point?'attention':''}">${delta}</span>比前四周</div>
+      ${spark({...m,value,previous},current,prior)}<div class="mini-cap">${hint}</div></article>`;
+  }).join('');
+}
+function drivers(set){
+  return Object.keys(markets).map(key=>({
+    key,name:markets[key],before:set.before.markets[key],now:set.now.markets[key],
+    delta:set.now.markets[key]-set.before.markets[key],
+  })).sort((a,b)=>b.delta-a.delta);
+}
+function readout(record){
+  const time=record.date?md(record.date):md(record.start)+'–'+md(record.end);
+  return record.amount===null?time+' · 源表没有符合当前口径的正向记录':
+    `${time} · ${pounds(record.amount)} · ${n(record.orders)} 单`;
+}
+function oneTrend(set){
+  const items=state.grain==='week'?set.full:set.current.flatMap(w=>w.days);
+  const values=items.map(row=>row.amount);
+  const valid=values.map((val,i)=>[val,i]).filter(([v])=>v!==null);
+  const max=Math.max(...valid.map(([v])=>v));
+  const high=valid.find(([v])=>v===max)[1],last=valid.at(-1)[1];
+  const domain=Math.ceil(max/(state.grain==='week'?5000000:2500000))*(state.grain==='week'?5000000:2500000);
+  const x=i=>76+i*889/(items.length-1),y=v=>263-v*193/domain;
+  const currentStart=state.grain==='week'?4:0;
+  const highlight=x(currentStart)-(x(1)-x(0))*.45;
+  const tickIndex=state.grain==='week'?items.map((_,i)=>i):[0,7,14,21,27];
+  const hasStarts=state.grain==='week';
+  const selected=state.selected===null?high:state.selected;
+  const axis=[0,domain/2,domain].map(t=>line(68,y(t),76,y(t))+text(60,y(t)+5,n(t/1000000),'muted','end')).join('');
+  const peakAnchor=x(high)>=890?'end':'start';
+  const peakCopy=high!==last?beat(text(x(high)+(peakAnchor==='end'?-8:8),y(max)-18,'峰值 '+abbr(max),'em',peakAnchor),.94):'';
+  const chunk=values.map((v,i)=>[v,i]).filter(([v])=>v!==null);
+  const mark=chunk.map(([v,i])=>beat(dot(x(i),y(v),i===selected?6:i===high?5:2.5,i===selected?'focus':'point'),.92*i/(items.length-1))).join('');
+  const style=designs[state.design].series;
+  const main=style==='columns'?chunk.map(([v,i])=>rect(x(i)-(items.length>10?5:12),y(v),items.length>10?10:24,263-y(v),i>=currentStart?'market-alt-light':'context')).join('')+
+      path(trace(values,x,y),'stroke trace'):style==='rails'?
+        chunk.map(([v,i])=>line(x(i),263,x(i),y(v),'guide')).join('')+path(trace(values,x,y),'stroke trace'):path(trace(values,x,y),'stroke trace');
+  const svg=plot(1120,315,'正向商品记账额，每点对应一个真实时段',
+    (hasStarts?rect(highlight,34,985-highlight,229,'context'):'')+
+    text(76,21,'万英镑','muted')+(hasStarts?text(highlight+12,54,'本期四周','muted'):'')+
+    line(76,263,981,263)+axis+main+mark+peakCopy+
+    beat(line(x(last)+6,y(values[last]),997,y(values[last]),'guide')+text(1008,y(values[last])+5,abbr(values[last]),'em'),1.02)+
+    tickIndex.map(i=>text(x(i),288,md(items[i].start??items[i].date),'muted','middle')).join(''));
+  return `<section id="trend" class="analysis panel"><header><div><div class="kicker">单图 · 正向商品记账额</div><h2>把峰值放回发生的时间</h2>
+    <p class="note">${state.grain==='week'?'前四周与本期按连续日历排列，色块标本期。':'日线保留自然日期。没有符合口径的日期留断口。'}</p></div>
+    <div class="toolbar"><div class="tabs" role="group" aria-label="趋势粒度">${button('grain','week','按周')}${button('grain','day','按日')}</div><button type="button" data-replay>播放证据</button></div></header>
+    <figure>${svg}</figure><div class="annotation"><label for="datum">查一个时点</label><select id="datum">
+      ${items.map((row,i)=>`<option value="${i}" ${i===selected?'selected':''}>${esc(row.date?md(row.date):md(row.start)+'–'+md(row.end))}</option>`).join('')}
+    </select><output id="detail" aria-live="polite">${esc(readout(items[selected]))}</output></div></section>`;
+}
+function multiples(set){
+  const all=Object.keys(markets).map(key=>{
+    const amounts=set.full.map(w=>w.markets[key]);
+    return {key,amounts,series:state.basis==='amount'?amounts:amounts.map(v=>amounts[0]>0?v/amounts[0]*100:null)};
+  });
+  const ceiling=state.basis==='amount'?Math.max(...weeks.flatMap(w=>Object.values(w.markets))):Math.max(...all.flatMap(row=>row.series).filter(v=>v!==null));
+  const step=state.basis==='amount'?5000000:50;
+  const ymax=Math.ceil(ceiling/step)*step;
+  const x=i=>10+113*i,y=v=>66-57*v/ymax;
+  const unit=state.basis==='amount'?'万英镑':'指数';
+  const domain=state.basis==='amount'?fixed(ymax/1000000,0):n(ymax);
+  const marketRows=all.map(row=>{
+    const terminal=row.series.at(-1);
+    const figure=plot(827,77,markets[row.key]+'的八周读数',
+      (state.basis==='index'?line(10,y(100),x(7),y(100),'guide'):line(10,66,x(7),66))+
+      path(trace(row.series,x,y),'stroke trace')+
+      (terminal!==null?beat(dot(x(7),y(terminal),4,'focus'),.95):''));
+    return `<div class="trend-row"><div><h3>${markets[row.key]}</h3><p>${abbr(set.now.markets[row.key])}英镑 · 本期四周</p></div>
+    ${figure}<div class="terminal"><strong>${terminal===null?'基期为零':state.basis==='amount'?abbr(terminal)+'英镑':fixed(terminal,1)}</strong>
+    <p>${state.basis==='amount'?'末周记账额':'末周指数 · '+abbr(row.amounts.at(-1))+'英镑'}</p></div></div>`;
+  }).join('');
+  const dates=plot(827,30,'共同周轴',[0,2,4,7].map(i=>
+    text(x(i),19,md(set.full[i].start),'muted',i===0?'start':i===7?'end':'middle')).join(''));
+  return `<section id="compare" class="analysis panel"><header><div><div class="kicker">多趋势 · 市场分面</div><h2>同一把尺，对照四个市场</h2>
+    <p class="note">${range(set.full)} · 每个市场一条线，末周实际读数在右侧。</p></div>
+    <div class="toolbar"><div class="tabs" role="group" aria-label="市场比较标尺">${button('basis','index','基准周＝100')}${button('basis','amount','绝对金额')}</div>
+    <button type="button" data-replay>播放走势</button></div></header>
+    <p class="fig-note shared-scale">四行共用 0–${domain} ${unit}${state.basis==='index'?' · 第一周＝100，虚线为基准。':' · 与右栏末周的金额读数同口径。'}</p>
+    <div class="rows">${marketRows}<div class="axis-row"><span></span>${dates}<p>周起始日</p></div></div></section>`;
+}
+function bridge(set,rows){
+  let current=set.before.amount;
+  const steps=[{name:'前四周',start:0,end:current,total:true},...rows.map(r=>{
+    const start=current;current+=r.delta;
+    return {name:r.name,start,end:current};
+  }),{name:'本期四周',start:0,end:set.now.amount,total:true}];
+  const scaleX=amount=>145+330*amount/Math.max(...steps.map(val=>Math.max(val.start,val.end)));
+  const y=i=>34+i*40;
+  return plot(620,277,'正向商品记账额前值、各市场增减和后值',
+    line(scaleX(0),14,scaleX(0),245)+steps.map((v,i)=>{
+      const delta=v.end-v.start, x=scaleX(Math.min(v.start,v.end));
+      const width=Math.abs(scaleX(v.end)-scaleX(v.start)), at=.10+i*.12;
+      const previous=i&&!v.total?line(scaleX(v.start),y(i-1)+9,scaleX(v.start),y(i)-9,'guide'):'';
+      const bar=rect(x,y(i)-8,width||1,16,v.total?'context':delta<0?'alert':'solid');
+      return text(4,y(i)+5,v.name,v.total?'':'muted')+previous+
+        beat(bar,at,'growth'+(delta<0?' reverse':''))+beat(text(600,y(i)+5,(v.total?'':delta>=0?'+':'−')+abbr(Math.abs(delta)),v.total?'em':'','end'),at+.27);
+    }).join('')+text(600,266,'万英镑','muted','end'));
+}
+function structure(set){
+  const max=Math.max(set.now.amount,set.before.amount),x0=112,span=460;
+  const earlier=set.before.markets,later=set.now.markets;
+  const ink=['solid','market-alt','market-alt-light','context'];
+  const legend=Object.values(markets).map((name,i)=>rect(112+i*119,182,12,12,ink[i])+text(132+i*119,192,name,'muted')).join('');
+  return plot(620,216,'前四周和本期的金额构成，同一零线',
+    [[earlier,'前四周'],[later,'本期四周']].map(([data,label],i)=>{
+      let x=x0;
+      const marks=Object.keys(markets).map((key,j)=>{
+        const w=span*data[key]/max,start=x;
+        x+=w;
+        return beat(rect(start,42+73*i,w,30,ink[j])+
+          (j?line(start,42+73*i,start,72+73*i):''),.12+j*.12,'growth');
+      }).join('');
+      return text(2,65+73*i,label)+marks+text(601,65+73*i,abbr(Object.values(data).reduce((a,b)=>a+b,0)),'em','end');
+    }).join('')+text(112,166,'同一零基线 · 万英镑','muted')+legend);
+}
+function explain(set,rows){
+  const formatDelta=d=>(d>=0?'+':'−')+abbr(Math.abs(d));
+  const table=`<table class="rank"><thead><tr><th scope="col">市场</th><th scope="col">本期 · 英镑</th><th scope="col">本期占比</th><th scope="col">四周增减</th></tr></thead><tbody>
+  ${rows.map(r=>{const share=100*r.now/set.now.amount;return `<tr><th scope="row">${r.name}</th><td>${abbr(r.now)}</td><td class="amount-cell">${fixed(share,1)}%
+  <svg viewBox="0 0 100 8" preserveAspectRatio="none" aria-hidden="true">${rect(0,0,100,8,'context')}${rect(0,0,share,8,r.key===rows[0].key?'solid':'market-alt')}</svg>
+  </td><td>${formatDelta(r.delta)}</td></tr>`;}).join('')}</tbody></table>`;
+  const isStructure=designs[state.design].attribution==='structure';
+  const total=set.now.amount-set.before.amount;
+  return `<section id="drivers" class="analysis panel"><header><div><div class="kicker">组合图 · ${isStructure?'量级与构成':'起点、分项与结果'}</div>
+    <h2>${total>=0?'多出的':'减少的'} ${abbr(Math.abs(total))}英镑从哪来</h2>
+    <p class="note">${isStructure?'左图看市场组合的整体轮廓，右表核对各项实际金额、占比与增减。':'前四周金额加各市场增减，等于本期金额。右表同时给规模、占比及增量。'}</p></div>
+    <button type="button" data-replay>播放组合图</button></header>
+    <div class="linked"><figure>${isStructure?structure(set):bridge(set,rows)}</figure>${table}</div>
+    <p class="fig-note">按便士对账，图面金额四舍五入至万英镑的两位小数。</p></section>`;
+}
+function render(focus){
+  const set=blocks(),marketRows=drivers(set),lead=marketRows[0];
+  document.body.dataset.design=state.design;
+  app.innerHTML=`<header class="hero"><div><div class="kicker">经营图集 · ${designs[state.design].subtitle} · 2011</div>
+    <h1>旺季的四周</h1><p>追踪记账额、订单与识别覆盖，定位增量落在哪个市场。</p></div>
+    <div class="control"><label>观察期间 <select id="period"><option value="8" ${state.period===8?'selected':''}>10/31–11/27</option><option value="4" ${state.period===4?'selected':''}>10/03–10/30</option></select></label>
+    <div class="variants" role="group" aria-label="成品设计方向">${Object.entries(designs).map(([key,design])=>button('design',key,design.label)).join('')}</div></div></header>
+    <div class="quick"><strong>${range(set.current)} 比 ${range(set.prior)} · ${lead.delta>0?lead.name+'增量居首':'先查看各市场变化'}</strong>
+    <a class="cta" href="#drivers">查看增量来源 ↓</a></div>
+    <section class="cards" aria-label="本期四个关键读数">${kpis(set)}</section>
+    ${oneTrend(set)}${multiples(set)}${explain(set,marketRows)}
+    <details class="source"><summary>样本口径与原始周表</summary><p>每段四个完整自然周。金额为正向数量×单价，只包含符合商品编码口径的非取消发票项。订单按正向发票号去重；单均为金额除以订单数。顾客编号缺失占比以正向金额作分母。缺失顾客编号说明覆盖，源表无符合口径的日记录单独标示。</p>
+    <p>市场按英国、德国、法国、其余市场互斥归组。单位为英镑，按便士对账。共扫得符合条件的正向明细 ${n(dataset.positive_rows)} 行。 <button type="button" data-download>下载周表 JSON</button></p></details>`;
+  if(focus)app.querySelector(focus)?.focus({preventScroll:true});
+}
+app.addEventListener('change',event=>{
+  const id=event.target.id;
+  if(id==='period'){state.period=Number(event.target.value);state.selected=null;render('#period');}
+  if(id==='datum'){state.selected=Number(event.target.value);render('#datum');}
+});
+app.addEventListener('click',event=>{
+  const el=event.target.closest('button');
+  if(!el)return;
+  if(el.hasAttribute('data-replay')){
+    const panel=el.closest('.panel');
+    panel.classList.remove('playing');
+    void panel.offsetWidth;
+    panel.classList.add('playing');
+    return;
+  }
+  if(el.hasAttribute('data-download')){
+    const link=document.createElement('a'),url=URL.createObjectURL(new Blob([JSON.stringify(dataset,null,2)],{type:'application/json'}));
+    link.href=url;link.download='retail-weeks.json';link.click();setTimeout(()=>URL.revokeObjectURL(url),1000);return;
+  }
+  const {setting,value}=el.dataset;
+  if(setting){
+    state[setting]=value;
+    if(setting==='grain')state.selected=null;
+    render('[data-setting="'+setting+'"][data-value="'+value+'"]');
+  }
+});
+render();
+</script></body></html>

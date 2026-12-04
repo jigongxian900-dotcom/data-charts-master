@@ -47,9 +47,6 @@ F('graph','data-flow','数据流图','订单明细经清洗和汇总才进入经
 F('board','event-modeling','事件建模','盘点提交产生事件，差异面板从事件更新','准备命令、已发生事件和查询模型，按时间对齐。',{
   cols:['开始盘点','提交结果','复核'],rows:[['命令','创建盘点单','提交实盘数','复核差异'],['事件','盘点已创建','实盘数已登记','差异已复核'],['查询模型','待盘任务','待复核差异','可调整库存']],variant:'event'
 });
-F('graph','sbgn','生物过程描述图（SBGN）','蔗糖水解生成葡萄糖和果糖','准备实体池、过程、区室与有明确定义的弧。',{
-  frame:'同一反应区室',nodes:[[0,0,'蔗糖','ellipse'],[0,2,'水','ellipse'],[1,1,'水解','reaction'],[2,0,'葡萄糖','ellipse'],[2,2,'果糖','ellipse']],edges:[[0,2,'','plain'],[1,2,'','plain'],[2,3],[2,4]]
-});
 S('graph','architecture','系统架构','订单 API 通过队列隔离库存写入','准备组件、所属边界及经过核实的接口方向。',{
   frame:'订单服务域',nodes:[[0,1,'前台商城'],[1,1,'订单 API'],[2,0,'事件队列'],[3,0,'库存服务'],[2,2,'订单库','store']],edges:[[0,1,'HTTPS'],[1,2,'订单事件'],[2,3,'订阅'],[1,4,'写入']]
 });
@@ -80,8 +77,6 @@ S('stack','nested','嵌套边界','单个库区属于配送中心，配送中心
 S('tables','entity-relations','实体关系图','一个客户下多笔订单，一个订单包含多个明细','准备实体、关键字段和核实过的基数。',{tables:[['客户','客户编号','名称'],['订单','订单编号','客户编号'],['订单明细','行编号','订单编号']],rel:['1 : N','1 : N']});
 S('tables','db-schema','物理数据库结构','账款明细通过外键指向交易主表','准备实际表名、列、主外键和字段类型。',{tables:[['transactions','PK txn_id · int','created_at · date'],['settlements','PK settle_id · int','FK txn_id · int']],rel:['txn_id'],keys:true});
 S('tables','class-diagram','UML 类图','库存储存与锁定接口由预占类调用','准备类、属性、操作和带类型的 UML 关系。',{tables:[['Stock','− units: int','+ reserve()'],['Reservation','− sku: text','+ release()']],rel:['依赖'],classModel:true});
-S('iso','exploded','爆炸轴测图','盘点终端的外壳、电路和底座沿同一轴拆开','准备零件、装配顺序和同一投影或比例说明。',{items:['面板与外壳','扫码模块','底座']});
-S('iso','axonometric-plan','轴测平面图','收货、冷藏与分拣在同一仓库相邻布置','准备平面坐标、空间分区和可读的遮挡关系。',{items:['收货区','冷藏区','分拣线'],plan:true});
 
 T('rail','timeline','时间线','试点、复盘和扩大覆盖分别发生在第 2、6、9 天','事件带时间戳时，用等比例刻度定位。',{events:[[2,'试点'],[6,'复盘'],[9,'扩围']], axis:'试点项目 · 天',max:10});
 T('rail','folded-timeline','折叠时间线','两周各保留同一周内的时间比例','准备时间戳、折行断点和每行独立标识。',{events:[[1,'试点'],[5,'复盘'],[8,'培训'],[13,'扩围']],axis:'项目日',max:14,fold:7});
@@ -156,6 +151,19 @@ Q('tiles','marimekko','马赛克矩形图','东区总单量较大，南区线上
 R('arc-network','arc-diagram','依赖弧图','旧版支付服务同时被下单和退款依赖','准备有序对象、真实端点及有向依赖。',{nodes:['下单','退款','支付','对账','归档'],links:[[0,2],[1,2],[2,3],[3,4]]});
 
 // Catalog identifiers, published aliases, and the corresponding original example.
+T('schedule','schedule-network','关键路径网络','交付用时 10 天，由取材、撰写、定稿决定。','每项任务有工期和前置任务。示例用工作日，忽略资源并行限制。',{
+  tasks:[{id:'A',name:'取材',duration:3,parents:[]},{id:'B',name:'校对口径',duration:2,parents:['A']},{id:'C',name:'撰写',duration:5,parents:['A']},{id:'D',name:'定稿',duration:2,parents:['B','C']}]
+});
+T('git','git-graph','版本分支图','两个并行改动在同一个发布提交合并。','从版本记录取得提交 ID、分支和全部父提交。横向顺序为拓扑顺序。',{
+  branches:['main','design','data'],commits:[{id:'a34',branch:'main',parents:[]},{id:'4bd',branch:'design',parents:['a34']},{id:'f20',branch:'data',parents:['a34']},{id:'c15',branch:'design',parents:['4bd']},{id:'8e1',branch:'main',parents:['a34','c15','f20'],tag:'v1.2'}]
+});
+S('packet','packet-structure','字段结构图','固定头占 32 位。记录长度和时间戳分别占两段。','给出字段的顺序、位宽及单位。有可变区时分开画出范围。',{
+  fields:[{name:'版本',bits:4},{name:'类型',bits:4},{name:'记录长度',bits:8},{name:'时间戳',bits:16}],suffix:'后续：可变长度记录数据'
+});
+F('procedure','procedure-chart','文件规程图','复核通过后转交档案组，原件入档。','每步标明人员、动作、文件与去向。符号参考 AFMAN 38-102 的文件规程图。',{
+  rows:[['由申请组制单','新建调拨申请','origination'],['由复核员确认字段','核对申请单和签字','inspection'],['转交档案组','移交签批原件','move'],['由档案员入档','保存原件','file']]
+});
+
 const atlasSources = {
   lieflat:[
     'decision','mind-map','folded-timeline','venn-sets','journey','gantt','qualitative-quadrant','decision-matrix',
@@ -170,8 +178,8 @@ const atlasSources = {
     ['venn','venn-sets'],'pyramid','bar','treemap','line','gantt','scatter','high-level','process','medallion',
     'data-flow','dp-integration','dp-security-matrix','sankey','fishbone','wardley','kanban','journey','deployment',
     ['dependency','dependencies'],['uml-class','class-diagram'],'story-map','db-schema','polar','waterfall',
-    'architecture-delta','exploded','axonometric-plan','heatmap',['service-blueprint','blueprint'],'sbgn',
-    'requirement-traceability','event-modeling','steps','unit-grid'
+    'architecture-delta','heatmap',['service-blueprint','blueprint'],
+    'requirement-traceability','event-modeling','steps','unit-grid','schedule-network','git-graph','packet-structure','procedure-chart'
   ],
   variants:['slopegraph','ridgeline','streamgraph','bump','bubble','beeswarm','box-plot','marimekko','arc-diagram']
 };

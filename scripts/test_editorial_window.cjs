@@ -1,0 +1,17 @@
+const assert=require('node:assert/strict');
+const {timeWindow}=require('./editorial-window.cjs');
+const {geometry}=require('../assets/editorial-window.js');
+const spec={data:[-3,0,null,4,6],labels:['甲','乙','丙','丁','戊'],x:[1,2,3,4,5],domain:[-3,6],unit:'件'};
+const html=timeWindow(spec),g=geometry(spec);
+assert.equal((g.trace(0,4).line.match(/M/g)||[]).length,2);
+assert.deepEqual(g.trace(1,3).dots,[g.xy(1),g.xy(3)]);
+assert.doesNotMatch(html,/<option value="2"/);
+assert.throws(()=>timeWindow({...spec,initialWindow:[2,4]}),/observed window/);
+assert.throws(()=>timeWindow({...spec,domain:[0,6]}),/fixed scale/);
+assert.throws(()=>timeWindow({...spec,x:[1,3,2,4,5]}),/increase/);
+assert.throws(()=>timeWindow({...spec,data:[null,null,4,null,null]}),/at least two/);
+const gaps=geometry({...spec,data:[1,2,3,4,5],x:[1,2,4,5,6],interval:1});
+assert.equal((gaps.trace(0,4).line.match(/M/g)||[]).length,2);
+assert.match(timeWindow({...spec,data:[1,2,null,4,5],unit:'%'}),/个百分点/);
+assert.doesNotMatch(timeWindow({...spec,labels:['甲<script>','乙','丙','丁','戊']}),/甲<script>/);
+console.log('Fixed scales, measured endpoints, missing dates/observations, signed values and percentage-point deltas verified.');

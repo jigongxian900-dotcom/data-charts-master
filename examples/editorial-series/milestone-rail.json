@@ -1,0 +1,26 @@
+{
+  "format": "report",
+  "layout": "milestone-sequence",
+  "palette": "carbon-light",
+  "title": "Node.js 六代长期支持版本",
+  "scope": "发行纪录 · 2020–2025",
+  "lead": "从 14 到 24，六个偶数主版本各占一个年份。首发时间和进入长期支持的时间分别列出。",
+  "source": "https://github.com/nodejs/Release/blob/main/schedule.json",
+  "provenance": "数据来源 · Node.js Release 官方发行计划",
+  "figures": [
+    {
+      "id": "releases",
+      "kind": "milestoneRail",
+      "title": "2020–2025 版本首发与长期支持",
+      "data": [
+        [2020, "4 月 21 日首发", "v14", "10 月 27 日进入 LTS"],
+        [2021, "4 月 20 日首发", "v16", "10 月 26 日进入 LTS"],
+        [2022, "4 月 19 日首发", "v18", "10 月 25 日进入 LTS"],
+        [2023, "4 月 18 日首发", "v20", "10 月 24 日进入 LTS"],
+        [2024, "4 月 24 日首发", "v22", "10 月 29 日进入 LTS"],
+        [2025, "5 月 6 日首发", "v24", "10 月 28 日进入 LTS"]
+      ]
+    }
+  ],
+  "order": [["releases", "feature"]]
+}

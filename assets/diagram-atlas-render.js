@@ -2,13 +2,16 @@
 const diagramMotion = {
   graph:'沿真实连线展开', sequence:'依次呈现消息', board:'按阅读顺序显现',
   delta:'对齐变更前后', stack:'按层级展开', tables:'先识别对象，再连关系',
-  iso:'沿装配轴分离或展出空间', rail:'沿有序时间轴展开', gantt:'从实际起点铺开区间',
+  rail:'沿有序时间轴展开', gantt:'从实际起点铺开区间',
   matrix:'按行揭示证据', scatter:'保留尺度，呈现观测', sets:'先成员集合，再显交集',
   loop:'顺相邻关系走完一轮', fishbone:'从原因分组汇入结果', route:'沿原路线逐站推进',
-  orbit:'从中心展开关联', bars:'从真实零点展开', line:'沿观测顺序描线',
+  orbit:'从中心展开关联', membership:'按归属阅读', nested:'依次揭示包含范围',
+  checkpoints:'逐段经过共同检查点', schema:'先识别对象，再读取关系', bars:'从真实零点展开', line:'沿观测顺序描线',
   radial:'在固定轴上展开量值', waterfall:'逐段核对增减', tiles:'按真实面积显现',
   heat:'固定网格，显现读数', units:'按真实单位计入', sankey:'沿真实宽度展开流向',
-  'series-variant':'固定参照，逐组展开', 'sample-distribution':'固定值轴，显现样本分布','arc-network':'按依赖对象展开弧线'
+  'series-variant':'固定参照，逐组展开', 'sample-distribution':'固定值轴，显现样本分布','arc-network':'按依赖对象展开弧线',
+  schedule:'先显依赖，再落关键路径与工期', git:'按父提交追踪分叉和归并', packet:'依字段起始位填入数据位置',
+  procedure:'按文件流转次序呈现人员和操作'
 };
 const ns = 'http://www.w3.org/2000/svg';
 const clamp = value => Math.min(1, Math.max(0, value));
@@ -83,26 +86,59 @@ const painters = {};
 painters.graph = (f,m) => {
   const {rect,label,textBlock,trace,fade,path,group,line,dot}=f;
   if (m.lanes) m.lanes.forEach((name,i)=>{
+    if (m.route) {
+      line(136,108+101*i,804,108+101*i,'lane-rail');
+      label(24,108+101*i,name,'lane-role','start');
+      return;
+    }
     rect(30,48+106*i,780,97,i%2?'panel':'soft');
     label(48,70+106*i,name,'small muted','start');
   });
   if (m.frame) {
-    const from = m.nodes.some(n=>n[3]==='reaction') ? 32 : 224;
-    rect(from,53,(m.nodes.some(n=>n[0]===3)?810:690)-from,302,'boundary');
-    label(from+19,76,m.frame,'small muted','start');
+    const from = 224;
+    rect(from,m.rows?28:53,(m.nodes.some(n=>n[0]===3)?810:690)-from,m.rows?350:302,'boundary');
+    label(from+19,m.rows?46:76,m.frame,'small muted','start');
   }
-  const x = slot => 108+205*slot;
-  const y = slot => (m.lanes?108:110)+101*slot;
-  const size = node => node[3]==='reaction' ? [16,16] : node[3]==='gate' ? [56,37] : node[3]==='logic' ? [30,19] : [64,24];
+  const x = slot => m.route ? 185+555*slot/(m.columns-1) :
+    m.columns ? 83+674*slot/(m.columns-1) : 108+205*slot;
+  const y = slot => m.rows ? 64+278*slot/(m.rows-1) : (m.lanes?108:110)+101*slot;
+  const half = m.columns ? Math.min(74,315/(m.columns-1)) : 64;
+  const size = node => m.route ? [7,7] : node[3]==='gate' ? [Math.min(56,half),37] : node[3]==='logic' ? [30,19] : [half,m.compact?17:24];
   const outgoing = m.edges.map(([s])=>s);
   const earliest = new Map();
   m.edges.forEach(([a,b],i)=>{
     if(!earliest.has(a)) earliest.set(a,m.edges.some(([s,t])=>t===a && s!==b) ? .05+i*.06 : .03);
     if(!earliest.has(b)) earliest.set(b,.2+i*.067);
   });
+  const scheduled=new Map();
+  if(m.beats){
+    const all=m.beats.flat();
+    if(!m.beats.length||m.beats.some(beat=>!beat.length)||all.length!==m.edges.length||
+      new Set(all).size!==all.length||all.some(i=>!Number.isInteger(i)||!m.edges[i]))
+      throw new Error('Each relationship must occur in exactly one beat');
+    earliest.clear();
+    const targets=new Set(m.edges.map(([,target])=>target));
+    const roots=m.startNodes||m.nodes.flatMap((_,i)=>targets.has(i)?[]:[i]);
+    if(!roots.length||roots.some(i=>!m.nodes[i]))throw new Error('Assign visible starting nodes');
+    roots.forEach(i=>earliest.set(i,0));
+    m.beats.forEach((beat,i)=>{
+      const slot=.84/m.beats.length,start=.095+slot*i,end=start+slot*.57;
+      for(const edgeIndex of beat){
+        const [from]=m.edges[edgeIndex];
+        if(!earliest.has(from))throw new Error('A relationship can start after its source appears');
+        scheduled.set(edgeIndex,[start,end]);
+      }
+      for(const edgeIndex of beat){
+        const [,target]=m.edges[edgeIndex];
+        if(!earliest.has(target))earliest.set(target,end);
+      }
+    });
+  }
+  const relations=[];
   m.edges.forEach(([a,b,note,style],i)=>{
     const source=m.nodes[a],target=m.nodes[b];
     const start=.08+i*.63/m.edges.length;
+    const [traceStart,traceEnd]=scheduled.get(i)||[start,start+.24];
     const ax=x(source[0]),ay=y(source[1]),bx=x(target[0]),by=y(target[1]);
     const vertical=m.levels||Math.abs(ax-bx)<40;
     const sx=Math.sign(bx-ax),sy=Math.sign(by-ay);
@@ -115,13 +151,31 @@ painters.graph = (f,m) => {
     if(style==='dashed' && sx<0) d=`M${xp},${yp} Q${xp-36},${yp+58} ${xq+26},${yq+43} T${xq},${yq}`;
     if(style==='return') d=`M${ax},${ay+24} C${ax},${ay+65} ${bx},${ay+65} ${bx},${by+28}`;
     const secondary=style==='dashed'||style==='return';
-    trace(d,start,start+.24,{arrow:!m.undirected && style!=='plain',dashed:secondary,cls:secondary?'wire accent-stroke':'wire'});
-    if(note) fade(label((ax+bx)/2,style==='return'?ay+29:(ay+by)/2+(style==='dashed'?48:-13),note,'small halo'),start+.13,start+.29);
+    const edge=trace(d,traceStart,traceEnd,{arrow:!m.undirected && style!=='plain',dashed:secondary,cls:secondary||m.route?'wire accent-stroke':'wire'});
+    edge.dataset.traceEdge=i;
+    if(m.beats)edge.setAttribute('data-relationship',i);
+    if(note) {
+      const tight=m.columns&&Math.abs(ay-by)<1&&Math.abs(bx-ax)-size(source)[0]-size(target)[0]<note.length*12;
+      const labelY=tight?ay-Math.max(size(source)[1],size(target)[1])-12:
+        style==='return'?ay+29:(ay+by)/2+(style==='dashed'?48:-13);
+      const caption=[(ax+bx)/2,labelY,note,traceStart,traceEnd,i];
+      if(tight) relations.push(caption);
+      else fade(label(...caption.slice(0,3),'small halo'),(traceStart+traceEnd)/2,Math.min(.99,traceEnd+.05)).dataset.traceCaption=i;
+    }
   });
   m.nodes.forEach((node,i)=>{
     const [col,row,name,role]=node, ax=x(col),ay=y(row),[w,h]=size(node),g=group();
-    if(role==='gate') path(`M${ax-w},${ay} L${ax},${ay-h} L${ax+w},${ay} L${ax},${ay+h}Z`,'decision',g);
-    else if(role==='ellipse') f.add('ellipse',{cx:ax,cy:ay,rx:w,ry:h,class:'panel'},undefined,g);
+    g.dataset.traceNode=i;
+    if(m.route){
+      const focus=m.focusNode===i;
+      if(focus)g.classList.add('handoff-target');
+      dot(ax,ay,focus?8:6,'handoff-point',g);
+    }
+    else if(role==='gate') path(`M${ax-w},${ay} L${ax},${ay-h} L${ax+w},${ay} L${ax},${ay+h}Z`,'decision',g);
+    else if(role==='ellipse'||role==='terminal') {
+      f.add('ellipse',{cx:ax,cy:ay,rx:w,ry:h,class:role==='terminal'?'focus-panel':'panel'},undefined,g);
+      if(role==='terminal') f.add('ellipse',{cx:ax,cy:ay,rx:w-5,ry:h-5,class:'hair'},undefined,g);
+    }
     else if(role==='logic') {
       if(name==='AND') path(`M${ax-30},${ay+18}V${ay}A30,20 0 0 1 ${ax+30},${ay}V${ay+18}Z`,'decision',g);
       else path(`M${ax-30},${ay+19}Q${ax-24},${ay-6} ${ax},${ay-20}Q${ax+24},${ay-6} ${ax+30},${ay+19}Q${ax},${ay+6} ${ax-30},${ay+19}Z`,'decision',g);
@@ -136,29 +190,42 @@ painters.graph = (f,m) => {
       rect(ax-w,ay-h,2*w,2*h,role==='legacy'?'legacy':i===0?'focus-panel':'panel',g);
       if(role==='store') line(ax-w,ay-h+9,ax+w,ay-h+9,'hair',g);
     }
-    textBlock(ax,ay+(role==='actor'?23:role==='reaction'?-30:0),name,g);
+    textBlock(ax,ay+(m.route?26:role==='actor'?23:0),name,g);
     const t=earliest.get(i) ?? (outgoing.includes(i)?0:.15);
-    fade(g,t,Math.min(.97,t+.22));
+    if(m.beats)g.setAttribute('data-node-index',i);
+    fade(g,t,Math.min(.99,t+(m.beats?Math.min(.18,.4/m.beats.length):.22)));
+  });
+  relations.forEach(([ax,ay,note,start,end,i])=>{
+    fade(label(ax,ay,note,'small halo'),(start+end)/2,Math.min(.99,end+.05)).dataset.traceCaption=i;
   });
 };
 
 painters.sequence = (f,m) => {
   const x=i=>113+i*(614/(m.actors.length-1));
   m.actors.forEach((name,i)=>{
-    f.rect(x(i)-67,46,134,37,'panel');
-    f.label(x(i),64,name,'strong');
+    if(m.pauses) {
+      f.label(x(i),58,name,'sequence-role');
+      f.dot(x(i),83,3,'actor-anchor');
+    } else {
+      f.rect(x(i)-67,46,134,37,'panel');
+      f.label(x(i),64,name,'strong');
+    }
     f.line(x(i),84,x(i),369,'lifeline');
   });
   m.messages.forEach(([from,to,name,style],i)=>{
-    const y=118+i*43,start=.045+i*.7/m.messages.length;
+    const window = .85/m.messages.length;
+    const y=118+i*(m.pauses?185/(m.messages.length-1):Math.min(43,242/Math.max(1,m.messages.length-1)));
+    const start=m.pauses?.075+i*window:.045+i*.7/m.messages.length;
+    const arrive=m.pauses?start+window*.56:start+.17;
     const sign=Math.sign(to-from);
-    f.trace(`M${x(from)},${y}H${x(to)-4*sign}`,start,start+.17,{arrow:true,dashed:style==='dashed',cls:style==='dashed'?'wire accent-stroke':'wire'});
-    f.fade(f.label((x(from)+x(to))/2,y-11,name,'small halo'),start+.055,start+.21);
+    const arrow=f.trace(`M${x(from)},${y}H${x(to)-4*sign}`,start,arrive,{arrow:true,dashed:style==='dashed',cls:style==='dashed'?'wire accent-stroke':'wire'});
+    if(m.pauses) arrow.dataset.message=i;
+    f.fade(f.label((x(from)+x(to))/2,y-(m.pauses?16:11),name,m.pauses?'sequence-message halo':'small halo'),m.pauses?arrive-window*.17:start+.055,m.pauses?arrive+.005:start+.21);
   });
 };
 
 painters.board = (f,m) => {
-  const colWidth=218, rowHeight=m.rows.length===1?100:75;
+  const colWidth=Math.min(218,631/m.cols.length),rowHeight=m.rows.length===1?100:Math.min(75,277/m.rows.length);
   m.cols.forEach((name,i)=>f.label(190+i*colWidth,68,name,'strong','start'));
   m.rows.forEach(([name,...cells],r)=>{
     const y=95+r*rowHeight;
@@ -170,7 +237,8 @@ painters.board = (f,m) => {
     cells.forEach((value,c)=>{
       const g=f.group(), x=174+c*colWidth, t=.06+.14*c+.11*r;
       f.rect(x,y+9,colWidth-13,rowHeight-18,m.variant==='event'&&r===1?'focus-panel':'panel',g);
-      f.label(x+15,y+rowHeight/2,value,(m.variant==='journey'&&r===1&&c===1?'accent-text ':'')+'small','start',g);
+      value.split('|').forEach((part,i,parts)=>f.label(x+11,y+rowHeight/2+(i-(parts.length-1)/2)*16,part,
+        (m.highlight?.[0]===r&&m.highlight?.[1]===c?'accent-text ':'')+'small','start',g));
       f.fade(g,t,t+.25);
     });
   });
@@ -232,27 +300,6 @@ painters.tables = (f,m) => {
   });
 };
 
-painters.iso = (f,m) => {
-  const project=(x,y,z)=>[364+(x-y)*1.85,232+(x+y)*.84-z];
-  const polygon=(coords,style,g)=>f.add('polygon',{points:coords.map(p=>project(...p).join(',')).join(' '),class:style},undefined,g);
-  const block=(x,y,z,w,d,h,i,caption)=>{
-    const g=f.group();
-    polygon([[x,y+d,z],[x+w,y+d,z],[x+w,y+d,z+h],[x,y+d,z+h]],'iso-front',g);
-    polygon([[x+w,y,z],[x+w,y+d,z],[x+w,y+d,z+h],[x+w,y,z+h]],'iso-side',g);
-    polygon([[x,y,z+h],[x+w,y,z+h],[x+w,y+d,z+h],[x,y+d,z+h]],`iso-top tone-${i}`,g);
-    const [ax,ay]=project(x+w/2,y+d/2,z+h);
-    f.label(ax,ay,caption,'strong halo','middle',g);
-    return g;
-  };
-  if(m.plan){
-    block(-62,-55,0,159,111,9,0,'');
-    m.items.forEach((name,i)=>f.fade(block(-56+i*51,-48,9,49,90,[20,31,16][i],i,name),.08+i*.18,.38+i*.18));
-  } else {
-    block(-40,-26,0,89,47,17,0,m.items[2]);
-    f.slide(block(-40,-26,77,89,47,12,1,m.items[1]),.12,.79,0,55);
-    f.slide(block(-40,-26,150,89,47,16,2,m.items[0]),.04,.85,0,112);
-  }
-};
 
 painters.rail = (f,m) => {
   const bands=m.fold?[0,m.fold]:[0];
@@ -261,16 +308,18 @@ painters.rail = (f,m) => {
     const y=bands.length===1?208:132+i*146,x=d=>103+(d-from)*640/span;
     f.line(103,y,743,y);
     f.trace(`M103,${y}H743`,.07+i*.43,.52+i*.43,{arrow:!!m.ordered,cls:'wire accent-stroke'});
-    const ticks=m.ordered?m.events.map(([value])=>value):Array.from({length:span+1},(_,j)=>from+j);
+    const step=m.tickStep||1;
+    const ticks=m.ordered?m.events.map(([value])=>value):Array.from({length:Math.floor(span/step)+1},(_,j)=>from+j*step);
     ticks.forEach(tick=>{
       f.line(x(tick),y-4,x(tick),y+7);
-      f.label(x(tick),y+22,tick,'small muted');
+      f.label(x(tick),y+22,tick+(m.tickOffset||0),'small muted');
     });
     m.events.filter(([d])=>d>=from&&d<=from+span&&(!i||d>from)).forEach(([d,name])=>{
       const t=.09+i*.43+(d-from)*.34/span,g=f.group();
       f.line(x(d),y,x(d),y-41,'hair',g);
       f.dot(x(d),y,6,'accent-dot',g);
       f.label(x(d),y-57,name,'strong','middle',g);
+      if(m.tickOffset) f.label(x(d),y-37,`${d+m.tickOffset} 日`,'small muted','middle',g);
       f.fade(g,t,t+.14);
     });
   });
@@ -279,27 +328,33 @@ painters.rail = (f,m) => {
 
 painters.gantt = (f,m) => {
   const scale=d=>168+d*582/m.max;
-  const ticks=m.day?[0,4,8,12,16,20,24]:[0,2,4,6,8,10,12,14];
-  ticks.forEach(t=>{f.line(scale(t),89,scale(t),333);f.label(scale(t),351,t,'small muted');});
+  const ticks=m.ticks||(m.day?[0,4,8,12,16,20,24]:[0,2,4,6,8,10,12,14]).map(t=>[t,t]);
+  ticks.forEach(([t,name])=>{f.line(scale(t),332,scale(t),338);f.label(scale(t),351,name,'small muted');});
   m.rows.forEach(([name,start,end],i)=>{
-    const y=99+i*58,t=.08+.35*start/m.max+.06*i;
+    const y=99+i*Math.min(58,221/Math.max(1,m.rows.length-1)),t=.08+.35*start/m.max+.06*i;
     f.label(145,y+15,name,'small','end');
     if(m.day) f.rect(scale(start),y,scale(end)-scale(start),30,'interval-track');
     f.width(f.rect(scale(start),y,scale(end)-scale(start),30,`fill tone-${i}`),scale(end)-scale(start),t,t+.38);
-    f.fade(f.label(scale(end)+7,y+15,`${start}–${end}`,'small halo','start'),t+.18,t+.42);
+    f.fade(f.label(scale(end)+7,y+15,m.labels?.[i]??`${start}–${end}`,'small halo','start'),t+.18,t+.42);
   });
-  f.label(460,384,m.day?'同一日 · 小时（UTC+8）':'距项目开始 · 天','small muted');
+  if(m.milestone) {
+    const [when,caption]=m.milestone,x=scale(when);
+    f.line(x,79,x,329,'lifeline');
+    f.label(x,66,caption,'small accent-text','end');
+  }
+  f.label(460,384,m.axis??(m.day?'同一日 · 小时（UTC+8）':'距项目开始 · 天'),'small muted');
 };
 
 painters.matrix = (f,m) => {
-  m.cols.forEach((name,i)=>f.label(348+i*146,86,name,'strong'));
+  const width=Math.min(146,602/m.cols.length),left=m.cols.length>3?207:279;
+  m.cols.forEach((name,i)=>f.label(left+i*width+(width-8)/2,86,name,'strong'));
   m.rows.forEach(([subject,...cells],r)=>{
     const y=114+r*68,t=.04+r*.22;
     f.label(76,y+29,subject,'strong','start');
     cells.forEach((value,c)=>{
-      const x=279+c*146,g=f.group(),highlight=(m.acl&&value==='读写')||['待补','未核','未覆盖'].includes(value);
-      f.rect(x,y,138,55,highlight?'focus-panel':'panel',g);
-      f.label(x+69,y+27,value,'small','middle',g);
+      const x=left+c*width,g=f.group(),highlight=(m.acl&&value==='读写')||['待补','未核','未覆盖'].includes(value);
+      f.rect(x,y,width-8,55,highlight?'focus-panel':'panel',g);
+      f.label(x+(width-8)/2,y+27,value,'small','middle',g);
       f.fade(g,t+c*.035,t+c*.035+.31);
     });
   });
@@ -317,7 +372,7 @@ function axes(f, xTitle, yTitle, xTicks=[], yTicks=[]) {
   });
   yTicks.forEach(([p,value])=>{
     const y=319-p*254;
-    f.line(123,y,762,y,'hair');
+    f.line(116,y,123,y,'hair');
     f.label(108,y,value,'small muted','end');
   });
 }
@@ -362,7 +417,7 @@ painters.sets = (f,m) => {
   [[293,146,m.left],[547,146,m.right],[293,213,m.onlyL],[547,213,m.onlyR],[420,213,m.both]].forEach(([x,y,name],i)=>
     f.fade(f.label(x,y,name,i===4?'strong accent-text':'strong'),i===4?.51:.28,i===4?.9:.65)
   );
-  f.label(420,361,m.qual?'概念重叠 · 面积无数量含义':'同一门店口径 · 面积不表示成员数','small muted');
+  f.label(420,361,m.caption??(m.qual?'概念重叠 · 面积无数量含义':'同一门店口径 · 面积不表示成员数'),'small muted');
 };
 
 painters.loop = (f,m) => {
@@ -373,8 +428,8 @@ painters.loop = (f,m) => {
     const [x,y]=ellipse(a,1),[ax,ay]=ellipse(a+.29,1),[bx,by]=ellipse(b-.29,1);
     const t=.05+i*.69/n,g=f.group();
     f.trace(`M${ax},${ay}A277,143 0 0 1 ${bx},${by}`,t+.055,t+.28,{arrow:true,cls:i===0?'wire accent-stroke':'wire'});
-    f.rect(x-65,y-22,130,44,i===0?'focus-panel':'panel',g);
-    f.label(x,y,name,'strong','middle',g);
+    f.rect(x-76,y-24,152,48,i===0?'focus-panel':'panel',g);
+    f.textBlock(x,y,name,g);
     if(m.notes) f.label(x,y+(i===2?-37:37),m.notes[i],'small halo','middle',g);
     if(m.signs) {
       const [sx,sy]=ellipse((a+b)/2,.84);
@@ -382,7 +437,18 @@ painters.loop = (f,m) => {
     }
     f.fade(g,t,t+.23);
   });
-  f.label(420,203,m.center,'strong');
+  if(m.center) f.label(420,203,m.center,'strong');
+  if(m.store){
+    const [from,to,title,out,back]=m.store;
+    const [sx,sy]=ellipse(-Math.PI/2+from*2*Math.PI/n,1);
+    const [ex,ey]=ellipse(-Math.PI/2+to*2*Math.PI/n,1);
+    f.trace(`M${sx+72},${sy-20}Q375,170 360,187`,.67,.85,{dashed:true,arrow:true});
+    f.trace(`M481,188Q537,166 ${ex-79},${ey-14}`,.77,.94,{dashed:true,arrow:true});
+    f.label(347,170,out,'small halo');
+    f.label(502,167,back,'small halo');
+    f.rect(355,183,130,45,'soft');
+    f.label(420,206,title,'strong');
+  }
   if(m.hypothesis) f.label(420,227,'方向与极性为示例假设','small muted');
 };
 
@@ -391,7 +457,7 @@ painters.fishbone = (f,m) => {
     const x=217+i*108,y=i%2?301:103, join=x+107,t=.06+i*.13;
     f.trace(`M${x},${y}L${join},207`,t,t+.22);
     f.fade(f.label(x-8,y,origin,'strong halo','end'),t,t+.24);
-    f.fade(f.label(x-8,y+23,detail,'small muted halo','end'),t+.06,t+.28);
+    detail.split('|').forEach((part,j)=>f.fade(f.label(x-8,y+23+j*16,part,'small muted halo','end'),t+.06,t+.28));
   });
   f.trace('M111,207H692',.38,.91,{arrow:true});
   f.fade(f.label(702,207,m.head,'strong accent-text','start'),.67,1);
@@ -412,10 +478,10 @@ painters.route = (f,m) => {
   const length=spine.getTotalLength();
   m.labels.forEach((text,i)=>{
     const p=(.08+i*.84/(m.labels.length-1)),{x,y}=spine.getPointAtLength(p*length);
-    const g=f.group(),dy=m.shape==='spiral'?(i%2?24:-24):m.annotate?-40:(i%2?28:-24);
+    const g=f.group(),dy=m.shape==='spiral'?(i%2?29:-29):m.annotate?-43:(i%2?30:-27);
     f.dot(x,y,5,'accent-dot',g);
     if(m.annotate) f.line(x,y,x,y+dy+10,'hair',g);
-    f.label(x,y+dy,text,'strong halo','middle',g);
+    text.split('|').forEach((part,j)=>f.label(x,y+dy+j*15,part,j?'small halo':'strong halo','middle',g));
     f.fade(g,.035+.9*p,Math.min(1,.19+.9*p));
   });
   f.label(421,380,'定性结构 · 距离无数值单位','small muted');
@@ -432,8 +498,69 @@ painters.orbit = (f,m) => {
     f.trace(m.arcs?`M${a},${b}Q${a+151},${qy+60} ${qx},${qy}`:`M${a},${b}L${qx},${qy}`,t,t+.38,{arrow:!!m.arcs});
     const g=f.group();
     f.dot(x,y,38,'panel',g);
-    f.label(x,y,value,'strong','middle',g);
+    f.textBlock(x,y,value,g);
     f.fade(g,t+.23,t+.49);
+  });
+};
+
+painters.membership = (f,m) => {
+  const columns=m.groups.length, span=738/columns;
+  m.groups.forEach(([title,...values],c)=>{
+    const x=51+c*span, t=.08+c*.56/columns;
+    f.line(x,75,x+span-19,75,c===0?'wire accent-stroke':'hair');
+    f.label(x,56,title,'strong','start');
+    values.forEach((value,index)=>{
+      const y=112+index*45,g=f.group();
+      f.dot(x+4,y,3,'accent-dot',g);
+      value.split('|').forEach((part,i)=>f.label(x+17,y+i*15,part,i?'small muted':'small','start',g));
+      f.fade(g,t+index*.039,t+index*.039+.28);
+    });
+  });
+};
+
+painters.nested = (f,m) => {
+  const [x,y]=[215,190],radii=[150,116,82,45];
+  m.items.forEach((title,index)=>{
+    const r=radii[index],g=f.group();
+    f.dot(x+r,y,r,index===3?'focus-panel':'boundary',g);
+    f.label(x+2*r-(index===3?42:20),y,title,'strong','end',g);
+    f.fade(g,.05+index*.18,.32+index*.18);
+  });
+  f.dot(x,y,4,'accent-dot');
+};
+
+painters.checkpoints = (f,m) => {
+  const x=i=>96+i*647/(m.labels.length-1),y=188;
+  for(let i=0;i<m.labels.length-1;i++){
+    const t=.07+i*.77/(m.labels.length-1),x0=x(i),x1=x(i+1),gap=x1-x0;
+    for(let j=0;j<m.paths;j++){
+      const height=(j-(m.paths-1)/2)*11;
+      f.trace(`M${x0},${y}C${x0+gap*.33},${y+height} ${x1-gap*.33},${y+height} ${x1},${y}`,t,t+.25,
+        {cls:'checkpoint-path'});
+    }
+    f.fade(f.dot(x0,y,6,'accent-dot'),t,t+.12);
+  }
+  f.dot(x(m.labels.length-1),y,6,'accent-dot');
+  m.labels.forEach((value,i)=>f.label(x(i),y+61,value,'strong'));
+};
+
+painters.schema = (f,m) => {
+  const x=i=>43+i*192, y=112, width=151;
+  for(const [from,to,note,style] of m.edges){
+    const index=Math.min(from,to),a=x(index)+width,b=x(index+1),center=(a+b)/2;
+    if(style==='inherit') {
+      f.trace(`M${b},${y+37}H${a+12}`,.46,.82);
+      f.fade(f.path(`M${a+1},${y+37}l11,-5v10Z`,'wire'),.6,.85);
+    } else f.trace(`M${a},${y+37}H${b}`,.46,.82);
+    f.fade(f.label(center,y-15,note,'small halo'),.53,.82);
+  }
+  m.tables.forEach(([name,...fields],i)=>{
+    const g=f.group(),left=x(i);
+    f.rect(left,y,width,49+fields.length*26,'panel',g);
+    f.rect(left,y,width,37,i===0?'focus-panel':'soft',g);
+    f.label(left+12,y+18,name,'strong','start',g);
+    fields.forEach((field,j)=>f.label(left+11,y+55+j*26,field,'small','start',g));
+    f.fade(g,.06+i*.115,.34+i*.115);
   });
 };
 
@@ -471,10 +598,6 @@ painters.line = (f,m) => {
 painters.radial = (f,m) => {
   const n=m.labels.length;
   const point=(i,v)=>[419+v*132*Math.sin(i/n*2*Math.PI),205-v*132*Math.cos(i/n*2*Math.PI)];
-  [0.25,.5,.75,1].forEach(v=>{
-    if(m.polar) f.dot(419,205,v*132,'radial-grid');
-    else f.path(m.labels.map((_,i)=>`${i?'L':'M'}${point(i,v).join(',')}`).join(' ')+'Z','radial-grid');
-  });
   m.labels.forEach((name,i)=>{
     f.line(419,205,...point(i,1));
     f.label(...point(i,1.19),name,'strong');
@@ -629,7 +752,7 @@ painters['series-variant'] = (f,m) => {
     const y=v=>bump?24+v*75:304-v*2.42;
     const ticks=bump?[1,2,3]:[0,25,50,75,100];
     ticks.forEach(tick=>{
-      f.line(151,y(tick),680,y(tick));
+      f.line(141,y(tick),151,y(tick));
       f.label(134,y(tick),tick,'small muted','end');
     });
     m.series.forEach(([name,values],j)=>{
@@ -688,4 +811,136 @@ painters['arc-network'] = (f,m) => {
     f.label(x(i),y+28,name,'strong');
   });
   f.label(420,352,'弧线表示对象依赖 · 高度为布局','small muted');
+};
+
+painters.schedule = (f,m) => {
+  const {tasks}=m, known=new Map();
+  for(const t of tasks){
+    if(known.has(t.id)||!Number.isFinite(t.duration)||t.duration<=0||new Set(t.parents).size!==t.parents.length||t.parents.some(p=>!known.has(p)))
+      throw new Error('Give each task a unique ID, positive duration and known predecessors in topological order');
+    const parents=t.parents.map(p=>known.get(p));
+    const start=Math.max(0,...parents.map(p=>p.finish));
+    known.set(t.id,{...t,start,finish:start+t.duration,layer:1+Math.max(-1,...parents.map(p=>p.layer))});
+  }
+  const values=[...known.values()];
+  if(!values.length) throw new Error('A schedule needs tasks');
+  const total=Math.max(...values.map(t=>t.finish));
+  const cols=1+Math.max(...values.map(t=>t.layer));
+  const room=Math.min(128,690/cols-16);
+  if(room<70) throw new Error('This diagram needs fewer layers or separate phases');
+  for(const t of [...values].reverse()){
+    const successors=values.filter(n=>n.parents.includes(t.id));
+    t.latest=Math.min(total,...successors.map(n=>n.latest))-t.duration;
+    t.critical=Math.abs(t.latest-t.start)<1e-8;
+  }
+  for(let i=0;i<cols;i++){
+    const layer=values.filter(t=>t.layer===i);
+    if(layer.length>4) throw new Error('Use at most four parallel tasks per layer');
+    layer.forEach((t,j)=>{
+      t.x=64+(i+.5)*716/cols;
+      t.y=82+(j+.5)*239/layer.length;
+    });
+  }
+  for(const t of values) for(const key of t.parents){
+    const p=known.get(key), mid=(p.x+t.x)/2;
+    const critical=t.critical&&p.critical&&Math.abs(p.finish-t.start)<1e-8;
+    const beat=.07+.48*t.layer/cols;
+    f.trace(`M${p.x+room/2} ${p.y} C${mid} ${p.y} ${mid} ${t.y} ${t.x-room/2-4} ${t.y}`,
+      beat,beat+.32,{arrow:true,cls:critical?'wire accent-stroke':'wire'});
+  }
+  values.forEach(t=>{
+    f.rect(t.x-room/2,t.y-26,room,52,t.critical?'focus-panel':'panel');
+    f.label(t.x,t.y-8,t.name,'strong');
+    f.fade(f.label(t.x,t.y+12,`${t.duration} 天 · 浮时 ${Number((t.latest-t.start).toFixed(5))}`,'small muted'),.56,.76);
+  });
+  f.label(72,54,'前置任务 → 后续任务','small muted','start');
+  f.fade(f.label(763,54,`总工期 ${total} 天`,'strong accent-text','end'),.75,.88);
+};
+
+painters.git = (f,m) => {
+  const {branches,commits}=m, locations=new Map();
+  if(!branches.length||!commits.length||branches.length>5||commits.length>12||new Set(branches).size!==branches.length)
+    throw new Error('Use one to five unique branches and one to twelve commits');
+  branches.forEach((branch,i)=>{
+    const y=80+i*Math.min(79,248/Math.max(1,branches.length-1));
+    f.label(38,y,branch,'strong','start');
+    f.line(132,y,790,y,'hair');
+  });
+  commits.forEach((commit,i)=>{
+    const lane=branches.indexOf(commit.branch);
+    if(lane<0||locations.has(commit.id)||new Set(commit.parents).size!==commit.parents.length||commit.parents.some(parent=>!locations.has(parent)))
+      throw new Error('Give each commit one unique ID and preceding parents on known branches');
+    const x=175+i*600/Math.max(1,commits.length-1), y=80+lane*Math.min(79,248/Math.max(1,branches.length-1));
+    const start=.07+.62*i/commits.length;
+    for(const key of commit.parents){
+      const [a,b]=locations.get(key), mid=(a+x)/2;
+      f.trace(`M${a} ${b} C${mid} ${b} ${mid} ${y} ${x} ${y}`,
+        start,start+.21,{cls:lane===0?'wire accent-stroke':'wire'});
+    }
+    f.fade(f.dot(x,y,commit.parents.length>1?9:6,lane===0?'accent-dot':'ink-dot'),start+.12,start+.23);
+    f.fade(f.label(x,y-18,commit.id,'small halo'),start+.15,start+.27);
+    if(commit.tag) f.fade(f.label(x,y+22,commit.tag,'small accent-text'),start+.18,start+.3);
+    locations.set(commit.id,[x,y]);
+  });
+  f.label(138,366,'合并点保留所有父提交','small muted','start');
+};
+
+painters.packet = (f,m) => {
+  const {fields}=m;
+  if(!fields.length||fields.length>12||fields.some(field=>!Number.isInteger(field.bits)||field.bits<=0))
+    throw new Error('Supply positive integer field widths');
+  const total=fields.reduce((sum,field)=>sum+field.bits,0);
+  let cursor=0;
+  f.label(70,67,`固定头 · ${total} 位`,'strong','start');
+  fields.forEach((field,i)=>{
+    const x=70+700*cursor/total, width=700*field.bits/total;
+    const start=.05+.72*cursor/total, end=.05+.72*(cursor+field.bits)/total;
+    const mark=f.rect(x,108,width,77,i%2?'focus-panel':'panel');
+    f.width(mark,width,start,end);
+    f.line(x,100,x,108);
+    f.label(x,90,cursor,'small muted');
+    const row=Math.floor(i/4), col=i%4;
+    f.fade(f.label(70+183*col,217+40*row,`${field.name} · ${field.bits} 位`,'small','start'),end,end+.12);
+    cursor+=field.bits;
+  });
+  f.label(770,90,total,'small muted');
+  if(m.suffix){
+    f.rect(70,341,700,29,'boundary');
+    f.label(84,356,m.suffix,'small muted','start');
+  }
+};
+
+painters.procedure = (f,m) => {
+  const symbols={
+    origination:'M-11 -11H11V11H-11Z M0 11V15',
+    inspection:'M0 -12L12 0 0 12 -12 0Z M0 12V16',
+    operation:'M0 -15V-10 M0 10V15 M-10 0A10 10 0 1 0 10 0A10 10 0 1 0 -10 0',
+    move:'M-4 -13H4V1H12L0 13 -12 1H-4Z',
+    delay:'M-10 -10H0A10 10 0 1 1 0 10H-10Z M0 -10V-14 M0 10V14',
+    file:'M-12 -10H12L0 12Z M0 12V16',
+    destroy:'M0 -14V14 M-10 -10L10 10 M-10 10L10 -10',
+    gap:'M-10 -10H10L-10 10H10Z M0 -10V-14 M0 10V14',
+    cross:'M0 -14V-10 C18 -8 18 8 0 10 V14',
+    item:'M0 -14V14 M-11 -5H11 M-11 5H11',
+    takeoff:'M0 -14V14 M0 0H13 M7 -5L13 0 7 5'
+  };
+  if(!m.rows.length||m.rows.length>6||m.rows.some(row=>!Object.hasOwn(symbols,row[2])))
+    throw new Error('Supply one to six actions with known procedure symbols');
+  f.label(71,62,'职责与动作','small muted','start');
+  f.label(429,62,'文件轨迹','small muted');
+  f.label(507,62,'文件与去向','small muted','start');
+  f.line(69,81,768,81);
+  m.rows.forEach(([actor,document,kind],i)=>{
+    const y=108+(i+.5)*248/m.rows.length;
+    const beat=.05+.72*i/m.rows.length;
+    if(i){
+      const before=y-248/m.rows.length;
+      f.trace(`M429 ${before+16} V${y-17}`,beat-.06,beat+.07,{cls:'wire'});
+    }
+    const g=f.group();
+    g.setAttribute('transform',`translate(429 ${y})`);
+    f.fade(f.path(symbols[kind],'wire accent-stroke',g),beat,beat+.18);
+    f.fade(f.label(71,y,actor,'strong','start'),beat,beat+.18);
+    f.fade(f.label(507,y,document,'strong','start'),beat+.04,beat+.22);
+  });
 };

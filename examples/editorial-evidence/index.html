@@ -1,0 +1,326 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>见数 · 三种证据构图</title><style>.viewport{position:fixed;inset:0;display:grid;place-items:center}
+.frame{position:relative;width:calc(1600px * var(--scale));height:calc(900px * var(--scale));background:var(--paper)}
+.stage{width:1600px;height:900px;zoom:var(--scale)}
+@supports not (zoom:1){.stage{transform:scale(var(--scale));transform-origin:0 0}}
+.scene{width:1600px;height:900px;position:relative;overflow:hidden;background:var(--paper);color:var(--ink)}
+.scene[hidden]{display:none}
+.variant-marks.enter{animation:arrive .38s ease-out}
+@media(prefers-reduced-motion:reduce){.variant-marks.enter{animation:none}}
+.moving .draw{stroke-dasharray:1;stroke-dashoffset:1;animation:draw var(--duration,1s) cubic-bezier(.32,.05,.28,1) var(--delay,0s) both}
+.moving .trace{clip-path:inset(0 100% 0 0);animation:trace var(--duration,1.2s) cubic-bezier(.30,.07,.23,1) var(--delay,0s) both}
+.moving .arrive{animation:arrive var(--duration,.46s) cubic-bezier(.2,.65,.25,1) var(--delay,0s) both}
+.moving .lineage{animation:lineage var(--duration,.65s) cubic-bezier(.22,.61,.31,1) var(--delay,0s) both;transform-box:fill-box;transform-origin:center}
+.moving .from-left{animation:from-left var(--duration,.65s) cubic-bezier(.22,.61,.31,1) var(--delay,0s) both;transform-box:fill-box;transform-origin:left center}
+.moving .from-right{animation:from-right var(--duration,.65s) cubic-bezier(.22,.61,.31,1) var(--delay,0s) both;transform-box:fill-box;transform-origin:right center}
+.moving .from-base{animation:from-base var(--duration,.6s) cubic-bezier(.22,.61,.31,1) var(--delay,0s) both;transform-box:fill-box;transform-origin:bottom}
+.moving .from-top{animation:from-top var(--duration,.6s) cubic-bezier(.22,.61,.31,1) var(--delay,0s) both;transform-box:fill-box;transform-origin:top}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes trace{to{clip-path:inset(0 0 0 0)}}
+@keyframes arrive{from{opacity:0}to{opacity:1}}
+@keyframes lineage{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes from-left{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+@keyframes from-right{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0)}}
+@keyframes from-base{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0)}}
+@keyframes from-top{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+.dockbar{position:fixed;z-index:3;inset:auto 0 0;display:flex;justify-content:center;height:47px;pointer-events:none}
+.dockbar .dock{display:flex;gap:8px;align-items:center;background:#221b22;color:#fff2e6;padding:6px 11px;font-size:14px;transform:translateY(calc(100% + 2px));transition:transform .2s ease;pointer-events:auto}
+.dockbar.shown .dock,.dockbar:focus-within .dock,.dockbar:hover .dock{transform:none}
+.dockbar button,.tray button{border:0;background:transparent;padding:6px 9px;color:inherit}
+.dockbar button:disabled{opacity:.35;cursor:default}
+.step-count{min-width:53px;text-align:center;font-variant-numeric:tabular-nums}
+.peek{position:fixed;right:14px;top:14px;z-index:3;border:0;background:#221b22;color:#fff2e6;font-size:16px;padding:6px 13px;opacity:0;transition:opacity .2s ease}
+.peek:hover,.peek:focus-visible,.peek.revealed{opacity:1}
+.visually-hidden{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+dialog.tray{border:0;background:#302631;color:#fff2e6;width:min(1160px,92vw);max-height:88dvh;padding:25px 30px 28px}
+dialog.tray::backdrop{background:#1e161ede}
+.tray header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:17px;border-bottom:1px solid #6d5b68;margin-bottom:20px}
+.tray h2{font-size:26px}
+.tray p,.tray a{font-size:16px}
+.tray a{display:inline-block;margin:7px 16px 7px 0}
+.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.gallery button{text-align:left;border:1px solid #695667;min-height:68px;padding:9px 13px;font-size:16px}
+.gallery button:hover,.gallery button[aria-current=true]{background:#573e52}
+.gallery b{display:block;font-size:12px;color:#f7bdad}
+.gallery .thumb-frame{display:block;width:100%;aspect-ratio:16/9;position:relative;overflow:hidden;margin-bottom:6px;pointer-events:none}
+.gallery .thumb-frame .scene{position:absolute;inset:0;zoom:var(--thumb-scale,.205);display:block}
+@supports not (zoom:1){.gallery .thumb-frame .scene{transform:scale(var(--thumb-scale,.205));transform-origin:0 0}}
+.thumb-frame .scene .chooser{display:none}
+@media(max-width:760px){.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.dockbar .dock{gap:2px}.dockbar button{padding-inline:4px}.peek{opacity:1}}
+@media(prefers-reduced-motion:reduce){.moving *{animation:none!important;transition:none!important;clip-path:none}.dockbar .dock,.peek{transition:none}}
+@page{size:1600px 900px;margin:0}
+@media print{html,body{width:1600px;height:auto;overflow:visible}.viewport,.frame,.stage{display:block;position:static;width:1600px;height:auto;transform:none;zoom:1}.scene,.scene[hidden]{display:block;width:1600px;height:900px;break-after:page;print-color-adjust:exact}.scene:last-child{break-after:auto}.moving *{animation:none!important;transition:none!important;clip-path:none}.dockbar,.peek,.chooser,dialog{display:none!important}}
+
+:root{--scale:1;--paper:#f0ebe2;--ink:#252326;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;overflow:hidden;background:#27252a;font-family:"Noto Sans SC","Microsoft YaHei",sans-serif;color:var(--ink)}
+button{cursor:pointer;font:inherit;color:inherit}
+button:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+.editorial{--muted:#594f54;--axis:#65575d;--rule:#c6bab9;--accent:#982e24;--sample:#53474e;--stem:#655959}
+.editorial.peaks{--paper:#222832;--ink:#f7efe4;--muted:#ccd1dc;--axis:#838a9d;--rule:#585f71;--accent:#ffb38f;--sample:#e3e6eb;--stem:#9aa7bd}
+.editorial.threshold{--paper:#e9e9e7;--ink:#252932;--muted:#59616d;--axis:#656d76;--rule:#c1c4c2;--accent:#9d3028;--sample:#4c5d72;--stem:#566378}
+.editorial h2,.editorial p,.editorial figure,.tray h2,.tray p{margin:0}
+.editorial header{position:absolute;top:91px;left:80px;z-index:1;width:935px}
+.editorial h2{font:820 72px/1.15 "Noto Serif SC","Songti SC",SimSun,serif;letter-spacing:-.058em;text-wrap:balance;width:fit-content}
+.editorial header p{font-size:24px;line-height:1.55;color:var(--muted);max-width:810px;margin-top:18px}
+.editorial figure{position:absolute;inset:0;pointer-events:none}
+.editorial figure svg{width:1600px;height:900px;display:block}
+.editorial .hero{position:absolute;top:62px;left:1110px;display:flex;align-items:baseline;gap:15px;z-index:1;color:var(--accent);font-variant-numeric:tabular-nums}
+.editorial .hero strong{font:600 160px/.98 Bahnschrift,"Arial",sans-serif;letter-spacing:-.08em}
+.editorial .hero span{font-size:31px;font-weight:600;white-space:nowrap}
+.editorial .hero-caption{position:absolute;top:220px;left:1123px;font-size:24px;font-weight:550;color:var(--ink);z-index:1}
+.editorial.peaks header{top:668px}
+.editorial.peaks h2{font-size:66px}
+.editorial.peaks figure{transform:translateY(-160px)}
+.editorial.peaks .hero{top:641px;left:1168px}
+.editorial.peaks .hero strong{font-size:136px}
+.editorial.peaks .hero-caption{top:777px;left:1180px}
+.editorial.share header{top:65px;width:1390px}
+.editorial.share h2{font-size:57px}
+.editorial.share .share-result{position:absolute;left:var(--reading-x);top:409px;transform:translateX(-50%);z-index:1}
+.editorial.share .hero{position:static;gap:11px;padding-inline:15px;background:var(--paper)}
+.editorial.share .hero strong{font-size:102px}
+.editorial.share .hero span{font-size:25px}
+.editorial.threshold .threshold-result{position:absolute;left:77px;top:671px;transform:translateY(-53%);z-index:1}
+.editorial.threshold .hero{position:static;gap:6px}
+.editorial.threshold .hero strong{font-size:var(--reading-size)}
+.editorial.threshold .hero span{font-size:23px}
+.editorial footer{position:absolute;left:80px;right:80px;bottom:36px;padding-top:15px;border-top:1px solid var(--rule);display:flex;justify-content:space-between;align-items:baseline;color:var(--muted);font-size:18px}
+.editorial svg text{fill:var(--ink);font:550 23px "Noto Sans SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+.editorial svg .minor{font-size:19px;fill:var(--muted)}
+.editorial svg .lane-name .minor{font-weight:550}
+.editorial svg .value{font-weight:670}
+.editorial svg .lane-name{font-size:25px;font-weight:690}
+.editorial svg .focus-label{fill:var(--accent);font-weight:770}
+.editorial svg .axis{stroke:var(--axis);stroke-width:1.4}
+.editorial svg .stem{stroke:var(--stem);stroke-width:1.65}
+.editorial svg .sample{fill:var(--sample)}
+.editorial svg .focus{fill:var(--accent)}
+.editorial svg .share-focus,.editorial svg .share-neutral{stroke:var(--accent);stroke-width:9}
+.editorial svg .share-neutral{stroke:var(--sample)}
+.editorial svg .reference{fill:var(--paper);stroke:var(--ink);stroke-width:2.7}
+.editorial svg .ghost{stroke:var(--rule);stroke-width:9}
+.editorial svg .gap-line{stroke:var(--accent);stroke-width:2.5}
+.editorial svg .interval{stroke:var(--accent);stroke-width:16}
+.editorial svg .hint{stroke:var(--axis);stroke-width:1.2;stroke-dasharray:3 5}
+</style></head><body>
+<main class="viewport"><div class="frame"><div class="stage" tabindex="-1" aria-label="见数证据构图样张"><section class="scene editorial peaks" data-layout="peaks" data-motion="peak-timing" data-label="日内峰值时间" ><header><h2>周末高峰来得更早</h2><p>2025 年 9 月 · 工作日与周末分别按各自天数取日均</p></header><div class="arrive" style="--delay:1.55s;--duration:0.3s"><div class="hero" data-hero="5"><strong>5</strong><span>小时</span></div><p class="hero-caption">周末比工作日早</p></div><figure><svg role="img" aria-label="两类日期逐小时发车量，共用数值尺度，分别标出峰值" viewBox="0 0 1600 900"><line x1="241" y1="711" x2="241" y2="719" class="axis" /><text x="241" y="757" class="minor" text-anchor="middle">00:00</text><line x1="394" y1="711" x2="394" y2="719" class="axis" /><text x="394" y="757" class="minor" text-anchor="middle">03:00</text><line x1="547" y1="711" x2="547" y2="719" class="axis" /><text x="547" y="757" class="minor" text-anchor="middle">06:00</text><line x1="700" y1="711" x2="700" y2="719" class="axis" /><text x="700" y="757" class="minor" text-anchor="middle">09:00</text><line x1="853" y1="711" x2="853" y2="719" class="axis" /><text x="853" y="757" class="minor" text-anchor="middle">12:00</text><line x1="1006" y1="711" x2="1006" y2="719" class="axis" /><text x="1006" y="757" class="minor" text-anchor="middle">15:00</text><line x1="1159" y1="711" x2="1159" y2="719" class="axis" /><text x="1159" y="757" class="minor" text-anchor="middle">18:00</text><line x1="1312" y1="711" x2="1312" y2="719" class="axis" /><text x="1312" y="757" class="minor" text-anchor="middle">21:00</text><line x1="1414" y1="711" x2="1414" y2="719" class="axis" /><text x="1414" y="757" class="minor" text-anchor="middle">23:00</text><text x="80" y="431" class="lane-name" text-anchor="start">工作日</text><text x="80" y="464" class="minor" text-anchor="start">22 天</text><line x1="241" y1="474" x2="1414" y2="474" class="axis" /><text x="218" y="480" class="minor" text-anchor="end">0</text><text x="218" y="365" class="minor" text-anchor="end">500</text><g class="trace" style="--delay:0.07s;--duration:0.85s"><line x1="241" y1="467.89454545454544" x2="241" y2="474" class="stem" /><circle cx="241" cy="467.89454545454544" r="4.6" class="sample" /><line x1="292" y1="471.29227272727275" x2="292" y2="474" class="stem" /><circle cx="292" cy="471.29227272727275" r="4.6" class="sample" /><line x1="343" y1="472.55727272727273" x2="343" y2="474" class="stem" /><circle cx="343" cy="472.55727272727273" r="4.6" class="sample" /><line x1="394" y1="473.2368181818182" x2="394" y2="474" class="stem" /><circle cx="394" cy="473.2368181818182" r="4.6" class="sample" /><line x1="445" y1="470.2154545454545" x2="445" y2="474" class="stem" /><circle cx="445" cy="470.2154545454545" r="4.6" class="sample" /><line x1="496" y1="462.3118181818182" x2="496" y2="474" class="stem" /><circle cx="496" cy="462.3118181818182" r="4.6" class="sample" /><line x1="547" y1="442.45863636363634" x2="547" y2="474" class="stem" /><circle cx="547" cy="442.45863636363634" r="4.6" class="sample" /><line x1="598" y1="412.22409090909093" x2="598" y2="474" class="stem" /><circle cx="598" cy="412.22409090909093" r="4.6" class="sample" /><line x1="649" y1="403.23318181818183" x2="649" y2="474" class="stem" /><circle cx="649" cy="403.23318181818183" r="4.6" class="sample" /><line x1="700" y1="436.71909090909094" x2="700" y2="474" class="stem" /><circle cx="700" cy="436.71909090909094" r="4.6" class="sample" /><line x1="751" y1="443.19045454545454" x2="751" y2="474" class="stem" /><circle cx="751" cy="443.19045454545454" r="4.6" class="sample" /><line x1="802" y1="443.12772727272727" x2="802" y2="474" class="stem" /><circle cx="802" cy="443.12772727272727" r="4.6" class="sample" /><line x1="853" y1="437.03272727272724" x2="853" y2="474" class="stem" /><circle cx="853" cy="437.03272727272724" r="4.6" class="sample" /><line x1="904" y1="438.10954545454547" x2="904" y2="474" class="stem" /><circle cx="904" cy="438.10954545454547" r="4.6" class="sample" /><line x1="955" y1="432.89272727272726" x2="955" y2="474" class="stem" /><circle cx="955" cy="432.89272727272726" r="4.6" class="sample" /><line x1="1006" y1="422.1454545454545" x2="1006" y2="474" class="stem" /><circle cx="1006" cy="422.1454545454545" r="4.6" class="sample" /><line x1="1057" y1="404.2681818181818" x2="1057" y2="474" class="stem" /><circle cx="1057" cy="404.2681818181818" r="4.6" class="sample" /><line x1="1108" y1="371.7336363636364" x2="1108" y2="474" class="stem" /><circle cx="1108" cy="371.7336363636364" r="4.6" class="sample" /><line x1="1159" y1="374.525" x2="1159" y2="474" class="stem" /><circle cx="1159" cy="374.525" r="4.6" class="sample" /><line x1="1210" y1="405.8781818181818" x2="1210" y2="474" class="stem" /><circle cx="1210" cy="405.8781818181818" r="4.6" class="sample" /><line x1="1261" y1="431.5336363636364" x2="1261" y2="474" class="stem" /><circle cx="1261" cy="431.5336363636364" r="4.6" class="sample" /><line x1="1312" y1="441.8940909090909" x2="1312" y2="474" class="stem" /><circle cx="1312" cy="441.8940909090909" r="4.6" class="sample" /><line x1="1363" y1="452.69363636363636" x2="1363" y2="474" class="stem" /><circle cx="1363" cy="452.69363636363636" r="4.6" class="sample" /><line x1="1414" y1="459.90727272727275" x2="1414" y2="474" class="stem" /><circle cx="1414" cy="459.90727272727275" r="4.6" class="sample" /></g><g class="lineage" style="--delay:1s;--duration:0.4s"><circle cx="1108" cy="371.7336363636364" r="10" class="focus" /><text x="1108" y="349.7336363636364" class="focus-label" text-anchor="middle">17:00　445 次</text></g><text x="80" y="653" class="lane-name" text-anchor="start">周末</text><text x="80" y="686" class="minor" text-anchor="start">8 天</text><line x1="241" y1="696" x2="1414" y2="696" class="axis" /><text x="218" y="702" class="minor" text-anchor="end">0</text><text x="218" y="587" class="minor" text-anchor="end">500</text><g class="trace" style="--delay:0.16s;--duration:0.85s"><line x1="241" y1="676.13375" x2="241" y2="696" class="stem" /><circle cx="241" cy="676.13375" r="4.6" class="sample" /><line x1="292" y1="684.5" x2="292" y2="696" class="stem" /><circle cx="292" cy="684.5" r="4.6" class="sample" /><line x1="343" y1="686.82875" x2="343" y2="696" class="stem" /><circle cx="343" cy="686.82875" r="4.6" class="sample" /><line x1="394" y1="691.37125" x2="394" y2="696" class="stem" /><circle cx="394" cy="691.37125" r="4.6" class="sample" /><line x1="445" y1="693.49875" x2="445" y2="696" class="stem" /><circle cx="445" cy="693.49875" r="4.6" class="sample" /><line x1="496" y1="692.205" x2="496" y2="696" class="stem" /><circle cx="496" cy="692.205" r="4.6" class="sample" /><line x1="547" y1="689.2725" x2="547" y2="696" class="stem" /><circle cx="547" cy="689.2725" r="4.6" class="sample" /><line x1="598" y1="678.52" x2="598" y2="696" class="stem" /><circle cx="598" cy="678.52" r="4.6" class="sample" /><line x1="649" y1="666.905" x2="649" y2="696" class="stem" /><circle cx="649" cy="666.905" r="4.6" class="sample" /><line x1="700" y1="649.8275" x2="700" y2="696" class="stem" /><circle cx="700" cy="649.8275" r="4.6" class="sample" /><line x1="751" y1="637.58" x2="751" y2="696" class="stem" /><circle cx="751" cy="637.58" r="4.6" class="sample" /><line x1="802" y1="633.7275" x2="802" y2="696" class="stem" /><circle cx="802" cy="633.7275" r="4.6" class="sample" /><line x1="853" y1="628.7825" x2="853" y2="696" class="stem" /><circle cx="853" cy="628.7825" r="4.6" class="sample" /><line x1="904" y1="632.83625" x2="904" y2="696" class="stem" /><circle cx="904" cy="632.83625" r="4.6" class="sample" /><line x1="955" y1="634.21625" x2="955" y2="696" class="stem" /><circle cx="955" cy="634.21625" r="4.6" class="sample" /><line x1="1006" y1="639.62125" x2="1006" y2="696" class="stem" /><circle cx="1006" cy="639.62125" r="4.6" class="sample" /><line x1="1057" y1="636.66" x2="1057" y2="696" class="stem" /><circle cx="1057" cy="636.66" r="4.6" class="sample" /><line x1="1108" y1="633.21" x2="1108" y2="696" class="stem" /><circle cx="1108" cy="633.21" r="4.6" class="sample" /><line x1="1159" y1="636.4875" x2="1159" y2="696" class="stem" /><circle cx="1159" cy="636.4875" r="4.6" class="sample" /><line x1="1210" y1="645.745" x2="1210" y2="696" class="stem" /><circle cx="1210" cy="645.745" r="4.6" class="sample" /><line x1="1261" y1="662.2475" x2="1261" y2="696" class="stem" /><circle cx="1261" cy="662.2475" r="4.6" class="sample" /><line x1="1312" y1="671.3325" x2="1312" y2="696" class="stem" /><circle cx="1312" cy="671.3325" r="4.6" class="sample" /><line x1="1363" y1="674.98375" x2="1363" y2="696" class="stem" /><circle cx="1363" cy="674.98375" r="4.6" class="sample" /><line x1="1414" y1="679.46875" x2="1414" y2="696" class="stem" /><circle cx="1414" cy="679.46875" r="4.6" class="sample" /></g><g class="lineage" style="--delay:1.13s;--duration:0.4s"><circle cx="853" cy="628.7825" r="10" class="focus" /><text x="853" y="606.7825" class="focus-label" text-anchor="middle">12:00　292 次</text></g><text x="241" y="247" class="minor" text-anchor="start">按小时日均发车 · 次／日</text><text x="241" y="798" class="minor" text-anchor="start">两行共用纵向刻度　每根杆对应同一小时的日均次数</text><g class="arrive" style="--delay:1.55s;--duration:0.3s"><line x1="853" y1="727" x2="1108" y2="727" class="gap-line" /><line x1="853" y1="719" x2="853" y2="735" class="gap-line" /><line x1="1108" y1="719" x2="1108" y2="735" class="gap-line" /></g></svg></figure><footer><span>公开 JC 行程档案 · 2025 年 9 月 · 见数聚合</span><span>1 / 3</span></footer></section><section class="scene editorial share" data-layout="share" data-motion="share-gap" data-label="两组份额的差" hidden><header><h2>周末的非会员占比更高</h2><p>2025 年 9 月 · 两类日期的非会员发车占比</p></header><div class="share-result arrive" style="--reading-x:489.0904101668949px;--delay:1.76s;--duration:.24s"><div class="hero" data-hero="12.0"><strong>12.0</strong><span>个百分点</span></div></div><figure><svg role="img" aria-label="工作日 21.32%，周末 33.36%，相差 12.0 个百分点。共用 0 到 100% 的尺度。" viewBox="0 0 1600 900"><line x1="114" y1="740" x2="114" y2="747" class="axis" /><text x="114" y="771" class="minor" text-anchor="middle">0%</text><line x1="457" y1="740" x2="457" y2="747" class="axis" /><text x="457" y="771" class="minor" text-anchor="middle">25%</text><line x1="800" y1="740" x2="800" y2="747" class="axis" /><text x="800" y="771" class="minor" text-anchor="middle">50%</text><line x1="1143" y1="740" x2="1143" y2="747" class="axis" /><text x="1143" y="771" class="minor" text-anchor="middle">75%</text><line x1="1486" y1="740" x2="1486" y2="747" class="axis" /><text x="1486" y="771" class="minor" text-anchor="middle">100%</text><text x="114" y="259" class="lane-name">工作日<tspan dx="20" class="minor">18,450 ／ 86,558 次</tspan></text><line x1="114" y1="352" x2="1486" y2="352" class="axis" /><line x1="114" y1="352" x2="406.4443725594399" y2="352" class="share-neutral draw" pathLength="1" style="--delay:0.12s;--duration:0.55s"/><g class="lineage" style="--delay:0.67s;--duration:0.27s"><circle cx="406.4443725594399" cy="352" r="10" class="sample" /><text x="406.4443725594399" y="328" class="value" text-anchor="middle">21.32%</text></g><text x="114" y="606" class="lane-name">周末<tspan dx="20" class="minor">9,841 ／ 29,497 次</tspan></text><line x1="114" y1="688" x2="1486" y2="688" class="axis" /><line x1="114" y1="688" x2="571.7364477743499" y2="688" class="share-focus draw" pathLength="1" style="--delay:0.33999999999999997s;--duration:0.55s"/><g class="lineage" style="--delay:0.89s;--duration:0.27s"><circle cx="571.7364477743499" cy="688" r="10" class="focus" /><text x="571.7364477743499" y="727" class="focus-label" text-anchor="middle">33.36%</text></g><g class="arrive compare-guides" style="--delay:1.32s;--duration:0.24s"><line x1="406.4443725594399" y1="365" x2="406.4443725594399" y2="538" class="hint" /><line x1="571.7364477743499" y1="538" x2="571.7364477743499" y2="675" class="hint" /></g><line x1="406.4443725594399" y1="538" x2="571.7364477743499" y2="538" class="interval draw" pathLength="1" style="--delay:1.32s;--duration:0.44s"/></svg></figure><footer><span>公开 JC 行程档案 · 2025 年 9 月 · 见数聚合</span><span>2 / 3</span></footer></section><section class="scene editorial threshold" data-layout="threshold" data-motion="threshold" data-label="派班临界点" hidden><header><h2>一单跨过派班界线</h2><p>只计江北确认按时的回传。湖西确认数固定，支援给缺口较大者。</p></header><div class="threshold-result arrive" style="--delay:2.1500000000000004s;--duration:.26s;--reading-size:72px"><div class="hero" data-hero="8"><span>第</span><strong>8</strong><span>单</span></div></div><figure><svg role="img" aria-label="两个可行回传状态按同一缺口尺度对比，并列到改派" viewBox="0 0 1600 900"><text x="250" y="353" class="minor" text-anchor="start">距目标尚差 · 单</text><line x1="250" y1="748" x2="250" y2="756" class="axis" /><text x="250" y="794" class="minor" text-anchor="middle">0</text><line x1="586.6666666666666" y1="748" x2="586.6666666666666" y2="756" class="axis" /><text x="586.6666666666666" y="794" class="minor" text-anchor="middle">6</text><line x1="923.3333333333333" y1="748" x2="923.3333333333333" y2="756" class="axis" /><text x="923.3333333333333" y="794" class="minor" text-anchor="middle">12</text><line x1="1260" y1="748" x2="1260" y2="756" class="axis" /><text x="1260" y="794" class="minor" text-anchor="middle">18</text><text x="77" y="470" class="lane-name" text-anchor="start">补回 7 单</text><line x1="250" y1="466" x2="1260" y2="466" class="axis" /><line x1="1091.6666666666667" y1="425" x2="1091.6666666666667" y2="509" class="hint" /><line x1="250" y1="466" x2="1091.6666666666667" y2="466" class="ghost" /><line x1="250" y1="466" x2="1091.6666666666667" y2="466" class="share-neutral draw" pathLength="1" style="--delay:0.14s;--duration:0.55s"/><g class="arrive state-reading" style="--delay:0.6900000000000001s;--duration:0.26s"><circle cx="1091.6666666666667" cy="466" r="12" class="reference" /><text x="1106.6666666666667" y="441" class="value" text-anchor="start">湖西 15</text><circle cx="1091.6666666666667" cy="466" r="7" class="sample" /><text x="1078.6666666666667" y="515" class="value" text-anchor="end">江北 15</text><text x="1327" y="473" class="value" text-anchor="start">并列</text></g><line x1="250" y1="671" x2="1260" y2="671" class="axis" /><line x1="1091.6666666666667" y1="630" x2="1091.6666666666667" y2="714" class="hint" /><line x1="250" y1="671" x2="1091.6666666666667" y2="671" class="ghost" /><line x1="250" y1="671" x2="1035.5555555555557" y2="671" class="share-focus draw" pathLength="1" style="--delay:1.6s;--duration:0.55s"/><g class="arrive state-reading" style="--delay:2.1500000000000004s;--duration:0.26s"><circle cx="1091.6666666666667" cy="671" r="12" class="reference" /><text x="1106.6666666666667" y="646" class="value" text-anchor="start">湖西 15</text><circle cx="1035.5555555555557" cy="671" r="7" class="focus" /><text x="1022.5555555555557" y="720" class="focus-label" text-anchor="end">江北 14</text><text x="1327" y="678" class="focus-label" text-anchor="start">改派湖西</text></g></svg></figure><footer><span>院校设施工单台账（模拟） · 第 5 周 · 目标按时率 90%</span><span>3 / 3</span></footer></section></div></div></main>
+<p id="announcement" class="visually-hidden" aria-live="polite"></p><button type="button" class="peek" data-action="overview" aria-label="总览">总览 O</button>
+<nav class="dockbar" aria-label="放映"><div class="dock">
+<button type="button" id="prev" data-action="prev" aria-label="上一页">←</button><span class="step-count" id="count"></span><button type="button" id="next" data-action="next" aria-label="下一页">→</button>
+<button type="button" data-action="overview">总览</button><button type="button" data-action="replay">重看</button><button type="button" data-action="auto" id="auto" aria-pressed="false">连播</button><button type="button" data-action="full">全屏</button>
+</div></nav>
+<dialog class="tray" id="overview" aria-labelledby="overview-title"><header><div><h2 id="overview-title">证据构图</h2><p>← → 翻页　R 重看　F 全屏</p></div><form method="dialog"><button type="submit">关闭</button></form></header><div class="gallery"></div></dialog>
+<script id="evidence" type="application/json">{"cases":[{"intent":"peak-timing","context":"2025 年 9 月 · 工作日与周末分别按各自天数取日均","series":[{"label":"工作日","days":22,"hours":[584,259,138,73,362,1118,3017,5909,6769,3566,2947,2953,3536,3433,3932,4960,6670,9782,9515,6516,4062,3071,2038,1348]},{"label":"周末","days":8,"hours":[691,400,319,161,87,132,234,608,1012,1606,2032,2166,2338,2197,2149,1961,2064,2184,2070,1748,1174,858,731,575]}],"source":"公开 JC 行程档案 · 2025 年 9 月 · 见数聚合"},{"intent":"share-gap","context":"2025 年 9 月 · 两类日期的非会员发车占比","measure":"非会员占比","unit":"次","groups":[{"label":"工作日","count":18450,"total":86558},{"label":"周末","count":9841,"total":29497}],"source":"公开 JC 行程档案 · 2025 年 9 月 · 见数聚合"},{"intent":"threshold","target":0.9,"groups":[{"label":"江北","due":200,"confirmed":158,"pending":15},{"label":"湖西","due":140,"confirmed":111,"pending":2},{"label":"南站","due":300,"confirmed":258,"pending":2}],"source":"院校设施工单台账（模拟） · 第 5 周 · 目标按时率 90%"}]}</script><script>(() => {
+  'use strict';
+  const $ = (s, el=document) => el.querySelector(s);
+  const $$ = (s, el=document) => [...el.querySelectorAll(s)];
+  const scenes = $$('.stage .scene');
+  const stage = $('.stage');
+  const dock = $('.dockbar');
+  const nav = $('.peek');
+  const gallery = $('#overview');
+  const sources = $('#sources');
+  const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
+  const variants = JSON.parse($('#variants')?.textContent ?? '{}');
+  let current = -1;
+  let dockTimer;
+  let playTimer;
+  let playing = false;
+  let gesture;
+
+  function fit() {
+    const scale = Math.min(window.innerWidth/1600, window.innerHeight/900);
+    document.documentElement.style.setProperty('--scale', scale);
+    if(gallery.open) sizeThumbnails();
+  }
+
+  function playMotion(scene) {
+    scene.classList.remove('moving');
+    if (motionPreference.matches || scene.dataset.motion === 'idle') return;
+    void scene.offsetWidth;
+    scene.classList.add('moving');
+  }
+
+  function schedule() {
+    clearTimeout(playTimer);
+    if (!playing) return;
+    playTimer = setTimeout(() => {
+      if (current === scenes.length-1) {
+        auto(false);
+      } else {
+        show(current+1);
+      }
+    }, scenes[current].dataset.motion === 'idle' ? 7600 : 9400);
+  }
+
+  function auto(run) {
+    playing = run;
+    $('#auto').textContent = playing ? '停连播' : '连播';
+    $('#auto').setAttribute('aria-pressed', String(playing));
+    if (playing) schedule();
+    else clearTimeout(playTimer);
+  }
+
+  function show(index) {
+    if (!Number.isFinite(index)) return;
+    const i = Math.max(0,Math.min(scenes.length-1,Math.trunc(index)));
+    if (i === current) return;
+    const old = scenes[current];
+    if (old) {
+      if (old.contains(document.activeElement)) stage.focus({preventScroll:true});
+      old.hidden = true;
+      old.classList.remove('moving');
+    } else {
+      scenes.forEach((scene,j)=>{scene.hidden = j!==i;});
+    }
+    current = i;
+    const scene = scenes[i];
+    scene.hidden = false;
+    $('#count').textContent = String(i+1).padStart(2,'0')+' / '+scenes.length;
+    $('#announcement').textContent = `第 ${i+1} 页，${scene.dataset.label}`;
+    $('#prev').disabled = i===0;
+    $('#next').disabled = i===scenes.length-1;
+    history.replaceState(null,'','#'+(i+1));
+    playMotion(scene);
+    schedule();
+  }
+
+  function copyThumb(scene) {
+    const clone=scene.cloneNode(true);
+    clone.hidden=false;
+    clone.classList.remove('moving');
+    clone.inert=true;
+    $$('button,a',clone).forEach(el=>{
+      const inert=document.createElement('span');
+      inert.className=el.className;
+      inert.append(...el.childNodes);
+      el.replaceWith(inert);
+    });
+    $$('[id]',clone).forEach(el=>el.removeAttribute('id'));
+    const wrapper=document.createElement('span');
+    wrapper.className='thumb-frame';
+    wrapper.setAttribute('aria-hidden','true');
+    wrapper.append(clone);
+    return wrapper;
+  }
+
+  function sizeThumbnails() {
+    $$('.thumb-frame',gallery).forEach(el=>el.style.setProperty('--thumb-scale',el.clientWidth/1600));
+  }
+
+  function openGallery() {
+    if(gallery.open){gallery.close();return;}
+    closePlayback();
+    const list = $('.gallery',gallery);
+    list.replaceChildren();
+    scenes.forEach((scene, index) => {
+      const button=document.createElement('button');
+      button.type='button';
+      button.setAttribute('aria-current',String(index===current));
+      button.setAttribute('aria-label',`第 ${index+1} 页 ${scene.dataset.label}`);
+      button.append(copyThumb(scene));
+      const number=document.createElement('b');
+      number.textContent=String(index+1).padStart(2,'0');
+      button.append(number,scene.dataset.label);
+      button.addEventListener('click',()=>{gallery.close();show(index);stage.focus({preventScroll:true})});
+      list.append(button);
+    });
+    gallery.showModal();
+    sizeThumbnails();
+    $('[aria-current="true"]',gallery)?.focus({preventScroll:true});
+  }
+
+  function closePlayback() {
+    auto(false);
+  }
+
+  function setVariant(button) {
+    const [name, value] = button.dataset.variant.split(':');
+    if (button.getAttribute('aria-pressed') === 'true') return;
+    const config = variants[name]?.[value];
+    if (!config) return;
+    closePlayback();
+    const scene = scenes[current];
+    scene.classList.remove('moving');
+    scene.dataset.state=value;
+    $$('.chooser button',scene).forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+    for (const [selector,text] of Object.entries(config.text ?? {})) {
+      const node = $(selector,scene);
+      if (node) node.textContent=text;
+    }
+    for (const [selector,markup] of Object.entries(config.html ?? {})) {
+      const node = $(selector,scene);
+      if (node) node.innerHTML=markup;
+    }
+    if (config.replay) playMotion(scene);
+  }
+
+  async function fullScreen() {
+    try{
+      if (document.fullscreenElement) await document.exitFullscreen();
+      else await document.documentElement.requestFullscreen();
+    }catch{
+      $('#announcement').textContent = '当前窗口未启用全屏。';
+      wakeDock();
+    }
+  }
+
+  function wakeDock() {
+    dock.classList.add('shown');
+    nav.classList.add('revealed');
+    clearTimeout(dockTimer);
+    dockTimer=setTimeout(()=>{dock.classList.remove('shown');nav.classList.remove('revealed')},2500);
+  }
+
+  document.addEventListener('click',event=>{
+    const button=event.target.closest('button');
+    if(!button) return;
+    if(button.hasAttribute('data-go')){closePlayback();show(Number(button.dataset.go));return;}
+    if(button.hasAttribute('data-variant')){setVariant(button);return;}
+    const action=button.dataset.action;
+    if(action==='prev'||action==='next'){closePlayback();show(current+(action==='next'?1:-1));}
+    if(action==='replay'){closePlayback();playMotion(scenes[current]);}
+    if(action==='overview')openGallery();
+    if(action==='sources'&&sources){closePlayback();sources.showModal();}
+    if(action==='auto')auto(!playing);
+    if(action==='full')fullScreen();
+  });
+
+  window.addEventListener('keydown',event=>{
+    if (gallery.open||sources?.open||event.altKey||event.ctrlKey||event.metaKey) return;
+    const key=event.key.toLowerCase();
+    if (key==='o'||key==='c'){event.preventDefault();openGallery();}
+    else if (key==='r'){closePlayback();playMotion(scenes[current]);}
+    else if (key==='f'){fullScreen();}
+    else if (key==='p'){auto(!playing);wakeDock();}
+    else if (key==='?'||key==='escape'){wakeDock();}
+    else if (['arrowright','arrowleft','pagedown','pageup','home','end',' '].includes(key)) {
+      if (event.target.closest('input,select,textarea,button,a') && key===' ') return;
+      event.preventDefault();
+      closePlayback();
+      show(key==='home'?0:key==='end'?scenes.length-1:current+(['arrowright','pagedown',' '].includes(key)?1:-1));
+    }
+  });
+
+  window.addEventListener('pointermove',event=>{if(event.clientY>window.innerHeight-55||event.clientY<48&&event.clientX>window.innerWidth-100)wakeDock()});
+  stage.addEventListener('pointerdown',event=>{
+    if(event.pointerType==='touch'&&!event.target.closest('button,a'))gesture={x:event.clientX,y:event.clientY,id:event.pointerId};
+  });
+  stage.addEventListener('pointerup',event=>{
+    if(gesture?.id!==event.pointerId)return;
+    const dx=event.clientX-gesture.x,dy=event.clientY-gesture.y;gesture=null;
+    if(Math.abs(dx)>44&&Math.abs(dx)>Math.abs(dy)*1.2){closePlayback();show(current+(dx<0?1:-1))}
+    else wakeDock();
+  });
+  stage.addEventListener('pointercancel',()=>{gesture=null});
+  window.addEventListener('resize',fit);
+  function openFromAddress(){
+    show(Math.min(scenes.length,Math.max(1,Number.parseInt(location.hash.slice(1),10)||1))-1);
+  }
+  window.addEventListener('hashchange',()=>{closePlayback();openFromAddress()});
+  motionPreference.addEventListener('change',()=>{if(motionPreference.matches)scenes[current].classList.remove('moving')});
+  window.addEventListener('beforeprint',closePlayback);
+  fit();
+  openFromAddress();
+})();
+</script></body></html>

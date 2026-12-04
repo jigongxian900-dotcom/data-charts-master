@@ -1,52 +1,47 @@
-# KPI builder 独立候选
+# KPI 构建器
 
-本候选只负责预先聚合指标的可靠呈现，不是完整业务分析或自动看板引擎；未合并真源，未发布 GitHub。
+该入口位于技能真源，只呈现**已按业务口径聚合**的指标，不自行查数、聚合、选题或保证审美。生成的 HTML 自包含；页面是否适合业务问题仍须实看和核数。
 
-## 用法
+[看板首屏](../../examples/kpi-brief/overview.html)以同一行快速浏览主 KPI 与两个支撑指标。[签收简报](../../examples/kpi-brief/index.html)给主指标更大的证据区。两版使用同一份[可替换数据](../../examples/kpi-brief/source.json)。
+
+## 生成与验证
+
+在工作区根目录运行（也可用可用的 Python 替代 `uv run --no-project python`）：
 
 ```powershell
-python kpi_builder.py demo.json output.html
-python test_builder.py
-node verify.cjs
+uv run --no-project python shared/skills/jee-charts-master/scripts/kpi-builder/kpi_builder.py <输入.json> <输出.html>
+uv run --no-project python shared/skills/jee-charts-master/scripts/kpi-builder/kpi_builder.py <输入.json> <输出.html> --layout overview
+uv run --no-project python -m unittest discover -s shared/skills/jee-charts-master/scripts/kpi-builder -p test_builder.py -v
+node shared/skills/jee-charts-master/scripts/kpi-builder/verify.cjs <空的可写验证目录>
 ```
 
-仅 Python 标准库生产；验证需要现有 Playwright + Edge。HTML 零网络请求，不需要服务端。无需抢用户桌面。
+浏览器验证依赖 Playwright 与无头浏览器；`PLAYWRIGHT_MODULE` 指定已安装模块，`BROWSER_CHANNEL` 可指定浏览器，`KPI_PYTHON` 可指定 Python。验证输出写入调用者提供的目录；若该目录包含同名生成文件，脚本会停止，避免误读旧证据。`verify.cjs` 检查趋势输入顺序、不等间隔日期、缺报/零、跨状态和部分键盘行为；它不能证明所有场景、审美或真实读屏器可用。
 
 ## 数据契约
 
-输入：`title, scope, source, states[]`。每个 state 有 `id,label,metrics[]`。所有状态保留相同指标身份、顺序、单位和方向。
+输入 `title, scope, source, states[]`；每个 state 有 `id,label,metrics[]`。不同状态保留相同指标身份、顺序、单位与方向。每个 metric 包含 `id,label,value,unit,kind,polarity,period,definition`；`kind` 为 `number|percent`，百分数以 5.1 表示 5.1%，不是 0.051；`polarity` 为 `higher|lower|neutral`；`value` 是有限数或 `null`。
 
-每个 metric：`id,label,value,unit,kind,polarity,period,definition`；kind=`number|percent`，percent 用百分数值（5.1 就是5.1%，不是0.051）；polarity=`higher|lower|neutral`；value 为有限数字或 null。
+顶部可选 `primaryMetric` 指向已有指标 ID。设置后该指标占主要版面；未设置时为同级指标。顶部 `theme` 使用见数配色 ID，默认 `ruby`。
+顶部可选 `layout` 为 `brief` 或 `overview`，CLI 的 `--layout` 优先。简报将主证据与次指标分栏。看板首屏要在同一指标带扫读，主卡兼有趋势和目标时，优先在数字旁直标目标并保留一条趋势；原值详情仍可核对目标。
 
-可选：`precision`（0—6）；`comparison:{label,value}`；`trend:[{date,value}]` 与 `trendLabel`；`target` 与同期间 `targetPeriod`。
+指标可选 `precision`（0–6）、`comparison:{label,value}` 或 `comparisons:[{label,value}]`（一至两项，标签唯一）、`trend:[{date,value}]` 与 `trendLabel`、`target` 与同期间 `targetPeriod`。
 
-- target 字段存在：目标卡；未知目标/零目标显示原因，不计算比率。
-- 无 target、trend 非空：趋势卡；缺报断线，孤点保留，常数序列扩展范围。
-- 两者均无：数字降级，不添装饰图。
-- 不支持负目标、跨期目标、不同对象集合；拒绝而非猜测。
-- 率类差额用百分点；非正基期不计算常规增幅。
-- 超大数主读数使用中文紧凑记数；详情/下载保留原数据，悬停值提供按精度格式化全值。
-- 支持有符号实际值子弹图，实际条从零线起；目标线与实际条角色不同。
-- lower 的目标是上限，显示满足/超过上限及差额，不使用“达成率”；neutral 只显示参考差，不判优劣。higher 且目标正数才计算达成率。
-- 详情的当前、基期、目标和趋势读数使用原始数值字符串，不按展示精度舍入；非零极小值不显示为零。派生比率非有限时显示不可表示，极大有限比率用科学记数法。
+- 有 target 时呈现目标；未知或零目标说明原因，负目标和跨期目标拒绝。`lower` 的目标是上限，显示低于、达到或超过；`neutral` 只标参照差。率类直接报告目标差的百分点，正目标的数量指标可同时给达成率。
+- trend 非空时呈现趋势。有当期目标时，趋势和子弹图分别显示。`null` 是缺报并断线，真实零保留。按来源标出确实缺报的期间，不从未提供的期间推断缺报或零。
+- 率类比较使用百分点；非正基期不计算常规增幅。显示精度不会改写详情和下载中的原始数值。
 
-## 交互与动效
+### 趋势时间顺序与间隔
 
-键盘可切换期间、打开/关闭详情；Escape 后焦点返回触发按钮。重绘保持按钮身份焦点，已打开详情同步。
+趋势按输入顺序表达时间，构建前必须**严格升序**；乱序、重复日期和同一条趋势混用时间粒度会报错，不静默排序或生成错误图。支持同一条趋势内统一使用：`YYYY-MM-DD` 日、`YYYY-MM` 月、`YYYY-Q1` 至 `YYYY-Q4` 季、ISO `YYYY-Www` 周，或纯数字期次字符串。无效日期与不存在的 ISO 周会拒绝。跨年和不等间隔按时间实际距离定位，不会当成等间距。
 
-相同指标数值可连续过渡，子弹图几何与读数同帧。中间态明确标为过渡值，趋势/比较为最终选择期间。若旧值超出新尺度，直接切换，避免越界；缺报也直接替换而不从零插值。初始/运行时 reduced-motion 直接终态。打印、导出强制终态，JSON 下载包含所选状态的原始数值。
+对没有年份的“1月”“周一”或自定义阶段等**无法独立确定时间先后的文本**，每个点必须提供有限数值 `order`，并以该顺序严格递增。例如 `[{"date":"阶段甲","order":0,"value":2},{"date":"阶段乙","order":2,"value":4}]`；横轴按 `order` 的相对间距定位。`order` 由调用者根据业务提供，不会自动猜年份、周序或周期；字符串与可解析日期不在同一条趋势里混用。单个自定义点无先后关系，可不提供 `order`。
 
-## 本轮验证
+**兼容变化**：以往任意文本标签在没有时间序号时会按数组顺序画线；现在多点此类输入必须显式提供 `order`，旧的乱序及混合粒度数据会被拒绝。已有正确升序的标准时间、数字期次输入不需修改。数据需保持真实口径；代码只验证格式与顺序，不证明趋势分母、日期来源或业务数据正确。
 
-Python：4测试方法，其中拒绝测试含9个非法输入子例，另测巨整数正常拒绝。
-浏览器：`verification.json` 记录32项检查；`verification-review.json` 另记11项独审缺陷回归；零外链、零页面错误。两领域合成数据：配送业务、水处理厂；另有长文本、大数、缺报、负值、零目标、零基期、单点/常量序列和注入字符串边界夹具。运行时 reduced-motion、10次快速切换、反向、真实中帧几何/读数、详情同步与下载均已运行。
+修订只影响之后重新生成的 HTML；此前已生成的单文件不会自动更新，应重新生成并核验。
 
-桌面1440/1280/1600和基本390宽度无页面横向溢出。文本放大测试不冒充实际浏览器200%缩放。`demo-desktop.png`、`edge-desktop.png` 和 `water-desktop.png` 为真实无头渲染。
+## 交互与动效边界
 
-保留失败：普通沙箱写指定D盘任务目录被拒；使用已授权的提权运行后成功。没有改动测试来隐藏权限错误。目视发现大数换行不美观后改为紧凑显示；缺失/零目标不再留下空SVG图位。
+支持键盘切换期间、打开/关闭详情，Escape 后焦点回到触发按钮。换期间时，期间、真实读数、比较和目标差一起切换，图形只做短淡入。初始和运行中减少动态、打印和导出均使用完整读数。
 
-独审另发现四项真实缺陷：低优目标错误称达成率、详情小数舍入、极小目标派生溢出、巨整数OverflowError，已修并保存原始候选于 before-review-fixes。作者专项测试第一轮错误地把1/1e-300×100当成浮点溢出（实际1e302仍有限），该断言失败已保留此记录；改为1e15/1e-300的真实溢出输入，并增加有限巨比率的科学记数法。修后需独立复验，作者回归通过不替代独审。
-
-## 尚未完成
-
-没有第三路「多对象指标行」；没有输入业务聚合、语义自动理解、独立审美评分、Lieflat匿名对测；没有可用证据支持9.5分或稳定优于对照。当前是可合并审查的有界施工能力，不应被描述为完整视觉突破。卡片外壳比较规整保守，复杂信息的艺术指导仍由上层作者负责。
+支持的指标和状态数量、极端数值、目标及校验以 `kpi_builder.py` 的实际契约为准。旧候选阶段的截图和浏览器结果保留在工作区原候选目录，它们不自动证明当前文件质量；本版本应运行上面的验证命令并保留本次结果。

@@ -43,11 +43,14 @@ def theme_css(theme_id, *, brand_accent=None):
              'rule':'grid', 'accent':'accent', 'series':'accent2', 'positive':'positive', 'negative':'negative'}
     tokens = {k:selected[v] for k,v in roles.items()}
     tokens.update({f'category{i}':c for i,c in enumerate(selected['categorical'])})
+    tokens['accent-mark'] = selected.get('accentMark', selected['accent'])
+    tokens['accent-mark-outline'] = selected['accent'] if 'accentMark' in selected else 'none'
     print_id = selected.get('print_theme', 'tidal' if theme_id == 'nocturne' else theme_id)
     print_theme = next(t for t in themes if t['id'] == print_id)
     print_tokens = {k:print_theme[v] for k,v in roles.items()}
     print_tokens.update({f'category{i}':c for i,c in enumerate(print_theme['categorical'])})
     print_tokens.update({'bg':'#FFFFFF','paper':'#FFFFFF'})
+    print_tokens.update({'accent-mark':print_theme['accent'], 'accent-mark-outline':'none'})
     if brand_accent is not None:
         require(isinstance(brand_accent, str) and re.fullmatch(r'#[0-9A-Fa-f]{6}', brand_accent), 'brand accent must be #RRGGBB')
         for background in (tokens['bg'], tokens['paper'], print_tokens['paper']):
@@ -55,10 +58,13 @@ def theme_css(theme_id, *, brand_accent=None):
             require((lighter + .05) / (darker + .05) >= 4.5,
                     f'brand accent must contrast 4.5:1 with {background}; use an approved shade')
         tokens['accent'] = print_tokens['accent'] = brand_accent.upper()
+        tokens['accent-mark'] = print_tokens['accent-mark'] = brand_accent.upper()
+        tokens['accent-mark-outline'] = 'none'
     print_css = '@media print{:root{' + ';'.join(f'--{k}:{v}' for k,v in print_tokens.items()) + '}}'
     return ':root{' + ';'.join(f'--{k}:{v}' for k,v in tokens.items()) + '}' + '''
 button,select{background:var(--paper);border-color:var(--muted)}
 .notice{color:var(--ink)}:focus-visible{outline-color:var(--accent)}
+svg rect[fill="var(--accent-mark)"]{stroke:var(--accent-mark-outline);stroke-width:1}
 .layout-focus nav{background:var(--paper)}
 ''' + print_css
 
@@ -335,7 +341,7 @@ def compact_chart(c):
                 yy=cursor-5
                 line(xx(0),yy-4,xx(0),yy+25,'var(--ink)')
                 if v is not None:
-                    color='var(--accent)' if r.get('highlight') else 'var(--series)'
+                    color='var(--accent-mark)' if r.get('highlight') else 'var(--series)'
                     if waterfall:
                         direction=c.get('performance_direction','neutral')
                         if r['role']!='change':color='var(--ink)'
@@ -425,7 +431,7 @@ def compact_chart(c):
             left,right,top,bottom=78,264,cursor+10,cursor+230
             yy=lambda v:bottom-(v-lo)/(hi-lo)*(bottom-top)
             for v,reading in zip(ticks,tick_readings):
-                line(left,yy(v),right,yy(v)); text(left-8,yy(v)+4,reading,'end','tick')
+                line(left-4,yy(v),left,yy(v)); text(left-8,yy(v)+4,reading,'end','tick')
             dates=sorted({r['x'] for r in rows}); ordinals=[dt.date.fromisoformat(d).toordinal() for d in dates]
             xx=lambda d:left+(dt.date.fromisoformat(d).toordinal()-ordinals[0])/(ordinals[-1]-ordinals[0] or 1)*(right-left)
             for gi,(name,rr) in enumerate(groups.items()):
@@ -480,7 +486,7 @@ def compact_chart(c):
             yy=lambda v:bottom-(v-lo)/(hi-lo)*(bottom-top)
             xx=lambda v:left+(v-xlo)/(xhi-xlo)*(right-left)
             for i in range(5):
-                v=lo+(hi-lo)*i/4;line(left,yy(v),right,yy(v));text(left-8,yy(v)+4,format(v,'.4g'),'end','tick')
+                v=lo+(hi-lo)*i/4;line(left-4,yy(v),left,yy(v));text(left-8,yy(v)+4,format(v,'.4g'),'end','tick')
             for i in range(3):
                 v=xlo+(xhi-xlo)*i/2;text(xx(v),bottom+25,format(v,'.4g'),'start' if i==0 else 'end' if i==2 else 'middle','tick')
             for r in points:dot(xx(r['x']),yy(r['y']),r['y'],r['label']+'：'+fmt(r['x'])+' '+c['x_unit']+'，'+fmt(r['y'])+' '+c['y_unit'])
@@ -530,7 +536,7 @@ def svg_chart(c, mobile=False, *, compact=False, tight=False, bar_row_height=39)
         y = lambda v: bottom - (v - lo) / (hi - lo) * (bottom - top)
         for i in range(round((hi-lo)/step)+1):
             v = lo + step*i
-            line(left, y(v), right, y(v))
+            line(left - 4, y(v), left, y(v))
             text(left - 8, y(v) + 4, fmt(v, axis=True), 'end', 'tick')
         return y, lo, hi
     def category_text(x, y, label, anchor='start', limit=10):
@@ -567,7 +573,7 @@ def svg_chart(c, mobile=False, *, compact=False, tight=False, bar_row_height=39)
                 if value is None:
                     text(x, yy(0)-9, '未报', 'middle', 'tick')
                 else:
-                    color='var(--accent)' if r.get('highlight') else 'var(--series)'
+                    color='var(--accent-mark)' if r.get('highlight') else 'var(--series)'
                     rect(x-bar_width/2,min(yy(0),yy(value)),bar_width,abs(value)*scale,value,
                          f'{r["label"]}：{fmt(value)} {c["unit"]}',color,'y',0,value,scale)
                     text(x,yy(value)+(17 if value<0 else -8),display_number(value),'middle','value')
@@ -637,7 +643,7 @@ def svg_chart(c, mobile=False, *, compact=False, tight=False, bar_row_height=39)
                 if v is None:
                     text(left + 7, yy, '缺失', cls='muted')
                 else:
-                    color = 'var(--accent)' if r.get('highlight') else 'var(--series)'
+                    color = 'var(--accent-mark)' if r.get('highlight') else 'var(--series)'
                     rect(min(x(0), x(v)), yy-13, abs(v)*scale, 21, v, f'{r["label"]}：{fmt(v)} {c["unit"]}', color, 'x', 0, v, scale)
                     if plain_rank:
                         text(x(v)+(8 if v>=0 else -8), yy+1, display_number(v), 'start' if v>=0 else 'end', 'value')
@@ -952,7 +958,7 @@ selectChart();document.documentElement.dataset.chartReady='true';
 '''
 
 
-def build(spec, layout='editorial', theme=None, *, brand_accent=None):
+def build(spec, layout='editorial', theme=None, *, brand_accent=None, audience='audit'):
     result=validate(spec)
     require(layout in {'editorial','analytical','focus'}, 'unknown layout')
     theme_id = theme or spec.get('theme', 'graphite' if brand_accent is not None else 'tidal')
@@ -979,7 +985,11 @@ def build(spec, layout='editorial', theme=None, *, brand_accent=None):
         missing=sum(1 for r in c['rows'] if (r.get('value') is None if c['kind'] not in {'stacked','scatter'} else c['kind']=='scatter' and (r['x'] is None or r['y'] is None)))
         if missing: notes+=f' 含{missing}条缺失记录；未替换为零。'
         claims=''.join(f'<p class="claims">核对值 · {esc(cl["method"])} = {esc(fmt(cl["expected"]))}</p>' for cl in c.get('claims',[]))
-        panels.append(f'<section class="panel" data-chart-id="{esc(c["id"])}" aria-labelledby="title-{i}"><div class="heading"><span class="eyebrow">{i+1:02d} / {esc(c["kind"])}</span><h2 id="title-{i}">{esc(c["title"])}</h2><p class="q">{esc(c["question"])}</p><p class="scope">{esc(c["period"])} · {esc(c["unit"])}</p>{claims}<p class="note">{esc(notes)}</p></div><div class="data">{svg}{mobile}<details><summary>查看同源数据（{len(c["rows"])}条）</summary><div class="table-scroll"><table><caption>{esc(c["scope"])}</caption><thead><tr>{headings}</tr></thead><tbody>{tr}</tbody></table></div></details></div><div class="source">{esc(source)}</div></section>')
+        eyebrow = f'<span class="eyebrow">{i+1:02d} / {esc(c["kind"])}</span>' if audience=='audit' else ''
+        question = f'<p class="q">{esc(c["question"])}</p>' if audience=='audit' else ''
+        rows_view = (f'<details><summary>查看同源数据（{len(c["rows"])}条）</summary><div class="table-scroll">'
+                     f'<table><caption>{esc(c["scope"])}</caption><thead><tr>{headings}</tr></thead><tbody>{tr}</tbody></table></div></details>') if audience=='audit' else ''
+        panels.append(f'<section class="panel" data-chart-id="{esc(c["id"])}" aria-labelledby="title-{i}"><div class="heading">{eyebrow}<h2 id="title-{i}">{esc(c["title"])}</h2>{question}<p class="scope">{esc(c["period"])} · {esc(c["unit"])}</p>{claims}<p class="note">{esc(notes)}</p></div><div class="data">{svg}{mobile}{rows_view}</div><div class="source">{esc(source)}</div></section>')
         panels[-1]=panels[-1].replace(f'{svg}{mobile}',f'{svg}{mobile}<div class="compact-chart">{compact}</div>')
         if display_unit != c['unit']:
             panels[-1] = panels[-1].replace(f'<p class="scope">{esc(c["period"])} · {esc(c["unit"])}</p>', f'<p class="scope">{esc(c["period"])} · {esc(display_unit)}</p>')
@@ -991,6 +1001,15 @@ def build(spec, layout='editorial', theme=None, *, brand_accent=None):
     ledger=canonical(ledgers).replace('<','\\u003c')
     intro=spec.get('intro','')
     disclosure='合成测试数据，仅用于验证图表；不是实际经营事实。' if spec.get('synthetic') else spec.get('data_note','')
+    if audience=='formal':
+        if spec.get('synthetic'):
+            disclosure='示例数据'
+        html_intro=f'<p class="intro">{esc(intro)}</p>' if intro else ''
+        html_disclosure=f'<p class="notice">{esc(disclosure)}</p>' if disclosure else ''
+        credits=f'<footer>{credit_html}</footer>' if credit_html else ''
+        return (f'<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
+                f'<title>{esc(spec["title"])}</title><style>{css}</style></head><body class="layout-{layout}"><header><h1>{esc(spec["title"])}</h1>'
+                f'{html_intro}{html_disclosure}</header><main><div class="charts">'+''.join(panels)+f'</div></main>{credits}</body></html>')
     return f'<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="chart-data-sha256" content="{result["sha256"]}"><title>{esc(spec["title"])}</title><style>{css}</style></head><body class="layout-{layout}"><header><div class="eyebrow">Data charts / {layout}</div><h1>{esc(spec["title"])}</h1><p class="intro">{esc(intro)}</p><p class="notice">{esc(disclosure)}</p><nav aria-label="图表视图"><label for="chart-select">定位问题</label><select id="chart-select">{options}</select><button id="reset" type="button">显示全部</button><button id="download" type="button">下载源数据</button><span id="view-status" class="status" role="status" aria-live="polite"></span></nav><noscript>当前为静态完整视图；数值和数据表可读，视图定位与下载按钮需要JavaScript。</noscript></header><main><div class="charts">'+''.join(panels)+f'</div></main><footer><p>图表、表格与标注来自同一份输入。数据文件随HTML交付；浏览器下载也可取得完整输入。</p>{credit_html}<p class="ledger">数据SHA-256：{result["sha256"]}</p><p class="sample-label">本页检查数值合同与渲染；标题的业务判断、因果和审美仍需审阅。</p></footer><script id="chart-spec" type="application/json">{data}</script><script id="chart-ledger" type="application/json">{ledger}</script><script>{JS}</script></body></html>'
 
 
@@ -1000,6 +1019,7 @@ def main():
     parser.add_argument('spec',type=Path)
     parser.add_argument('--out',type=Path)
     parser.add_argument('--layout',choices=['editorial','analytical','focus'],default='editorial')
+    parser.add_argument('--audience',choices=['formal','audit'],default='audit')
     parser.add_argument('--theme', help='Palette ID from assets/color-system.json. Defaults to spec.theme or tidal.')
     parser.add_argument('--brand-accent', help='Exact #RRGGBB focus color; defaults the base palette to graphite')
     args=parser.parse_args()
@@ -1008,7 +1028,7 @@ def main():
         result=validate(spec)
         if args.command=='build':
             require(args.out is not None,'--out is required for build')
-            content=build(spec,args.layout,args.theme,brand_accent=args.brand_accent)
+            content=build(spec,args.layout,args.theme,brand_accent=args.brand_accent,audience=args.audience)
             args.out.parent.mkdir(parents=True,exist_ok=True)
             args.out.write_text(content,encoding='utf-8',newline='\n')
             # Save the exact source contract next to the delivered artifact.

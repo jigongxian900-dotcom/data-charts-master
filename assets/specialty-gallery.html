@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>见数 · 经营复杂图与组合图</title>
+<style>
+:root{color-scheme:light;--paper:#f7f8fa;--white:#fff;--ink:#263035;--sub:#4f5e64;--rule:#cdd5db;--accent:#76273D;font-family:"Microsoft YaHei UI","PingFang SC",system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);line-height:1.55}a{color:inherit;text-underline-offset:.28em}button{font:inherit;color:inherit;background:none;border:1px solid var(--rule);padding:.4em .8em;cursor:pointer}button:hover,a:hover{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.shell{width:min(1170px,calc(100% - 64px));margin:auto}.mast{display:flex;justify-content:space-between;align-items:center;padding:24px 0 16px;border-bottom:1px solid var(--rule)}.mast strong{font-size:20px;letter-spacing:.08em}.mast a{font-size:15px}
+.intro{display:grid;grid-template-columns:1fr .68fr;gap:34px;align-items:end;padding:48px 0 30px}.intro h1{margin:0;font:600 clamp(48px,7vw,95px)/1.04 "Noto Serif SC","Songti SC","SimSun",serif;letter-spacing:-.05em}.intro p{font-size:18px;color:var(--sub);margin:0 0 6px;max-width:25em}
+nav{display:flex;flex-wrap:wrap;gap:8px 25px;padding:12px 0 18px;border-top:2px solid var(--ink);font-size:15px}
+.figure{display:grid;grid-template-columns:minmax(200px,1fr) minmax(0,3fr);gap:12px 34px;padding:34px 0 32px;border-top:1px solid var(--rule);scroll-margin:10px}
+h2{font:600 clamp(26px,3.4vw,43px)/1.18 "Noto Serif SC","Songti SC","SimSun",serif;letter-spacing:-.03em;margin:8px 0 12px;text-wrap:balance}
+.figure p{font-size:16px;color:var(--sub);max-width:14em;margin:0}.plot{background:var(--white);border:1px solid #dce5e0;padding:8px}.plot svg{width:100%;height:auto;display:block}
+svg text{fill:var(--ink);font-size:15px}.cell{fill:revert}.tick{font-size:14px;fill:var(--sub)}.label{font-size:16px;font-weight:650}.value{font:600 37px Georgia,serif}.value.small{font-size:24px}.axis{stroke:#849590;stroke-width:1}.threshold{stroke:#78847c;stroke-dasharray:5 5;stroke-width:1}
+.mark{cursor:pointer;outline:none}.mark:focus-visible>*:not(title,text),.mark.is-active>*:not(title,text){stroke:#172b2a;stroke-width:2.2}.mark:focus-visible>text,.mark.is-active>text{text-decoration:underline}.mark.is-muted{opacity:.22}
+.readout{grid-column:2;display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:15px;color:var(--sub);min-height:42px}.readout output{min-width:0;overflow-wrap:anywhere}.actions{flex:none;display:flex;gap:7px}.figure footer{grid-column:2;font-size:14px;color:var(--sub)}
+.operating .plot{border-color:var(--rule)}
+.operating-facts{display:flex;flex-wrap:wrap;gap:12px 20px;margin:21px 0 0;padding-top:12px;border-top:1px solid var(--rule)}
+.operating-facts dt{color:var(--sub);font-size:14px}
+.operating-facts dd{font:650 20px/1.2 "Microsoft YaHei UI",system-ui,sans-serif;margin:3px 0 0;white-space:nowrap}
+.operating-wide{grid-template-columns:minmax(0,1fr)}
+.operating-wide header{display:flex;align-items:end;justify-content:space-between;gap:14px 28px;flex-wrap:wrap}
+.operating-wide header p{max-width:42em}
+.operating-wide .operating-facts{margin:0 0 4px}
+.operating-wide .readout,.operating-wide footer{grid-column:1}
+.end{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--rule);padding:24px 0 42px}
+@media(max-width:760px){.shell{width:calc(100% - 32px)}.intro,.figure{grid-template-columns:minmax(0,1fr);gap:12px}.intro{padding:28px 0 24px}.figure p{max-width:36em}.readout,.figure footer{grid-column:1}.plot{padding:1px}.readout{align-items:start;flex-wrap:wrap}}
+@media print{.shell{width:100%}.mast,nav,.actions,.end{display:none}.figure{break-inside:avoid}.mark.is-muted{opacity:1}}
+</style>
+</head>
+<body><main class="shell">
+<header class="mast"><strong>见数 / JEE CHARTS</strong><a href="../../catalog.html">图表目录</a></header>
+<section class="intro"><h1>复杂图与组合图</h1><p>从客户交集、同日读数到站点覆盖。点选图形查原值，或下载图表。</p></section>
+<nav aria-label="图形目录">@@NAV@@</nav>
+@@FIGURES@@
+<div class="end"><a href="#">回到页首</a><button type="button" id="download">下载示例数据</button></div>
+</main>
+<script type="application/json" id="source">@@DATA@@</script>
+<script>
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const download = (data, type, name) => {
+  const link = document.createElement('a');
+  const url = URL.createObjectURL(new Blob([data], { type }));
+  link.href = url;
+  link.download = name;
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+};
+document.querySelector('#download').onclick = () => download(document.querySelector('#source').textContent, 'application/json', 'jee-specialty.json');
+const observer = new IntersectionObserver(entries => entries.forEach(({ target, isIntersecting }) => {
+  if (!isIntersecting) return;
+  observer.unobserve(target);
+  if (reduced.matches) return;
+  target.querySelectorAll('.mark').forEach(mark => {
+    const phase = Number(mark.dataset.phase);
+    const cue = [{ opacity: 0 }, { opacity: 1 }];
+    let delay = phase * 255;
+    const duration = 360;
+    if (target.id === 'cluster-heatmap') {
+      delay = 150 + Number(mark.dataset.group) * 105;
+    } else if (target.id === 'marginal-scatter' && phase === 2) {
+      delay += 190;
+    }
+    mark.animate(cue, { delay, duration, fill:'backwards', easing:'cubic-bezier(.24,.75,.22,1)' });
+  });
+}), { threshold: .27 });
+document.querySelectorAll('.figure').forEach(section => {
+  const plot = section.querySelector('svg');
+  const marks = [...plot.querySelectorAll('.mark')];
+  const out = section.querySelector('output');
+  const reset = section.querySelector('[data-clear]');
+  const initial = out.textContent;
+  let active;
+  const show = mark => { out.textContent = mark ? mark.getAttribute('aria-label') : initial; };
+  const focus = mark => {
+    active = active === mark ? undefined : mark;
+    const group = active?.dataset.group;
+    marks.forEach(el => {
+      const same = active && (el === active || (group && el.dataset.group === group) ||
+        (section.id === 'weighted-chord' && !group?.includes(',') && el.dataset.group.split(',').includes(group)));
+      el.classList.toggle('is-active', el === active);
+      el.classList.toggle('is-muted', Boolean(active && !same));
+      el.setAttribute('aria-pressed', String(el === active));
+    });
+    reset.hidden = !active;
+    show(active);
+  };
+  marks.forEach(mark => {
+    mark.setAttribute('aria-pressed', 'false');
+    mark.addEventListener('pointerenter', () => show(mark));
+    mark.addEventListener('pointerleave', () => show(active));
+    mark.addEventListener('focus', () => show(mark));
+    mark.addEventListener('blur', () => show(active));
+    mark.addEventListener('click', () => focus(mark));
+    mark.addEventListener('keydown', e => {
+      if (!['Enter',' '].includes(e.key)) return;
+      e.preventDefault();
+      focus(mark);
+    });
+  });
+  reset.onclick = () => focus(active);
+  section.querySelector('[data-export]').onclick = () => {
+    const svg = plot.cloneNode(true);
+    svg.querySelectorAll('.mark').forEach(mark => mark.classList.remove('is-active','is-muted'));
+    const style = document.createElementNS('http://www.w3.org/2000/svg','style');
+    style.textContent = 'text{font-family:"Microsoft YaHei UI",sans-serif;fill:#172b2a;font-size:15px}.cell{fill:revert}.tick{font-size:14px}.label{font-size:16px;font-weight:650}.value{font:600 37px Georgia,serif}.value.small{font-size:24px}.axis,.threshold{stroke:#849590;stroke-width:1}.threshold{stroke-dasharray:5 5}';
+    svg.prepend(style);
+    download(new XMLSerializer().serializeToString(svg), 'image/svg+xml', section.id+'.svg');
+  };
+  observer.observe(section);
+});
+reduced.addEventListener('change', () => {
+  if (reduced.matches) document.getAnimations().forEach(animation => animation.cancel());
+});
+</script>
+</body></html>

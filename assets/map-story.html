@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>@@TITLE@@ · 见数</title>
+<style>
+:root{color-scheme:light;--page:#f4f6f3;--ink:#142c29;--muted:#4a625e;--edge:#b8ccc4;--accent:#9b3348;font-family:"Microsoft YaHei UI","PingFang SC",system-ui,sans-serif}
+*{box-sizing:border-box}body{margin:0;background:var(--page);color:var(--ink);line-height:1.6}.shell{width:min(1280px,calc(100% - 72px));margin:auto}
+header{display:flex;justify-content:space-between;align-items:center;padding:22px 0 16px;border-bottom:1px solid var(--edge)}a{color:inherit;text-underline-offset:.22em}header strong{letter-spacing:.1em}
+h1{font:600 clamp(35px,6vw,86px)/1.15 "Noto Serif SC","Songti SC","SimSun",serif;letter-spacing:-.05em;margin:27px 0 8px}
+.lead{font-size:17px;color:var(--muted);margin:0 0 22px}
+.controls{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding:11px 0;border-top:2px solid var(--ink);border-bottom:1px solid var(--edge)}
+.switches{display:flex;flex-wrap:wrap;gap:4px}
+button{font:inherit;color:inherit;cursor:pointer;background:none;border:0;padding:7px 13px}
+button[aria-pressed=true]{background:#deebe4;color:#143b34;font-weight:740}button:hover{color:var(--accent)}:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.story{display:grid;grid-template-columns:minmax(0,3fr) minmax(260px,1fr);gap:26px;padding:18px 0 14px}
+figure{margin:0;min-width:0}.map{background:#eaf0ed;border:1px solid #d7e3dd}.map svg{display:block;width:100%;height:auto}
+.country path{stroke:#f6faf7;stroke-width:1.05;vector-effect:non-scaling-stroke}.country.is-selected path,.country:focus-visible path{stroke:#182f2b;stroke-width:1.7}
+.country,.route{cursor:pointer}.country:focus-visible,.route:focus-visible{outline:none}.route:focus-visible .route-ink,.route.is-selected .route-ink{stroke:#173b36}
+.map text{font:650 14px "Microsoft YaHei UI",system-ui,sans-serif;fill:#213b35;paint-order:stroke;stroke:#edf4ef;stroke-width:4px;stroke-linejoin:round;pointer-events:none}
+figcaption{display:flex;flex-wrap:wrap;align-items:center;gap:5px 14px;padding-top:10px;color:var(--muted);font-size:14px}.swatch{display:inline-block;width:13px;height:13px;vertical-align:-1px;margin-right:5px;border:1px solid #7f938c}
+.matrix-key{display:grid;grid-template-columns:repeat(3,14px);gap:2px}.matrix-key i{width:14px;height:14px;border:1px solid #80958e}
+aside{min-width:0;padding:0 0 6px}aside h2{margin:0;font-size:18px}#value{display:block;font:600 clamp(36px,5.2vw,71px)/1.15 Georgia,serif;letter-spacing:-.06em;margin:3px 0 0;white-space:nowrap}#detail{display:block;color:var(--muted);min-height:45px;padding-top:7px;font-size:15px}
+.region-list{list-style:none;padding:0;margin:11px 0 0;border-top:1px solid var(--edge)}
+.region-list button{width:100%;display:flex;justify-content:space-between;gap:7px;padding:6px 8px;border-bottom:1px solid var(--edge);text-align:left;font-size:15px;font-variant-numeric:tabular-nums}
+.region-list button b{white-space:nowrap}.routes{margin:8px 0 0;font-size:14px;color:var(--muted)}
+footer{border-top:1px solid var(--edge);padding:12px 0 22px;display:flex;align-items:center;justify-content:space-between;gap:14px;font-size:14px;color:var(--muted)}footer button{border:1px solid var(--edge)}
+@media(max-width:850px){.shell{width:calc(100% - 28px)}.story{grid-template-columns:minmax(0,1fr)}.controls{justify-content:start}footer{align-items:start}}
+@media print{.controls,footer button,header a{display:none}.shell{width:100%}}
+</style>
+</head>
+<body><main class="shell">
+<header><strong>见数 / JEE CHARTS</strong><a href="../../catalog.html">图表目录</a></header>
+<h1>@@TITLE@@</h1>
+<p class="lead" id="lead"></p>
+<div class="controls"><div id="modes" class="switches" aria-label="地图视图"></div><div id="periods" class="switches" aria-label="周次"></div></div>
+<section class="story" aria-label="地图与原值">
+<figure>
+<div class="map"><svg viewBox="0 0 780 410" xmlns="http://www.w3.org/2000/svg" aria-label="区域运营地图">
+<defs><pattern id="missing" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#edf2f0"/><path d="M0 6 6 0" stroke="#8ca49c" stroke-width="1"/></pattern><marker id="route-arrow" viewBox="0 0 9 9" refX="8" refY="4.5" markerWidth="14" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto"><path d="M0 0 9 4.5 0 9Z" fill="context-stroke"/></marker></defs>
+<g id="context" aria-hidden="true" fill="#d8e1dc" stroke="#f2f6f3" stroke-width=".65"></g><g id="countries"></g><g id="routes"></g><g id="labels"></g></svg></div>
+<figcaption id="legend"></figcaption>
+</figure>
+<aside><h2 id="focus-name"></h2><strong id="value"></strong><output id="detail" aria-live="polite"></output><ul class="region-list" id="regions"></ul><p class="routes" id="route-note"></p></aside>
+</section>
+<footer><span id="provenance"></span><button id="data">下载数值与边界</button></footer>
+</main>
+<script type="application/json" id="source">@@DATA@@</script>
+<script>
+@@CODE@@
+</script>
+</body>
+</html>

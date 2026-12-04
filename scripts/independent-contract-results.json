@@ -1,0 +1,67 @@
+{
+  "scope": "Independent Node contract audit only; not visual acceptance",
+  "passed": 15,
+  "total": 15,
+  "results": [
+    {
+      "name": "all nine directions exact partition",
+      "pass": true
+    },
+    {
+      "name": "reversal exchanges down and up",
+      "pass": true
+    },
+    {
+      "name": "all zero and negative zero",
+      "pass": true
+    },
+    {
+      "name": "empty returns no groups",
+      "pass": true
+    },
+    {
+      "name": "null missing nan infinity string rejected",
+      "pass": true
+    },
+    {
+      "name": "sparse rows rejected",
+      "pass": true
+    },
+    {
+      "name": "sparse priority rejected",
+      "pass": true
+    },
+    {
+      "name": "stable members and explicit priority",
+      "pass": true
+    },
+    {
+      "name": "invalid priority and duplicate rejected",
+      "pass": true
+    },
+    {
+      "name": "source unchanged and row identity retained",
+      "pass": true
+    },
+    {
+      "name": "business revenue profit accessors",
+      "pass": true
+    },
+    {
+      "name": "custom verbs preserve semantic choice",
+      "pass": true
+    },
+    {
+      "name": "tiny positive not silently rounded to zero",
+      "pass": true
+    },
+    {
+      "name": "invalid metric descriptors rejected",
+      "pass": true
+    },
+    {
+      "name": "late invalid value cannot mutate source",
+      "pass": true
+    }
+  ]
+}

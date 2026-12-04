@@ -4,6 +4,7 @@
   const $$ = (s, el=document) => [...el.querySelectorAll(s)];
   const scenes = $$('.stage .scene');
   const stage = $('.stage');
+  const pageTurns = $$('.page-turns button');
   const dock = $('.dockbar');
   const nav = $('.peek');
   const autoplayControl = $('#auto');
@@ -74,6 +75,9 @@
     const i = Math.max(0,Math.min(scenes.length-1,Math.trunc(index)));
     if (i === current) return;
     const old = scenes[current];
+    const scene = scenes[i];
+    const change = old ? {from:old, to:scene, adjacent:Math.abs(i-current)===1} : null;
+    if (change) stage.dispatchEvent(new CustomEvent('jee:before-page', {detail:change}));
     if (old) {
       if (old.contains(document.activeElement)) stage.focus({preventScroll:true});
       old.hidden = true;
@@ -82,7 +86,6 @@
       scenes.forEach((scene,j)=>{scene.hidden = j!==i;});
     }
     current = i;
-    const scene = scenes[i];
     if(scene.dataset.chain && old?.dataset.chain===scene.dataset.chain && old.dataset.chainStep!==scene.dataset.chainStep)
       scene.dataset.chainFrom=old.dataset.chainStep;
     else delete scene.dataset.chainFrom;
@@ -92,14 +95,19 @@
     $('#announcement').textContent = `第 ${i+1} 页，${scene.dataset.label}`;
     $('#prev').disabled = i===0;
     $('#next').disabled = i===scenes.length-1;
+    for(const button of pageTurns) button.disabled = button.dataset.action==='prev' ? i===0 : i===scenes.length-1;
     history.replaceState(null,'','#'+(i+1));
+    if (change) stage.dispatchEvent(new CustomEvent('jee:after-page', {detail:change}));
     playMotion(scene);
     schedule();
   }
 
   function syncSurround(scene) {
     const canvas = stage.closest('.viewport');
-    if (canvas) canvas.style.setProperty('--stage-surround', getComputedStyle(scene).backgroundColor);
+    if (!canvas) return;
+    const styles = getComputedStyle(scene);
+    canvas.style.setProperty('--stage-surround',styles.backgroundColor);
+    canvas.style.setProperty('--stage-ink',styles.color);
   }
 
   function copyThumb(scene) {
@@ -206,6 +214,7 @@
 
   window.addEventListener('keydown',event=>{
     if (gallery.open||sources?.open||event.altKey||event.ctrlKey||event.metaKey) return;
+    if(event.target.closest('select'))return;
     const key=event.key.toLowerCase();
     if (key==='o'||key==='c'){event.preventDefault();openGallery();}
     else if (key==='r'){closePlayback();playMotion(scenes[current]);}

@@ -13,7 +13,7 @@ const point = v => Math.round(v * 1000) / 1000;
 const max = values => Math.max(1, ...values);
 const tx = (x,y,label,cls='',anchor='start') =>
   '<text x="'+point(x)+'" y="'+point(y)+'" class="'+cls+'" text-anchor="'+anchor+'">'+h(label)+'</text>';
-const dot = (x,y,r,cls='core') => '<circle cx="'+point(x)+'" cy="'+point(y)+'" r="'+point(r)+'" class="'+cls+'"/>';
+const dot = (x,y,r,cls='core',attrs='') => '<circle cx="'+point(x)+'" cy="'+point(y)+'" r="'+point(r)+'" class="'+cls+'"'+attrs+'/>';
 const line = (x,y,u,v,cls='baseline') => '<path d="M'+point(x)+' '+point(y)+'L'+point(u)+' '+point(v)+'" class="'+cls+'"/>';
 const area = (x,y,w,z,cls,extra='') => '<rect x="'+point(x)+'" y="'+point(y)+'" width="'+point(w)+'" height="'+point(z)+'" class="'+cls+'" '+extra+'/>';
 const title = text => '<title>'+h(text)+'</title>';
@@ -55,8 +55,13 @@ function bars(f, detail) {
   const lo = f.scaleMin??Math.min(0,...amounts), hi = f.scaleMax??Math.max(0,...amounts);
   const width = hi-lo || 1, zero = -lo*100/width;
   const direct=(f.treatment==='direct'||f.signed)&&lo<=0&&hi>=0&&amounts.every(v=>Number.isFinite(v)&&v>=lo&&v<=hi);
-  const reads=amounts.map(v=>detail?detail.readChange(v):(f.signed&&v>0?'+':'')+n(v));
-  const gutter=Math.max(5,...reads.map(label=>label.length+2));
+  const format=Number.isInteger(f.digits)?new Intl.NumberFormat('zh-CN',{
+    minimumFractionDigits:f.digits,maximumFractionDigits:f.digits
+  }).format:n;
+  const read=v=>detail?detail.readChange(v):(f.signed&&v>0?'+':'')+format(v);
+  const reads=amounts.map(read);
+  const limits=f.scaleMin!==undefined&&f.scaleMax!==undefined?[read(lo),read(hi)]:[];
+  const gutter=Math.max(5,...[...reads,...limits].map(label=>label.length+2));
   const options=direct?' direct-bars'+(lo<0?' diverging-bars':'')+(rows.length>7?' dense-bars':''):'';
   const labelRoom=Number.isFinite(f.labelWidth)?';--label-width:'+Math.min(12,Math.max(5,f.labelWidth))+'em':'';
   const componentValues=values(rows);
@@ -68,7 +73,7 @@ function bars(f, detail) {
     const end=v<0?start:start+length;
     const styleEnd=' style="--endpoint:'+end+'%"';
     const read='<b'+(direct?(v<0?' class="read-negative"':'')+styleEnd:'')+'>'+h(reads[i])+'</b>';
-    return '<div class="ed-bar'+(label===netLabel&&netLabel?' reconciled-net':hot?' key':'')+(f.signed?(v<0?' negative':' positive'):'')+'" data-beat style="--delay:'+point(Math.min(i,15)*(f.proofStep??.065))+'s"><span>'+h(label)+(detail?detail.rawPair(label):'')+'</span>'+
+    return '<div class="ed-bar'+(label===netLabel&&netLabel?' reconciled-net':hot?' key':'')+(f.signed?(v<0?' negative':' positive'):'')+'" data-evidence-row="'+h(label)+'" data-beat style="--delay:'+point(Math.min(i,15)*(f.proofStep??.065))+'s"><span>'+h(label)+(detail?detail.rawPair(label):'')+'</span>'+
       '<div class="track" style="--zero:'+zero+'%"><i class="bar" style="--start:'+start+'%;--value:'+length+
       '%;--from:'+(v<0?'right':'left')+'">'+(detail?.differencePart?detail.differencePart(label,v):'')+'</i>'+(direct?read:'')+'</div>'+(direct?'':read)+'</div>';
   }).join('')+'</div>';
@@ -86,7 +91,7 @@ function growthCompare(f) {
   const plotPercentage=new Intl.NumberFormat('zh-CN',{maximumFractionDigits:Math.max(2,digits+1)});
   const unit=points?' 个百分点':'%';
   const units=new Set(f.data.map(row=>row[1]));
-  const sharedUnit=f.visualIdentity==='jee'&&units.size===1&&!points?units.values().next().value:'';
+  const sharedUnit=f.visualIdentity==='jee'&&units.size===1&&!points&&!f.inlineRawUnit?units.values().next().value:'';
   const data=[], originals=new Map(), reported=new Map(), unavailable=[];
   for(const [label,rawUnit,before,after] of f.data){
     assert.ok(typeof label==='string'&&label.trim()&&!originals.has(label),'Supply unique indicator names');
@@ -299,15 +304,72 @@ function findChangeIntervals(data, mode) {
   return {intervals:changes.filter(period=>period.magnitude===largest),comparable,deltas};
 }
 
+function samePeriodDeltas(series) {
+  const [[,current],[,base]] = series;
+  return current.map((value,i)=>Number.isFinite(value)&&Number.isFinite(base[i])?value-base[i]:null);
+}
+
+function periodDeltaTrack(values,label,unit,labels,left,right,x,top,revealId,domain) {
+  const valid=values.filter(Number.isFinite);
+  const [min,max]=domain||[Math.min(0,...valid),Math.max(0,...valid)];
+  assert.ok(min<=0&&max>=0&&valid.every(value=>min<=value&&value<=max),'The difference scale must hold every observed value');
+  const height=61,bottom=top+height,span=max-min||1;
+  const y=value=>bottom-(value-min)*height/span;
+  const zero=y(0);
+  const width=Math.min(24,(right-left)/(values.length-1)*.53);
+  const scaleLabelX=left-width/2-8;
+  const key=valid.reduce((best,value)=>Math.abs(value)>Math.abs(best)?value:best,0);
+  const marks=values.map((value,i)=>{
+    if(value===null)return '';
+    const labelValue=(value>0?'+':'')+n(value);
+    const mark=value===0?dot(x(i),zero,2.8,'period-delta-zero'):
+      area(x(i)-width/2,Math.min(zero,y(value)),width,Math.abs(zero-y(value)),
+        'period-delta-bar'+(value<0?' loss':'')+(value===key?' peak':''));
+    return '<g data-period-delta="'+i+'" data-delta-value="'+h(value)+'">'+
+      title(labels[i]+' · '+labelValue+' '+unit)+mark+'</g>';
+  }).join('');
+  const marksOnScale=(max>0&&zero-top>=27?tx(scaleLabelX,top+5,n(max),'tick','end'):'')+
+    (min<0&&bottom-zero>=27?tx(scaleLabelX,bottom+5,n(min),'tick','end'):'');
+  return '<g class="period-delta-track">'+tx(left,top-13,label,'period-delta-label')+
+    line(left,zero,right,zero,'period-delta-base')+tx(scaleLabelX,zero+5,'0','tick','end')+marksOnScale+
+    '<g clip-path="url(#'+revealId+')">'+marks+'</g></g>';
+}
+
 function trend(f) {
+  const compact=f.briefingCompact===true;
+  const travel = compact ? 0.76 : 1.75;
   const groups = f.series || [[f.title, f.data]];
   const series = groups.map(([label, sequence])=>[label,sequence.map(v=>Array.isArray(v)?v[1]:v)]);
   const len = series[0][1].length, full=series.flatMap(r=>r[1]).filter(v=>v!=null);
+  const observation=f.focusObservation;
+  let labels=f.labels||f.ticks||(observation&&Array.isArray(f.data?.[0])?f.data.map(row=>row[0]):undefined);
+  if(f.periodDeltaLabel)assert.ok(f.linkedPeriods&&series.length===2&&labels?.length===len&&
+    series.every(([,values])=>values.length===len),'An aligned difference needs two series and matching periods');
+  const deltas=f.periodDeltaLabel?samePeriodDeltas(series):[];
+  const withDeltas=deltas.some(Number.isFinite);
+  let observedSeries,observedPeriod;
+  if(observation!==undefined){
+    assert.ok(f.kind==='line'&&observation&&labels?.length===len&&new Set(labels).size===len&&
+      [f.reference,f.threshold].every(v=>v===undefined||Number.isFinite(v))&&
+      new Set(series.map(([name])=>name)).size===series.length&&
+      series.every(([name,values])=>typeof name==='string'&&name.trim()&&values.length===len&&values.every(v=>v===null||Number.isFinite(v))),
+      'Select an observation from named lines with one shared set of distinct period labels');
+    assert.ok(!f.endGap&&!f.changeFocus&&!f.baselineStems&&!f.linkedPeriods,
+      'Use one reading task for the focus observation, interval, end gap, or linked baseline');
+    observedSeries=series.findIndex(([name])=>name===observation.series);
+    observedPeriod=labels.indexOf(observation.period);
+    assert.ok(observedSeries>=0&&observedPeriod>=0&&Number.isFinite(series[observedSeries][1][observedPeriod]),
+      'The focus observation must identify an existing series, period and reported value');
+  }
   assert.ok(f.readDigits===undefined||(Number.isInteger(f.readDigits)&&f.readDigits>=0&&f.readDigits<=6),
     'Use zero to six decimal places for direct readings');
   assert.ok(!f.allReadings||len<=8,'Use direct readings for up to eight observations');
   const directRead=f.readDigits===undefined?n:v=>v.toLocaleString('zh-CN',{minimumFractionDigits:f.readDigits,maximumFractionDigits:f.readDigits});
   const endGap=f.endGap===true;
+  assert.ok(!f.wideGap||endGap,'A wide gap view needs two labelled lines in a common unit');
+  assert.ok(!f.coverRatio||endGap,'A cover ratio needs two labelled lines in a common unit');
+  assert.ok(f.endGapBand===undefined||typeof f.endGapBand==='boolean','Choose whether to shade the gap between the lines');
+  assert.ok(!f.endGapBand||endGap,'A gap band needs two labelled lines in a common unit');
   if(endGap)assert.ok(f.kind==='line' && series.length===2 && series[0][0]!==series[1][0] &&
     typeof f.unit==='string' && f.unit.trim() && Array.isArray(f.labels) && f.labels.length===len &&
     series.every(([label,observations])=>label && observations.length===len &&
@@ -325,6 +387,7 @@ function trend(f) {
       'changeFocus needs one line and a fall, rise, or absolute comparison');
     assert.ok(data.every(v=>v===null||Number.isFinite(v)),'Supply finite observations or explicit null');
     focusDates=f.labels||f.data?.map((row,i)=>Array.isArray(row)?row[0]:String(i+1))||data.map((_,i)=>String(i+1));
+    labels=focusDates;
     assert.ok(focusDates.length===len,'Supply a period label for each observation');
     focusHeading={fall:'最大降幅',rise:'最大增幅',absolute:'最大变化'}[focus];
     changeUnit=f.changeUnit??({'%':'个百分点','‰':'千分点'}[f.unit]||f.unit||'');
@@ -339,32 +402,63 @@ function trend(f) {
     }
   }
   assert.ok(len>1 && full.length);
-  const [lo,hi]=f.domain||[f.kind==='area'?0:Math.min(0,...full),max(full)];
-  const plotHeight=f.spanHeight??156,base=plotHeight+48+(focusResult?.intervals.length===1?24:0),w=760,z=base+37;
-  const left=endGap?62:39,right=endGap?478:f.directNames?603:f.endLabels?656:719;
+  const limits=observation?[...full,...[f.reference,f.threshold].filter(Number.isFinite)]:full;
+  const [lo,hi]=f.domain||[f.kind==='area'?0:Math.min(0,...limits),max(limits)];
+  if(observation)assert.ok(hi>lo&&limits.every(v=>v>=lo&&v<=hi),'The domain must contain the observations and named guides');
+  const plotHeight=f.spanHeight??(compact?184:156);
+  const base=plotHeight+(observation?74:48)+(focusResult?.intervals.length===1?24:0),w=f.wideGap?980:760;
+  const z=base+(withDeltas?142:37);
+  const labelledValues=[...(f.axisTicks||[]),...(withDeltas?(f.periodDeltaDomain||deltas.filter(Number.isFinite)):[])];
+  const axisInset=labelledValues.reduce((width,value)=>Math.max(width,(withDeltas?27:15)+n(value).length*14),39);
+  const left=compact?104:endGap?62:axisInset,right=f.wideGap?700:compact?534:endGap?478:f.directNames?603:f.endLabels&&!observation?656:719;
   const x=i=>left+i*(right-left)/(len-1), y=v=>base-(v-lo)*plotHeight/(hi-lo||1);
   const endpoints=series.map(([,data])=>data.at(-1)===null?null:y(data.at(-1)));
   const finalValues=series.map(([,data])=>data.at(-1));
   const withGap=endGap&&finalValues.every(Number.isFinite);
   const higher=withGap&&finalValues[1]>finalValues[0]?1:0;
   let gapCaption='';
+  let contextGaps='';
+  if(f.gapContext!==undefined){
+    assert.ok(endGap&&Array.isArray(f.gapContext)&&f.gapContext.length<=2&&
+      new Set(f.gapContext).size===f.gapContext.length,'Choose up to two distinct earlier comparison periods');
+    contextGaps=f.gapContext.map((period,order)=>{
+      const i=labels.indexOf(period);
+      assert.ok(i>=0&&i<len-1&&labels.lastIndexOf(period)===i&&series.every(([,values])=>Number.isFinite(values[i])),
+        'A reference gap needs two observations at one earlier period');
+      const [a,b]=series.map(([,values])=>values[i]);
+      const top=Math.min(y(a),y(b)),bottom=Math.max(y(a),y(b)),xx=x(i);
+      const difference=Math.abs(a-b);
+      return '<g class="trend-gap-context" data-story-new-proof style="--gap-order:'+order+'" data-gap-period="'+h(period)+'">'+
+        title(period+' · 相差 '+finalReader.format(difference)+' '+f.unit)+
+        line(xx,top,xx,bottom,'gap-guide')+dot(xx,top,3.2,'gap-guide-point')+
+        (bottom===top?'':dot(xx,bottom,3.2,'gap-guide-point'))+
+        tx(xx+9,(top+bottom)/2+5,finalReader.format(difference),'gap-context-read')+'</g>';
+    }).join('');
+  }
   if(endGap){
     if(withGap){
       const top=Math.min(...endpoints),bottom=Math.max(...endpoints),mid=Math.max(69,Math.min(base-40,(top+bottom)/2)), bracket=right+112;
       const difference=Math.abs(finalValues[0]-finalValues[1]),name=difference?series[higher][0]+'高出':'两项持平';
       const bracketPath='M'+point(right+6)+' '+point(top)+'H'+bracket+'V'+point(bottom)+'H'+point(right+6);
-      gapCaption='<g class="end-gap-proof" data-last-gap="'+point(difference)+'"><path class="end-gap-brace" d="'+bracketPath+'"/>'+
+      gapCaption='<g class="end-gap-proof" data-last-gap="'+point(difference)+'"'+
+        (f.coverRatio?' data-cover-ratio-end data-story-new-proof style="--gap-order:2"':'')+'><path class="end-gap-brace" d="'+bracketPath+'"/>'+
         tx(bracket+15,mid-13,name,'end-gap-name')+tx(bracket+15,mid+20,finalReader.format(difference),'end-gap-number')+
         tx(bracket+15,mid+45,f.unit,'end-gap-unit')+'</g>';
     } else gapCaption=tx(right+24,base/2,'末期缺报','end-gap-name');
   }
-  const separation=f.directNames?38:22;
-  if(f.endLabels&&endpoints.length===2&&endpoints.every(Number.isFinite)&&Math.abs(endpoints[0]-endpoints[1])<separation){
+  const separation=compact?67:f.directNames?38:22;
+  if(observation&&f.directNames){
+    const sorted=endpoints.map((yy,i)=>({yy,i})).filter(({yy})=>Number.isFinite(yy)).sort((a,b)=>a.yy-b.yy);
+    const gap=Math.min(f.endLabels?36:23,(base-(f.endLabels?28:16))/Math.max(1,sorted.length-1));
+    let next=f.endLabels?15:12;
+    for(const {i,yy} of sorted){endpoints[i]=Math.max(yy,next);next=endpoints[i]+gap;}
+    next=f.endLabels?base-10:base;
+    for(const {i} of sorted.reverse()){endpoints[i]=Math.min(endpoints[i],next);next=endpoints[i]-gap;}
+  }else if((f.endLabels||f.directNames)&&endpoints.length===2&&endpoints.every(Number.isFinite)&&Math.abs(endpoints[0]-endpoints[1])<separation){
     const middle=(endpoints[0]+endpoints[1])/2, firstOnTop=endpoints[0]<=endpoints[1];
     endpoints[0]=middle+(firstOnTop?-1:1)*separation/2;
     endpoints[1]=middle+(firstOnTop?1:-1)*separation/2;
   }
-  const labels=focusDates || f.labels || f.ticks;
   const focusEnd=focusResult?.intervals.length===1?focusResult.intervals[0].i:null;
   const followingEnd=focusEnd===null?null:focusEnd+1;
   const compareNext=f.compareChangeWith==='next'&&Number.isFinite(focusResult?.deltas[followingEnd]);
@@ -378,8 +472,26 @@ function trend(f) {
   const divisions=labels?.length===len ? [...new Set(periodTicks)]:
     (labels||['1',''+(Math.floor(len/2)+1),''+len]).map((_,i,ar)=>Math.round(i*(len-1)/Math.max(1,ar.length-1)));
   const dateTicks=f.dateTicks||divisions.map((d,i)=>[d,labels?.length===len?labels[d]:labels?.[i]??d+1]);
-  const ticks=dateTicks.map(([d,label],i)=>tx(x(d),base+24,label,'tick',i===0?'start':i===dateTicks.length-1?'end':'middle')).join('');
+  const ticks=dateTicks.map(([d,label],i)=>tx(x(d),z-13,label,'tick',i===0?'start':i===dateTicks.length-1?'end':'middle')).join('');
   const revealId='trend-window-'+Buffer.from(String(f.id||'figure')).toString('hex');
+  const seriesInk=i=>i===0?'var(--accent)':i===1?'var(--accent2)':'var(--cat-'+(i%6)+',var(--ink))';
+  const seriesDash=i=>['none','7 3','2 3','9 3 2 3'][i%4];
+  const seriesStyle=i=>'--observation-ink:'+seriesInk(i)+';--observation-dash:'+seriesDash(i);
+  const arrival=i=>{
+    if(!observation)return point(.12+travel*i/(len-1));
+    return i<=observedPeriod?point(.32+.96*(observedPeriod?i/observedPeriod:1)):
+      point(1.92+.80*(i-observedPeriod)/(len-1-observedPeriod));
+  };
+  const coverRatios=f.coverRatio?[0,len-1].map(i=>{
+    const [part,base]=series.map(([,values])=>values[i]);
+    assert.ok(Number.isFinite(part)&&part>=0&&Number.isFinite(base)&&base>0,
+      'Cover ratios require nonnegative measured values and a positive reference');
+    const ratio=Math.round(part/base*100)+'%',xx=x(i)+12,mid=(y(part)+y(base))/2;
+    return '<g class="trend-reading trend-cover-ratio" style="--arrival:'+arrival(i)+'s">'+
+      title(labels[i]+' · '+series[0][0]+'相当于'+series[1][0]+'的 '+ratio)+
+      tx(xx,mid+3,ratio,'gap-ratio-value')+tx(xx,mid+22,series[0][0]+' ÷ '+series[1][0],'end-gap-unit')+'</g>';
+  }).join(''):'';
+  const readingBounds = Array.from({length:len},()=>[]);
   const content=series.map(([label,data],index)=>{
     const chunks=[];
     for(let i=0;i<data.length;i++){
@@ -393,7 +505,7 @@ function trend(f) {
     const top = max(data.filter(v=>v!=null));
     const peak=f.peaks||[data.indexOf(top)];
     const last=data.findLastIndex(v=>v!=null);
-    const marker=endGap&&len<=4||f.allReadings?data.flatMap((v,i)=>v===null?[]:[i]):
+    const marker=observation&&!f.allReadings?[]:endGap&&len<=4||f.allReadings?data.flatMap((v,i)=>v===null?[]:[i]):
       f.linkedPeriods?[]:[...new Set(f.noPeak?[last]:[...peak,last])].filter(i=>i>=0&&data[i]!=null);
     const geometry=clean.map(part=>{
       if(f.baselineStems)return part.map(([xx,yy])=>
@@ -405,7 +517,8 @@ function trend(f) {
     }).join('');
     const readings=clean.flatMap(part=>part.map(([xx,yy,i])=>{
       const readingValue=f.linkedPeriods?label+' · '+data[i].toFixed(f.linkedDigits??1):directRead(data[i]);
-      const detail=(labels?.length===len?labels[i]:(i+1))+' · '+readingValue+(f.unit||'');
+      const detail=(labels?.length===len?labels[i]:focusDates?.[i]??(i+1))+' · '+readingValue+(f.unit||'');
+      if(index===observedSeries&&i===observedPeriod)return '';
       if(marker.includes(i)){
         if(endGap){
           const other=series[1-index][1][i],onTop=other===null||data[i]>other||(data[i]===other&&index===0);
@@ -419,15 +532,42 @@ function trend(f) {
         const before=f.twinned&&i===peak[0];
         const after=f.twinned&&i===peak[1];
         const anchor=before||i===len-1?'end':after||i===0?'start':'middle';
-        const rightLabel=f.endLabels&&i===len-1;
-        const nameY=f.visualIdentity==='jee'?
+        const rightLabel=!observation&&(f.endLabels||f.directNames)&&i===len-1;
+        const nameY=compact?endpoints[index]-22:f.visualIdentity==='jee'?
           (endpoints[index]>32?endpoints[index]-19:endpoints[index]+29):
           endpoints[index]-9;
+        const readingX=xx+(anchor==='start'?7:anchor==='end'?-7:0);
+        const valueText=directRead(data[i]);
+        let labelOffset=index&&f.alternateLabelsBelow?19:-12;
+        if(f.allReadings&&series.length>1&&!rightLabel){
+          const width=valueText.length*10;
+          const textLeft=readingX-(anchor==='middle'?width/2:anchor==='end'?width:0);
+          const textRight=textLeft+width;
+          const strokes=series.flatMap(([,values])=>{
+            if(!Number.isFinite(values[i]))return [];
+            const middle=y(values[i]);
+            return [-1,1].flatMap(direction=>{
+              const neighbor=values[i+direction];
+              const reach=direction<0?xx-textLeft:textRight-xx;
+              if(reach<=0||!Number.isFinite(neighbor))return [];
+              const edge=middle+(y(neighbor)-middle)*Math.min(1,reach/Math.abs(x(i+direction)-x(i)));
+              return [[Math.min(middle,edge)-2,Math.max(middle,edge)+2]];
+            });
+          });
+          const box=dy=>[yy+dy-16,yy+dy+4];
+          const clear=dy=>{
+            const [top,bottom]=box(dy);
+            return top>=0&&bottom<=base-2&&[...strokes,...readingBounds[i]]
+              .every(([start,end])=>bottom<start||top>end);
+          };
+          labelOffset=[labelOffset,labelOffset<0?19:-12,32,-27,45,-41].find(clear)??labelOffset;
+          readingBounds[i].push(box(labelOffset));
+        }
         const reading=rightLabel?
           (f.directNames?tx(xx+15,nameY,label,'end-name'+(index?' trend-alt-reading':'')):'')+
           tx(xx+(f.directNames?15:13),endpoints[index]+(f.directNames?8:5),directRead(data[i]),'read'+(index?' trend-alt-reading':'')):
-          tx(xx+(anchor==='start'?7:anchor==='end'?-7:0),yy+(index&&f.alternateLabelsBelow?19:-12),directRead(data[i]),'read',anchor);
-        return '<g class="trend-reading"'+markPeriod(index,i)+' style="--arrival:'+point(.12+1.75*i/(len-1))+'s">'+title(detail)+
+          tx(readingX,yy+labelOffset,valueText,'read',anchor);
+        return '<g class="trend-reading"'+markPeriod(index,i)+' style="--arrival:'+arrival(i)+'s">'+title(detail)+
           dot(xx,yy,4.9,index?'secondary':'core')+
           (rightLabel&&endpoints[index]!==yy?line(xx+6,yy,xx+11,endpoints[index],'keyline'):'')+reading+'</g>';
       }
@@ -448,27 +588,93 @@ function trend(f) {
       }).join('');
       paths='<g opacity=".42">'+geometry+'</g>'+highlights;
     }
-    return context+'<g clip-path="url(#'+revealId+')">'+paths+'</g>'+readings;
+    const directName=observation&&f.directNames&&endpoints[index]!==null?
+      '<g class="trend-reading observation-end" style="--arrival:'+arrival(len-1)+'s">'+
+      (endpoints[index]!==y(data.at(-1))?line(right+3,y(data.at(-1)),right+10,endpoints[index],'end-leader'):'')+
+      tx(right+13,endpoints[index]+(f.endLabels?-3:4),label,'observation-end-name')+
+      (f.endLabels?tx(right+13,endpoints[index]+16,directRead(data.at(-1)),'observation-end-value'):'')+'</g>':'';
+    const marks=context+'<g clip-path="url(#'+revealId+')">'+paths+'</g>'+readings+directName;
+    return observation?'<g class="observation-series" data-series="'+h(label)+'" style="'+seriesStyle(index)+'">'+marks+'</g>':marks;
   }).join('');
   const legend=!f.linkedPeriods&&series.length>1&&(!(f.directNames||endGap)||endpoints.includes(null))?'<ul class="legend-list trend-key">'+series.map(([label],i)=>
-    '<li><i class="'+(i?'alternate':'')+'"></i>'+h(label)+'</li>').join('')+'</ul>':'';
+    '<li>'+(observation?'<svg width="26" height="10" aria-hidden="true"><path d="M0 5H26" fill="none" stroke="'+seriesInk(i)+'" stroke-dasharray="'+seriesDash(i)+'" stroke-width="2.6"/></svg>':
+      '<i class="'+(i?'alternate':'')+'"></i>')+h(label)+'</li>').join('')+'</ul>':'';
   const windows=(f.bands||[]).map(([a,b],i)=>area(x(a),32,x(b)-x(a),172,'',
     'fill="var(--wash)"')+tx(x(a)+2,14,(f.bandLabel||'发布段')+' '+(i+1),'small')).join('');
   const weekends=(f.weekends||[]).map(i=>line(x(i),base,x(i),base+6,'baseline')).join('');
-  const reveal='<defs><clipPath id="'+revealId+'"><rect class="trend-window" x="32" y="0" width="'+(right-23)+'" height="'+z+'"/></clipPath></defs>';
-  const benchmark=f.reference===undefined?'':line(39,y(f.reference),right,y(f.reference),'benchmark')+
+  const windowStart=compact?left-7:withDeltas?Math.min(32,left-15):32;
+  const windowAttributes=observation?'class="trend-window observation-window" style="--focus-stop:'+point((x(observedPeriod)+5-32)/(right-23))+'"':
+    'class="trend-window"'+(compact?' style="--trend-span:'+travel+'s"':'');
+  const reveal='<defs><clipPath id="'+revealId+'"><rect '+windowAttributes+' x="'+windowStart+'" y="0" width="'+(right+(withDeltas?17:9)-windowStart)+'" height="'+z+'"/></clipPath></defs>';
+  let gapBand='';
+  if(f.endGapBand){
+    const [first,second]=series.map(([,values])=>values);
+    const intervals=first.slice(1).map((value,index)=>{
+      if(![first[index],value,second[index],second[index+1]].every(Number.isFinite))return '';
+      const start=x(index),end=x(index+1),topStart=y(first[index]),topEnd=y(value);
+      const bottomStart=y(second[index]),bottomEnd=y(second[index+1]);
+      return seriesPath([[start,topStart],[end,topEnd],[end,bottomEnd],[start,bottomStart]])+'Z';
+    }).join('');
+    if(intervals)gapBand='<path class="trend-gap-band" fill-rule="evenodd" aria-hidden="true" clip-path="url(#'+revealId+')"'+
+      (f.coverRatio?' data-cover-ratio-end data-story-new-proof style="--gap-order:-1"':'')+' d="'+intervals+'"/>';
+  }
+  const namedGuide=(value,label)=>{
+    const lineY=y(value);
+    const roomAt=i=>Math.min(...series.flatMap(([,values])=>
+      Number.isFinite(values[i])?[Math.abs(lineY-9-y(values[i]))]:[]));
+    const atStart=roomAt(0)>roomAt(len-1);
+    return '<g class="observation-guide">'+line(left,lineY,right,lineY,'comparison-threshold')+
+      tx(atStart?left:right,lineY-6,label+' '+directRead(value),'guide-label',atStart?'start':'end')+'</g>';
+  };
+  const benchmark=f.reference===undefined?'':observation?namedGuide(f.reference,f.referenceLabel||'基准'):line(39,y(f.reference),right,y(f.reference),'benchmark')+
     tx(32,y(f.reference)+4,n(f.reference),'tick','end');
-  const threshold=Number.isFinite(f.threshold)&&f.threshold>lo&&f.threshold<hi&&f.threshold!==f.reference?
+  const threshold=Number.isFinite(f.threshold)&&f.threshold!==f.reference&&
+    (observation||f.threshold>lo&&f.threshold<hi)?observation?namedGuide(f.threshold,f.thresholdLabel||'门槛'):
     line(39,y(f.threshold),right,y(f.threshold),'comparison-threshold')+tx(32,y(f.threshold)+4,n(f.threshold),'tick','end'):'';
-  const bounds=f.domain&&f.reference!==hi?tx(left-7,y(hi)+4,n(hi),'tick','end'):'';
-  const inspectRead=i=>series.map(([label,values])=>label+' '+(values[i]===null?'无观测':n(values[i]))).join('　·　')+
-    (f.unit?'　'+f.unit:'');
+  const bounds=f.axisTicks?f.axisTicks.filter(v=>Number.isFinite(v)&&v>=lo&&v<=hi&&v!==f.reference)
+    .map(v=>tx(left-7,y(v)+4,n(v),'tick','end')).join(''):
+    f.domain&&f.reference!==hi?tx(left-7,y(hi)+4,n(hi),'tick','end'):'';
+  const inspectRead=i=>{
+    const readings=series.map(([label,values])=>label+' '+(values[i]===null?'无观测':n(values[i])));
+    if(endGap&&series.every(([,values])=>Number.isFinite(values[i])))
+      readings.push('差距 '+finalReader.format(Math.abs(series[0][1][i]-series[1][1][i])));
+    return readings.join('　·　')+(f.unit?'　'+f.unit:'');
+  };
+  const initialPeriod=endGap?len-1:0;
   const inspector=inspect?'<div class="period-inspector"><label>查看期间 <select data-period-inspector>'+
-    labels.map((label,i)=>'<option value="'+i+'" data-reading="'+h(inspectRead(i))+'">'+h(label)+'</option>').join('')+
-    '</select></label><output data-period-reading aria-live="polite">'+h(inspectRead(0))+'</output></div>':'';
-  const guides=f.linkedPeriods?labels.map((_,i)=>'<path class="linked-guide" data-period-guide="'+i+'" d="M'+
-    point(x(i))+' 46V'+base+'" aria-hidden="true"/>').join(''):'';
+    labels.map((label,i)=>'<option value="'+i+'" data-reading="'+h(inspectRead(i))+'"'+(i===initialPeriod?' selected':'')+'>'+h(label)+'</option>').join('')+
+    '</select></label><output data-period-reading aria-live="polite">'+h(inspectRead(initialPeriod))+'</output></div>':'';
+  const guides=f.linkedPeriods?labels.map((_,i)=>{
+    const xx=point(x(i));
+    const segments='M'+xx+' 46V'+base+(withDeltas?'M'+xx+' '+(base+45)+'V'+(z-31):'');
+    return '<path class="linked-guide" data-period-guide="'+i+'" d="'+segments+'" aria-hidden="true"/>';
+  }).join(''):'';
+  const deltaTrack=withDeltas?periodDeltaTrack(deltas,f.periodDeltaLabel,f.unit,labels,left,right,x,base+45,revealId,f.periodDeltaDomain):'';
   let focusNote='',callout='';
+  if(observation){
+    const value=series[observedSeries][1][observedPeriod],xx=x(observedPeriod),yy=y(value);
+    const label=observation.series+' · '+observation.period;
+    const reading=directRead(value)+(f.unit?' '+f.unit:'');
+    // Leave room for the large text setting and fallback fonts.
+    const estimate=(text,em)=>Array.from(text).reduce((total,char)=>
+      total+(/[\x00-\x7F]/.test(char)?.76:1.08)*em,0)*1.16;
+    const width=Math.min(w-24,Math.max(estimate(label,13),estimate(reading,22))+12);
+    const anchor=xx<w*.3?'start':xx>w*.7?'end':'middle';
+    const offset=anchor==='start'?0:anchor==='end'?width:width/2;
+    const labelX=Math.max(12+offset,Math.min(w-12-(width-offset),xx));
+    const step=(right-left)/(len-1);
+    // Include both ends of every segment reaching the text's horizontal band.
+    const from=Math.max(0,Math.floor((labelX-offset-left-5)/step));
+    const to=Math.min(len-1,Math.ceil((labelX-offset+width-left+5)/step));
+    const occupied=series.flatMap(([,values])=>values.slice(from,to+1)).filter(Number.isFinite);
+    const readingY=y(Math.max(value,...occupied,...[f.reference,f.threshold].filter(Number.isFinite)))-16;
+    const stem=yy-readingY<=36?line(xx,readingY+7,xx,yy-8,'observation-stem'):'';
+    callout='<g class="trend-reading observation-reading" data-focus-series="'+h(observation.series)+'" data-focus-period="'+
+      h(observation.period)+'"'+markPeriod(observedSeries,observedPeriod)+' style="'+seriesStyle(observedSeries)+';--arrival:'+arrival(observedPeriod)+'s">'+
+      title(label+' · '+reading)+stem+dot(xx,yy,6,'observation-point')+
+      tx(labelX,readingY-34,label,'observation-label',anchor)+
+      tx(labelX,readingY,reading,'observation-value',anchor)+'</g>';
+  }
   if(focusResult){
     const {intervals,comparable}=focusResult;
     if(intervals.length){
@@ -499,12 +705,13 @@ function trend(f) {
       focusNote='<p class="figure-note change-summary">'+(comparable?none[focus]:'缺少可比较的相邻观测。')+'</p>';
     }
   }
-  return svg(f,w,z,reveal+windows+guides+line(left,base,right,base)+tx(left-7,base+4,n(lo),'tick','end')+bounds+benchmark+threshold+ticks+weekends+content+callout+gapCaption)+focusNote+legend+inspector;
+  const figure=observation?{...f,title:[f.title,observation.series,observation.period,
+    directRead(series[observedSeries][1][observedPeriod])+(f.unit||'')].join(' · ')}:f;
+  return svg(figure,w,z,reveal+windows+gapBand+guides+line(left,base,right,base)+tx(left-7,base+4,n(lo),'tick','end')+bounds+benchmark+threshold+ticks+weekends+content+callout+contextGaps+gapCaption+coverRatios+deltaTrack)+focusNote+legend+inspector;
 }
 
-function indexedTrend(f) {
+function indexedValues(f) {
   const { series, labels, baselineIndex=0, unit }=f;
-  assert.ok(f.initialView===undefined||['index','absolute'].includes(f.initialView),'Choose an indexed or absolute default view');
   assert.ok(Array.isArray(labels)&&labels.length>=2&&labels.every(v=>typeof v==='string'&&v.trim())&&
     new Set(labels).size===labels.length,'Supply an ordered list of distinct shared periods');
   assert.ok(Number.isInteger(baselineIndex)&&baselineIndex>=0&&baselineIndex<labels.length-1,'Choose a common baseline before the last observation');
@@ -513,8 +720,13 @@ function indexedTrend(f) {
       values.every(value=>value===null||Number.isFinite(value)&&value>=0)&&values[baselineIndex]>0),
     'Compare two same-period series with positive observations in the shared baseline');
   assert.ok(typeof unit==='string'&&unit.trim(),'Supply the physical unit for the absolute view');
-  const relative=series.map(([name,values])=>[name,values.map((value,i)=>
+  return series.map(([name,values])=>[name,values.map((value,i)=>
     i<baselineIndex||value===null?null:100*value/values[baselineIndex])]);
+}
+function indexedTrend(f) {
+  const { series, labels, baselineIndex=0, unit }=f;
+  assert.ok(f.initialView===undefined||['index','absolute'].includes(f.initialView),'Choose an indexed or absolute default view');
+  const relative=indexedValues(f);
   const relativeLabel=labels[baselineIndex]+'＝100';
   const observations=relative.flatMap(([,values])=>values.filter(value=>value!==null));
   const domain=f.focusRange?[Math.floor((Math.min(99,...observations)-1)/2)*2,
@@ -531,6 +743,7 @@ function key(rows) {
     '<li><i style="--c:'+fill(i)+'"></i>'+h(label)+(read?' <b>'+h(read)+'</b>':'')+'</li>').join('')+'</ul>';
 }
 function composition(f) {
+  if(f.segmentLabels)return require('./labelled-part-band.cjs')(f,h);
   const total=f.data.reduce((sum,r)=>sum+r[1],0);
   if(f.directBand){
     const style='grid-template-columns:'+f.data.map(([,value])=>'minmax(0,'+(value/total).toFixed(8)+'fr)').join(' ');
@@ -595,8 +808,51 @@ function denominatorContrast(f) {
   return '<div class="denominator-compare">'+panel('渠道份额 · 合计 100%',shares,true)+
     panel('多选问题 · 每项 / 100 人',poll,false)+'</div>';
 }
+function pairedBars(f) {
+  const {pairedBarsFit}=require('./briefing-encodings.cjs');
+  assert.ok(Array.isArray(f.data)&&f.data.length&&pairedBarsFit(f),'并列双柱需要完整的非负两期原值');
+  const [before,after]=f.labels||['前值','后值'];
+  const w=768,base=168,left=44,right=w-32;
+  const step=(right-left)/f.data.length, size=Math.min(56,step*.32);
+  const ceiling=max(f.data.flatMap(row=>row.slice(1)));
+  const height=value=>value/ceiling*116;
+  const keyBlocks=area(left,13,12,12,'pair-level-prior')+tx(left+19,24,before,'event-label')+
+    area(282,13,12,12,'pair-level-current')+tx(301,24,after,'event-label');
+  const marks=f.data.map(([label,a,b],i)=>{
+    const center=left+step*(i+.5);
+    const centeredGap=Math.min(88,step*.5);
+    const slots=[a,b].map((value,period)=>{
+      const x=center+(period-.5)*centeredGap;
+      const y=base-height(value);
+      const kind=period?'pair-level-current':'pair-level-prior';
+      return group(i*2+period,area(x-size/2,y,size,height(value),kind,
+        'data-paired-level="'+period+'" data-value="'+value+'"')+
+        tx(x,y-9,n(value),'read','middle'),label+' · '+[before,after][period]+' '+n(value));
+    }).join('');
+    return slots+'<foreignObject x="'+point(center-step/2+4)+'" y="181" width="'+point(step-8)+'" height="40">'+
+      '<div xmlns="http://www.w3.org/1999/xhtml" class="pair-level-label">'+h(label)+'</div></foreignObject>';
+  }).join('');
+  return svg(f,w,224,keyBlocks+line(left,base,right,base)+tx(left-8,base+4,'0','tick','end')+marks);
+}
 function paired(f) {
+  if(f.pairStyle==='bars')return pairedBars(f);
   const lo=Math.min(0,...f.data.flatMap(r=>r.slice(1))), hi=f.axisMax||max(f.data.flatMap(r=>r.slice(1)));
+  if(f.pairStyle==='rows'){
+    const [before,after]=f.labels||['前值','后值'];
+    assert.ok(f.data.length>0&&hi>lo&&f.data.every(([,a,b])=>[a,b].every(value=>Number.isFinite(value)&&value>=lo&&value<=hi)),
+      'Point comparison rows need finite observations on the shared scale');
+    const position=value=>point((value-lo)/(hi-lo)*100)+'%';
+    const description=f.data.map(([label,a,b])=>label+' '+before+' '+n(a)+'，'+after+' '+n(b)).join('；');
+    const rows=f.data.map(([label,a,b])=>
+      '<span class="pair-row-label">'+h(label)+'</span><span class="pair-row-track" style="--from:'+position(a)+
+      ';--to:'+position(b)+';--start:'+position(Math.min(a,b))+';--length:'+point(Math.abs(b-a)/(hi-lo)*100)+'%">'+
+      '<i class="pair-row-before"></i><i class="pair-row-after"></i></span>'+
+      '<span class="pair-row-prior">'+n(a)+'</span><strong class="pair-row-current">'+n(b)+'</strong>').join('');
+    return '<div class="pair-rows" role="img" aria-label="'+h(description+(f.unit?' · '+f.unit:''))+'">' +
+      '<span></span><span class="pair-row-scale"><span>'+n(lo)+'</span><span>'+n(hi)+'</span></span>'+
+      '<span class="pair-row-prior"><i class="pair-key-before"></i>'+h(before)+'</span>'+
+      '<span class="pair-row-current"><i class="pair-key-after"></i>'+h(after)+'</span>'+rows+'</div>';
+  }
   const long=f.data.length>7, w=690, x=v=>181+338*(v-lo)/(hi-lo||1);
   const rowHeight=f.delta?45:long?30:40;
   const marks=f.data.map(([label,a,b],i)=>{
@@ -863,33 +1119,56 @@ function events(f) {
     }).join(''));
 }
 function threads(f) {
-  const rows=f.data, groups=[...new Set(rows.map(r=>r[1]))];
+  const trace=f.traceRecords===true;
+  const sample=trace&&f.recordScope==='sample';
+  const records=f.data.map(([label,group,record],i)=>({
+    label,group,id:trace?record?.id:'r'+i,reading:trace?record?.reading:undefined
+  }));
+  if(trace) assert.ok(records.length>0&&records.length<=100&&
+    records.every(({label,group,id,reading})=>typeof label==='string'&&label.trim()&&
+      (group===null||(typeof group==='string'&&group.trim()))&&
+      typeof id==='string'&&id.trim()&&typeof reading==='string'&&reading.trim())&&
+    new Set(records.map(row=>row.id)).size===records.length,
+    '逐条追踪需要唯一记录 ID、起终点或空去向，以及可读的记录说明');
+  const rows=records.filter(row=>row.group!==null);
+  const missing=records.filter(row=>row.group===null);
+  const groups=[...new Set(rows.map(row=>row.group))];
   const displayGroup=key=>f.groupLabels?.[key]??key;
-  if(rows.length>100)return bars({...f,data:groups.map(g=>[displayGroup(g),rows.filter(r=>r[1]===g).length])});
+  const total=g=>rows.filter(row=>row.group===g).length;
+  if(rows.length>100)return bars({...f,data:groups.map(g=>[displayGroup(g),total(g)])});
   const segmented=rows.length>25;
   const perRow=Math.ceil(rows.length/(segmented?2:1));
   const w=segmented?900:750,z=Math.max(242,38+perRow*12), to=i=>32+i*(z-63)/Math.max(1,groups.length-1);
-  const paths=rows.map(([label,g],i)=>{
+  const paths=rows.map(({label,group:g,id,reading},i)=>{
     const half=segmented?Math.floor(i/perRow):0;
-    const yy=17+((i%perRow)+.5)*(z-31)/perRow,end=to(groups.indexOf(g)),tip=label+' → '+displayGroup(g),id='r'+i;
+    const yy=17+((i%perRow)+.5)*(z-31)/perRow,end=to(groups.indexOf(g)),tip=reading??label+' → '+displayGroup(g);
     const start=segmented?(half?(f.names?721:738):(f.names?181:85)):118,finish=segmented?(half?488:354):589;
     const pull=(finish-start)*.42;
     const short=segmented&&!f.names?label.split(' ')[0]:label;
     const showLabel=f.recordLabels!==false&&(!f.labelEvery || (i%perRow)%f.labelEvery===0);
     const tone=f.focusGroup?(g===f.focusGroup?'var(--accent)':'var(--neutral)'):fill(groups.indexOf(g));
-    return '<g class="route" data-record="'+id+'" data-tip="'+h(tip)+'" data-beat style="--delay:'+i%12*.075+'s;color:'+tone+'">'+title(tip)+
-      '<path d="M'+start+' '+yy+'C'+(start+pull)+' '+yy+' '+(finish-pull)+' '+end+' '+finish+' '+end+'" fill="none" stroke="currentColor" stroke-width="1.35" pathLength="1" class="tracked"/>'+
+    const curve='M'+start+' '+yy+'C'+(start+pull)+' '+yy+' '+(finish-pull)+' '+end+' '+finish+' '+end;
+    const control=trace?' tabindex="0" role="button" aria-pressed="false" aria-label="'+h(tip)+'"':'';
+    const target=trace?'<path d="'+curve+'" class="route-hit" fill="none" stroke="transparent" stroke-width="12" pointer-events="stroke"/>':'';
+    return '<g class="route" data-record="'+h(id)+'" data-tip="'+h(tip)+'"'+control+' data-beat style="--delay:'+i%12*.075+'s;color:'+tone+'">'+title(tip)+
+      '<path d="'+curve+'" fill="none" stroke="currentColor" stroke-width="1.35" pathLength="1" class="tracked"/>'+target+
       dot(start,yy,2.15,'ink')+(showLabel?tx(start+(half?8:-8),yy+3,short,'small',half?'start':'end'):'')+'</g>';
   }).join('');
+  const groupRead=label=>displayGroup(label)+(sample?'':' '+total(label));
   const labels=groups.map((label,i)=>segmented?
-    tx(423,to(i)+4,displayGroup(label)+' '+rows.filter(r=>r[1]===label).length,label===f.focusGroup?'read':'tick','middle'):
-    dot(593,to(i),5,'ink')+tx(607,to(i)+4,displayGroup(label)+' '+rows.filter(r=>r[1]===label).length,'tick')).join('');
+    tx(423,to(i)+4,groupRead(label),label===f.focusGroup?'read':'tick','middle'):
+    dot(593,to(i),5,'ink')+tx(607,to(i)+4,groupRead(label),'tick')).join('');
   const destinations=f.showDestinations?'<dl class="route-destinations">'+groups.map(key=>'<div><dt>'+
-    h(displayGroup(key))+'</dt><dd>'+n(rows.filter(row=>row[1]===key).length)+'</dd></div>').join('')+'</dl>':'';
-  return svg(f,w,z,paths+labels)+destinations+
-    '<div class="ed-routes"><label>追踪记录 <select data-trace-select><option value="">全部记录</option>'+
-      rows.map(([label],i)=>'<option value="r'+i+'">'+h(label)+'</option>').join('')+
-    '</select></label><output class="ed-status" aria-live="polite" data-trace-read data-initial="'+h(rows.length+' 条记录 · '+groups.length+' 个去向')+'">'+rows.length+' 条记录 · '+groups.length+' 个去向</output></div>';
+    h(displayGroup(key))+'</dt><dd>'+n(total(key))+(sample?' 条样本':'')+'</dd></div>').join('')+'</dl>':'';
+  const missingList=missing.length?'<div class="route-missing"><strong>去向未记录</strong>'+missing.map(({label,id,reading})=>
+    '<button type="button" class="route" data-record="'+h(id)+'" data-tip="'+h(reading)+'" aria-pressed="false">'+h(label)+'</button>').join('')+'</div>':'';
+  const note=records.length+(sample?' 条样本 · ':' 条记录 · ')+groups.length+(trace?' 个已知去向':' 个去向')+
+    (missing.length?' · '+missing.length+' 条未记录去向':'');
+  const picture=rows.length?svg(f,w,z,paths+labels):'';
+  return (trace?picture.replace('role="img"','role="group"'):picture)+destinations+missingList+
+    '<div class="ed-routes"'+(trace?' data-record-trace':'')+'><label>追踪记录 <select data-trace-select><option value="">'+(sample?'全部样本':'全部记录')+'</option>'+
+      records.map(({label,id})=>'<option value="'+h(id)+'">'+h(label)+'</option>').join('')+
+    '</select></label><output class="ed-status" aria-live="polite" data-trace-read data-initial="'+h(note)+'">'+h(note)+'</output></div>';
 }
 function flow(f) {
   if(f.visualIdentity==='jee'&&f.data.every(label=>/^\d{4} · /.test(label))){
@@ -921,6 +1200,8 @@ function stack(f) {
 }
 function waterfall(f) {
   const wide=f.wideWaterfall===true;
+  const isChange=i=>(i>0||f.startWithDriver===true)&&i<f.data.length-1;
+  assert.ok(!f.startWithDriver||f.data[0][1]===0,'The first contribution needs a zero opening balance');
   const w=wide?1100:720,z=f.attribution?350:wide?297:241,base=f.attribution?273:wide?228:197;
   const values=f.data.flatMap(r=>r.slice(1));
   const [lo,hi]=f.domain??[wide?Math.min(0,...values):0,wide?Math.max(0,...values):max(values)];
@@ -929,7 +1210,7 @@ function waterfall(f) {
   const chartHeight=f.attribution?207:wide?(f.netShare?161:179):151;
   const y=v=>base-chartHeight*(v-lo)/(hi-lo||1);
   const width=(wide?w-8:590)/f.data.length,barWidth=width*(wide?.63:.55);
-  const shown=f.data.map(([,a,b],i)=>((f.sequence||wide)&&i>0&&i<f.data.length-1&&b>a?'+':'')+n(b-a));
+  const shown=f.data.map(([,a,b],i)=>((f.sequence||wide)&&isChange(i)&&b>a?'+':'')+n(b-a));
   // Keep one type size so adjacent exact values each fit one category.
   const readCap=wide?(width-9)/(Math.max(...shown.map(s=>s.length))*.68):0;
   const held=f.holdAfter===undefined?-1:f.data.findIndex(([label])=>label===f.holdAfter);
@@ -937,9 +1218,12 @@ function waterfall(f) {
     'Waterfall hold must follow a named non-final evidence step');
   const pace=f.attribution||f.visualIdentity==='jee'?Math.min(550,Math.floor(2000/Math.max(1,f.data.length-1))):550;
   const pause=f.visualIdentity==='jee'?420:820;
-  return svg(f,w,z,line(wide?4:45,y(0),wide?w-4:666,y(0))+f.data.map(([label,a,b],i)=>{
-    const xx=(wide?4+(width-barWidth)/2:53)+i*width, center=xx+barWidth/2, top=y(Math.max(a,b));
-    const change=i>0&&i<f.data.length-1;
+  const xFor=i=>(wide?4+(width-barWidth)/2:53)+i*width;
+  const context=f.sequence&&f.sequenceContext?'<g class="waterfall-context" aria-hidden="true">'+f.data.map(([,a,b],i)=>
+    area(xFor(i),y(Math.max(a,b)),barWidth,Math.abs(y(a)-y(b)),'waterfall-context-bar')).join('')+'</g>':'';
+  return svg(f,w,z,line(wide?4:45,y(0),wide?w-4:666,y(0))+context+f.data.map(([label,a,b],i)=>{
+    const xx=xFor(i), center=xx+barWidth/2, top=y(Math.max(a,b));
+    const change=isChange(i);
     const carried=f.attribution&&i===f.data.length-1?b:a;
     const read=tx(center,top-8,shown[i],'read','middle');
     const marks=(i&&f.data[i-1][2]===carried?line(xx-width+barWidth,y(carried),xx,y(carried),'baseline'):'')+
@@ -965,6 +1249,7 @@ Object.assign(chart,require('./editorial-forms.cjs')({h,n,svg,group,tx,dot,line,
 chart.rankConcentration=rankConcentration;
 Object.assign(chart,evidenceStages);
 function draw(f) {
+  if(f.kind==='deltaBars')return require('./briefing-encodings.cjs').deltaBars(f,{h,bar:bars});
   if(f.kind==='precisionCompare')return require('./precision-comparison.cjs').precisionComparison(f);
   if(f.kind==='axisTransition')return require('./axis-transition.cjs').axisTransition(f);
   if(f.kind==='timeWindow')return require('./editorial-window.cjs').timeWindow(f);
@@ -980,4 +1265,4 @@ function draw(f) {
   assert.ok(chart[f.kind],'Unknown relationship '+f.kind);
   return chart[f.kind](f);
 }
-module.exports={draw,chart,h,n,svg,group,tx,dot,line,area,title,key,fill,polar,seriesPath,max};
+module.exports={draw,chart,h,n,svg,group,tx,dot,line,area,title,key,fill,polar,seriesPath,max,indexedValues};

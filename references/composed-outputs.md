@@ -1,16 +1,26 @@
 # Original composed outputs
 
+Use this entry to rebuild an existing chart group authored with `compose_html.py`. For a new report, slide deck, or native PowerPoint file, select its [production route](production-routes.md).
+
 `scripts/compose_html.py` turns the same validated chart input into an offline reading report or HTML presentation. It uses the six original renderers in `chart_html.py`: bar, line, stacked, waterfall, box, scatter. It does not add a renderer for every chart in the visual atlas.
 
 ```sh
 python scripts/compose_html.py examples/representative.json --mode report --out report.html --theme ruby
 python scripts/compose_html.py examples/composed/source.json --mode slides --out slides.html --theme ruby
+python scripts/compose_html.py examples/composed/source.json --reading brief --out brief.html
+python scripts/compose_html.py examples/composed/source.json --reading editorial --brand-accent "#873548" --out editorial.html
+python scripts/compose_html.py examples/composed/source.json --reading story --theme tidal --out story.html
+python scripts/compose_html.py examples/composed/source.json --reading evidence --theme cobalt --out evidence.html
 python scripts/test_compose_html.py
 ```
 
 No installation, network, remote fonts, assets, or third-party libraries are needed. Open the generated HTML directly in a modern browser. Both modes contain their full source JSON and per-chart data tables. The download link works without JavaScript. The original `source.json`, report and slides in `examples/composed/` share the same parsed source object and SHA-256. JSON download uses canonical formatting; `--source-out delivered-source.json` additionally copies the original input bytes exactly.
 
 ## Narrative contract
+
+Optional report layouts preserve the source object and chart geometry. `--reading brief` brings the title, summary and first evidence up. `--reading editorial` uses a narrower reading measure and serif headings. `--reading story` places chapter text above a wider figure, with methods and downloads nearby. `--reading evidence` uses compact headings and aligned figure panels for systematic inspection. Set the evidence order and chapter headings from the reader's question before choosing a layout. These options default to graphite unless the input or `--theme` specifies a theme. Existing calls retain the previous default when no reading option or brand accent is requested.
+
+`--brand-accent "#873548"` overrides the focus role on screen, in print and in standalone SVG downloads. Without an explicit theme selection, the base is graphite. The exact hex must contrast at least 4.5:1 with the screen page, figure and white print backgrounds. Supply an approved alternate shade if the exact color fails. Verify adjacent graphic colors separately.
 
 The base chart contract is unchanged. Optional `composition` supplies author-written report hierarchy:
 

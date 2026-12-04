@@ -1,0 +1,65 @@
+*{box-sizing:border-box}
+:root{color-scheme:light;--paper:#F2F3F5;--ink:#2b2420;--muted:#61554b;--line:#c7b8a7;--focus:#89331f;--text:"Microsoft YaHei","PingFang SC",sans-serif}
+body{margin:0;background:var(--paper);font:15px/1.55 var(--text)}
+button,a{color:inherit}
+a{text-underline-offset:.22em}
+.shell{width:min(1250px,calc(100% - 88px));margin-inline:auto}
+.mast{min-height:61px;display:grid;grid-template-columns:auto 1fr auto;gap:23px;align-items:center;border-bottom:1px solid var(--line)}
+.mast b{font:750 26px/1 var(--jee-title);letter-spacing:-.05em}
+.mast span,.mast a{color:var(--muted);font-size:13px}
+.editorial{padding:33px 0 28px}
+h1,h2,p,figure{margin:0}
+h1{font:750 clamp(43px,7.35vw,90px)/1.05 var(--jee-title);letter-spacing:-.064em;text-wrap:balance}
+.editorial p{margin-top:15px;max-width:41em;color:var(--muted);font-size:17px;text-wrap:pretty}
+.spread{display:grid;grid-template-columns:minmax(228px,.83fr) minmax(0,2.6fr);column-gap:3%;border-block:1px solid var(--line)}
+.reading{padding:25px 4% 21px 0;min-width:0}
+.label{font:650 15px/1.55 var(--text);color:var(--focus)}
+.big{display:flex;align-items:baseline;gap:10px;padding-block:1px 15px;white-space:nowrap}
+.big b{font:400 clamp(36px,6.4vw,84px)/1.05 var(--jee-number);letter-spacing:-.065em;color:var(--ink);font-variant-numeric:lining-nums tabular-nums}
+.big span{color:var(--muted);font-size:16px}
+.groups,.views{display:flex;align-items:baseline;gap:5px 14px;flex-wrap:wrap}
+button{border:0;background:none;padding:4px 0 5px;cursor:pointer;font:inherit;white-space:nowrap;border-bottom:2px solid transparent}
+button[aria-pressed=true]{font-weight:700;color:var(--focus);border-color:currentColor}
+button:focus-visible,a:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+.detail{padding:0;margin:11px 0 0;list-style:none}
+.detail li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:7px;align-items:baseline;border-bottom:1px solid var(--line);padding:7px 0}
+.detail li span{display:inline-flex;align-items:center;gap:9px}
+.detail li span::before{content:"";width:8px;height:8px;flex:0 0 8px;background:var(--part)}
+.detail li b{font:400 23px/1.1 var(--jee-number);font-variant-numeric:lining-nums tabular-nums}
+.primary{border-left:1px solid var(--line);padding:17px 0 17px 24px;min-width:0}
+.views{min-height:35px;font-size:14px;gap:8px 22px}
+.composition-chart,.net-chart{width:100%;display:block;height:auto;overflow:visible}
+.composition-chart .part{fill:var(--part);stroke:var(--paper);stroke-width:.65}
+#focus-bracket{stroke:var(--focus);stroke-width:1.6;fill:none}
+.rim-tick{stroke:var(--muted);stroke-width:1.1}
+.half-tick{stroke:var(--focus);stroke-width:1.75;stroke-dasharray:3 2}
+.axis-digit,.net-value{font:400 23px var(--jee-number);fill:var(--ink);font-variant-numeric:lining-nums tabular-nums}
+.axis-unit,.weak{font:14px var(--text);fill:var(--muted)}
+.strip-group{fill:var(--focus);font:700 17px var(--text)}
+.strip-half{fill:var(--focus)}
+.strip-read{fill:#fffaf2;font:400 22px var(--jee-number)}
+.strip-read.dark{fill:var(--ink)}
+#aligned-groups rect{opacity:.56;stroke:var(--paper);stroke-width:.65}
+#dial-total{font:400 82px var(--jee-number);fill:var(--ink);letter-spacing:-.065em}
+.hint{font-size:13px;color:var(--muted);text-wrap:pretty}
+.net-axis{stroke:var(--muted);stroke-width:1;stroke-dasharray:3 3}
+.net-name{fill:var(--ink);font:500 17px var(--text)}
+.net-proof{stroke:#943c29;stroke-width:4;stroke-linecap:round}
+.net-proof.reverse{stroke:#2c5763}
+.net-stop{fill:var(--paper);stroke:var(--ink);stroke-width:1.2}
+#difference-reading h2{font:700 clamp(27px,4.1vw,49px)/1.13 var(--jee-title);letter-spacing:-.05em;margin:8px 0 14px}
+.source{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:15px 30px;padding:17px 0 34px;font-size:13px;color:var(--muted)}
+.source p+p{margin-top:4px}
+.source a{align-self:start;color:var(--focus)}
+@media(max-width:850px){
+ .shell{width:calc(100% - 40px)}
+ .spread{grid-template-columns:minmax(0,1fr);gap:0}
+ .primary{grid-row:1;border:0;padding-left:0}
+ .reading{padding-right:0;border-top:1px solid var(--line)}
+}
+@media(max-width:500px){
+ .mast{gap:9px}.mast span{font-size:11px}.mast a{font-size:11px}
+ .source{grid-template-columns:1fr}
+ .editorial p{font-size:15px}
+ .net-chart .weak{font-size:18px}.net-name{font-size:20px}
+}

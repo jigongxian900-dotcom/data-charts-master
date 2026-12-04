@@ -12,7 +12,10 @@ assert len(charts)==54 and len({c['id'] for c in charts})==54
 assert data['synthetic'] is True
 assert all(c['source'].startswith('原创') for c in charts)
 assert all(c['dataKind']=='原创合成数据' for c in charts)
-assert len(json.loads((ROOT/'assets/color-system.json').read_text(encoding='utf-8'))['themes'])==7
+palettes=json.loads((ROOT/'assets/color-system.json').read_text(encoding='utf-8'))
+priority=palettes.get('priority_theme_ids',palettes['default_theme_ids'])
+assert len(priority)==7 and len(set(priority))==7
+assert set(priority)<=set(theme['id'] for theme in palettes['themes'])
 svgfiles=sorted((ROOT/'examples/dashboard-atlas/svg').glob('*.svg'))
 assert len(svgfiles)==54
 for p in svgfiles:
@@ -52,4 +55,4 @@ wf=next(c for c in charts if c['id']=='waterfall')
 assert sum(r[1] for r in wf['rows'])==194
 if errors:
     print('\n'.join(errors));sys.exit(1)
-print('PASS: 54 original synthetic cases, 54 self-contained SVGs, seven palettes, mirrored gallery, local links and publication hygiene.')
+print('PASS: 54 original synthetic cases, 54 self-contained SVGs, seven priority palettes, mirrored gallery, local links and publication hygiene.')

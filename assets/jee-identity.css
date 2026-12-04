@@ -25,6 +25,7 @@
 [data-identity="jee"] .plate .span-value{font-size:39px}
 [data-identity="jee"] .plate .span-difference{font-size:27px;font-style:italic}
 [data-identity="jee"] .plate .span-name{font-size:23px}
+[data-identity="jee"] .growth-compare .ed-bars{--bar-travel:.54s}
 [data-identity="jee"] .growth-compare .ed-bar{--jee-value-tone:var(--muted);--jee-bar-strength:36%}
 [data-identity="jee"] .growth-compare .ed-bar.key{--jee-value-tone:var(--accent);--jee-bar-strength:87%}
 [data-identity="jee"] .growth-compare .ed-bar.negative{--jee-value-tone:var(--jee-loss);--jee-bar-strength:83%}
@@ -40,10 +41,10 @@
 [data-identity="jee"] .growth-compare .direct-bars .ed-bar b{left:calc(var(--endpoint) + 13px)}
 [data-identity="jee"] .growth-compare .direct-bars .ed-bar b.read-negative{left:calc(var(--endpoint) - 13px)}
 [data-identity="jee"] :is(.moving,.playing) .growth-compare .ed-bar .bar{
-  animation:jee-bar-length .54s cubic-bezier(.22,.65,.31,1) var(--delay) both
+  animation:jee-bar-length var(--bar-travel) cubic-bezier(.22,.65,.31,1) var(--delay) both
 }
 [data-identity="jee"] :is(.moving,.playing) .growth-compare .ed-bar b{
-  animation:jee-read-arrive .25s ease-out calc(var(--delay) + .40s) both
+  animation:jee-read-arrive .18s ease-out calc(var(--delay) + var(--bar-travel)) both
 }
 @keyframes jee-bar-length{from{scale:0 1}}
 @keyframes jee-read-arrive{from{opacity:0}}

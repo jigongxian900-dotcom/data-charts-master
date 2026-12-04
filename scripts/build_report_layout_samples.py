@@ -3,6 +3,7 @@ from argparse import ArgumentParser
 from copy import deepcopy
 import json
 from pathlib import Path
+import runpy
 
 from build_operating_story import display, make_spec, names, percentage
 from compose_html import build
@@ -108,15 +109,21 @@ def layouts(raw):
 
 def main():
     parser = ArgumentParser(description=__doc__)
-    parser.add_argument("--input", type=Path, default=ROOT / "examples" / "operating-story" / "input.json")
-    parser.add_argument("--output", type=Path, default=ROOT / "examples" / "report-layouts")
+    parser.add_argument("--input", type=Path)
+    parser.add_argument("--output", type=Path)
     args = parser.parse_args()
-    raw = json.loads(args.input.read_text(encoding="utf-8-sig"))
-    if args.input == ROOT / "examples" / "operating-story" / "input.json":
+    if args.input is None and args.output is None:
+        runpy.run_path(str(ROOT / "examples" / "report-layouts" / "build_visual_reports.py"), run_name="__main__")
+        return
+    default_input = ROOT / "examples" / "operating-story" / "input.json"
+    source = args.input or default_input
+    output = args.output or (ROOT / ".test-output" / "report-layouts")
+    raw = json.loads(source.read_text(encoding="utf-8-sig"))
+    if source == default_input:
         raw.setdefault("same_store_metric", "同店营业额")
-    args.output.mkdir(parents=True, exist_ok=True)
+    output.mkdir(parents=True, exist_ok=True)
     for name, report in layouts(raw).items():
-        (args.output / name).write_text(report, encoding="utf-8", newline="\n")
+        (output / name).write_text(report, encoding="utf-8", newline="\n")
 
 
 if __name__ == "__main__":

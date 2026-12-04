@@ -1,0 +1,385 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>见数 · 复杂图表与选型图谱</title>
+<style>:root {
+  --paper:#f8efe6; --surface:#fff9f4; --ink:#332328; --muted:#675052; --grid:#dfcdc7;
+  --accent:#882255; --accent2:#332288; --neutral:#826c70; --positive:#305443; --negative:#9a4332;
+  --seq1:#eacbd7; --seq2:#dda9bc; --seq3:#bc7396;
+  background:var(--paper); color:var(--ink); font:16px/1.65 "Microsoft YaHei UI","PingFang SC",sans-serif;
+  font-variant-numeric:tabular-nums;
+}
+* {box-sizing:border-box}
+body,figure,h1,h2,p {margin:0}
+a {color:inherit;text-underline-offset:4px}
+[hidden] {display:none!important}
+.mast, main, footer {max-width:1350px;margin:auto;padding-inline:clamp(20px,5vw,65px)}
+.mast {display:flex;gap:24px;align-items:center;flex-wrap:wrap;padding-block:14px;border-bottom:1px solid var(--grid)}
+.mast strong {font-size:24px;letter-spacing:.09em}
+nav,.toolbar {display:flex;align-items:center;flex-wrap:wrap;gap:15px;font-size:14px}
+.toolbar {margin-left:auto}
+.intro {padding:23px 0 25px;border-bottom:5px solid var(--accent)}
+h1,h2 {letter-spacing:-.045em;line-height:1.12}
+h1 {font-size:clamp(37px,5.2vw,66px);margin:7px 0 12px}
+h2 {font-size:clamp(32px,4.8vw,60px);margin:7px 0 15px}
+.lead {color:var(--muted);max-width:48em}
+.context {font-size:13px;font-weight:750;letter-spacing:.1em;color:var(--muted)}
+article {padding:32px 0 38px;border-bottom:1px solid var(--neutral);scroll-margin-top:14px}
+article header>p:last-child {max-width:70ch;color:var(--muted)}
+#cohort h2,#research h2 {font-family:"Songti SC",SimSun,Georgia,serif}
+.controls {display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:18px;font-size:14px}
+button,select {font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--neutral);border-radius:3px;padding:4px 8px}
+button {cursor:pointer}
+output {color:var(--muted)}
+input[type=range] {accent-color:var(--accent);max-width:70vw}
+:focus-visible {outline:2px solid var(--accent);outline-offset:3px}
+.split {display:grid;grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:24px;align-items:start}
+.split,article>figure {margin-top:15px}
+figure, .readout {min-width:0;border-top:1px solid var(--grid);padding:10px 0}
+figcaption {font-weight:700;font-size:15px;margin-bottom:6px}
+svg {display:block;width:100%;height:auto;overflow:visible}
+svg text {font-family:"Microsoft YaHei UI",sans-serif;font-size:15px;fill:var(--ink)}
+svg .small {font-size:13px;fill:var(--muted)}
+.grid {stroke:var(--grid);stroke-width:1}
+.baseline {stroke:var(--neutral);stroke-width:1.25;stroke-dasharray:5 4}
+.series {fill:none;stroke:var(--accent);stroke-width:2.5}
+.secondary {stroke:var(--accent2)}
+.dot {fill:var(--surface);stroke:var(--accent);stroke-width:2}
+.selected {fill:var(--accent);stroke:var(--surface);stroke-width:1}
+.label-active {font-weight:750}
+.method {color:var(--muted);font-size:13px;padding-top:8px}
+.large {font:700 clamp(33px,4.2vw,59px)/1.12 Georgia,serif;color:var(--accent);letter-spacing:-.055em}
+.readout {border-top:3px solid var(--accent);padding:12px 0 0 14px}
+.readout #ret-detail,.readout #ret-alt {margin-top:10px;font-size:14px;color:var(--muted)}
+.matrix-wrap,details {overflow-x:auto}
+table {width:100%;border-collapse:collapse;text-align:right;font-size:14px}
+th,td {padding:6px 10px;border-bottom:1px solid var(--grid)}
+th:first-child {text-align:left}
+#matrix td {min-width:76px}
+#matrix .in-scope {outline:1px solid var(--accent);outline-offset:-2px;font-weight:750}
+#matrix .unready {color:var(--muted);background:repeating-linear-gradient(135deg,transparent 0 6px,var(--grid) 6px 7px)}
+#matrix button {border:0;background:transparent;padding:0}
+#matrix button[aria-pressed=true] {text-decoration:underline;text-decoration-thickness:2px}
+.route-stroke {fill:none;stroke:var(--accent);opacity:.45;transition:opacity 170ms ease}
+.route-stroke.group-b {stroke:var(--accent2)}
+.route-stroke.muted-route {opacity:.085}
+.route-stroke.active-route {opacity:.89}
+.flow-node {fill:var(--ink)}
+.threshold {stroke:var(--accent2);stroke-dasharray:4 3;stroke-width:2}
+.forest-band {fill:color-mix(in srgb,var(--accent2),var(--surface) 87%)}
+.interval {stroke:var(--accent);stroke-width:2.3}
+.point {fill:var(--accent)}
+.negative .interval {stroke:var(--accent2)}
+.negative .point {fill:var(--accent2)}
+details {margin-top:12px;border-top:1px solid var(--grid)}
+summary {cursor:pointer;font-size:14px;font-weight:700;padding:8px 0}
+footer {padding-block:14px;color:var(--muted);font-size:13px}
+@media(max-width:790px){.split{grid-template-columns:1fr;gap:10px}.toolbar{margin-left:0}.mast{gap:12px}article{padding-block:24px}}
+@media(min-width:950px){.mast{position:sticky;top:0;background:var(--paper);z-index:2}article{scroll-margin-top:79px}}
+@media(prefers-reduced-motion:reduce){.route-stroke{transition:none}}
+@media print{.mast,.controls{display:none}article{break-inside:avoid;print-color-adjust:exact}}
+</style>
+<header class="mast">
+  <strong>见数</strong>
+  <nav aria-label="图谱索引"><a href="#capacity">服务负荷</a><a href="#cohort">批次留存</a><a href="#routes">工单路径</a><a href="#research">试点效果</a></nav>
+  <div class="toolbar" data-action hidden><label for="theme">配色</label><select id="theme"><option value="wine-brief">酒红经营简报</option><option value="harbor-finance">港湾财务</option><option value="copper-retail">陶铜零售</option><option value="azure-growth">晴蓝增长</option><option value="moss-monitor">苔绿运营监测</option><option value="violet-editorial">紫墨编辑复盘</option><option value="ink-research">墨青</option></select><a id="download" download="见数复杂图表数据.json">下载数据</a></div>
+</header>
+<main>
+  <header class="intro">
+    <h1>复杂选图图谱</h1>
+    <p class="lead">四种容易误判的经营问题。换周次、重排批次、追踪工单，或者移动实用门槛。</p>
+    <noscript><p>静态读数和明细可在各案例下展开。图面与联动需要 JavaScript。</p></noscript>
+  </header>
+  <article id="capacity">
+    <header><p class="context">服务负荷 · 连线散点与时间轴</p><h2>第 4 周首次观测到超线</h2><p>负荷 95%，P90 等待 38 分钟。第 3 周等待时长未上报，真实的首次超线时间尚不能确定。</p></header>
+    <div class="controls" data-action hidden><label for="week">核查周次</label><select id="week"></select><output id="week-status"></output></div>
+    <div class="split capacity-view"><figure><figcaption>同周负荷与等待</figcaption><div id="scatter"></div></figure><figure><figcaption>按周核对两个量</figcaption><div id="timelines"></div></figure></div>
+    <p class="method">缺报周的等待线断开。时间轨道等距，负荷和等待使用各自清楚标出的刻度。轨迹的共同移动只用于监测。</p>
+    <details><summary>查看 7 周原始读数</summary><table><thead><tr><th scope="col">周次</th><th scope="col">负荷（%）</th><th scope="col">P90 等待（分钟）</th></tr></thead><tbody><tr><th scope="row">第1周</th><td>70</td><td>19</td></tr><tr><th scope="row">第2周</th><td>82</td><td>26</td></tr><tr><th scope="row">第3周</th><td>92</td><td>未上报</td></tr><tr><th scope="row">第4周</th><td>95</td><td>38</td></tr><tr><th scope="row">第5周</th><td>88</td><td>33</td></tr><tr><th scope="row">第6周</th><td>80</td><td>28</td></tr><tr><th scope="row">第7周</th><td>76</td><td>22</td></tr></tbody></table></details>
+  </article>
+  <article id="cohort">
+    <header><p class="context">增长留存 · 三角矩阵与共同批次</p><h2>比较 M1 到 M2，<br>先把批次固定下来</h2><p>截至 6 月末，只有 3 月和 4 月批次已经成熟到 M2。全量 M1 会额外混入 5 月。</p></header>
+    <div class="controls" data-action hidden><label for="age">比较至</label><select id="age"><option value="1">M1</option><option value="2" selected>M2</option><option value="3">M3</option></select><label for="cohort-axis">横轴</label><select id="cohort-axis"><option value="age">加入后月龄</option><option value="calendar">日历月</option></select></div>
+    <div class="split">
+      <figure><figcaption id="cohort-caption">加入后各月的原始回访率</figcaption><div id="matrix"></div></figure>
+      <aside class="readout"><p class="context">固定共同批次</p><p class="large" id="ret-rate">70.0% → 57.7%</p><p id="ret-detail" role="status">3 月、4 月 · 182 → 150 人，同分母 260 人</p><div id="ret-alt"></div></aside>
+    </div>
+    <p class="method">人数按同批次有效回访计。加入人数是固定分母。按日历月重排时仍用框标出同一批次、同一月龄的观察。</p>
+    <details><summary>查看原始批次人数</summary><table><thead><tr><th scope="col">加入批次</th><th scope="col">M0</th><th scope="col">M1</th><th scope="col">M2</th><th scope="col">M3</th></tr></thead><tbody><tr><th scope="row">3 月</th><td>100</td><td>70</td><td>54</td><td>49</td></tr><tr><th scope="row">4 月</th><td>160</td><td>112</td><td>96</td><td>未成熟</td></tr><tr><th scope="row">5 月</th><td>250</td><td>200</td><td>未成熟</td><td>未成熟</td></tr><tr><th scope="row">6 月</th><td>300</td><td>未成熟</td><td>未成熟</td><td>未成熟</td></tr></tbody></table></details>
+  </article>
+  <article id="routes">
+    <header><p class="context">工单履约 · 可追溯三阶段路径</p><h2>42 件补件后办完，<br>其中 38 件走过人工核验</h2><p>另外 56 件直接完成，2 件仍待结束。选择一条路径，核对它经过哪些节点、期末状态和真实件数。</p></header>
+    <div class="controls" data-action hidden><label for="route">追踪路径</label><select id="route"><option value="">全部路径</option></select><button type="button" id="route-clear">恢复全部</button><output id="route-status"></output></div>
+    <figure><figcaption>100 件工单的实际路径 · 带宽代表件数</figcaption><div id="flow"></div></figure>
+    <p class="method">同一件工单在入口、核验、期末各出现一次。期末仍待结束保留在分母；路径只描述经过的步骤。</p>
+    <details><summary>查看六组路径和件数</summary><table><thead><tr><th scope="col">路径</th><th scope="col">入口</th><th scope="col">核验</th><th scope="col">期末状态</th><th scope="col">件数</th></tr></thead><tbody><tr><th scope="row">R1</th><td>线上</td><td>自助核验</td><td>直接完成</td><td>46</td></tr><tr><th scope="row">R2</th><td>线上</td><td>人工核验</td><td>补件后完成</td><td>20</td></tr><tr><th scope="row">R3</th><td>线上</td><td>人工核验</td><td>直接完成</td><td>10</td></tr><tr><th scope="row">R4</th><td>柜台</td><td>人工核验</td><td>补件后完成</td><td>18</td></tr><tr><th scope="row">R5</th><td>柜台</td><td>自助核验</td><td>补件后完成</td><td>4</td></tr><tr><th scope="row">R6</th><td>柜台</td><td>人工核验</td><td>仍待结束</td><td>2</td></tr></tbody></table></details>
+  </article>
+  <article id="research">
+    <header><p class="context">节电试点 · 效果估计与推广门槛</p><h2>点估计为正，<br>区间下限达到推广门槛了吗？</h2><p>比较新工艺相对基线的节电率差。0 代表无差值，默认 3 个百分点是示例最低实用门槛。</p></header>
+    <div class="controls" data-action hidden><label for="threshold">最低实用差</label><input id="threshold" type="range" min="1" max="6" step="0.5" value="3"><output id="threshold-status"></output></div>
+    <figure><figcaption>点估计与 95% 置信区间 · 节电率差（百分点）</figcaption><div id="forest"></div></figure>
+    <p class="method">图中区间来自合成研究摘要。门槛仅用于判读，拖动不会重估差值、区间和样本数。跨 0 不代表相等。</p>
+    <details><summary>查看四种材料的研究摘要</summary><table><thead><tr><th scope="col">材料</th><th scope="col">独立配对数</th><th scope="col">差值（百分点）</th><th scope="col">95% 区间下限</th><th scope="col">95% 区间上限</th></tr></thead><tbody><tr><th scope="row">纸基</th><td>28</td><td>5.8</td><td>3.1</td><td>8.5</td></tr><tr><th scope="row">纤维板</th><td>24</td><td>3.4</td><td>0.9</td><td>5.9</td></tr><tr><th scope="row">再生混料</th><td>21</td><td>0.8</td><td>-1.6</td><td>3.2</td></tr><tr><th scope="row">复合膜</th><td>26</td><td>-3.0</td><td>-4.8</td><td>-1.2</td></tr></tbody></table></details>
+  </article>
+</main>
+<footer>四组均为合成输入。图表、摘要与明细均由这些输入制作。</footer>
+<script type="application/json" id="source">{
+  "capacity": {
+    "periods":["第1周","第2周","第3周","第4周","第5周","第6周","第7周"],
+    "load":[70,82,92,95,88,80,76],
+    "wait":[19,26,null,38,33,28,22],
+    "limit":30
+  },
+  "cohorts": [
+    {"month":"3 月","n":100,"counts":[100,70,54,49]},
+    {"month":"4 月","n":160,"counts":[160,112,96,null]},
+    {"month":"5 月","n":250,"counts":[250,200,null,null]},
+    {"month":"6 月","n":300,"counts":[300,null,null,null]}
+  ],
+  "routes": [
+    {"id":"R1","steps":["线上","自助核验","直接完成"],"n":46},
+    {"id":"R2","steps":["线上","人工核验","补件后完成"],"n":20},
+    {"id":"R3","steps":["线上","人工核验","直接完成"],"n":10},
+    {"id":"R4","steps":["柜台","人工核验","补件后完成"],"n":18},
+    {"id":"R5","steps":["柜台","自助核验","补件后完成"],"n":4},
+    {"id":"R6","steps":["柜台","人工核验","仍待结束"],"n":2}
+  ],
+  "research": [
+    {"material":"纸基","pairs":28,"effect":5.8,"low":3.1,"high":8.5},
+    {"material":"纤维板","pairs":24,"effect":3.4,"low":0.9,"high":5.9},
+    {"material":"再生混料","pairs":21,"effect":0.8,"low":-1.6,"high":3.2},
+    {"material":"复合膜","pairs":26,"effect":-3.0,"low":-4.8,"high":-1.2}
+  ]
+}
+</script>
+<script type="application/json" id="themes">{"wine-brief": {"id": "wine-brief", "name": "酒红经营简报", "use": "管理层快扫目标差，浅冷灰、单重点、右栏大数", "paper": "#EFF0F2", "surface": "#F9FAFC", "ink": "#332328", "muted": "#675052", "grid": "#DFCDC7", "accent": "#882255", "accent2": "#332288", "positive": "#305443", "negative": "#9A4332", "neutral": "#826C70", "categorical": ["#882255", "#332288", "#556564", "#A3593D", "#6D536D", "#79663A", "#396857", "#795246"], "sequential": ["#F9E9E9", "#EACBD7", "#DDA9BC", "#BC7396", "#A24575", "#882255"], "diverging": ["#9A4332", "#CD887A", "#F7ECE4", "#7EAA96", "#305443"], "attribution": "重点色取样 Paul Tol Muted（酒红、靛蓝）；原色见 https://sronpersonalpages.nl/~pault/。角色与其余配色由见数设计。"}, "harbor-finance": {"id": "harbor-finance", "name": "港湾财务", "use": "预算差额、现金流、成本与对账。底色冷白，参照用灰蓝，差额用独立正负色。", "paper": "#F2F5F8", "surface": "#FFFFFF", "ink": "#243748", "muted": "#4C6070", "grid": "#D3DDE5", "accent": "#254F71", "accent2": "#866225", "positive": "#33624F", "negative": "#963E32", "neutral": "#6A7C89", "categorical": ["#254F71", "#866225", "#33624F", "#963E32", "#665B87", "#6B5A50", "#376775", "#7C4966"], "sequential": ["#EAF1F7", "#C8D8E5", "#A2BED0", "#7299B6", "#487493", "#254F71"], "diverging": ["#963E32", "#D39B87", "#F2F5F8", "#90AF9D", "#33624F"]}, "copper-retail": {"id": "copper-retail", "name": "陶铜零售", "use": "门店、品类和渠道结构。浅冷灰配陶铜与橄榄，门店比较另保留形状和名称。", "paper": "#EFF0F2", "surface": "#F9FAFC", "ink": "#3B2D27", "muted": "#635448", "grid": "#DED0BE", "accent": "#963F2B", "accent2": "#536236", "positive": "#34624B", "negative": "#992F48", "neutral": "#88715F", "categorical": ["#963F2B", "#536236", "#73527D", "#336579", "#8A5C21", "#974E66", "#625344", "#4B6960"], "sequential": ["#FBEADB", "#EFCCB4", "#DEA788", "#C47B57", "#AD5638", "#963F2B"], "diverging": ["#992F48", "#CE96A1", "#EFF0F2", "#96B69E", "#34624B"]}, "azure-growth": {"id": "azure-growth", "name": "晴蓝增长", "use": "漏斗、留存和渠道分析。冷白加群青与浆果紫，成熟度和缺报独立标记。", "paper": "#EFF4F8", "surface": "#FFFFFF", "ink": "#233448", "muted": "#4E5E71", "grid": "#D4E0E9", "accent": "#28539B", "accent2": "#963A71", "positive": "#306650", "negative": "#9F402C", "neutral": "#718098", "categorical": ["#28539B", "#963A71", "#36715E", "#9F402C", "#765D30", "#655697", "#326F81", "#6F5D52"], "sequential": ["#EDF3FF", "#CDDBF4", "#A7BEE6", "#7D9FD3", "#547CB8", "#28539B"], "diverging": ["#9F402C", "#DEA78D", "#EFF4F8", "#94B8A7", "#306650"]}, "moss-monitor": {"id": "moss-monitor", "name": "苔绿运营监测", "use": "屏幕监测和共享尺度小多图；打印切回浅底松绿", "paper": "#202720", "surface": "#272E24", "ink": "#F2F2D9", "muted": "#CCCDB5", "grid": "#57614E", "accent": "#D9F0A3", "accent2": "#ADDD8E", "positive": "#ADDD8E", "negative": "#FFBB96", "neutral": "#A4AC94", "categorical": ["#D9F0A3", "#F9C582", "#BBD5EA", "#E7B5CD", "#ADDD8E", "#F4DFAE", "#ABC1C4", "#CCBCEC"], "sequential": ["#485340", "#626F53", "#7E8A60", "#A0AD72", "#ADDD8E", "#D9F0A3"], "diverging": ["#FFBB96", "#B78369", "#4D5445", "#8AA46E", "#D9F0A3"], "print_theme": "grove", "attribution": "绿调取样 ColorBrewer YlGn（© Cynthia Brewer、Mark Harrower、The Pennsylvania State University，https://colorbrewer2.org/）；角色与其他颜色由见数设计。"}, "violet-editorial": {"id": "violet-editorial", "name": "紫墨编辑复盘", "use": "深读长文、可审阅的费用或贡献分解", "paper": "#F9FAFC", "surface": "#F9FAFC", "ink": "#2C2635", "muted": "#5D5364", "grid": "#DED7DF", "accent": "#542788", "accent2": "#A45006", "positive": "#46644D", "negative": "#A45006", "neutral": "#786380", "categorical": ["#542788", "#A45006", "#446965", "#7A536C", "#676C4D", "#8A5B29", "#4A5876", "#685C59"], "sequential": ["#F3EDF5", "#E2D9EA", "#CAC0DF", "#B2ABD2", "#7960A5", "#542788"], "diverging": ["#A45006", "#FDB863", "#F9FAFC", "#B2ABD2", "#542788"], "attribution": "紫、灰紫和橙色取样 ColorBrewer PuOr（© Cynthia Brewer、Mark Harrower、The Pennsylvania State University，https://colorbrewer2.org/）；角色与其他颜色由见数设计。"}, "ink-research": {"id": "ink-research", "name": "墨青", "use": "论文图、区间估计和方法核查。白底、墨青和褐橙，保留灰度分辨。", "paper": "#FAFAF7", "surface": "#FFFFFF", "ink": "#263135", "muted": "#536066", "grid": "#D5DDDE", "accent": "#185967", "accent2": "#925016", "positive": "#33644D", "negative": "#9E4551", "neutral": "#68787C", "categorical": ["#185967", "#925016", "#6B527E", "#38704F", "#9E4551", "#525E86", "#5D6664", "#796347"], "sequential": ["#ECF3F2", "#CEDFDB", "#AACAC5", "#81B0AC", "#548987", "#185967"], "diverging": ["#9E4551", "#D4A2A8", "#FAFAF7", "#96B8AB", "#33644D"]}}</script>
+<script>'use strict';
+
+const q = id => document.getElementById(id);
+const raw = q('source').textContent;
+const data = JSON.parse(raw);
+const themes = JSON.parse(q('themes').textContent);
+const sum = values => values.reduce((a,b) => a+b,0);
+const esc = value => String(value).replace(/[&<>"']/g, char => ({
+  '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'
+})[char]);
+const pct = (num, den) => den > 0 ? (100 * num / den).toFixed(1) + '%' : '无分母';
+const pctSigned = n => (n > 0 ? '+' : '') + n.toFixed(1);
+
+function chart(name, width, height, body) {
+  return `<svg viewBox="0 0 ${width} ${height}" role="img" aria-label="${esc(name)}">${body}</svg>`;
+}
+function line(x1,y1,x2,y2,cls) {
+  return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="${cls}"/>`;
+}
+function text(x,y,label,cls='',anchor='start') {
+  return `<text x="${x}" y="${y}" text-anchor="${anchor}" class="${cls}">${esc(label)}</text>`;
+}
+function dot(x,y,r,cls,extra='') {
+  return `<circle cx="${x}" cy="${y}" r="${r}" class="${cls}" ${extra}/>`;
+}
+function poly(points, cls, extra='') {
+  if (points.length < 2) return '';
+  return `<polyline points="${points.map(p=>p.join(',')).join(' ')}" class="${cls}" ${extra}/>`;
+}
+function paths(values, point, cls, extra='') {
+  let chunk = [];
+  let drawn = '';
+  values.forEach((n,i) => {
+    if (n === null) {
+      drawn += poly(chunk, cls, extra);
+      chunk = [];
+    } else chunk.push(point(n,i));
+  });
+  return drawn + poly(chunk,cls,extra);
+}
+function useTheme(id) {
+  const theme = themes[id];
+  if (!theme) return;
+  const style = document.documentElement.style;
+  for (const role of ['paper','surface','ink','muted','grid','accent','accent2','neutral','positive','negative']) {
+    style.setProperty('--'+role,theme[role]);
+  }
+  theme.sequential.slice(1,4).forEach((color,i)=>style.setProperty('--seq'+(i+1),color));
+  document.documentElement.dataset.theme = id;
+}
+q('theme').onchange = event => useTheme(event.target.value);
+useTheme(q('theme').value);
+q('download').href = 'data:application/json;charset=utf-8,' + encodeURIComponent(raw);
+document.querySelectorAll('[data-action]').forEach(node => { node.hidden = false; });
+
+const capacity = data.capacity;
+capacity.periods.forEach((period,i)=>q('week').add(new Option(period,i)));
+q('week').value = '3';
+function renderCapacity(i) {
+  const x = n => 72 + (n-60)*12.8;
+  const y = n => 260-n*5.05;
+  const scatter = [
+    '<defs><marker id="arrow" markerWidth="6" markerHeight="6" refX="2" refY="2" orient="auto"><path d="M0,0 L4,2 L0,4 Z" fill="var(--accent)"/></marker></defs>',
+    text(8,17,'P90 等待（分钟）','small')
+  ];
+  for (const n of [0,10,20,30,40]) {
+    scatter.push(line(72,y(n),584,y(n),'grid'),text(63,y(n)+4,n,'small','end'));
+  }
+  for (const n of [60,70,80,90,100]) {
+    scatter.push(line(x(n),44,x(n),260,'grid'),text(x(n),281,n+'%','small','middle'));
+  }
+  scatter.push(line(72,y(capacity.limit),584,y(capacity.limit),'baseline'),
+    text(78,y(capacity.limit)-8,'30 分钟服务线','small'),
+    text(589,303,'服务负荷','small','end'));
+  scatter.push(paths(capacity.wait,(n,j)=>[x(capacity.load[j]),y(n)],'series','marker-mid="url(#arrow)" marker-end="url(#arrow)"'));
+  capacity.wait.forEach((n,j) => {
+    if (n === null) return;
+    const isChosen = j === i;
+    scatter.push(dot(x(capacity.load[j]),y(n),isChosen?7:4,isChosen?'selected':'dot',`data-week="${j+1}"`),
+      text(x(capacity.load[j])+7,y(n)-7,String(j+1),isChosen?'label-active':'small'));
+  });
+  q('scatter').innerHTML = chart('每个点是同一周的一对观测。第三周没有 P90 点。',620,312,scatter.join(''));
+
+  const tx = j => 66 + j*51;
+  const ly = n => 111-(n-60)*1.63;
+  const wy = n => 261-n*1.63;
+  const time = [text(8,17,'负荷 · %','small'),text(8,157,'P90 等待 · 分钟','small')];
+  for (const [ticks, fy] of [[[60,80,100],ly],[[0,25,50],wy]]) {
+    ticks.forEach(n=>time.push(line(65,fy(n),372,fy(n),'grid'),text(54,fy(n)+4,n,'small','end')));
+  }
+  time.push(line(65,wy(capacity.limit),372,wy(capacity.limit),'baseline'),
+    line(tx(i),41,tx(i),261,'baseline'),
+    poly(capacity.load.map((n,j)=>[tx(j),ly(n)]),'series secondary'),
+    paths(capacity.wait,(n,j)=>[tx(j),wy(n)],'series'),
+    dot(tx(i),ly(capacity.load[i]),5,'selected'));
+  capacity.periods.forEach((_,j)=>time.push(text(tx(j),284,String(j+1),'small','middle')));
+  time.push(capacity.wait[i] === null ? text(tx(i),217,'未上报','small','middle') : dot(tx(i),wy(capacity.wait[i]),5,'selected'));
+  if (i !== 2) time.push(text(tx(2),255,'缺报','small','middle'));
+  q('timelines').innerHTML=chart('两个量按周对齐，使用各自的范围与单位。',404,312,time.join(''));
+  const wait = capacity.wait[i];
+  q('week-status').value = capacity.periods[i] + ' · 负荷 ' + capacity.load[i] + '% · ' +
+    (wait === null ? 'P90 等待未上报' : 'P90 等待 '+wait+' 分钟' + (wait > capacity.limit?'，超线':''));
+}
+q('week').onchange = event => renderCapacity(Number(event.target.value));
+renderCapacity(Number(q('week').value));
+
+function renderCohort(age) {
+  const calendar = q('cohort-axis').value === 'calendar';
+  const eligible = data.cohorts.filter(item=>item.n>0 &&
+    Number.isFinite(item.counts[age-1]) && Number.isFinite(item.counts[age]));
+  const base = sum(eligible.map(row=>row.n));
+  const previous = sum(eligible.map(row=>row.counts[age-1]));
+  const current = sum(eligible.map(row=>row.counts[age]));
+  const mixed = data.cohorts.filter(row=>row.n>0&&Number.isFinite(row.counts[age-1]));
+  const mixedBase = sum(mixed.map(row=>row.n));
+  const mixedCount = sum(mixed.map(row=>row.counts[age-1]));
+  const pressed = document.activeElement?.dataset.matrixAge;
+  const ages = [0,1,2,3].map(i=>`<th scope="col">${calendar ? esc(data.cohorts[i].month) : i===0?'M0':
+    `<button type="button" data-matrix-age="${i}" aria-label="比较到 M${i}" aria-pressed="${i===age}">M${i}</button>`}</th>`).join('');
+  const table = data.cohorts.map((row,offset)=>`<tr><th scope="row">${esc(row.month)} · ${row.n} 人</th>${
+    [0,1,2,3].map(col=>{
+      const i = calendar ? col-offset : col;
+      if (i<0) return '<td class="unready">尚未入组</td>';
+      const n = row.counts[i];
+      if (n===null) return `<td class="unready">${calendar?'未上报':'未成熟'}</td>`;
+      const active = eligible.includes(row) && (i===age || i===age-1);
+      const fill = n/row.n >= .8 ? 'seq3' : n/row.n >= .6 ? 'seq2' : 'seq1';
+      return `<td data-age="${i}" class="${active?'in-scope':''}" style="background:color-mix(in srgb,var(--${fill}),var(--surface) 60%)">${pct(n,row.n)}</td>`;
+    }).join('')}</tr>`).join('');
+  q('matrix').innerHTML = `<div class="matrix-wrap"><table><thead><tr><th scope="col">加入批次</th>${ages}</tr></thead><tbody>${table}</tbody></table></div>`;
+  q('cohort-caption').textContent = calendar ? '同一组回访结果按日历月重排' : '加入后各月的原始回访率';
+  q('ret-rate').textContent = base ? pct(previous,base) + ' → ' + pct(current,base) : '暂无可比';
+  q('ret-detail').textContent = eligible.length
+    ? eligible.map(row=>row.month).join('、') + ' · M'+(age-1)+' → M'+age+' · ' +
+      previous+' → '+current+' 人，分母同为 '+base+' 人'
+    : '两端没有共同可比、已上报且分母有效的批次。';
+  q('ret-alt').textContent = mixedBase ? '如果把所有成熟并上报到 M'+(age-1)+' 的批次放在一起，会读到 '+pct(mixedCount,mixedBase)+
+    '（'+mixedCount+'/'+mixedBase+'）。' + (mixedBase!==base?'覆盖范围不同。':'此处覆盖范围相同。') : '';
+  q('age').value = age;
+  if (pressed) q('matrix').querySelector(`[data-matrix-age="${pressed}"]`)?.focus();
+}
+q('age').onchange = event => renderCohort(Number(event.target.value));
+q('matrix').onclick = event => {
+  const button = event.target.closest('[data-matrix-age]');
+  if (button) renderCohort(Number(button.dataset.matrixAge));
+};
+q('cohort-axis').onchange = () => renderCohort(Number(q('age').value));
+renderCohort(Number(q('age').value));
+
+const flowTotal = sum(data.routes.map(row=>row.n));
+const positions = [150,430,710];
+const nodeLabels = ['入口','核验','期末状态'];
+const unit = 2.15;
+const lanes = positions.map((x,i)=>{
+  const map = new Map();
+  const nodes = [...new Set(data.routes.map(row=>row.steps[i]))];
+  let y = 52;
+  nodes.forEach(name=>{
+    const count = sum(data.routes.filter(row=>row.steps[i]===name).map(row=>row.n));
+    map.set(name,{x,y,cursor:y,count});
+    y += count*unit+27;
+  });
+  return map;
+});
+const flows = data.routes.map(row=>{
+  const height = row.n*unit;
+  const coords = row.steps.map((stage,i)=>{
+    const node = lanes[i].get(stage);
+    const point = [node.x,node.cursor+height/2];
+    node.cursor += height;
+    return point;
+  });
+  const [[x0,y0],[x1,y1],[x2,y2]] = coords;
+  const route = `M${x0},${y0} C${x0+110},${y0} ${x1-110},${y1} ${x1},${y1} C${x1+110},${y1} ${x2-110},${y2} ${x2},${y2}`;
+  q('route').add(new Option(row.steps.join(' → ')+' · '+row.n+' 件',row.id));
+  const group = row.steps[1]==='人工核验'?'group-b':'';
+  return `<path class="route-stroke ${group}" d="${route}" stroke-width="${height}" data-id="${row.id}" data-count="${row.n}"><title>${esc(row.steps.join(' → '))} · ${row.n} 件</title></path>`;
+});
+const nodeMarks = lanes.flatMap((map,i)=>{
+  const labels = [text(positions[i],25,nodeLabels[i],'label-active','middle')];
+  for (const [name,n] of map) {
+    const left = i===0;
+    labels.push(`<rect class="flow-node" x="${n.x-4}" y="${n.y}" width="8" height="${n.count*unit}"/>`,
+      text(n.x+(left?-12:13),n.y+(i===1?15:Math.max(10,n.count*unit/2)),name+' '+n.count,'small',left?'end':'start'));
+  }
+  return labels;
+});
+q('flow').innerHTML = chart('三阶段路径，带宽是完整路径组的工单数。',882,338,flows.join('')+nodeMarks.join(''));
+function renderRoute(id) {
+  const row = data.routes.find(r=>r.id===id);
+  q('flow').querySelectorAll('.route-stroke').forEach(path=>{
+    path.classList.toggle('active-route',path.dataset.id===id);
+    path.classList.toggle('muted-route',!!row&&path.dataset.id!==id);
+  });
+  q('route').value = id;
+  q('route-status').value = row ? row.steps.join(' → ')+' · '+row.n+' / '+flowTotal+' 件' : '全部 '+flowTotal+' 件';
+  q('route-clear').disabled = !row;
+}
+q('route').onchange = event => renderRoute(event.target.value);
+q('route-clear').onclick = () => { renderRoute(''); q('route').focus(); };
+renderRoute('');
+
+function renderResearch(limit) {
+  const x = n => 150 + (n+6)*34;
+  const items = [
+    `<rect class="forest-band" x="${x(limit)}" y="29" width="${x(10)-x(limit)}" height="169"/>`,
+    text(x(0)-8,17,'0 · 无差值','small','end'),
+    text(x(limit)+6,17,'门槛 '+limit+' pp','small'),
+    text(720,17,'点估计 [95% 区间]','small'),
+    line(x(0),26,x(0),198,'baseline'),
+    line(x(limit),26,x(limit),198,'threshold')
+  ];
+  for (const n of [-6,-3,0,3,6,9]) items.push(text(x(n),218,n,'small','middle'));
+  data.research.forEach((row,i)=>{
+    const y=47+43*i;
+    items.push(`<g class="${row.high<0?'negative':''}" data-material="${esc(row.material)}" data-effect="${row.effect}">`,
+      text(4,y+4,row.material),text(4,y+20,'n='+row.pairs+' 对','small'),
+      line(x(row.low),y,x(row.high),y,'interval'),line(x(row.low),y-4,x(row.low),y+4,'interval'),
+      line(x(row.high),y-4,x(row.high),y+4,'interval'),dot(x(row.effect),y,5,'point'),
+      text(720,y+4,pctSigned(row.effect)+' ['+pctSigned(row.low)+', '+pctSigned(row.high)+']'),
+      text(720,y+20,row.low>=limit?'区间达到门槛':row.high<limit?'区间低于门槛':'区间跨实用门槛','small'),'</g>');
+  });
+  q('forest').innerHTML=chart('四组估计及其九十五百分比区间。虚线分别是零和当前实用门槛。',960,234,items.join(''));
+  q('threshold-status').value = limit + ' 个百分点 · '+data.research.filter(row=>row.low>=limit).length+' 项区间达到门槛';
+}
+q('threshold').oninput = event => renderResearch(Number(event.target.value));
+renderResearch(Number(q('threshold').value));
+</script>
+</html>

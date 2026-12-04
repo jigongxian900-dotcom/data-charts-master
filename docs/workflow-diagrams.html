@@ -43,7 +43,7 @@ footer{padding:14px 0;color:var(--muted);font-size:.83rem}
 <footer id="source"></footer>
 </main>
 <script type="application/json" id="model">{"title": "费用申请怎么过审", "purpose": "同一流程分别回答审批怎么走、由谁接手，以及哪些申请实际回到补件。", "source": "原创合成。每组路径代表互不重叠的申请，口径以观察期末状态为准。", "period": "11 月首周提交，状态截至 11 月 15 日", "unit": "笔", "roles": ["申请人", "预算岗", "部门负责人", "财务"], "nodes": [{"id": "submit", "label": "提交申请", "role": "申请人", "stage": 0, "track": 0, "kind": "start"}, {"id": "budget", "label": "材料齐吗", "role": "预算岗", "stage": 1, "track": 0, "kind": "decision"}, {"id": "revise", "label": "补件", "role": "申请人", "stage": 2, "track": 1, "kind": "action"}, {"id": "approve", "label": "负责人同意吗", "role": "部门负责人", "stage": 2, "track": 0, "kind": "decision"}, {"id": "account", "label": "核对并入账", "role": "财务", "stage": 3, "track": 0, "kind": "action"}, {"id": "reject", "label": "驳回结案", "role": "部门负责人", "stage": 3, "track": 1, "kind": "end"}, {"id": "close", "label": "完成入账", "role": "财务", "stage": 4, "track": 0, "kind": "end"}], "edges": [{"from": "submit", "to": "budget"}, {"from": "budget", "to": "approve", "label": "齐全"}, {"from": "budget", "to": "revise", "label": "缺材料"}, {"from": "revise", "to": "budget", "label": "补齐重审"}, {"from": "approve", "to": "account", "label": "同意"}, {"from": "approve", "to": "reject", "label": "不同意"}, {"from": "account", "to": "close"}], "focus_node": "revise", "observations": [{"nodes": ["submit", "budget", "approve", "account", "close"], "count": 40, "state": "closed"}, {"nodes": ["submit", "budget", "revise", "budget", "approve", "account", "close"], "count": 10, "state": "closed"}, {"nodes": ["submit", "budget", "approve", "reject"], "count": 7, "state": "closed"}, {"nodes": ["submit", "budget", "revise", "budget", "approve", "reject"], "count": 3, "state": "closed"}, {"nodes": ["submit", "budget", "revise"], "count": 5, "state": "open"}]}</script>
-<script>/* ChartMotion 1.0.1 | optional, dependency-free scene transitions | SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0 */
+<script>/* ChartMotion 1.0.1 | optional, dependency-free scene transitions | MIT */
 (function (root, factory) {
   'use strict';
   var api = factory();
@@ -370,9 +370,15 @@ const summaries={
 };
 if(model.focus_node){
   const scoped=routeData.filter(p=>p.nodes.includes(model.focus_node));
+  const outcomes=new Map();
+  for(const {nodes,count,state} of scoped){
+    const label=(state==="open"?"未结停在":"结案于")+"「"+nodesById.get(nodes.at(-1)).label+"」";
+    outcomes.set(label,(outcomes.get(label)||0)+count);
+  }
   summaries.focus="实际经过「"+nodesById.get(model.focus_node).label+"」的申请有 "+quantity(coverage(scoped))+
     "，其中结案 "+quantity(coverage(scoped.filter(p=>p.state==="closed")))+"、未结 "+
-    quantity(coverage(scoped.filter(p=>p.state==="open")))+"。未结路径停在最后已知节点。";
+    quantity(coverage(scoped.filter(p=>p.state==="open")))+"。"+
+    [...outcomes].map(([label,count])=>label+" "+quantity(count)).join("；")+(outcomes.size?"。":"");
 }
 $("purpose").textContent=model.purpose;
 $("source").textContent=(model.period?model.period+"。":"")+model.source;
@@ -404,7 +410,7 @@ function position(lanes){
   }]));
   return {left,stepY,graphWidth,graphHeight,loc};
 }
-function connection(a,b,actualIndex,pairedReturn){
+function connection(a,b,actualIndex,pairedReturn,sharedBranch){
   const same=a.x===b.x,forward=b.x>a.x;
   if(same){
     const sign=b.y>a.y?1:-1;
@@ -432,6 +438,10 @@ function connection(a,b,actualIndex,pairedReturn){
     const anchor=forward?"end":"start";
     return {d:"M"+x0+" "+y0+" H"+mid+" V"+y1+" H"+x1,x:labelX,y:center-(forward?4:13),
       anchor,nx:labelX,ny:center+(forward?13:4),na:anchor};
+  }
+  if(sharedBranch){
+    return {d:"M"+x0+" "+y0+" H"+mid+" V"+y1+" H"+x1,x:x1-5,y:y1-8,
+      anchor:"end",nx:x1-5,ny:y1+15,na:"end"};
   }
   const offset=mid+delta;
   return {d:"M"+x0+" "+y0+" H"+mid+" V"+y1+" H"+x1,x:offset,y:center-(forward?7:27),
@@ -483,8 +493,17 @@ function draw(){
     markerWidth:8,markerHeight:8,orient:"auto",markerUnits:"userSpaceOnUse"});
   add(arrow,"path",{d:"M0 0 L10 5 L0 10 z",fill:colors.rule});
   const declared=new Set(model.edges.map(e=>linkKey(e.from,e.to)));
+  const branchKey=edge=>{
+    const from=loc.get(edge.from),to=loc.get(edge.to);
+    return to.x>from.x&&to.y!==from.y?edge.from+":"+Math.sign(to.y-from.y):null;
+  };
+  const branchCounts=new Map();
+  for(const edge of model.edges){
+    const key=branchKey(edge);
+    if(key)branchCounts.set(key,(branchCounts.get(key)||0)+1);
+  }
   paths=model.edges.map((e,i)=>({...e,i,geo:connection(loc.get(e.from),loc.get(e.to),i,
-    declared.has(linkKey(e.to,e.from)))}));
+    declared.has(linkKey(e.to,e.from)),branchCounts.get(branchKey(e))>1)}));
   for(const e of paths)add(svg,"path",{d:e.geo.d,fill:"none",stroke:colors.rule,"stroke-width":1.25,"marker-end":"url(#wf-arrow)"});
   renderEdges=new Map();
   for(const e of paths){
@@ -494,7 +513,7 @@ function draw(){
     const chipStyle={stroke:colors.paper,"stroke-width":5,"paint-order":"stroke",
       "font-family":"Microsoft YaHei, sans-serif","stroke-linejoin":"round"};
     const text=txt(svg,g.nx,g.ny,"",colors.accent,{"font-size":12,"font-weight":700,"text-anchor":g.na,...chipStyle});
-    if(e.label)txt(svg,g.x,g.y,e.label,colors.ink,{"font-size":12,"text-anchor":g.anchor,...chipStyle});
+    if(e.label)txt(svg,g.x,g.y,e.label,colors.ink,{"font-size":12,"text-anchor":g.anchor,"data-edge-label":id,...chipStyle});
     renderEdges.set(id,{trace,text,i:e.i});
   }
   for(const n of model.nodes)nodeShape(svg,n,loc.get(n.id),colors);

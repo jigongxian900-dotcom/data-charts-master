@@ -73,7 +73,7 @@ def build(spec):
 def main():
     parser=ArgumentParser(description=__doc__)
     parser.add_argument('--input',type=Path)
-    parser.add_argument('--output',type=Path,default=ROOT/'examples'/'chart-shapes'/'index.html')
+    parser.add_argument('--output',type=Path,default=ROOT/'examples'/'chart-shapes'/'legacy.html')
     args=parser.parse_args()
     spec=json.loads(args.input.read_text(encoding='utf-8-sig')) if args.input else sample_spec()
     args.output.parent.mkdir(parents=True,exist_ok=True)

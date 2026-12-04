@@ -1,9 +1,17 @@
 .viewport{position:fixed;inset:0;display:grid;place-items:center;background:var(--stage-surround,var(--paper,transparent))}
 .frame{position:relative;width:calc(1600px * var(--scale));height:calc(900px * var(--scale));background:var(--paper)}
-.stage{width:1600px;height:900px;zoom:var(--scale)}
-@supports not (zoom:1){.stage{transform:scale(var(--scale));transform-origin:0 0}}
+.frame>.stage{width:1600px;height:900px;zoom:var(--scale)}
+@supports not (zoom:1){.frame>.stage{transform:scale(var(--scale));transform-origin:0 0}}
 .scene{width:1600px;height:900px;position:relative;overflow:hidden;background:var(--paper);color:var(--ink)}
 .scene[hidden]{display:none}
+.page-turns{position:absolute;inset:0;z-index:2;pointer-events:none}
+.page-turns button{position:absolute;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:clamp(25px,3vw,44px);height:48px;padding:0;border:0;background:transparent;color:var(--stage-ink,#2b2522);font:500 clamp(22px,2.45vw,36px)/1 system-ui;opacity:.72;cursor:pointer;pointer-events:auto}
+.page-turns [data-action=prev]{inset-inline-start:0}
+.page-turns [data-action=next]{inset-inline-end:0}
+.page-turns button:is(:hover,:focus-visible){opacity:1}
+.page-turns button:focus-visible{outline:2px solid currentColor;outline-offset:-5px}
+.page-turns button:disabled{opacity:.24;cursor:default}
+@media print{.page-turns{display:none}}
 .variant-marks.enter{animation:arrive .38s ease-out}
 @media(prefers-reduced-motion:reduce){.variant-marks.enter{animation:none}}
 .moving .draw{stroke-dasharray:1;stroke-dashoffset:1;animation:draw var(--duration,1s) cubic-bezier(.32,.05,.28,1) var(--delay,0s) both}

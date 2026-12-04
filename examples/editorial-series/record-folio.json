@@ -1,0 +1,182 @@
+{
+  "designSystem": "record-folio",
+  "delivery": "briefing",
+  "categoryColors": {"流媒体":"#28251f","实体唱片":"#b6442d","黑胶":"#b6442d","CD":"#544f48","同步授权":"#af8965","数字下载":"#808478","其他实体":"#af8965"},
+  "title": "声音的两面",
+  "series": "美国录制音乐市场 · 2024",
+  "provenance": "来源：美国唱片业协会（RIAA）2024 年度收入报告，图 4 及年度统计表。收入为估算零售价值，出货量已扣除退货。",
+  "sources": [
+    {
+      "label": "RIAA · 2024 年度收入报告及统计表",
+      "url": "https://www.riaa.com/wp-content/uploads/2025/03/RIAA-2024Year-End-Revenue-Report.pdf"
+    }
+  ],
+  "charts": {
+    "market": {
+      "kind": "composition",
+      "unit": "百万美元",
+      "digits": 1,
+      "focus": "流媒体",
+      "rows": [
+        [
+          "流媒体",
+          14877.7
+        ],
+        [
+          "实体唱片",
+          2014.5
+        ],
+        [
+          "同步授权",
+          412.6
+        ],
+        [
+          "数字下载",
+          369.7
+        ]
+      ]
+    },
+    "subscriptions": {
+      "kind": "trajectory",
+      "unit": "百万份",
+      "digits": 1,
+      "rows": [
+        [
+          "2020",
+          75.5
+        ],
+        [
+          "2021",
+          84
+        ],
+        [
+          "2022",
+          91.6
+        ],
+        [
+          "2023",
+          96.8
+        ],
+        [
+          "2024",
+          100
+        ]
+      ]
+    },
+    "physical": {
+      "kind": "composition",
+      "unit": "百万美元",
+      "digits": 1,
+      "focus": "黑胶",
+      "rows": [
+        [
+          "黑胶",
+          1442.9
+        ],
+        [
+          "CD",
+          541.1
+        ],
+        [
+          "其他实体",
+          30.6
+        ]
+      ]
+    },
+    "units": {
+      "measureLabel": "按张数",
+      "kind": "paired",
+      "compareTo": "CD",
+      "unit": "百万张",
+      "digits": 1,
+      "periods": [
+        "2023",
+        "2024"
+      ],
+      "rows": [
+        [
+          "黑胶",
+          43.2,
+          43.6
+        ],
+        [
+          "CD",
+          32.4,
+          32.9
+        ]
+      ]
+    },
+    "value": {
+      "measureLabel": "按收入",
+      "kind": "paired",
+      "compareTo": "CD",
+      "unit": "百万美元",
+      "digits": 1,
+      "periods": [
+        "2023",
+        "2024"
+      ],
+      "rows": [
+        [
+          "黑胶",
+          1350.2,
+          1442.9
+        ],
+        [
+          "CD",
+          537.1,
+          541.1
+        ]
+      ]
+    }
+  },
+  "slides": [
+    {
+      "kind": "sleeve",
+      "title": "声音的两面",
+      "lead": "一亿份订阅的时代，\n黑胶唱片还有多大市场？",
+      "chart": "market"
+    },
+    {
+      "kind": "composition",
+      "title": "每 100 美元收入，约 84 美元来自流媒体",
+      "lead": "全市场收入约 176.7 亿美元。流媒体的收入中，约 79% 来自付费订阅服务。",
+      "chart": "market"
+    },
+    {
+      "kind": "trajectory",
+      "title": "付费订阅首次达到一亿份",
+      "lead": "四年增加 2,450 万份。2024 年比上年增加 320 万份。",
+      "chart": "subscriptions",
+      "note": "年均订阅数。家庭方案按一份计，不含受限订阅。"
+    },
+    {
+      "kind": "composition",
+      "title": "实体唱片收入，七成来自黑胶",
+      "lead": "黑胶约占全市场收入的 8.2%。只看实体唱片，黑胶占 71.6%。",
+      "chart": "physical"
+    },
+    {
+      "kind": "paired",
+      "title": "按张数，黑胶是 CD 的 1.33 倍",
+      "lead": "2024 年黑胶出货 4,360 万张，CD 为 3,290 万张。两者相差 1,070 万张。",
+      "chart": "units"
+    },
+    {
+      "kind": "paired",
+      "title": "换成收入，差距扩大到 2.67 倍",
+      "lead": "按 2024 年每张出货摊算，黑胶的估算零售收入约 33.09 美元，CD 约 16.45 美元。",
+      "chart": "value"
+    },
+    {
+      "kind": "closing",
+      "title": "实体唱片新增的收入，九成来自黑胶",
+      "lead": "2023 至 2024 年，实体唱片收入净增 1.025 亿美元，其中黑胶增加 9,270 万美元。",
+      "readout": {
+        "value": "90.4",
+        "unit": "%",
+        "label": "黑胶占实体唱片收入净增量"
+      }
+    }
+  ]
+}

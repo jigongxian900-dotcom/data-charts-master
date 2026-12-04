@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Costco 分部经营分析</title>
+<style>
+:root{--paper:#faf7f2;--ink:#241b19;--muted:#675b55;--line:#dfd6ce;--red:#9b2940;--wash:#f2e6e3;--gray:#ad918e;font:16px/1.5 "Microsoft YaHei","PingFang SC",sans-serif;color:var(--ink);background:var(--paper)}
+*{box-sizing:border-box}body{margin:0}main{max-width:1320px;margin:auto;padding:28px 42px 22px}button,select{font:inherit;color:inherit}button:focus-visible,select:focus-visible,a:focus-visible{outline:2px solid #216097;outline-offset:3px}header{display:flex;justify-content:space-between;align-items:center;gap:20px;padding-bottom:17px;border-bottom:1px solid var(--line)}.brand{font-size:20px;font-weight:800;letter-spacing:-.02em}.brand span{font-size:14px;color:var(--muted);margin-left:14px;font-weight:500}.filters{display:flex;align-items:center;gap:9px;flex-wrap:wrap}.filters label{font-size:13px;color:var(--muted)}select,.quiet{border:1px solid #cbbeb4;background:#fffdf9;border-radius:5px;padding:5px 9px}.quiet{cursor:pointer}
+.hero{display:grid;grid-template-columns:1.08fr 1fr;gap:46px;align-items:center;padding:32px 0 27px;border-bottom:1px solid var(--line)}.caps{font-size:13px;color:var(--red);letter-spacing:.12em;font-weight:750}.hero h1{font-size:clamp(30px,4vw,52px);line-height:1.13;letter-spacing:-.055em;margin:8px 0 14px}.hero p{margin:0;color:var(--muted);font-size:15px}.total{font-size:clamp(58px,8vw,105px);font-weight:760;letter-spacing:-.07em;line-height:.98;font-variant-numeric:tabular-nums;color:var(--red)}.delta small{color:var(--red);font-size:15px;margin:0 0 0 12px;font-weight:700}.delta p{margin-top:10px}.metrics{display:grid;grid-template-columns:1.14fr 1fr;gap:44px;padding:21px 0 18px}.metrics article+article{border-left:1px solid var(--line);padding-left:34px}.metrics h2,.detail h2{font-size:21px;margin:0;letter-spacing:-.025em}.desc{color:var(--muted);font-size:13px;margin:4px 0 13px}
+.bars{display:grid;gap:5px}.row{width:100%;display:grid;grid-template-columns:114px 1fr 72px;align-items:center;gap:10px;text-align:left;background:none;border:1px solid transparent;border-radius:6px;padding:6px 7px;cursor:pointer;min-height:41px}.row:hover,.row[aria-pressed=true]{background:var(--wash);border-color:#ead8d5}.row span{display:block}.track{height:19px;border-left:1px solid #9e8882}.bar{height:100%;width:var(--w);background:var(--gray);border-radius:0 3px 3px 0;transition:width .35s cubic-bezier(.2,.65,.25,1),background .2s}.leader .bar,.row[aria-pressed=true] .bar{background:var(--red)}.row b{text-align:right;font-variant-numeric:tabular-nums}.rankline{display:grid;grid-template-columns:114px 1fr 72px;gap:10px;padding:0 8px;color:var(--muted);font-size:12px}.marks{display:flex;justify-content:space-between}.marginrow{display:grid;grid-template-columns:120px 1fr 76px;gap:10px;align-items:center;min-height:43px;border-top:1px solid var(--line);font-size:14px}.marginrow strong{text-align:right;font-variant-numeric:tabular-nums}.marginrow .end{text-align:right;color:var(--red)}.marginrow span:first-child{font-weight:650}.marginrow i{font-style:normal;color:var(--muted);padding:0 5px}
+.detail{border-top:1px solid var(--line);padding:16px 0 0}.detailhead{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:8px}.detailhead span{font-weight:500;color:var(--muted);font-size:13px;margin-left:10px}.tablewrap{overflow:auto}table{width:100%;border-collapse:collapse;min-width:580px;text-align:right;font-variant-numeric:tabular-nums;font-size:14px}th,td{padding:7px 9px;border-bottom:1px solid var(--line)}th{font-weight:650}th:first-child,td:first-child{text-align:left;padding-left:0}thead th{color:var(--muted);font-size:12px}tbody tr:last-child{font-weight:750;color:var(--red)}
+footer{margin-top:13px;color:var(--muted);font-size:12px;display:flex;gap:8px 20px;flex-wrap:wrap;align-items:center}footer a,footer button{color:var(--muted)}footer button{cursor:pointer;background:none;border:0;text-decoration:underline;padding:0}.warn{color:#82253b;font-weight:650}
+@media(max-width:780px){main{padding:18px}header{align-items:flex-start;flex-direction:column}.hero{grid-template-columns:1fr;gap:20px}.metrics{grid-template-columns:1fr;gap:20px}.metrics article+article{border-left:0;padding-left:0}.brand span{display:block;margin:0}.hero h1{font-size:36px}}
+.bar{transition:background .18s ease}
+.bridge{display:grid;grid-template-columns:200px minmax(190px,1fr) minmax(200px,290px);align-items:center;gap:14px;border-top:1px solid var(--line);padding:12px 0}
+.bridge-button{display:flex;align-items:center;gap:10px}.bridge-button strong{font-size:14px}
+#bridge-play{min-width:78px;cursor:pointer;border-color:var(--red);color:var(--red);font-size:13px;font-weight:700}
+.bridge-rail{height:12px;display:flex;overflow:hidden;border-radius:2px;background:#e8ded6}
+.bridge-part{height:100%;transform-origin:left;background:#77304a}
+.bridge-part:nth-child(2){background:#a46b5b}.bridge-part:nth-child(3){background:#b99483}
+.bridge-read{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums;min-height:24px}
+.rankline .marks span:nth-child(2){color:#87746e}
+@media(max-width:760px){.bridge{grid-template-columns:1fr}.bridge-read{min-height:auto}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important}}
+</style>
+<main>
+<header><div class="brand">Costco <span>分部经营分析</span></div><div class="filters"><label for="pair">财年对照</label><select id="pair"><option value="1,2">FY2024 → FY2025</option><option value="0,1">FY2023 → FY2024</option><option value="0,2">FY2023 → FY2025</option></select></div></header>
+<section class="hero" aria-labelledby="headline"><div><div class="caps">合并营业利润</div><h1 id="headline"></h1><p id="summary"></p></div><div class="delta"><strong class="total" id="delta"></strong><small>百万美元</small><p id="absolute"></p></div></section>
+<section class="metrics" aria-label="分部比较">
+<article><h2>利润增量来自哪里</h2><p class="desc">分部营业利润增量 · 百万美元　/　选择地区查明细</p><div id="bars" class="bars"></div><div class="rankline"><span></span><div class="marks"><span>0</span><span id="mid"></span><span id="max"></span></div></div></article>
+<article><h2>哪个地区的利润率更高</h2><p class="desc">营业利润 ÷ 分部总收入 · 期间初值 → 末值</p><div id="margins"></div></article>
+</section>
+<section class="bridge" aria-label="合并利润增量对账"><div class="bridge-button"><strong>按地区对账</strong><button type="button" class="quiet" id="bridge-play">播放拆解</button></div><div class="bridge-rail" id="bridge-rail" aria-hidden="true"></div><div id="bridge-read" class="bridge-read"></div></section>
+<section class="detail" aria-labelledby="detailtitle"><div class="detailhead"><h2 id="detailtitle"></h2><button id="reset" class="quiet" type="button" hidden>恢复合并总览</button></div><div class="tablewrap"><table><thead id="cols"></thead><tbody id="detail"></tbody></table></div></section>
+<footer><a id="source">来源 · Costco FY2025 10-K，附注 11</a><button type="button" id="data-download">下载原始数据</button><span id="weeks"></span></footer>
+</main>
+<script type="application/json" id="source-data">{"source":"https://www.sec.gov/Archives/edgar/data/909832/000090983225000101/cost-20250831.htm","scope":"Note 11, Segment Reporting. Fiscal years ended 2023-09-03, 2024-09-01, 2025-08-31. FY2023 had 53 weeks, FY2024 and FY2025 had 52 weeks.","years":[2023,2024,2025],"unit":"USD million","fields":["revenue","merchandiseCosts","sga","operatingIncome"],"segments":[{"id":"US","name":"美国","values":[[176630,154858,16380,5392],[184143,160573,17353,6217],[200046,174021,19147,6878]]},{"id":"CA","name":"加拿大","values":[[33056,29019,2589,1448],[34874,30543,2683,1648],[36923,32204,2870,1849]]},{"id":"INTL","name":"其他国际市场","values":[[32604,28709,2621,1274],[35436,31242,2774,1420],[38266,33661,2949,1656]]}],"consolidated":[[242290,212586,21590,8114],[254453,222358,22810,9285],[275235,239886,24966,10383]]}</script>
+<script>
+(function(root){
+"use strict";
+
+function create({request, cancel} = {}) {
+  const requestFrame = request ?? (callback => root.requestAnimationFrame(callback));
+  const cancelFrame = cancel ?? (id => root.cancelAnimationFrame(id));
+  let generation = 0;
+  let pending = null;
+  let running = false;
+
+  function stop() {
+    generation++;
+    if (pending !== null) cancelFrame(pending);
+    pending = null;
+    running = false;
+  }
+
+  function start(beats, paint, done = () => {}) {
+    const ends = [];
+    let total = 0;
+    for (const beat of beats) {
+      if (![beat.move, beat.hold].every(time => Number.isFinite(time) && time >= 0) ||
+          beat.move + beat.hold === 0) throw new RangeError("Each beat needs a duration.");
+      total += beat.move + beat.hold;
+      ends.push(total);
+    }
+    if (!ends.length) throw new RangeError("At least one beat is required.");
+    stop();
+    running = true;
+    const id = generation;
+    let origin;
+    function frame(time) {
+      if (id !== generation) return;
+      pending = null;
+      origin ??= time;
+      const elapsed = Math.max(0, time - origin);
+      const index = ends.findIndex(end => elapsed < end);
+      if (index === -1) {
+        running = false;
+        done();
+        return;
+      }
+      const offset = elapsed - (ends[index - 1] || 0);
+      const move = beats[index].move;
+      const progress = move ? Math.min(1, offset / move) : 1;
+      paint({index, progress, arrived: progress === 1});
+      if (id === generation) pending = requestFrame(frame);
+    }
+    pending = requestFrame(frame);
+  }
+
+  return {start, stop, isRunning: () => running};
+}
+
+const api = {create};
+if (typeof module === "object" && module.exports) module.exports = api;
+else root.JeeEvidenceTimeline = api;
+})(globalThis);
+
+</script>
+<script>
+const D=JSON.parse(document.querySelector('#source-data').textContent);
+const $=id=>document.getElementById(id);
+const n=x=>x.toLocaleString('en-US');
+const sign=x=>(x>=0?'+':'−')+n(Math.abs(x));
+const percent=x=>x.toFixed(2)+'%';
+const margin=v=>100*v[3]/v[0];
+const total={id:'ALL',name:'合并总览',values:D.consolidated};
+const labels=['总收入','商品成本','销售、一般及管理费用','营业利润'];
+const max=Math.ceil(Math.max(...D.segments.flatMap(s=>D.years.flatMap((_,i)=>D.years.slice(i+1).map((_,offset)=>s.values[i+1+offset][3]-s.values[i][3]))))/200)*200;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+const clock=JeeEvidenceTimeline.create();
+let selected='ALL';
+let contributions=[];
+for(const s of D.segments){
+ const b=document.createElement('button'); b.type='button'; b.className='row'; b.id='region-'+s.id;
+ b.innerHTML='<span>'+s.name+'</span><span class="track" aria-hidden="true"><span class="bar"></span></span><b></b>';
+ b.addEventListener('click',()=>{selected=s.id;render()}); $('bars').append(b);
+}
+function render(){
+ const [a,b]=$('pair').value.split(',').map(Number);
+ const from=D.years[a],to=D.years[b];
+ const diff=s=>s.values[b][3]-s.values[a][3];
+ const gain=diff(total),first=[...D.segments].sort((x,y)=>diff(y)-diff(x))[0];
+ const high=[...D.segments].sort((x,y)=>margin(y.values[b])-margin(x.values[b]))[0];
+ $('headline').textContent='利润增量主要来自'+first.name;
+ $('summary').textContent=first.name+'贡献合并增量的 '+(diff(first)/gain*100).toFixed(1)+'%，'+high.name+'的期末利润率最高。';
+ $('delta').textContent=sign(gain);
+ $('absolute').textContent='FY'+from+' '+n(total.values[a][3])+' → FY'+to+' '+n(total.values[b][3]);
+ $('max').textContent=n(max);
+ $('mid').textContent=n(max/2);
+ contributions=[...D.segments].sort((x,y)=>diff(y)-diff(x)).map(s=>({name:s.name,value:diff(s)}));
+ paintStaticBridge();
+ for(const s of D.segments){
+  const r=$('region-'+s.id);
+  r.classList.toggle('leader',s===first);
+  r.setAttribute('aria-pressed',String(selected===s.id));
+  r.querySelector('.bar').style.setProperty('--w',diff(s)/max*100+'%');
+  r.querySelector('b').textContent=sign(diff(s));
+ }
+ $('margins').innerHTML=D.segments.map(s=>{
+  const left=margin(s.values[a]),right=margin(s.values[b]);
+  return '<div class="marginrow"><span>'+s.name+'</span><span>'+percent(left)+'<i>→</i>'+(s===high?'<strong class="end">'+percent(right)+'</strong>':percent(right))+'</span><strong>'+(right-left>=0?'+':'−')+Math.abs(right-left).toFixed(2)+' pp</strong></div>';
+ }).join('');
+ const s=D.segments.find(s=>s.id===selected)||total;
+ $('detailtitle').innerHTML=s.name+'<span>百万美元</span>';
+ $('reset').hidden=selected==='ALL';
+ $('cols').innerHTML='<tr><th scope="col">科目</th><th scope="col">FY'+from+'</th><th scope="col">FY'+to+'</th><th scope="col">差额</th></tr>';
+ $('detail').innerHTML=labels.map((l,i)=>'<tr><th scope="row">'+l+'</th><td>'+n(s.values[a][i])+'</td><td>'+n(s.values[b][i])+'</td><td>'+sign(s.values[b][i]-s.values[a][i])+'</td></tr>').join('');
+ $('weeks').textContent=from===2023?'FY2023 为 53 周，FY'+to+' 为 52 周。这里按财报原值对照，未做周数调整。':'FY2024、FY2025 均为 52 周。利润率差用百分点（pp）。';
+ $('weeks').classList.toggle('warn',from===2023);
+}
+function paintStaticBridge(){
+ clock.stop();
+ const total=contributions.reduce((sum,s)=>sum+s.value,0);
+ $('bridge-play').textContent=reduce.matches?'列出分项':'播放拆解';
+ $('bridge-rail').replaceChildren(...contributions.map(s=>{
+  const segment=document.createElement('span');
+  segment.className='bridge-part';
+  segment.style.width=s.value/total*100+'%';
+  return segment;
+ }));
+ $('bridge-read').textContent=contributions.map(s=>n(s.value)).join(' + ')+' = '+n(total);
+}
+$('bridge-play').addEventListener('click',()=>{
+ if(clock.isRunning()){paintStaticBridge();return}
+ if(reduce.matches){
+  paintStaticBridge();
+  $('bridge-read').textContent=contributions.map(s=>s.name+' '+sign(s.value)).join(' · ');
+  return;
+ }
+ const parts=[...$('bridge-rail').children];
+ const beats=[{move:0,hold:440},...contributions.map((_,i)=>({move:395,hold:i===0?680:520}))];
+ const total=contributions.reduce((sum,s)=>sum+s.value,0);
+ $('bridge-play').textContent='结束播放';
+ function paint({index,progress,arrived}){
+  parts.forEach((part,i)=>{part.style.transform='scaleX('+(i<index-1?1:i===index-1?progress:0)+')'});
+  const row=contributions[index-1];
+  const sum=contributions.slice(0,arrived?index:index-1).reduce((value,s)=>value+s.value,0);
+  $('bridge-read').textContent=!row?'按贡献额从大到小':arrived?row.name+' '+sign(row.value)+' · 累计 '+n(sum)+' / '+n(total):row.name+' · '+n(sum)+' / '+n(total);
+ }
+ paint({index:0,progress:1,arrived:true});
+ clock.start(beats,paint,paintStaticBridge);
+});
+reduce.addEventListener('change',paintStaticBridge);
+$('source').href=D.source;
+$('pair').addEventListener('change',render);
+$('reset').addEventListener('click',()=>{const previous=selected;selected='ALL';render();$('region-'+previous)?.focus()});
+$('data-download').addEventListener('click',()=>{
+ const a=document.createElement('a'),url=URL.createObjectURL(new Blob([JSON.stringify(D,null,2)],{type:'application/json'}));
+ a.href=url;a.download='costco-segments.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);
+});
+render();
+</script>
+</html>

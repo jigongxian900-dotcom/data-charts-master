@@ -1,10 +1,37 @@
-# Using the 54-example atlas
+# 从图谱到实际业务图
 
-Open [the atlas](../examples/dashboard-atlas/atlas.html), or the hosted gallery linked in README.
-Each case discloses its question, encoding, units, period, scope, data and limitations.
-All public examples use original synthetic data or mechanism-only diagrams.
-Reusing a case means recalculating its story, annotations, axes and geometry as well as changing the input.
-`node examples/dashboard-atlas/build_atlas.js` rebuilds the HTML, JSON and 54 SVG files.
-The Python helper separately supports six generic chart types; it does not generate all 54 examples from arbitrary JSON.
+基础图谱展示30类原创表达，扩展经营图谱保留它们并补24例，共54例。覆盖比较、变化、构成、贡献、关系、分布、流程、空间、KPI与复杂组合。它们是选型和工艺示范，不是把任意JSON放进去就能正确选图的自动引擎。
 
-The helper is an optional tool, and the atlas is a craft reference; neither limits what an Agent can design. For a new compound encoding or coordinate/hierarchy transformation, use [composition reasoning](composition-reasoning.md) and, when useful, the [custom renderer interface](custom-renderers.md). A new design must still prove its data alignment, geometry, mobile layout and complete export. An unseen chart name is not an inability, and one successful example does not validate arbitrary inputs.
+本地入口：[30类完整图谱](../examples/atlas/atlas.html)，[原始数据](../examples/atlas/source-data.json)，[复用与重建](../examples/atlas/README.md)。
+
+看板/KPI扩展入口：[54例经营图谱](../examples/dashboard-atlas/atlas.html)、[完整数据](../examples/dashboard-atlas/source-data.json)、[重建与边界](../examples/dashboard-atlas/README.md)。它保留原30并补24例，默认石榴红；旧30版作为历史实物保留，不将旧评审分移植到新版本。
+
+## 先找问题，再找图
+
+- 比较规模：排序条、点图；两期水平：哑铃、坡度；单目标完成：圆环或开口仪表；多对象精确对标：子弹或差额条。
+- 比较路径：折线、共享尺度小多图；累计量：零基线面积；名次变化：排名折线。
+- 解释差额：可对账瀑布；类别贡献与累计：帕累托。解释贡献不自动决定处理顺序。
+- 看构成：绝对/100%堆叠、矩形树、华夫、少类目环形。精确比较内部段时改点图或拆图。
+- 看分布：直方、原始点+箱线、ECDF、频数山脊；看估计的不确定性：区间森林。
+- 看关系：散点、气泡、热力。样本、单位、缺失和颜色语义必须可见。
+- 看过程：同批漏斗、守恒桑基；机制过程与职责泳道不编码未经取得的数量。
+- 看空间/日期：方格区域图、日历热力。方格保留邻近示意，不能冒称精确地理边界。
+- 查总体率与分层率反转：[分层点对 + 权重示意](../examples/motion-styles/index.html#mix)，把各站原样本、组内实际率和同权重假设并列。
+- 追踪变化发生在哪：[目标跨线、差额分项与同步小多图](../examples/motion-styles/index.html)，支持播放、倒放、暂停和拖动，静态亦可读。
+- 结合 Tableau 机制核查难题：[复杂图谱](decision-atlas.md)与[交互成品](../examples/decision-atlas/index.html)。四种场景均可沿读数回到源表。
+
+## 复用时改变什么
+
+1. 保留图形的比较关系，重新核对输入是否满足同分母、同期、可加或连续等条件。
+2. 重算派生值、范围、排序、比率、标签、标题、注释与导出说明。不能只改数据表而留下故事中的旧数字。
+3. 用长中文、最小非零值、缺失、负值及超长标签检查新的实际图面。图谱中不出现的边界不算已经测试。
+4. 按观看条件选字体和密度。手机可用独立布局或明确的局部横向查看，不把整页缩成小字作为唯一读法。
+5. 选择语义配色后，所有导出格式使用同一版本颜色。深底屏幕版和浅底打印版分别验收。
+
+图谱使用27个原创合成案例与3个公开示例数据的独立表达。公开示例来自Lieflat Charts、Diagram Design与Vivid Figures，用于同题比较；保留每例来源，不将参考数据说成实际经营数据或原创采集。
+
+## 不把展示功能等同于分析能力
+
+搜索图型、切换主题、翻页和淡入只是图谱浏览。表格行聚焦需保留全量分母，SVG与JSON导出要说明是否包含聚焦状态。真正数据动效按 [interaction-lab](../examples/interaction-lab/README.md) 的对象追踪、数值几何切换和快速反转检查；不是30张图都强加动画。
+
+六类基础助手是工具接口，图谱是具体范例，两者都不是Agent的能力清单。复杂新数据按 [组合推理](composition-reasoning.md) 拆关系、设计组合和变形；可通过 [开放renderer](custom-renderers.md) 保留同源表、几何记录与导出。没有现成范例不等于无法设计；已画过一个范例也不等于该类任意输入都已验收。

@@ -2,6 +2,8 @@
 
 ## 数据合同
 
+面向读者的图表用 `python scripts/chart_html.py build spec.json --audience formal --out chart.html`，保留数据图、必要文字和来源。需要检查原始数值、选择视图或下载时用 `--audience audit`。
+
 `scripts/chart_html.py` 使用Python标准库，无联网。输入JSON顶层为 `title`、可选 `intro`、`synthetic` 和 `charts`。合成样例设置 `synthetic:true`；真实业务数据写 `data_note`，不冒充已核验。
 
 每张图必填 `id,title,question,kind,unit,period,scope,source,rows`。字段中数值使用JSON数字，缺失使用显式null；拒绝数值字符串、布尔和非有限值。
@@ -23,7 +25,7 @@
 
 `validate`先核合同；`build ... --out output.html --layout editorial|analytical|focus` 输出HTML及相邻 `.data.json`。三种布局分别为文字与主图联排、双列对照、单问题定位；均可显示全量，不自动成为用户默认风格。
 
-配色可用输入的 `theme` 或命令参数 `--theme tidal|cobalt|grove|iris|nocturne|graphite|ruby`。见 [配色体系](color-system.md)。图例用颜色标记与正文色文字，分类色不直接承担小字号文字；深色屏幕版打印自动切到浅色语义色。输入值与图形几何不因主题改变。需要保留品牌色的PDF/PPTX按选定浅底主题另行输出与实看，不能把屏幕换色当作打印也已同步。
+配色可用输入的 `theme` 或命令参数 `--theme`，ID 见 [配色体系](color-system.md)。图例用颜色标记与正文色文字，分类色不直接承担小字号文字。深色屏幕版打印自动切到浅色语义色。输入值与图形几何不因主题改变。需要保留品牌色的 PDF/PPTX 按选定浅底主题另行输出与实看。
 
 可复跑输入：[representative.json](../examples/representative.json)。它只是合成数据的实现样例，不是业务选图的固定模板；先按业务问题选图，再决定是否使用该助手。
 

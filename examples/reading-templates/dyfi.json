@@ -1,0 +1,40 @@
+{
+  "question": "sequence",
+  "topic": "美国地质调查局 · 地震体感地图",
+  "title": "一份地震体感问卷怎样进入地图？",
+  "lead": "公众提交体感问卷。USGS 按社区汇总回答，将社区烈度发布到地图，公众即可按地点查看。",
+  "source": "https://earthquake.usgs.gov/data/dyfi/background.php",
+  "provenance": "USGS · Did You Feel It? 的公开数据流程",
+  "actors": [
+    [
+      "public",
+      "公众"
+    ],
+    [
+      "usgs",
+      "问卷与汇总"
+    ],
+    [
+      "map",
+      "公开地图"
+    ]
+  ],
+  "messages": [
+    [
+      "public",
+      "usgs",
+      "提交体感问卷"
+    ],
+    [
+      "usgs",
+      "map",
+      "发布社区烈度"
+    ],
+    [
+      "map",
+      "public",
+      "呈现各社区的体感烈度",
+      "return"
+    ]
+  ]
+}

@@ -53,6 +53,20 @@ coverage、表与源绑定用于查漏，不是业务正确性的自动证明。
 
 函数签名与边界以实际脚本和测试为准。需要有未知叶子的业务层级时，作者应选择明确的部分覆盖表达或其它布局，不能为调用分区器先补零。指针仪表、甘特或气泡饼也仍需各自数据前提，几何函数不会自动推断业务含义。
 
+## HTML比较图的尺寸同步（可选）
+
+多个SVG需要共同物理尺度时，可将`assets/equal-comparison-frame.js`内联，在图已连接文档后调用：
+
+```js
+// 每图声明真实绘图区 x,y,width,height，且具有相同有效 viewBox。
+const frames = equalComparisonFrame(document.querySelectorAll('svg[data-plot-bounds]'));
+// 图被迁移、卸载或重建前：frames.destroy(); 然后重新创建。
+```
+
+它按父容器内容宽度同步CSS宽高，减少单侧padding造成的尺度差异；只接受已连接、非嵌套的SVG及合法正尺寸。viewBox和绘图区声明初始化后不可变，变化时销毁重建。父容器迁移也必须销毁重建。
+
+这不是数据或布局验证器：作者仍保证真实绘图区、数据域与编码一致，图内没有差异边框、padding或CSS变换。取较窄容器会同时缩小图与字，应实看手机阅读；不强制所有组合使用。运行`node scripts/test_equal_comparison_frame.cjs`只检查输入合同，不代替浏览器或独立视觉验收。
+
 ## SVG与导出检查
 
 自定义SVG只用静态元素/属性，允许局部defs、渐变、裁剪与引用；包装层检查白名单、本地引用及数值有限性，并隔离各图各尺寸的ID。SVG内不使用脚本、foreignObject、外链、动画、style元素或style属性。颜色可引用当前主题token，独立出口会解析为静态色。

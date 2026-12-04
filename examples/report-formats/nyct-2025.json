@@ -1,0 +1,26 @@
+{
+  "name": "纽约市公共交通",
+  "shortName": "NYCT",
+  "year": 2025,
+  "month": 10,
+  "plan": "7 月年中预测",
+  "groups": ["地铁", "公交", "无障碍接送"],
+  "source": "https://www.mta.info/document/192141",
+  "monthly": {
+    "rides": {"total": [153.798, 146.555, -7.243], "items": [[118.154, 114.935, -3.219], [34.195, 30.196, -3.999], [1.450, 1.424, -0.026]]},
+    "fares": {"total": [336.049, 327.012, -9.037], "items": [[269.800, 267.626, -2.174], [60.433, 53.565, -6.868], [2.991, 2.996, 0.005]]}
+  },
+  "ytd": {
+    "rides": {"total": [1372.677, 1376.747, 4.070], "items": [[1057.803, 1064.260, 6.457], [301.613, 299.513, -2.100], [13.261, 12.974, -0.287]]},
+    "fares": {"total": [3068.086, 3060.673, -7.414], "items": [[2459.342, 2461.781, 2.439], [549.851, 540.262, -9.589], [27.274, 27.011, -0.263]]}
+  },
+  "observations": [
+    {"month":1,"count":127.822,"fares":285.045,"access":1.139,"source":"https://www.mta.info/document/164776"},
+    {"month":2,"count":121.803,"fares":270.292,"access":1.098,"source":"https://www.mta.info/document/167226"},
+    {"month":3,"count":140.748,"fares":311.963,"access":1.284,"source":"https://www.mta.info/document/170916"},
+    {"month":4,"count":138.574,"fares":304.566,"access":1.303,"source":"https://www.mta.info/document/173961"},
+    {"month":5,"count":145.312,"fares":310.394,"access":1.343,"source":"https://www.mta.info/document/176431"},
+    {"month":8,"count":132.621,"fares":298.103,"access":1.376,"source":"https://www.mta.info/document/186646"},
+    {"month":10,"count":146.555,"fares":327.012,"access":1.424,"source":"https://www.mta.info/document/192141"}
+  ]
+}

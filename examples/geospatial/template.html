@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>@@TITLE@@ · 见数</title>
+<style>
+:root{color-scheme:light;--paper:#fbf8f4;--surface:#fffdf9;--ink:#30262d;--muted:#6b5d61;--rule:#ded2cd;--accent:#a51d36}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.62 "Microsoft YaHei","PingFang SC",system-ui,sans-serif}
+main{width:min(1180px, calc(100% - 80px));margin:auto}
+a{color:var(--accent);text-underline-offset:.22em}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.lead{border-top:5px solid var(--accent);padding:16px 0 28px}
+nav{display:flex;gap:12px 25px;flex-wrap:wrap;align-items:center;font-size:14px}
+nav .brand{color:var(--ink);font:700 18px Georgia,serif;margin-right:auto}
+h1,h2{font-family:"Songti SC","SimSun",Georgia,serif;line-height:1.17;margin:0}
+h1{font-size:clamp(37px,5.8vw,68px);margin:27px 0 7px}
+.lead .period,.scope{margin:4px 0;color:var(--muted)}
+.lead .scope{font-size:14px}
+.map-section{border-top:1px solid var(--rule);padding:19px 0 33px;scroll-margin-top:14px}
+.case-header{display:flex;justify-content:space-between;align-items:end;gap:14px;flex-wrap:wrap}
+.chart-kind{font-size:13px;font-weight:700;color:var(--accent);margin:0 0 5px}
+h2{font-size:clamp(23px,3vw,38px)}
+.svg-export{font-size:14px;font-weight:650}
+.case-body{display:grid;grid-template-columns:minmax(0,2.75fr) minmax(255px,1fr);gap:23px;align-items:start;margin-top:14px}
+figure{margin:0;background:var(--surface);border:1px solid var(--rule);min-width:0}
+.map-viewport{overflow:hidden;background:#f6f8fb}
+.map-viewport svg{display:block;width:100%;height:auto}
+.map-viewport svg text{font-family:"Microsoft YaHei","PingFang SC",sans-serif}
+.map-viewport [data-region]{cursor:pointer;transition:stroke .16s ease,stroke-width .16s ease}
+.map-viewport [data-region]:hover,.map-viewport .selected{stroke:var(--ink);stroke-width:2.7}
+.map-viewport .bubble.selected{stroke:var(--ink);stroke-width:3.3}
+figcaption{border-top:1px solid var(--rule);font-size:13px;color:var(--muted);padding:6px 11px 7px}
+aside{border-top:3px solid var(--accent);font-variant-numeric:tabular-nums}
+.selection{padding:9px 0 11px;min-height:122px}
+.selection p{margin:0;color:var(--muted);font-size:13px}
+.selection [data-country-name]{color:var(--ink);font-weight:700;font-size:16px}
+.selection strong{font:700 36px/1.28 Georgia,"Songti SC",serif;color:var(--ink);white-space:nowrap}
+table{width:100%;border-collapse:collapse;font-size:13px}
+caption{text-align:left;font-size:13px;font-weight:600;margin-bottom:8px}
+th,td{border-top:1px solid var(--rule);padding:5px 0;text-align:right;white-space:nowrap}
+th:first-child{text-align:left}
+thead th{color:var(--muted)}
+tbody button{font:inherit;line-height:1.35;color:var(--ink);border:0;background:transparent;padding:2px 4px;text-align:left;cursor:pointer}
+tbody button[aria-pressed=true]{color:var(--accent);font-weight:bold}
+tbody .selected{background:#f4e9e6}
+footer{border-top:1px solid var(--rule);padding:12px 0 30px;font-size:13px;color:var(--muted)}
+footer p{margin:6px 0}
+footer button{font:inherit;color:var(--accent);border:1px solid var(--rule);background:var(--surface);cursor:pointer;padding:4px 9px;margin-top:6px}
+@media(max-width:930px){main{width:calc(100% - 42px)}.case-body{grid-template-columns:minmax(0,2.3fr) minmax(224px,1fr);gap:12px}}
+@media(max-width:690px){main{width:calc(100% - 32px)}.case-body{grid-template-columns:1fr}.lead{padding-bottom:17px}nav .brand{width:100%;margin:0}.case-header{align-items:start}.selection{min-height:0;padding-bottom:9px}.selection strong{font-size:28px}}
+@media(prefers-reduced-motion:reduce){.map-viewport [data-region]{transition:none}}
+@media print{main{width:100%}.lead nav,.svg-export,footer button{display:none}.map-section{break-inside:avoid}.case-body{grid-template-columns:minmax(0,2.7fr) minmax(160px,1fr)}}
+</style>
+</head>
+<body>
+<main>
+  <header class="lead">
+    <nav aria-label="地图与目录"><a href="../../catalog.html" class="brand">Jee Charts Master · 见数</a><a href="#coverage-rate">区域比率</a><a href="#delivery-volume">总量规模</a></nav>
+    <h1>@@TITLE@@</h1>
+    <p class="period">@@PERIOD@@ · @@DATA_SOURCE@@</p>
+    <p class="scope">@@SCOPE@@</p>
+  </header>
+  @@PANELS@@
+  <footer>
+    <p>边界为 Natural Earth 1:110m 概化数据。区域投影用于概览；业务数值为合成样例。</p>
+    <p><a href="@@BOUNDARY_URL@@">边界数据</a> · <a href="@@BOUNDARY_LICENSE@@">公共领域使用说明</a></p>
+    <button type="button" id="source-download">下载源数据与边界 JSON</button>
+  </footer>
+</main>
+<script type="application/json" id="source-records">@@SOURCE@@</script>
+<script>@@SCRIPT@@</script>
+</body>
+</html>

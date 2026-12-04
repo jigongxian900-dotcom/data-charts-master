@@ -1,0 +1,130 @@
+{
+  "visualIdentity": "jee",
+  "format": "report",
+  "layout": "story",
+  "title": "多赚的 13.02 亿美元，\n从哪里来？",
+  "chapter": "Costco · 2026 财年",
+  "lead": "商品毛利的增量最大，销售与管理费用抵消了一大部分。先对账，再读毛利率。",
+  "heroChart": "operating",
+  "figures": [
+    {
+      "kind": "waterfall",
+      "id": "operating",
+      "title": "营业利润，从 2025 到 2026",
+      "unit": "百万美元",
+      "data": [
+        [
+          "2025 营业利润",
+          0,
+          10383
+        ],
+        [
+          "商品毛利",
+          10383,
+          13325
+        ],
+        [
+          "会员费",
+          13325,
+          13909
+        ],
+        [
+          "销管费用",
+          13909,
+          11685
+        ],
+        [
+          "2026 营业利润",
+          0,
+          11685
+        ]
+      ]
+    },
+    {
+      "kind": "line",
+      "id": "gross-margin",
+      "title": "商品毛利率",
+      "unit": "%",
+      "digits": 2,
+      "labels": [
+        "2024 财年",
+        "2025 财年",
+        "2026 财年"
+      ],
+      "data": [
+        10.92,
+        11.12,
+        11.09
+      ],
+      "domain": [
+        10.8,
+        11.2
+      ]
+    },
+    {
+      "kind": "bar",
+      "id": "gas-adjustment",
+      "title": "2026 财年毛利率同比",
+      "unit": "基点",
+      "signed": true,
+      "ordered": true,
+      "data": [
+        [
+          "报告口径",
+          -3
+        ],
+        [
+          "剔除油价变动",
+          10
+        ]
+      ],
+      "scaleMin": -12,
+      "scaleMax": 12
+    },
+    {
+      "kind": "donut",
+      "id": "fees-share",
+      "title": "2026 财年集团营收构成",
+      "unit": "百万美元",
+      "focus": "会员费",
+      "data": [
+        [
+          "净销售额",
+          297247
+        ],
+        [
+          "会员费",
+          5907
+        ]
+      ],
+      "percentDigits": 1
+    }
+  ],
+  "order": [
+    [
+      "@",
+      "毛利额与毛利率",
+      "商品卖得更多，每 100 美元销售额留下的商品毛利却略少。"
+    ],
+    [
+      "gross-margin",
+      "feature"
+    ],
+    [
+      "gas-adjustment",
+      "feature"
+    ],
+    [
+      "@",
+      "会员费另列收入",
+      "会费收入增长，仍占集团营收较小的一部分。"
+    ],
+    [
+      "fees-share",
+      "feature"
+    ]
+  ],
+  "provenance": "Costco 2026 财年 Form 10-K，合并损益表及经营讨论。各财年均为 52 周。金额为百万美元。",
+  "source": "https://www.sec.gov/Archives/edgar/data/909832/000090983226000093/cost-20260830.htm",
+  "closing": "下次复盘并列检查报告毛利率与剔除油价影响后的毛利率，再复核会员业务。"
+}

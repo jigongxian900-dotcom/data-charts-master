@@ -1,0 +1,144 @@
+{
+  "format": "report",
+  "layout": "brief",
+  "edition": "auto",
+  "chapter": "产品组合",
+  "scope": "12个产品 · 公开展示数据",
+  "title": "Editor 满意度最高，权重也排第一",
+  "lead": "换到排名与构成，可以沿同一个产品查看它在组合中的位置。",
+  "heroChart": "portfolio",
+  "figures": [
+    {
+      "kind": "axisTransition",
+      "id": "portfolio",
+      "title": "12个产品的位置、排名与份额",
+      "dimensions": [
+        {
+          "label": "价格",
+          "unit": "美元"
+        },
+        {
+          "label": "满意度",
+          "unit": "分"
+        },
+        {
+          "label": "样例权重",
+          "unit": ""
+        }
+      ],
+      "items": [
+        {
+          "id": "editor",
+          "label": "Editor",
+          "values": [
+            12,
+            9.1,
+            486
+          ]
+        },
+        {
+          "id": "boards",
+          "label": "Boards",
+          "values": [
+            18,
+            8.4,
+            391
+          ]
+        },
+        {
+          "id": "forms",
+          "label": "Forms",
+          "values": [
+            9,
+            8.8,
+            274
+          ]
+        },
+        {
+          "id": "docs",
+          "label": "Docs",
+          "values": [
+            15,
+            8,
+            318
+          ]
+        },
+        {
+          "id": "chat",
+          "label": "Chat",
+          "values": [
+            7,
+            7.2,
+            182
+          ]
+        },
+        {
+          "id": "vault",
+          "label": "Vault",
+          "values": [
+            24,
+            7.8,
+            226
+          ]
+        },
+        {
+          "id": "flows",
+          "label": "Flows",
+          "values": [
+            21,
+            8.6,
+            352
+          ]
+        },
+        {
+          "id": "views",
+          "label": "Views",
+          "values": [
+            11,
+            7.5,
+            198
+          ]
+        },
+        {
+          "id": "sync",
+          "label": "Sync",
+          "values": [
+            16,
+            6.9,
+            141
+          ]
+        },
+        {
+          "id": "pages",
+          "label": "Pages",
+          "values": [
+            8,
+            8.2,
+            243
+          ]
+        },
+        {
+          "id": "grid",
+          "label": "Grid",
+          "values": [
+            19,
+            7.1,
+            167
+          ]
+        },
+        {
+          "id": "hub",
+          "label": "Hub",
+          "values": [
+            13,
+            6.6,
+            118
+          ]
+        }
+      ],
+      "focus": "editor"
+    }
+  ],
+  "source": "https://larashero3-dotcom.github.io/lieflat-charts/templates/glance-gallery.html#morph",
+  "provenance": "Lieflat Charts · G9 公开演示数据。第三字段在原例中用作尺寸、排名及构成，未注明业务单位。"
+}

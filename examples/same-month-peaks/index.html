@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>美国住宅光伏｜发电量与同比增量</title>
+<style>
+:root{color-scheme:light;--paper:#f5f6ef;--ink:#203c33;--muted:#596b5f;--line:#d7dfd1;--green:#2c765e;--rust:#a34430;--white:#fffffb;font-family:"Microsoft YaHei UI","PingFang SC",sans-serif;color:var(--ink);background:var(--paper);font-variant-numeric:tabular-nums}
+*{box-sizing:border-box}body{margin:0}main{max-width:1340px;margin:auto;padding:37px 44px 23px}button,a{font:inherit}a{color:var(--green);text-underline-offset:3px}button:focus-visible,a:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+.mast{border-top:3px solid var(--ink);padding:15px 0 20px}.kicker{margin:0;color:var(--muted);font-size:14px;font-weight:700;letter-spacing:.09em}h1{font-size:clamp(32px,4.1vw,59px);line-height:1.15;margin:13px 0 17px;letter-spacing:-.045em}.green{color:var(--green)}.rust{color:var(--rust)}.cumulative{display:flex;align-items:baseline;flex-wrap:wrap;gap:9px 23px;font-size:15px;margin:0}.cumulative strong{font-size:23px}.cumulative small{font-size:14px;color:var(--muted)}
+.board{border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:14px 0 12px}.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 14px}.top h2{font-size:19px;margin:0}.play{padding:7px 12px;border:1px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}.play:hover{background:#e8ede1}.grid{display:grid;grid-template-columns:70px minmax(0,1.75fr) minmax(0,1fr);gap:0 32px;align-items:center}.heads{padding:0 12px 7px;font-size:14px;font-weight:700}.heads small{font-size:13px;font-weight:400;color:var(--muted)}.heads>div{display:flex;justify-content:space-between;align-items:baseline;gap:8px}.key{white-space:nowrap}.prior-key::before,.current-key::before{display:inline-block;content:"";width:8px;height:8px;border-radius:100%;margin-right:6px}.prior-key::before{border:1.5px solid var(--muted);vertical-align:0}.current-key::before{background:var(--green)}.axes{padding:0 12px 5px;color:var(--muted);font-size:11px}.axis{position:relative;height:16px;border-top:1px solid var(--line)}.axis span{position:absolute;top:4px;transform:translateX(-50%)}.axis span:first-child{transform:none}.axis span:last-child{transform:translateX(-100%)}.axis span::before{position:absolute;content:"";height:3px;border-left:1px solid #96a99b;top:-4px;left:50%}
+.row{width:100%;height:43px;border:0;background:transparent;text-align:left;color:inherit;padding:0 12px;cursor:pointer;font-size:14px;position:relative}.row::after{content:"";position:absolute;bottom:0;left:12px;right:12px;border-bottom:1px solid #e3e8df}.row[aria-pressed=true]{background:#e7eee2;box-shadow:inset 3px 0 var(--green)}.row:hover{background:#eaf0e5}.row:focus-visible{outline-offset:-2px}.month{font-weight:700}.volume,.delta{height:26px;position:relative;display:block}.pair{position:absolute;left:var(--a);width:calc(var(--b) - var(--a));top:12px;border-top:2px solid #92a798}.point{width:10px;height:10px;position:absolute;top:8px;border-radius:100%;left:var(--x);transform:translateX(-50%);z-index:1}.point.first{background:var(--white);border:1.5px solid var(--muted)}.point.second{background:var(--green)}.value{position:absolute;top:4px;white-space:nowrap;font-weight:650}.value.first{right:calc(100% - var(--a) + 9px);color:var(--muted)}.value.second{left:calc(var(--b) + 9px);color:var(--green)}.growth{height:5px;position:absolute;top:11px;width:var(--d);left:0;background:#9cb7a5}.row.max-gap .growth{background:var(--rust);height:8px;top:9px}.growth-value{left:calc(var(--d) + 9px);color:var(--ink)}.row.max-gap .growth-value{color:var(--rust);font-weight:800}.row.max-volume .value.second{font-weight:900;text-decoration:underline;text-underline-offset:3px}.beam{position:absolute;height:8px;top:9px;background:var(--rust);left:var(--a);width:calc((var(--b) - var(--a)) * var(--reveal,0));display:none}.row[aria-pressed=true] .beam{display:block}
+.readout{display:flex;align-items:baseline;gap:8px 20px;flex-wrap:wrap;padding:14px 12px 1px;font-size:14px}.readout strong{font-size:18px}.readout .finding{font-weight:700;margin-left:auto;color:var(--rust)}
+footer{font-size:13px;color:var(--muted);line-height:1.55;margin-top:13px}footer p{margin:3px 0}.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:760px){main{padding:22px 16px}.grid{grid-template-columns:36px minmax(0,1.45fr) minmax(0,1fr);gap:0 12px}.heads,.row,.axes{padding-left:5px;padding-right:5px}.heads>div{display:block}.heads small{display:block;font-size:11px}.axis span:nth-child(even){display:none}.point{width:8px;height:8px;top:9px}.row{font-size:12px;height:47px}.value{font-size:10px}.value.first{top:-1px;right:calc(100% - var(--a) + 4px)}.value.second{top:13px;left:calc(var(--b) + 4px)}.growth-value{top:13px;left:auto;right:0}.readout .finding{margin-left:0}.readout{gap:6px 12px}.top h2{font-size:16px}.play{font-size:12px}.cumulative{gap:6px 12px}.cumulative strong{font-size:19px}}
+@media(prefers-reduced-motion:reduce){.beam{display:none!important}}@media print{.play{display:none}.beam{display:none!important}main{padding:0}}
+</style>
+</head>
+<body>
+<main>
+<header class="mast">
+<p class="kicker">美国住宅小型光伏净发电量 · 2026 年 1–8 月</p>
+<h1><span class="green">7 月</span>发电量最高，<span class="rust">5 月</span>同比增量最大</h1>
+<p class="cumulative"><b>1–8 月同窗累计</b><span>2025 年 <strong id="y25"></strong></span><span>2026 年 <strong id="y26"></strong></span><span>同比 <strong id="ychange"></strong></span><small>千兆瓦时 · 2026 年初值</small></p>
+</header>
+<section class="board" aria-labelledby="chart-title">
+<div class="top"><h2 id="chart-title">逐月比较 <span style="font-weight:400;color:var(--muted)">｜千兆瓦时</span></h2><button type="button" id="play" class="play">依次查看 7 月和 5 月</button></div>
+<div class="grid heads" aria-hidden="true"><b>月份</b><div>净发电量 <small class="key"><span class="prior-key">2025</span>　<span class="current-key">2026</span></small></div><div>同比增量 <small>2026 − 2025</small></div></div>
+<div class="grid axes" aria-hidden="true"><span></span><div class="axis"><span style="left:0">0</span><span style="left:23.5%">2,000</span><span style="left:47.1%">4,000</span><span style="left:70.6%">6,000</span><span style="left:94.1%">8,000</span></div><div class="axis"><span style="left:0">0</span><span style="left:43.5%">500</span><span style="left:87%">1,000</span></div></div>
+<div id="rows" role="group" aria-label="选择月份查看明细"></div>
+<div class="readout" id="readout" aria-live="polite"></div>
+</section>
+<footer>
+<p>来源 <a id="source-link" href="https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_1_02_e">美国能源信息署（EIA），Electric Power Monthly 表 1.2.E</a> · 2026 年 10 月 23 日发布。</p>
+<p id="rounding"></p>
+</footer>
+</main>
+<script type="application/json" id="source">{
+  "source": "https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_1_02_e",
+  "released": "2026-10-23",
+  "scope": "EIA Electric Power Monthly 1.2.E, estimated small-scale solar photovoltaic net generation, U.S. residential sector. January to August of 2025 and 2026. 2026 preliminary. Reported totals may differ from sum of independently rounded monthly values.",
+  "unit": "thousand MWh",
+  "fields": ["month", "2025", "2026"],
+  "months": [[1,3711,4122],[2,3977,4354],[3,5466,6027],[4,5976,6592],[5,6277,7178],[6,6383,7203],[7,6693,7273],[8,6276,6949]],
+  "reportedYtd": {"2025":44758,"2026":49698}
+}
+</script>
+<script>(function(root){
+"use strict";
+
+function create({request, cancel} = {}) {
+  const requestFrame = request ?? (callback => root.requestAnimationFrame(callback));
+  const cancelFrame = cancel ?? (id => root.cancelAnimationFrame(id));
+  let generation = 0;
+  let pending = null;
+  let running = false;
+
+  function stop() {
+    generation++;
+    if (pending !== null) cancelFrame(pending);
+    pending = null;
+    running = false;
+  }
+
+  function start(beats, paint, done = () => {}) {
+    const ends = [];
+    let total = 0;
+    for (const beat of beats) {
+      if (![beat.move, beat.hold].every(time => Number.isFinite(time) && time >= 0) ||
+          beat.move + beat.hold === 0) throw new RangeError("Each beat needs a duration.");
+      total += beat.move + beat.hold;
+      ends.push(total);
+    }
+    if (!ends.length) throw new RangeError("At least one beat is required.");
+    stop();
+    running = true;
+    const id = generation;
+    let origin;
+    function frame(time) {
+      if (id !== generation) return;
+      pending = null;
+      origin ??= time;
+      const elapsed = Math.max(0, time - origin);
+      const index = ends.findIndex(end => elapsed < end);
+      if (index === -1) {
+        running = false;
+        done();
+        return;
+      }
+      const offset = elapsed - (ends[index - 1] || 0);
+      const move = beats[index].move;
+      const progress = move ? Math.min(1, offset / move) : 1;
+      paint({index, progress, arrived: progress === 1});
+      if (id === generation) pending = requestFrame(frame);
+    }
+    pending = requestFrame(frame);
+  }
+
+  return {start, stop, isRunning: () => running};
+}
+
+const api = {create};
+if (typeof module === "object" && module.exports) module.exports = api;
+else root.JeeEvidenceTimeline = api;
+})(globalThis);
+</script>
+<script>
+const data = JSON.parse(document.querySelector('#source').textContent);
+const number = new Intl.NumberFormat('zh-CN');
+const fmt = value => number.format(value);
+const ytd = data.reportedYtd;
+const increase = ytd[2026] - ytd[2025];
+document.querySelector('#y25').textContent = fmt(ytd[2025]);
+document.querySelector('#y26').textContent = fmt(ytd[2026]);
+document.querySelector('#ychange').textContent = '+' + fmt(increase) + '（+' + (increase / ytd[2025] * 100).toFixed(1) + '%）';
+const months = data.months.map(([month, prior, current]) => ({month, prior, current, gap:current-prior}));
+const peakVolume = months.reduce((best, record) => record.current > best.current ? record : best);
+const peakGrowth = months.reduce((best, record) => record.gap > best.gap ? record : best);
+const monthlyIncrease = months.reduce((total, record) => total + record.gap, 0);
+document.querySelector('#rounding').textContent = '官方累计同比增加 ' + fmt(increase) + ' 千兆瓦时。各月独立四舍五入，逐月增量加总为 ' + fmt(monthlyIncrease) + ' 千兆瓦时。';
+const buttons = new Map();
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const timeline = JeeEvidenceTimeline.create();
+const play = document.querySelector('#play');
+const readout = document.querySelector('#readout');
+let selected;
+function resetPlay(){
+  timeline.stop();
+  play.textContent = '依次查看 7 月和 5 月';
+  play.removeAttribute('aria-pressed');
+}
+function select(record){
+  selected = record;
+  for (const [month, button] of buttons) {
+    button.setAttribute('aria-pressed', String(month === record.month));
+    button.style.setProperty('--reveal', 0);
+  }
+  const finding = record === peakGrowth ? '当月同比增量最大' : record === peakVolume ? '当月发电量最高' : '';
+  readout.innerHTML = '<strong>' + record.month + ' 月</strong><span>2025 年 ' + fmt(record.prior) + '</span><span>2026 年 ' + fmt(record.current) + '</span><span>同比 +' + fmt(record.gap) + ' 千兆瓦时</span><span class="finding">' + finding + '</span>';
+}
+function reveal(record){
+  resetPlay();
+  select(record);
+  if (!reduced.matches) timeline.start([{move:510,hold:30}], ({progress}) => buttons.get(record.month).style.setProperty('--reveal', progress));
+}
+for (const record of months) {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'grid row' + (record === peakVolume ? ' max-volume' : '') + (record === peakGrowth ? ' max-gap' : '');
+  button.dataset.month = record.month;
+  button.setAttribute('aria-label', record.month + ' 月，2025 年 ' + fmt(record.prior) + '，2026 年 ' + fmt(record.current) + '，同比增加 ' + fmt(record.gap) + ' 千兆瓦时');
+  button.style.setProperty('--a', record.prior / 85 + '%');
+  button.style.setProperty('--b', record.current / 85 + '%');
+  button.style.setProperty('--d', record.gap / 11.5 + '%');
+  button.innerHTML = '<span class="month">' + record.month + ' 月</span><span class="volume" aria-hidden="true"><i class="pair"></i><i class="beam"></i><i class="point first" style="--x:var(--a)"></i><i class="point second" style="--x:var(--b)"></i><span class="value first">' + fmt(record.prior) + '</span><span class="value second">' + fmt(record.current) + '</span></span><span class="delta" aria-hidden="true"><i class="growth"></i><span class="value growth-value">+' + fmt(record.gap) + '</span></span>';
+  button.addEventListener('click', () => reveal(record));
+  buttons.set(record.month, button);
+  document.querySelector('#rows').append(button);
+}
+const sequence = [peakVolume, peakGrowth];
+play.addEventListener('click', () => {
+  if (play.hasAttribute('aria-pressed')) { resetPlay(); return; }
+  if (reduced.matches) { select(selected === peakVolume ? peakGrowth : peakVolume); return; }
+  play.setAttribute('aria-pressed','true');
+  play.textContent = '停止对比';
+  select(peakVolume);
+  timeline.start([{move:650,hold:950},{move:650,hold:950}], ({index, progress}) => {
+    const record = sequence[index];
+    if (selected !== record) select(record);
+    buttons.get(record.month).style.setProperty('--reveal',progress);
+  }, resetPlay);
+});
+function stableMode(){resetPlay();select(selected)}
+function playLabel(){
+  if (reduced.matches) play.textContent = '切换查看 7 月与 5 月';
+}
+reduced.addEventListener('change', () => {stableMode();playLabel();});
+addEventListener('beforeprint', stableMode);
+select(peakGrowth);
+playLabel();
+</script>
+</body>
+</html>

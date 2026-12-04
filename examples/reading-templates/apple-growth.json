@@ -1,0 +1,47 @@
+{
+  "question": "attribution",
+  "topic": "公司财报",
+  "title": "苹果净销售增量，\niPhone 占约七成",
+  "lead": "2026 财年净销售额为 4,788.34 亿美元，同比增长 16.6%。服务贡献居第二，iPad 和可穿戴、家居及配件略有下滑。",
+  "period": "Apple · 2026 财年对比 2025 财年",
+  "unit": "亿美元",
+  "source": "https://images.apple.com/newsroom/pdfs/fy2026q4/FY26_Q4_Consolidated_Financial_Statements.pdf",
+  "provenance": "Apple 财报 · 按产品类别披露的净销售额",
+  "periods": [
+    "2025 财年",
+    "2026 财年"
+  ],
+  "total": [
+    4161.61,
+    4788.34
+  ],
+  "rows": [
+    [
+      "iPhone",
+      2095.86,
+      2540.98
+    ],
+    [
+      "服务",
+      1091.58,
+      1233.01
+    ],
+    [
+      "Mac",
+      337.08,
+      379.29
+    ],
+    [
+      "iPad",
+      280.23,
+      279.29
+    ],
+    [
+      "可穿戴、家居及配件",
+      356.86,
+      355.77
+    ]
+  ],
+  "comparisonTitle": "净销售额的规模与产品构成",
+  "closing": "iPhone 与服务合计拉动 586.55 亿美元，占净增量的 93.6%。"
+}

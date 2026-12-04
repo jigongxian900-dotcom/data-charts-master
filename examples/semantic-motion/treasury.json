@@ -1,0 +1,95 @@
+{
+  "subject": "美国国债期限收益率",
+  "scope": "U.S. Treasury Daily Treasury Par Yield Curve Rates。四个半年度期末交易日快照；单位%；相减为百分点，以 100 倍折为 bp。不是每日连续走势。",
+  "prompt": "2024 年年中到 2025 年年底，收益率曲线怎样从倒挂走向上倾？能直接读 2 年与 10 年利差，看到不同期限并非等幅下行，并逐个快照核对。期限轴可用明示对数或按节点等距的有序轴，不可把期限当时间。",
+  "sources": [
+    "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&field_tdr_date_value=2024",
+    "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&field_tdr_date_value=2025"
+  ],
+  "maturities": [
+    "3月",
+    "6月",
+    "1年",
+    "2年",
+    "3年",
+    "5年",
+    "7年",
+    "10年",
+    "20年",
+    "30年"
+  ],
+  "maturityMonths": [
+    3,
+    6,
+    12,
+    24,
+    36,
+    60,
+    84,
+    120,
+    240,
+    360
+  ],
+  "snapshots": [
+    [
+      "2024-06-28",
+      [
+        5.48,
+        5.33,
+        5.09,
+        4.71,
+        4.52,
+        4.33,
+        4.33,
+        4.36,
+        4.61,
+        4.51
+      ]
+    ],
+    [
+      "2024-12-31",
+      [
+        4.37,
+        4.24,
+        4.16,
+        4.25,
+        4.27,
+        4.38,
+        4.48,
+        4.58,
+        4.86,
+        4.78
+      ]
+    ],
+    [
+      "2025-06-30",
+      [
+        4.41,
+        4.29,
+        3.96,
+        3.72,
+        3.68,
+        3.79,
+        3.98,
+        4.24,
+        4.79,
+        4.78
+      ]
+    ],
+    [
+      "2025-12-31",
+      [
+        3.67,
+        3.59,
+        3.48,
+        3.47,
+        3.55,
+        3.73,
+        3.94,
+        4.18,
+        4.79,
+        4.84
+      ]
+    ]
+  ]
+}

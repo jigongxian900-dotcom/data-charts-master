@@ -1,0 +1,801 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>见数 · 三种经营图表</title>
+<style>:root {
+  color: #262323;
+  background: #f5f0e8;
+  font: 16px/1.6 "Microsoft YaHei UI", "PingFang SC", sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+* { box-sizing: border-box }
+body, h1, h2, p, figure { margin: 0 }
+a { color: inherit }
+.mast, footer { padding: 15px max(5vw, 22px); display: flex; align-items: baseline; justify-content: space-between; gap: 18px; flex-wrap: wrap }
+.mast { border-bottom: 1px solid #d1c6bc; background: #f5f0e8; color: #3c2c31 }
+.mast .wordmark { font-size: 24px; font-weight: 900; letter-spacing: .08em }
+.mast a { text-underline-offset: 6px }
+.mast nav { display: flex; flex-wrap: wrap; gap: 20px; font-size: 14px }
+.sheet { padding: 44px max(5vw, 22px) 52px; background: var(--paper); color: var(--ink) }
+.inner { max-width: 1250px; margin: 0 auto }
+h1, h2 { font-size: clamp(34px, 5.1vw, 72px); line-height: 1.14; letter-spacing: -.04em; text-wrap: balance }
+.rubric { font-size: 14px; font-weight: 700; letter-spacing: .13em; color: var(--quiet) }
+.big-data { font: 700 clamp(41px, 6vw, 84px)/.95 Georgia, serif; letter-spacing: -.045em }
+.big-data span { font-size: .47em; letter-spacing: 0 }
+figure svg { display: block; width: 100%; height: auto; overflow: visible }
+svg text { font: 15px "Microsoft YaHei UI", sans-serif; fill: var(--ink); font-variant-numeric: tabular-nums }
+svg .minor { fill: var(--quiet); font-size: 13px }
+svg .figure-number { font-weight: 750 }
+.axis-line { stroke: var(--axis); stroke-width: 1 }
+figcaption { display: flex; align-items: start; flex-wrap: wrap; justify-content: space-between; gap: 8px; padding-bottom: 10px }
+figcaption span, .orders-unit, .edge-note { font-size: 14px; color: var(--quiet) }
+.controls { display: flex; align-items: center; gap: 7px; flex-wrap: wrap; padding: 8px 0; min-height: 55px }
+.controls[hidden], [hidden] { display: none !important }
+button, input { font: inherit }
+button { background: transparent; color: var(--ink); border: 1px solid var(--axis); padding: 5px 9px; border-radius: 3px; font-size: 14px; font-weight: 700; cursor: pointer }
+button:hover { background: var(--tint) }
+button.play { background: var(--action); color: var(--action-ink); border-color: var(--action) }
+button:disabled { opacity: .55; cursor: default }
+input[type=range] { accent-color: var(--control); width: min(38vw, 170px); min-width: 90px }
+.status { color: var(--quiet); font-size: 13px; margin-left: 6px }
+:focus-visible { outline: 2px solid var(--control, #882255); outline-offset: 3px }
+.announcement { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+.next { padding: 12px 0 5px; color: var(--quiet) }
+.next b { color: var(--ink); margin-right: 10px }
+details { margin-top: 14px; border-top: 1px solid var(--rule); overflow: auto }
+summary { padding: 9px 0; font-size: 14px; cursor: pointer; font-weight: 750 }
+table { width: 100%; border-collapse: collapse; font-size: 14px; text-align: right }
+th, td { padding: 7px 11px; border-bottom: 1px solid var(--rule) }
+th:first-child { text-align: left }
+.play-mark { visibility: hidden; pointer-events: none }
+[data-replay="active"] .play-mark { visibility: visible }
+
+.sales {
+  --paper: #f8efe6; --ink: #332328; --quiet: #675052; --rule: #dfcdc7; --axis: #826c70;
+  --control: #882255; --action: #882255; --action-ink: #fff8f4; --tint: #efe0d9;
+}
+.sales-heading { display: grid; grid-template-columns: 1fr minmax(180px,.4fr); align-items: end; gap: 28px; border-top: 7px solid #882255; padding: 15px 0 22px }
+.sales-heading h1 { margin-top: 8px }
+.sales-heading aside { border-left: 1px solid var(--axis); padding-left: 26px; color: var(--quiet) }
+.sales-heading .big-data { color: #882255 }
+.sales-figure { background: #fff9f4; border: 1px solid var(--rule); padding: 12px 25px; max-width: 100% }
+.sales-figure svg { max-width: 1060px; margin: auto; max-height: 305px }
+.target-mark { stroke: var(--ink); stroke-width: 1.35; stroke-dasharray: 3 2 }
+.observed-before { fill: #fff9f4; stroke: #614854; stroke-width: 2 }
+.observed-after { fill: #882255; stroke: #fff9f4; stroke-width: 1 }
+.connection { stroke: #b3899e; stroke-width: 3 }
+.sales-marker { fill: none; stroke: #332288; stroke-width: 2.5; stroke-dasharray: 2 2 }
+
+.expenses {
+  --paper: #fcfaf5; --ink: #2c2635; --quiet: #5d5364; --rule: #ded7df; --axis: #786380;
+  --control: #542788; --action: #542788; --action-ink: #fff; --tint: #eee7f1;
+}
+.expenses .inner { border-top: 1px solid var(--ink) }
+.expenses-heading { max-width: 885px; padding: 17px 0 24px }
+.expenses-heading h2 { margin: 8px 0 14px; font-family: "Songti SC", SimSun, Georgia, serif; font-weight: 700 }
+.expenses-heading>p:last-child { max-width: 60ch; color: var(--quiet) }
+.expenses-body { display: grid; grid-template-columns: minmax(0, 1fr) minmax(190px, .28fr); gap: 35px; align-items: start }
+.expense-figure { border-top: 1px solid var(--rule); padding: 10px 0 0 }
+.expense-note { border-top: 3px solid #542788; padding: 14px 0 0 }
+.expense-note .big-data { color: #542788; font-size: clamp(36px, 4.8vw, 66px) }
+.expense-note .edge-note { margin-top: 15px; max-width: 18em }
+.expense-figure .total { fill: #542788 }
+.expense-figure .rise { fill: #b2abd2 }
+.expense-figure .fall { fill: #fdb863; stroke: #a45006 }
+.bridge-marker { fill: #542788 }
+.bridge-marker[data-negative="true"] { fill: #a45006 }
+
+.orders {
+  --paper: #202720; --ink: #f2f2d9; --quiet: #cccdb5; --rule: #57614e; --axis: #a4ac94;
+  --control: #d9f0a3; --action: #d9f0a3; --action-ink: #202720; --tint: #394535;
+}
+.orders-heading { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: end; gap: 22px; padding: 14px 0 19px; border-block: 1px solid var(--axis) }
+.orders-heading h2 { max-width: 15em; font-size: clamp(34px, 4.6vw, 63px) }
+.orders-heading .big-data { color: #d9f0a3; font: 600 clamp(38px, 5vw, 72px)/1 Consolas, monospace; letter-spacing: -.09em }
+.orders-unit { padding-top: 12px }
+.trends { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; margin: 17px 0 0 }
+.trends figure { border-top: 1px solid var(--rule); padding: 9px 0 0 }
+.trends figure:last-child figcaption strong { color: #d9f0a3 }
+.trends figcaption { font-size: 18px; font-weight: 700 }
+.trend { fill: none; stroke: #addd8e; stroke-width: 2; stroke-linejoin: round }
+.observed { fill: #addd8e }
+.trend-guide { stroke: #d9f0a3; stroke-dasharray: 4 3 }
+.trend-marker { fill: #d9f0a3; stroke: #202720; stroke-width: 1.5 }
+.mix {
+  --paper:#f5efe2; --ink:#293930; --quiet:#4b584c; --rule:#d6cdbc; --axis:#746c58;
+  --control:#305443; --action:#305443; --action-ink:#fff; --tint:#ece4d3;
+}
+.mix-heading { border-top: 4px solid var(--control); padding: 14px 0 22px }
+.mix-heading h2 { margin: 6px 0 14px; font-size: clamp(33px, 4.5vw, 58px) }
+.mix-layout { display: grid; grid-template-columns: minmax(0, 1fr) minmax(215px, .32fr); gap: 28px; border-block: 1px solid var(--rule); padding: 15px 0 }
+.mix-layout aside { border-left: 1px solid var(--rule); padding-left: 18px }
+.mix-link { stroke: var(--axis); stroke-width: 2 }
+.site-a { fill: #305443 }
+.site-b { fill: #9b512a }
+.mix-marker { fill: none; stroke: var(--ink); stroke-dasharray: 2 2; stroke-width: 2 }
+.mix-play-a { stroke: #305443 }
+.mix-play-b { stroke: #9b512a }
+.mix-weight { padding-block: 7px; font-size: 14px }
+.mix-bar { position: relative; height: 9px; width: 100%; background: #d8b89c; margin: 2px 0 7px }
+.mix-bar span { display: block; height: 100%; background: #305443 }
+.mix-bar i { position: absolute; left: 0; top: 11px; border-bottom: 2px dashed var(--ink) }
+footer { font-size: 13px; color: #554b4a }
+
+@media(max-width:790px) {
+  .sheet { padding-block: 26px }
+  .sales-heading,.expenses-body,.orders-heading,.trends,.mix-layout { grid-template-columns: 1fr }
+  .sales-heading aside { padding-left: 12px }
+  .sales-figure { padding: 9px }
+}
+@media print {
+  .mast, .controls, .play-mark, #download { display: none !important }
+  .sheet { color: var(--ink); background: var(--paper); print-color-adjust: exact; break-inside: avoid }
+}
+</style>
+<header class="mast">
+  <a href="#sales" class="wordmark">见数</a>
+  <nav aria-label="样例"><a href="#sales">经营简报</a><a href="#expenses">编辑复盘</a><a href="#orders">运营监测</a><a href="#mix">分层诊断</a></nav>
+</header>
+<main>
+  <article id="sales" class="sheet sales">
+    <div class="inner">
+      <header class="sales-heading">
+        <div><p class="rubric">季度经营简报</p><h1>直营过线，<br>经销还差 2 万元</h1></div>
+        <aside><p class="big-data">108</p><p>直营二季度收入 · 万元<br>一季度 82 · 目标 100</p></aside>
+      </header>
+      <figure class="sales-figure">
+        <figcaption><strong>渠道收入离目标多远</strong><span>○ 一季度　● 二季度　│ 目标　·　单位 万元</span></figcaption>
+        <svg viewBox="0 0 722 283" role="img"  aria-label="四个渠道的收入对照与季度目标，单位万元"><path class="axis-line" d="M145.0 247v5"/><text class="minor" x="145.0" y="270" text-anchor="middle">0</text><path class="axis-line" d="M269.5 247v5"/><text class="minor" x="269.5" y="270" text-anchor="middle">30</text><path class="axis-line" d="M394.0 247v5"/><text class="minor" x="394.0" y="270" text-anchor="middle">60</text><path class="axis-line" d="M518.5 247v5"/><text class="minor" x="518.5" y="270" text-anchor="middle">90</text><path class="axis-line" d="M643.0 247v5"/><text class="minor" x="643.0" y="270" text-anchor="middle">120</text><text x="708" y="17" text-anchor="end" class="minor">一季度 → 二季度</text><text x="6" y="52" class="figure-name">直营</text><path class="axis-line" d="M145 47H643"/><path class="connection" d="M485.3 47H593.2"/><path class="target-mark" d="M560.0 32V62"/><circle class="observed-before" cx="485.3" cy="47" r="5.5"/><circle class="observed-after" cx="593.2" cy="47" r="6.5"/><circle class="play-mark sales-marker" data-index="0" cx="485.3" cy="47" r="9"/><text x="708" y="52" text-anchor="end" class="figure-number">82 → 108</text><text x="6" y="109" class="figure-name">门店</text><path class="axis-line" d="M145 104H643"/><path class="connection" d="M526.8 104H510.20000000000005"/><path class="target-mark" d="M477.0 89V119"/><circle class="observed-before" cx="526.8" cy="104" r="5.5"/><circle class="observed-after" cx="510.20000000000005" cy="104" r="6.5"/><circle class="play-mark sales-marker" data-index="1" cx="526.8" cy="104" r="9"/><text x="708" y="109" text-anchor="end" class="figure-number">92 → 88</text><text x="6" y="166" class="figure-name">经销</text><path class="axis-line" d="M145 161H643"/><path class="connection" d="M327.6 161H385.70000000000005"/><path class="target-mark" d="M394.0 146V176"/><circle class="observed-before" cx="327.6" cy="161" r="5.5"/><circle class="observed-after" cx="385.70000000000005" cy="161" r="6.5"/><circle class="play-mark sales-marker" data-index="2" cx="327.6" cy="161" r="9"/><text x="708" y="166" text-anchor="end" class="figure-number">44 → 58</text><text x="6" y="223" class="figure-name">企业采购</text><path class="axis-line" d="M145 218H643"/><path class="connection" d="M340.05 218H360.8"/><path class="target-mark" d="M331.75 203V233"/><circle class="observed-before" cx="340.05" cy="218" r="5.5"/><circle class="observed-after" cx="360.8" cy="218" r="6.5"/><circle class="play-mark sales-marker" data-index="3" cx="340.05" cy="218" r="9"/><text x="708" y="223" text-anchor="end" class="figure-number">47 → 52</text></svg>
+      </figure>
+      <div class="controls" data-controls="sales" hidden><button type="button" class="play">▶ 看渠道变化</button><button type="button" class="reverse">倒放</button><button type="button" class="pause" disabled>暂停</button><input type="range" min="0" max="1" value="0" step="0.01" aria-label="看渠道变化的播放位置"><button type="button" class="reset">复位</button><span class="status" aria-hidden="true">静态对照</span><span class="announcement" role="status"></span></div>
+      <p class="next"><b>下一步</b> 经销收入从 44 升到 58。先核对待签商机和交付排期，再确认还有多少能在下季落地。</p>
+      <details><summary>查看渠道收入和目标</summary><table><thead><tr><th scope="col">渠道</th><th scope="col">第一季度</th><th scope="col">第二季度</th><th scope="col">每季目标</th></tr></thead><tbody><tr><th scope="row">直营</th><td>82</td><td>108</td><td>100</td></tr><tr><th scope="row">门店</th><td>92</td><td>88</td><td>80</td></tr><tr><th scope="row">经销</th><td>44</td><td>58</td><td>60</td></tr><tr><th scope="row">企业采购</th><td>47</td><td>52</td><td>45</td></tr></tbody></table></details>
+    </div>
+  </article>
+  <article id="expenses" class="sheet expenses">
+    <div class="inner">
+      <header class="expenses-heading">
+        <p class="rubric">费用复盘 · 4 月与 5 月</p>
+        <h2>费用多了 38 万元，<br>运输占最大一笔</h2>
+        <p>运输增加 24 万元，仓储增加 18 万元，返利抵扣了 7 万元。先按路线和承运商查运输明细。</p>
+      </header>
+      <div class="expenses-body">
+        <figure class="expense-figure">
+          <figcaption><strong>期初 → 分项变动 → 期末</strong><span>单位 万元</span></figcaption>
+          <svg viewBox="0 0 870 308" role="img"  aria-label="费用从四月到五月的算术增减，单位万元"><path class="axis-line" d="M40 268.0H46"/><text class="minor" x="35" y="272.0" text-anchor="end">0</text><path class="axis-line" d="M40 213.6H46"/><text class="minor" x="35" y="217.6" text-anchor="end">40</text><path class="axis-line" d="M40 159.2H46"/><text class="minor" x="35" y="163.2" text-anchor="end">80</text><path class="axis-line" d="M40 104.79999999999998H46"/><text class="minor" x="35" y="108.79999999999998" text-anchor="end">120</text><path class="axis-line" d="M40 50.39999999999998H46"/><text class="minor" x="35" y="54.39999999999998" text-anchor="end">160</text><path class="axis-line" d="M132 104.79999999999998H205"/><rect x="70" y="104.79999999999998" width="62" height="163.20000000000002" class="total"/><text class="figure-number" x="101" y="94.79999999999998" text-anchor="middle">120</text><text class="figure-name" x="101" y="297" text-anchor="middle">4 月</text><path class="axis-line" d="M267 72.16H340"/><rect x="205" y="72.16" width="62" height="32.639999999999986" class="rise"/><text class="figure-number" x="236" y="62.16" text-anchor="middle">+24</text><text class="figure-name" x="236" y="297" text-anchor="middle">运输</text><rect class="play-mark bridge-marker" data-index="0" x="209" y="104.79999999999998" width="54" height="0"/><path class="axis-line" d="M402 47.67999999999998H475"/><rect x="340" y="47.67999999999998" width="62" height="24.480000000000018" class="rise"/><text class="figure-number" x="371" y="37.67999999999998" text-anchor="middle">+18</text><text class="figure-name" x="371" y="297" text-anchor="middle">仓储</text><rect class="play-mark bridge-marker" data-index="1" x="344" y="72.16" width="54" height="0"/><path class="axis-line" d="M537 57.19999999999999H610"/><rect x="475" y="47.67999999999998" width="62" height="9.52000000000001" class="fall"/><text class="figure-number" x="506" y="37.67999999999998" text-anchor="middle">-7</text><text class="figure-name" x="506" y="297" text-anchor="middle">返利抵扣</text><rect class="play-mark bridge-marker" data-index="2" x="479" y="47.67999999999998" width="54" height="0"/><path class="axis-line" d="M672 53.119999999999976H745"/><rect x="610" y="53.119999999999976" width="62" height="4.0800000000000125" class="rise"/><text class="figure-number" x="641" y="43.119999999999976" text-anchor="middle">+3</text><text class="figure-name" x="641" y="297" text-anchor="middle">其他</text><rect class="play-mark bridge-marker" data-index="3" x="614" y="57.19999999999999" width="54" height="0"/><rect x="745" y="53.119999999999976" width="62" height="214.88000000000002" class="total"/><text class="figure-number" x="776" y="43.119999999999976" text-anchor="middle">158</text><text class="figure-name" x="776" y="297" text-anchor="middle">5 月</text></svg>
+          <div class="controls" data-controls="expenses" hidden><button type="button" class="play">▶ 拆解费用</button><button type="button" class="reverse">倒放</button><button type="button" class="pause" disabled>暂停</button><input type="range" min="0" max="4" value="0" step="0.01" aria-label="拆解费用的播放位置"><button type="button" class="reset">复位</button><span class="status" aria-hidden="true">静态对照</span><span class="announcement" role="status"></span></div>
+        </figure>
+        <aside class="expense-note"><p class="big-data">120<span>→</span>158</p><p>费用合计 · 万元</p><p class="edge-note">分项是两期差额的算术拆解。运输增加的业务原因待核实。</p></aside>
+      </div>
+      <details><summary>查看费用增减明细</summary><table><thead><tr><th scope="col">项目</th><th scope="col">金额（万元）</th></tr></thead><tbody><tr><th scope="row">4 月</th><td>120</td></tr><tr><th scope="row">运输</th><td>+24</td></tr><tr><th scope="row">仓储</th><td>+18</td></tr><tr><th scope="row">返利抵扣</th><td>-7</td></tr><tr><th scope="row">其他</th><td>+3</td></tr><tr><th scope="row">5 月</th><td>158</td></tr></tbody></table></details>
+    </div>
+  </article>
+  <article id="orders" class="sheet orders">
+    <div class="inner">
+      <header class="orders-heading">
+        <div><p class="rubric">仓配运营监测 · 6 月 1–6 日</p><h2>积压回落，东仓仍占一半</h2></div>
+        <div class="order-total"><p class="big-data">31 <span>→</span> 17</p><p>全网日末未结订单 · 单</p></div>
+      </header>
+      <p class="orders-unit">每日收盘快照 · 三仓共用 0–14 单刻度</p>
+      <div class="trends"><figure><figcaption>北仓 <strong>12 → 6</strong></figcaption><svg viewBox="0 0 275 174" role="img"  aria-label="北仓日末未结订单，单位单，六天，共用 0 到 14 的坐标"><path class="axis-line" d="M24 138H28"/><text class="minor" x="20" y="142" text-anchor="end">0</text><path class="axis-line" d="M24 82H28"/><text class="minor" x="20" y="86" text-anchor="end">7</text><path class="axis-line" d="M24 26H28"/><text class="minor" x="20" y="30" text-anchor="end">14</text><polyline class="trend" points="28,42 74,50 120,66 166,58 212,82 258,90"/><circle class="observed" cx="28" cy="42" r="2.5"/><circle class="observed" cx="74" cy="50" r="2.5"/><circle class="observed" cx="120" cy="66" r="2.5"/><circle class="observed" cx="166" cy="58" r="2.5"/><circle class="observed" cx="212" cy="82" r="2.5"/><circle class="observed" cx="258" cy="90" r="2.5"/><text class="minor" x="28" y="162">1 日</text><text class="minor" x="258" y="162" text-anchor="end">6 日</text><line class="play-mark trend-guide" data-index="0" x1="28" x2="28" y1="19" y2="138"/><circle class="play-mark trend-marker" data-index="0" cx="28" cy="42" r="6"/></svg></figure><figure><figcaption>南仓 <strong>10 → 2</strong></figcaption><svg viewBox="0 0 275 174" role="img"  aria-label="南仓日末未结订单，单位单，六天，共用 0 到 14 的坐标"><path class="axis-line" d="M24 138H28"/><text class="minor" x="20" y="142" text-anchor="end">0</text><path class="axis-line" d="M24 82H28"/><text class="minor" x="20" y="86" text-anchor="end">7</text><path class="axis-line" d="M24 26H28"/><text class="minor" x="20" y="30" text-anchor="end">14</text><polyline class="trend" points="28,58 74,74 120,66 166,90 212,106 258,122"/><circle class="observed" cx="28" cy="58" r="2.5"/><circle class="observed" cx="74" cy="74" r="2.5"/><circle class="observed" cx="120" cy="66" r="2.5"/><circle class="observed" cx="166" cy="90" r="2.5"/><circle class="observed" cx="212" cy="106" r="2.5"/><circle class="observed" cx="258" cy="122" r="2.5"/><text class="minor" x="28" y="162">1 日</text><text class="minor" x="258" y="162" text-anchor="end">6 日</text><line class="play-mark trend-guide" data-index="1" x1="28" x2="28" y1="19" y2="138"/><circle class="play-mark trend-marker" data-index="1" cx="28" cy="58" r="6"/></svg></figure><figure><figcaption>东仓 <strong>9 → 9</strong></figcaption><svg viewBox="0 0 275 174" role="img"  aria-label="东仓日末未结订单，单位单，六天，共用 0 到 14 的坐标"><path class="axis-line" d="M24 138H28"/><text class="minor" x="20" y="142" text-anchor="end">0</text><path class="axis-line" d="M24 82H28"/><text class="minor" x="20" y="86" text-anchor="end">7</text><path class="axis-line" d="M24 26H28"/><text class="minor" x="20" y="30" text-anchor="end">14</text><polyline class="trend" points="28,66 74,74 120,90 166,58 212,82 258,66"/><circle class="observed" cx="28" cy="66" r="2.5"/><circle class="observed" cx="74" cy="74" r="2.5"/><circle class="observed" cx="120" cy="90" r="2.5"/><circle class="observed" cx="166" cy="58" r="2.5"/><circle class="observed" cx="212" cy="82" r="2.5"/><circle class="observed" cx="258" cy="66" r="2.5"/><text class="minor" x="28" y="162">1 日</text><text class="minor" x="258" y="162" text-anchor="end">6 日</text><line class="play-mark trend-guide" data-index="2" x1="28" x2="28" y1="19" y2="138"/><circle class="play-mark trend-marker" data-index="2" cx="28" cy="66" r="6"/></svg></figure></div>
+      <div class="controls" data-controls="orders" hidden><button type="button" class="play">▶ 追踪六天</button><button type="button" class="reverse">倒放</button><button type="button" class="pause" disabled>暂停</button><input type="range" min="0" max="5" value="0" step="0.01" aria-label="追踪六天的播放位置"><button type="button" class="reset">复位</button><span class="status" aria-hidden="true">静态对照</span><span class="announcement" role="status"></span></div>
+      <p class="next"><b>下一班先查东仓</b> 6 日仍有 9 单未结。按订单逐笔核对承运提货和异常件状态。</p>
+      <details><summary>查看逐日订单明细</summary><table><thead><tr><th scope="col">仓库</th><th scope="col">6 月 1 日</th><th scope="col">6 月 2 日</th><th scope="col">6 月 3 日</th><th scope="col">6 月 4 日</th><th scope="col">6 月 5 日</th><th scope="col">6 月 6 日</th></tr></thead><tbody><tr><th scope="row">北仓</th><td>12</td><td>11</td><td>9</td><td>10</td><td>7</td><td>6</td></tr><tr><th scope="row">南仓</th><td>10</td><td>8</td><td>9</td><td>6</td><td>4</td><td>2</td></tr><tr><th scope="row">东仓</th><td>9</td><td>8</td><td>6</td><td>10</td><td>7</td><td>9</td></tr></tbody></table></details>
+    </div>
+  </article>
+  <article id="mix" class="sheet mix">
+    <div class="inner">
+      <header class="mix-heading">
+        <p class="rubric">审核通过率 · 分层诊断</p>
+        <h2>乙站总通过率更高，<br>两类件却都是甲站更高</h2>
+        <p>先看常规件和疑难件，再看两站接到的任务结构。</p>
+      </header>
+      <div class="mix-layout">
+        <figure>
+          <figcaption><strong>总体、分层与同权重对照</strong><span>● 甲站　■ 乙站　·　右侧精确读数按甲／乙顺序</span></figcaption>
+          <svg viewBox="0 0 800 258" role="img"  aria-label="总体、分层与统一权重后的通过率对照，右侧为甲站与乙站精确读数"><path class="axis-line" d="M155.0 230v5"/><text class="minor" x="155.0" y="249" text-anchor="middle">0%</text><path class="axis-line" d="M257.0 230v5"/><text class="minor" x="257.0" y="249" text-anchor="middle">20%</text><path class="axis-line" d="M359.0 230v5"/><text class="minor" x="359.0" y="249" text-anchor="middle">40%</text><path class="axis-line" d="M461.0 230v5"/><text class="minor" x="461.0" y="249" text-anchor="middle">60%</text><path class="axis-line" d="M563.0 230v5"/><text class="minor" x="563.0" y="249" text-anchor="middle">80%</text><path class="axis-line" d="M665.0 230v5"/><text class="minor" x="665.0" y="249" text-anchor="middle">100%</text><text x="0" y="41" class="figure-name">各站实际权重</text><path d="M532.4 36H568.1" class="mix-link"/><circle cx="532.4" cy="36" r="5.5" class="site-a"/><rect x="562.6" y="30.5" width="11" height="11" class="site-b"/><text x="698" y="41" class="figure-number">74%／81%</text><text x="0" y="86" class="figure-name">常规件</text><path d="M614.0 81H588.5" class="mix-link"/><circle cx="614.0" cy="81" r="5.5" class="site-a"/><rect x="583.0" y="75.5" width="11" height="11" class="site-b"/><text x="698" y="86" class="figure-number">90%／85%</text><text x="0" y="131" class="figure-name">疑难件</text><path d="M512.0 126H486.5" class="mix-link"/><circle cx="512.0" cy="126" r="5.5" class="site-a"/><rect x="481.0" y="120.5" width="11" height="11" class="site-b"/><text x="698" y="131" class="figure-number">70%／65%</text><text x="0" y="176" class="figure-name">统一 50／50 权重</text><path d="M563.0 171H537.5" class="mix-link"/><circle cx="563.0" cy="171" r="5.5" class="site-a"/><rect x="532.0" y="165.5" width="11" height="11" class="site-b"/><text x="698" y="176" class="figure-number">80%／75%</text><text class="play-mark minor" x="0" y="214">权重调整示意</text><path class="play-mark axis-line" d="M155 209H665"/><circle class="play-mark mix-marker mix-play-a" cx="532.4" cy="209" r="7"/><rect class="play-mark mix-marker mix-play-b" x="561.1" y="202" width="14" height="14"/></svg>
+        </figure>
+        <aside>
+          <p><strong>各站实际样本结构</strong></p>
+          <div class="mix-weight"><p><b>甲站</b>　20% 常规 · 80% 疑难</p><div class="mix-bar" aria-hidden="true"><span style="width:20%"></span><i class="play-mark mix-weight-marker" data-index="0" style="width:20%"></i></div></div><div class="mix-weight"><p><b>乙站</b>　80% 常规 · 20% 疑难</p><div class="mix-bar" aria-hidden="true"><span style="width:80%"></span><i class="play-mark mix-weight-marker" data-index="1" style="width:80%"></i></div></div>
+          <p class="edge-note">两站各 100 件。乙站常规件占 80%，甲站占 20%。</p>
+        </aside>
+      </div>
+      <div class="controls" data-controls="mix" hidden><button type="button" class="play">▶ 统一权重</button><button type="button" class="reverse">倒放</button><button type="button" class="pause" disabled>暂停</button><input type="range" min="0" max="1" value="0" step="0.01" aria-label="统一权重的播放位置"><button type="button" class="reset">复位</button><span class="status" aria-hidden="true">静态对照</span><span class="announcement" role="status"></span></div>
+      <p class="next"><b>读数边界</b> 统一为常规、疑难各 50% 时，甲站 80%，乙站 75%。这是指定权重下的比较，尚不能确认站点效率或因果。</p>
+      <details><summary>查看每组通过件数／审核件数</summary><table><thead><tr><th scope="col">站点</th><th scope="col">常规件</th><th scope="col">疑难件</th></tr></thead><tbody><tr><th scope="row">甲站</th><td>18／20</td><td>56／80</td></tr><tr><th scope="row">乙站</th><td>68／80</td><td>13／20</td></tr></tbody></table></details>
+    </div>
+  </article>
+</main>
+<footer>
+  <p>四个案例均为合成数据。图表、数字和明细使用同一份输入。</p>
+  <p>色彩取样来自 <a href="https://sronpersonalpages.nl/~pault/">Paul Tol</a> 和 <a href="https://colorbrewer2.org/">ColorBrewer</a>。ColorBrewer © Cynthia Brewer、Mark Harrower、The Pennsylvania State University。</p>
+  <a id="download" download="motion-styles-source.json" hidden>下载完整源数据</a>
+</footer>
+<script type="application/json" id="source">{
+  "sales": {
+    "periods": [
+      "第一季度",
+      "第二季度"
+    ],
+    "unit": "万元",
+    "rows": [
+      {
+        "name": "直营",
+        "before": 82,
+        "after": 108,
+        "target": 100
+      },
+      {
+        "name": "门店",
+        "before": 92,
+        "after": 88,
+        "target": 80
+      },
+      {
+        "name": "经销",
+        "before": 44,
+        "after": 58,
+        "target": 60
+      },
+      {
+        "name": "企业采购",
+        "before": 47,
+        "after": 52,
+        "target": 45
+      }
+    ]
+  },
+  "expenses": {
+    "periods": [
+      "4 月",
+      "5 月"
+    ],
+    "unit": "万元",
+    "start": 120,
+    "changes": [
+      {
+        "name": "运输",
+        "value": 24
+      },
+      {
+        "name": "仓储",
+        "value": 18
+      },
+      {
+        "name": "返利抵扣",
+        "value": -7
+      },
+      {
+        "name": "其他",
+        "value": 3
+      }
+    ]
+  },
+  "mix": {
+    "groups": [
+      "常规件",
+      "疑难件"
+    ],
+    "rows": [
+      {
+        "name": "甲站",
+        "passed": [
+          18,
+          56
+        ],
+        "sample": [
+          20,
+          80
+        ]
+      },
+      {
+        "name": "乙站",
+        "passed": [
+          68,
+          13
+        ],
+        "sample": [
+          80,
+          20
+        ]
+      }
+    ]
+  },
+  "orders": {
+    "days": [
+      "6 月 1 日",
+      "6 月 2 日",
+      "6 月 3 日",
+      "6 月 4 日",
+      "6 月 5 日",
+      "6 月 6 日"
+    ],
+    "unit": "单",
+    "lanes": [
+      {
+        "name": "北仓",
+        "values": [
+          12,
+          11,
+          9,
+          10,
+          7,
+          6
+        ]
+      },
+      {
+        "name": "南仓",
+        "values": [
+          10,
+          8,
+          9,
+          6,
+          4,
+          2
+        ]
+      },
+      {
+        "name": "东仓",
+        "values": [
+          9,
+          8,
+          6,
+          10,
+          7,
+          9
+        ]
+      }
+    ]
+  }
+}</script>
+<script>/* ChartMotion 1.0.1 | optional, dependency-free scene transitions | MIT */
+(function (root, factory) {
+  'use strict';
+  var api = factory();
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  else root.ChartMotion = api;
+})(typeof globalThis !== 'undefined' ? globalThis : this, function () {
+  'use strict';
+
+  function clone(value, path) {
+    path = path || 'geometry';
+    if (typeof value === 'number') {
+      if (!Number.isFinite(value)) throw new TypeError(path + ': expected a finite number');
+      return value;
+    }
+    if (value === null || typeof value === 'string' || typeof value === 'boolean') return value;
+    if (Array.isArray(value)) {
+      for (var i = 0; i < value.length; i += 1) {
+        if (!Object.prototype.hasOwnProperty.call(value, i)) throw new TypeError(path + ': sparse arrays are not supported');
+      }
+      return value.map(function (v, index) { return clone(v, path + '[' + index + ']'); });
+    }
+    if (value && (Object.getPrototypeOf(value) === Object.prototype || Object.getPrototypeOf(value) === null)) {
+      var copy = Object.create(null);
+      Object.keys(value).forEach(function (key) { copy[key] = clone(value[key], path + '.' + key); });
+      return copy;
+    }
+    throw new TypeError(path + ': expected numbers, static strings/booleans/null, arrays or plain objects');
+  }
+  function scene(input) {
+    var result = new Map();
+    var entries;
+    if (input instanceof Map) entries = input.entries();
+    else if (input && (Object.getPrototypeOf(input) === Object.prototype || Object.getPrototypeOf(input) === null)) entries = Object.entries(input);
+    else throw new TypeError('scene must be a Map or plain object keyed by stable string IDs');
+    for (var pair of entries) {
+      if (typeof pair[0] !== 'string' || !pair[0]) throw new TypeError('scene IDs must be nonempty strings');
+      result.set(pair[0], clone(pair[1], pair[0]));
+    }
+    return result;
+  }
+  function equal(a, b) {
+    if (a === b) return true;
+    if (!a || !b || typeof a !== 'object' || typeof b !== 'object' || Array.isArray(a) !== Array.isArray(b)) return false;
+    var ak = Object.keys(a), bk = Object.keys(b);
+    return ak.length === bk.length && ak.every(function (key) { return Object.prototype.hasOwnProperty.call(b, key) && equal(a[key], b[key]); });
+  }
+  function equalScene(a, b) {
+    return a.size === b.size && Array.from(a).every(function (pair) { return b.has(pair[0]) && equal(pair[1], b.get(pair[0])); });
+  }
+  function compatible(a, b, path) {
+    if (typeof a === 'number' && typeof b === 'number') return;
+    if (a === b) return;
+    if (a && b && typeof a === 'object' && typeof b === 'object' && Array.isArray(a) === Array.isArray(b)) {
+      var ak = Object.keys(a), bk = Object.keys(b);
+      if (ak.length === bk.length && ak.every(function (k) { return Object.prototype.hasOwnProperty.call(b, k); })) {
+        ak.forEach(function (k) { compatible(a[k], b[k], path + '.' + k); });
+        return;
+      }
+    }
+    throw new TypeError(path + ': incompatible geometry; supply interpolate or make an explicit staged transition (SVG path strings are never number-morphed)');
+  }
+  function interpolateNumbers(a, b, t) {
+    if (typeof a === 'number' && typeof b === 'number') return a * (1 - t) + b * t;
+    if (a === b) return a;
+    var output = Array.isArray(a) ? [] : Object.create(null);
+    Object.keys(a).forEach(function (k) { output[k] = interpolateNumbers(a[k], b[k], t); });
+    return output;
+  }
+  function create(options) {
+    options = options || {};
+    if (typeof options.paint !== 'function') throw new TypeError('paint is required');
+    var host = typeof window !== 'undefined' ? window : null;
+    var env = options.environment || {};
+    var now = env.now || function () { return typeof performance !== 'undefined' ? performance.now() : Date.now(); };
+    var raf = env.requestFrame || (host && host.requestAnimationFrame ? host.requestAnimationFrame.bind(host) : function (fn) { return setTimeout(fn, 16); });
+    var caf = env.cancelFrame || (host && host.cancelAnimationFrame ? host.cancelAnimationFrame.bind(host) : clearTimeout);
+    var eventTarget = Object.prototype.hasOwnProperty.call(env, 'eventTarget') ? env.eventTarget : host;
+    var media = Object.prototype.hasOwnProperty.call(env, 'mediaQuery') ? env.mediaQuery : (host && host.matchMedia ? host.matchMedia('(prefers-reduced-motion: reduce)') : null);
+    var current = scene(options.scene || {}), destination = scene(current);
+    var job = null, pending = null, frame = null, generation = 0, destroyed = false, stableDepth = 0;
+    var reduced = !!(media && media.matches), lastMeta = options.meta, visiblePhase = 'settled', visibleProgress = 1;
+    function alive() { if (destroyed) throw new Error('ChartMotion has been destroyed'); }
+    function invalidate() {
+      generation += 1;
+      if (frame !== null) caf(frame);
+      frame = null;
+      job = null;
+      return generation;
+    }
+    function info(phase, progress, reason, active) {
+      return { phase: phase, progress: progress, reason: reason, meta: active ? active.meta : lastMeta,
+        entering: active ? active.entering.slice() : [], exiting: active ? active.exiting.slice() : [] };
+    }
+    function paint(phase, progress, reason, active) {
+      visiblePhase = phase; visibleProgress = progress;
+      options.paint(scene(current), info(phase, progress, reason, active));
+    }
+    function settle(active, reason) {
+      var token = invalidate();
+      pending = null;
+      current = scene(active.target);
+      destination = scene(active.target);
+      lastMeta = active.meta;
+      paint('settled', 1, reason, active);
+      if (!destroyed && token === generation && typeof options.onSettled === 'function') options.onSettled(scene(current), info('settled', 1, reason, active));
+    }
+    function finish(reason) {
+      alive();
+      if (job || pending) settle(job || pending, reason || 'finish');
+      return scene(current);
+    }
+    function tick(token, active) {
+      if (destroyed || token !== generation || job !== active) return;
+      frame = null;
+      try {
+        var elapsed = Math.max(0, now() - active.start);
+        var progress = Math.min(1, elapsed / active.duration);
+        if (progress >= 1) { settle(active, 'complete'); return; }
+        var eased = active.ease(progress);
+        if (destroyed || generation !== token || job !== active) return;
+        if (!Number.isFinite(eased)) throw new TypeError('ease must return a finite number');
+        eased = Math.max(0, Math.min(1, eased));
+        var next = new Map();
+        active.from.forEach(function (from, id) {
+          if (destroyed || generation !== token || job !== active) return;
+          var value = active.interpolate ? active.interpolate(clone(from), clone(active.to.get(id)), eased, id,
+            { progress: progress, meta: active.meta, entering: active.entering.includes(id), exiting: active.exiting.includes(id) }) : interpolateNumbers(from, active.to.get(id), eased);
+          next.set(id, clone(value, id));
+        });
+        if (destroyed || generation !== token || job !== active) return;
+        current = next;
+        active.progress = progress;
+        paint('transition', progress, 'frame', active);
+        if (!destroyed && generation === token && job === active) frame = raf(function () { tick(token, active); });
+      } catch (error) {
+        // Never erase a replacement transition created by a reentrant author callback.
+        if (generation === token) invalidate();
+        throw error;
+      }
+    }
+    function to(input, settings) {
+      alive();
+      settings = settings || {};
+      var target = scene(input);
+      var duration = settings.duration === undefined ? (options.duration === undefined ? 320 : options.duration) : settings.duration;
+      if (!Number.isFinite(duration) || duration < 0) throw new RangeError('duration must be a finite nonnegative number');
+      var custom = settings.interpolate || options.interpolate;
+      if (custom !== undefined && typeof custom !== 'function') throw new TypeError('interpolate must be a function');
+      var ease = settings.ease || options.ease || function (t) { return t; };
+      if (typeof ease !== 'function') throw new TypeError('ease must be a function');
+      var from = scene(current), aligned = new Map(), entering = [], exiting = [];
+      var preparationGeneration = generation;
+      var enter = settings.enter || options.enter, exit = settings.exit || options.exit;
+      target.forEach(function (value, id) {
+        if (!from.has(id)) { entering.push(id); from.set(id, enter ? clone(enter(id, clone(value)), id) : clone(value)); }
+        aligned.set(id, clone(value));
+      });
+      Array.from(from).forEach(function (pair) {
+        if (!target.has(pair[0])) {
+          exiting.push(pair[0]);
+          if (exit) aligned.set(pair[0], clone(exit(pair[0], clone(pair[1])), pair[0]));
+          else from.delete(pair[0]); // Explicit default: membership switches immediately, never by index.
+        }
+      });
+      if (destroyed || generation !== preparationGeneration) return api;
+      if (!custom) from.forEach(function (value, id) { compatible(value, aligned.get(id), id); });
+      // Validate first; an invalid request must not interrupt the current animation.
+      var token = invalidate();
+      destination = scene(target);
+      var active = { from: from, to: aligned, target: target, duration: duration, start: now(), progress: 0, ease: ease,
+        interpolate: custom, entering: entering, exiting: exiting, meta: settings.meta === undefined ? options.meta : settings.meta };
+      job = active;
+      pending = active;
+      lastMeta = active.meta;
+      try {
+        if (typeof options.onStart === 'function') options.onStart(scene(current), scene(target), info('start', 0, 'to', active));
+      } catch (error) {
+        if (generation === token) invalidate();
+        throw error;
+      }
+      if (destroyed || generation !== token || job !== active) return api;
+      if (reduced || stableDepth || duration === 0 || equalScene(current, target)) {
+        settle(active, reduced ? 'reduced-motion' : stableDepth ? 'stable-frame' : duration === 0 ? 'immediate' : 'unchanged');
+        return api;
+      }
+      current = scene(from);
+      try { paint('transition', 0, 'start', active); }
+      catch (error) {
+        if (generation === token) invalidate();
+        throw error;
+      }
+      if (!destroyed && generation === token && job === active) frame = raf(function () { tick(token, active); });
+      return api;
+    }
+    function withStableFrame(callback) {
+      alive();
+      if (typeof callback !== 'function') throw new TypeError('callback is required');
+      stableDepth += 1;
+      try {
+        finish('export');
+        if (job || pending) throw new Error('Stable frame was interrupted by an author callback; finish the retained target before exporting');
+        return callback(scene(current));
+      }
+      finally { stableDepth -= 1; }
+    }
+    function mediaChange(event) {
+      reduced = !!event.matches;
+      if (!destroyed && reduced) finish('reduced-motion');
+    }
+    function beforePrint() { if (!destroyed) withStableFrame(function () {}); }
+    function afterPrint() { if (!destroyed) paint(visiblePhase, visibleProgress, 'afterprint', job); }
+    if (media) {
+      if (media.addEventListener) media.addEventListener('change', mediaChange);
+      else if (media.addListener) media.addListener(mediaChange);
+    }
+    if (eventTarget && eventTarget.addEventListener) {
+      eventTarget.addEventListener('beforeprint', beforePrint);
+      eventTarget.addEventListener('afterprint', afterPrint);
+    }
+    var api = {
+      to: to, transition: to, finish: finish,
+      cancel: function () {
+        alive();
+        var active = job;
+        invalidate();
+        if (active) paint('cancelled', active.progress, 'cancel', active);
+        return scene(current);
+      },
+      snapshot: function () { return scene(current); }, target: function () { return scene(destination); },
+      isRunning: function () { return !!job; }, withStableFrame: withStableFrame,
+      destroy: function () {
+        if (destroyed) return;
+        invalidate(); pending = null; destroyed = true;
+        if (media) {
+          if (media.removeEventListener) media.removeEventListener('change', mediaChange);
+          else if (media.removeListener) media.removeListener(mediaChange);
+        }
+        if (eventTarget && eventTarget.removeEventListener) {
+          eventTarget.removeEventListener('beforeprint', beforePrint);
+          eventTarget.removeEventListener('afterprint', afterPrint);
+        }
+      }
+    };
+    try { paint('settled', 1, 'initial', null); }
+    catch (error) { api.destroy(); throw error; }
+    return api;
+  }
+  function captureFocus(root, attribute) {
+    attribute = attribute || 'data-focus-key';
+    var active = root && root.ownerDocument && root.ownerDocument.activeElement;
+    if (!active || !root.contains(active) || !active.hasAttribute(attribute)) return null;
+    var token = { key: active.getAttribute(attribute), attribute: attribute };
+    if (typeof active.selectionStart === 'number') {
+      token.start = active.selectionStart; token.end = active.selectionEnd; token.direction = active.selectionDirection;
+    }
+    return token;
+  }
+  function restoreFocus(root, token) {
+    if (!root || !token) return false;
+    var nodes = Array.from(root.querySelectorAll('*'));
+    if (root.getAttribute) nodes.unshift(root);
+    var matches = nodes.filter(function (node) { return node.getAttribute(token.attribute) === token.key; });
+    if (matches.length !== 1 || typeof matches[0].focus !== 'function' || matches[0].disabled) return false;
+    var node = matches[0];
+    node.focus({ preventScroll: true });
+    if (typeof token.start === 'number' && node.setSelectionRange) {
+      try { node.setSelectionRange(token.start, token.end, token.direction); } catch (_) { /* non-text controls */ }
+    }
+    return root.ownerDocument.activeElement === node;
+  }
+  function preserveFocus(root, render) {
+    var token = captureFocus(root);
+    var result = render();
+    restoreFocus(root, token);
+    return result;
+  }
+  return { version: '1.0.1', create: create, captureFocus: captureFocus, restoreFocus: restoreFocus, preserveFocus: preserveFocus };
+});
+
+(function (root, factory) {
+  if (typeof module === 'object' && module.exports) module.exports = factory(require('./chart-motion.js'));
+  else root.ChartPlayback = factory(root.ChartMotion);
+})(typeof globalThis !== 'undefined' ? globalThis : this, function (motion) {
+  'use strict';
+
+  function create({ steps, draw, stepMs = 460, initial = 0, environment } = {}) {
+    if (!Number.isInteger(steps) || steps < 2 || typeof draw !== 'function' ||
+        !Number.isFinite(stepMs) || stepMs <= 0) {
+      throw new TypeError('Playback needs at least two steps, a draw callback and a positive step duration');
+    }
+    const last = steps - 1;
+    function bounded(position) {
+      if (!Number.isFinite(position)) throw new TypeError('Playback position must be finite');
+      return Math.min(last, Math.max(0, position));
+    }
+    const scene = position => ({ track: { position: bounded(position) } });
+    const engine = motion.create({
+      scene: scene(initial),
+      environment,
+      paint(current, info) {
+        const position = current.get('track').position;
+        const from = Math.min(Math.floor(position), last - 1);
+        const fraction = position - from;
+        draw({
+          position, from, to: from + 1, fraction,
+          keyframe: Number.isInteger(position) ? position : null,
+          moving: info.phase === 'transition',
+          reason: info.reason
+        });
+      }
+    });
+    const visible = () => engine.snapshot().get('track').position;
+    function seek(position) {
+      engine.to(scene(position), { duration: 0 });
+    }
+    function play(direction = 1) {
+      if (direction !== 1 && direction !== -1) throw new TypeError('Playback direction must be 1 or -1');
+      const target = direction === 1 ? last : 0;
+      let start = visible();
+      if (start === target && !engine.isRunning()) {
+        start = last - target;
+        seek(start);
+      }
+      engine.to(scene(target), { duration: stepMs * Math.abs(target - start) });
+    }
+    return {
+      seek, play,
+      pause: () => { engine.cancel(); },
+      destroy: engine.destroy
+    };
+  }
+
+  return { create };
+});
+</script>
+<script>'use strict';
+
+const source = document.querySelector('#source').textContent;
+const data = JSON.parse(source);
+const lerp = (a, b, t) => a + (b - a) * t;
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const download = document.querySelector('#download');
+download.href = 'data:application/json;charset=utf-8,' + encodeURIComponent(source);
+download.hidden = false;
+
+function player(key, steps, paint, labels) {
+  const panel = document.querySelector('#' + key);
+  const activeControls = panel.querySelector('.controls');
+  const scrub = activeControls.querySelector('input');
+  const pause = activeControls.querySelector('.pause');
+  const status = activeControls.querySelector('.status');
+  const announce = activeControls.querySelector('.announcement');
+  let show = false;
+  const run = ChartPlayback.create({
+    steps,
+    stepMs: labels.stepMs,
+    draw(frame) {
+      panel.dataset.replay = show ? 'active' : 'idle';
+      panel.dataset.moving = String(frame.moving);
+      scrub.value = frame.position;
+      pause.disabled = !frame.moving;
+      const message = !show ? '静态对照' : frame.keyframe === null || frame.moving
+        ? labels.playing : labels.observed(frame.keyframe);
+      if (status.textContent !== message) status.textContent = message;
+      if (!frame.moving) announce.textContent = message;
+      scrub.setAttribute('aria-valuetext', message);
+      paint(frame);
+    }
+  });
+  const use = direction => { show = !reduced.matches; run.play(direction); };
+  activeControls.querySelector('.play').onclick = () => use(1);
+  activeControls.querySelector('.reverse').onclick = () => use(-1);
+  pause.onclick = () => run.pause();
+  scrub.oninput = () => {
+    show = !reduced.matches;
+    run.seek(reduced.matches ? Math.round(Number(scrub.value)) : Number(scrub.value));
+  };
+  function reset() { show = false; run.seek(0); }
+  activeControls.querySelector('.reset').onclick = reset;
+  reduced.addEventListener('change', event => { if (event.matches) reset(); });
+  activeControls.hidden = false;
+}
+
+const salesMarkers = [...document.querySelectorAll('.sales-marker')];
+player('sales', 2, ({position}) => {
+  data.sales.rows.forEach((row, i) => {
+    salesMarkers[i].setAttribute('cx', 145 + 4.15 * lerp(row.before, row.after, position));
+  });
+}, {
+  stepMs: 1120,
+  playing: '虚线圈示意两期变化，实心端点保留实数',
+  observed: step => data.sales.periods[step] + '实际端点'
+});
+
+const bridge = [...document.querySelectorAll('.bridge-marker')];
+const expenseSteps = data.expenses.changes;
+const expenseStart = data.expenses.start;
+const preceding = expenseSteps.map((row, i) => expenseStart +
+  expenseSteps.slice(0, i).reduce((sum, other) => sum + other.value, 0));
+bridge.forEach((mark, i) => { mark.dataset.negative = String(expenseSteps[i].value < 0); });
+player('expenses', expenseSteps.length + 1, ({position}) => {
+  bridge.forEach((mark, i) => {
+    const low = preceding[i];
+    const high = low + expenseSteps[i].value * Math.min(1, Math.max(0, position - i));
+    mark.setAttribute('y', 268 - 1.36 * Math.max(low, high));
+    mark.setAttribute('height', Math.abs(high - low) * 1.36);
+  });
+}, {
+  stepMs: 490,
+  playing: '按顺序核对算术分项，实际合计和分项保持可读',
+  observed: step => step ? '已核对至' + expenseSteps[step - 1].name : '四月实际费用'
+});
+
+const dots = [...document.querySelectorAll('.trend-marker')];
+const guides = [...document.querySelectorAll('.trend-guide')];
+player('orders', data.orders.days.length, ({position, from, to, fraction}) => {
+  data.orders.lanes.forEach((lane, i) => {
+    const x = 28 + 46 * position;
+    dots[i].setAttribute('cx', x);
+    dots[i].setAttribute('cy', 138 - 8 * lerp(lane.values[from], lane.values[to], fraction));
+    guides[i].setAttribute('x1', x);
+    guides[i].setAttribute('x2', x);
+  });
+}, {
+  stepMs: 420,
+  playing: '对齐各仓日末快照，连线中间只作示意',
+  observed: step => data.orders.days[step] + ' · 日末快照'
+});
+
+const mixMarkers = [...document.querySelectorAll('.mix-marker')];
+const mixWeights = [...document.querySelectorAll('.mix-weight-marker')];
+player('mix', 2, ({position}) => {
+  data.mix.rows.forEach((row, i) => {
+    const from = row.sample[0] / (row.sample[0] + row.sample[1]);
+    const weight = lerp(from, 0.5, position);
+    const rate = weight * row.passed[0] / row.sample[0] + (1 - weight) * row.passed[1] / row.sample[1];
+    const x = 155 + 510 * rate;
+    if (i === 0) mixMarkers[i].setAttribute('cx', x);
+    else mixMarkers[i].setAttribute('x', x - 7);
+    mixWeights[i].style.width = (100 * weight) + '%';
+  });
+}, {
+  stepMs: 1350,
+  playing: '描边示意权重变化，既有通过率标签保持原值',
+  observed: step => step ? '统一权重 · 甲 80%／乙 75%' : '各站实际权重 · 甲 74%／乙 81%'
+});
+</script>
+</html>

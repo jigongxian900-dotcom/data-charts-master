@@ -39,12 +39,14 @@ function pair(fig) {
   const {data}=fig;
   assert.ok(Array.isArray(data)&&data.length===2&&named(data)&&data.every(([,v])=>Number.isFinite(v)&&v>=0),'Use two comparable nonnegative values');
   const max=Math.max(...data.map(([,v])=>v))||1, unit=fig.unit||'';
-  const rows=data.map(([label,value],i)=>{
-    const y=15+i*27;
-    return text(0,y+4,label)+rect(82,y-4,114,8,'rk-track')+
-      rect(82,y-4,value/max*114,8,i?'rk-fill':'rk-fill-alt')+text(268,y+4,n(value)+unit,'end');
+  const rows = data.map(([label, value], index) => {
+    const length = value / max * 100;
+    return '<span class="rk-pair-period">' + h(label) + '</span>' +
+      '<span class="rk-pair-track" aria-hidden="true"><span class="rk-pair-mark"' +
+      (index ? ' data-current' : '') + ' style="inline-size:' + length + '%"></span></span>' +
+      '<span class="rk-pair-value">' + h(n(value)) + '</span>';
   }).join('');
-  return {read:n(data[1][1]),unit,graphic:svg(60,labels(data)+' '+unit,rows)};
+  return {read:n(data[1][1]),unit,graphic:'<div class="rk-pair">'+rows+'</div>'};
 }
 
 function share(fig) {
@@ -70,23 +72,79 @@ function trend(fig) {
     connected=true;
   }
   const last=data.at(-1)[1];
-  return {read:n(last),unit:fig.unit,graphic:svg(65,labels(observed)+(fig.unit?' '+fig.unit:''),
-    path(d,'rk-trend',true)+circle(x(data.length-1),y(last),3.3)+text(2,60,data[0][0])+text(268,60,data.at(-1)[0],'end'))};
+  return {read:n(last),unit:fig.unit,graphic:svg(49,labels(observed)+(fig.unit?' '+fig.unit:''),
+    path(d,'rk-trend',true)+'<g data-jee-read>'+circle(x(data.length-1),y(last),3.3)+'</g>')+
+    '<div class="rk-mini-dates"><span>'+h(data[0][0])+'</span><span>'+h(data.at(-1)[0])+'</span></div>'};
 }
 
-const types={timeline,tally,pair,share,trend};
-function renderKpis(items) {
+function periodColumns(fig) {
+  const {data} = fig;
+  assert.ok(Array.isArray(data) && data.length >= 2 && data.length <= 20 && data.every(row =>
+    Array.isArray(row) && row.length === 2 && hasName(row[0]) && (row[1] === null || Number.isFinite(row[1]))),
+  'Supply 2–20 labeled periods with numeric values or null');
+  const last = data.at(-1)[1];
+  assert.ok(last !== null, 'The current KPI observation must be available');
+  const values = data.filter(([, value]) => value !== null).map(([, value]) => value);
+  const lo = Math.min(0, ...values), hi = Math.max(0, ...values);
+  const y = value => hi === lo ? 24 : 44 - (value - lo) / (hi - lo) * 40;
+  const zero = y(0);
+  const step = 254 / data.length;
+  const barWidth = Math.min(36, step * .64);
+  const marks = data.map(([, value], i) => {
+    const x = 8 + step * (i + .5);
+    if (value === null) return '<path data-mini-missing="true" d="M'+(x-3)+' '+(zero+3)+'l6 -6" class="rk-missing"/>';
+    if (value === 0) return '<circle data-mini-zero="true" cx="'+x+'" cy="'+zero+'" r="2.5" class="rk-dot"/>';
+    return rect(x-barWidth/2, Math.min(y(value),zero), barWidth, Math.abs(y(value)-zero),
+      i === data.length-1 ? 'rk-fill' : 'rk-fill-alt');
+  }).join('');
+  const description = data.map(([date,value]) => date+' '+(value===null ? '缺报' : n(value))).join('，');
+  return {read:n(last),unit:fig.unit,graphic:svg(49,description,
+    path('M2 '+zero+'H268','rk-reference')+marks)+
+    '<div class="rk-mini-dates"><span>'+h(data[0][0])+'</span><span>'+h(data.at(-1)[0])+'</span></div>'};
+}
+
+function goal(fig) {
+  const {actual,target,direction,referenceLabel='目标',maximum=Math.max(actual,target)*1.1} = fig;
+  assert.ok((direction === 'higher' || direction === 'lower') && hasName(referenceLabel) &&
+    Number.isFinite(actual) && actual >= 0 && Number.isFinite(target) && target > 0 &&
+    Number.isFinite(maximum) && maximum >= Math.max(actual,target), 'Use a nonnegative actual, a positive target and an explicit direction');
+  const width = 258, gap = actual - target;
+  const state = gap === 0 ? '与基准持平' : direction === 'higher' ? (gap > 0 ? '达到' : '低于') : (gap < 0 ? '低于' : '超过');
+  const reference = referenceLabel+' '+n(target)+(fig.unit||'');
+  const scale = value => 6 + width * value / maximum;
+  const targetX = scale(target);
+  return {read:n(actual),unit:fig.unit,graphic:svg(30,'实际 '+n(actual)+(fig.unit||'')+'，'+reference,
+    rect(6,11,width,10,'rk-track')+rect(6,11,scale(actual)-6,10,'rk-fill')+
+    path('M'+targetX+' 4V27','rk-target'))+
+    '<div class="rk-mini-dates"><span>'+h(reference)+'</span><span>'+h(state)+'</span></div>'};
+}
+
+function value(fig) {
+  assert.ok(Number.isFinite(fig.value), 'Use an observed numeric KPI value');
+  return {read:n(fig.value),unit:fig.unit};
+}
+
+const types={value,timeline,tally,pair,share,trend,columns:periodColumns,goal};
+function renderKpis(items, label = '补充读数') {
   assert.ok(Array.isArray(items)&&items.length>=2&&items.length<=4,'Use a row of two to four different readings');
-  return '<aside class="report-kpis" aria-label="补充读数" data-count="'+items.length+'">'+
+  const emphasized = items.filter(item => item.emphasis === true);
+  assert.ok(emphasized.length <= 1, 'Choose one leading KPI or keep peers equal');
+  const columns = emphasized.length
+    ? ' style="--rk-columns:' + items.map(item => item.emphasis === true ? 'minmax(0,1.4fr)' : 'minmax(0,1fr)').join(' ') + '"'
+    : '';
+  return '<aside class="report-kpis" aria-label="'+h(label)+'" data-count="'+items.length+'"'+columns+'>'+
     items.map((item,i)=>{
       assert.ok(hasName(item.label)&&hasName(item.context),'Every KPI needs a label and reading context');
       assert.ok(Object.hasOwn(types,item.kind),'Choose a supported KPI reading');
       const {read,unit,graphic}=types[item.kind](item);
-      return '<section class="report-kpi" data-kpi="'+h(item.kind)+'"><h3>'+h(item.label)+'</h3>'+
+      const emphasis = item.emphasis === true ? ' data-emphasis="true"' : '';
+      const miniChart = graphic
+        ? '<div class="rk-graphic" data-jee-proof style="--jee-start:'+(80+i*80)+'ms;--jee-travel:550ms">'+graphic+'</div>'
+        : '';
+      return '<section class="report-kpi" data-kpi="'+h(item.kind)+'"'+emphasis+'><h3>'+h(item.label)+'</h3>'+
         '<p class="rk-reading"><strong>'+h(read)+'</strong>'+
         ((unit??item.valueUnit)?'<span>'+h(unit??item.valueUnit)+'</span>':'')+
-        '</p><div class="rk-graphic" data-jee-proof style="--jee-start:'+(80+i*80)+'ms;--jee-travel:550ms">'+graphic+
-        '</div><p class="rk-context">'+h(item.context)+'</p></section>';
+        '</p>'+miniChart+'<p class="rk-context">'+h(item.context)+'</p></section>';
     }).join('')+'</aside>';
 }
 

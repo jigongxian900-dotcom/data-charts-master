@@ -1,4 +1,7 @@
 /* Layout and type choices. Palette and mark semantics remain configurable. */
+@media (min-width:860px) and (prefers-reduced-motion:no-preference){
+  [data-report-style="folio"] .hero .summary[data-await-figure]{opacity:0}
+}
 @media(min-width:860px){
   [data-report-style="signal"] .hero:has(.lead-plate){
     display:grid;grid-template-columns:minmax(0,.57fr) minmax(0,1.43fr);gap:38px;
@@ -10,6 +13,12 @@
   [data-report-style="signal"] .lead-plate .ed-figure{border-block-start:2px solid var(--accent);padding-block-start:14px}
   [data-report-style="chronicle"] .hero:has(.lead-plate){display:block;padding-block:20px 24px}
   [data-report-style="chronicle"] .hero-copy{max-width:48em}
+  [data-layout="monthly"][data-report-style="chronicle"] .hero-copy:has(.summary){
+    max-width:none;grid-template-columns:minmax(0,1fr) minmax(12em,auto)
+  }
+  [data-layout="monthly"][data-report-style="chronicle"] .hero .fact strong{
+    font-size:calc(clamp(34px,4.65vw,64px) * var(--size));overflow-wrap:normal
+  }
   [data-report-style="chronicle"] .edition .hero h1{
     font:650 calc(clamp(41px,5.25vw,69px) * var(--size))/1.1 var(--serif);max-width:17em
   }

@@ -40,6 +40,58 @@ def second_business():
     return d
 class Tests(unittest.TestCase):
     def test_valid(self):validate(fixture());validate(edge_fixture());validate(second_business())
+    def test_two_baselines_and_primary_metric(self):
+        data=fixture()
+        data.update(primaryMetric='revenue',theme='tidal')
+        for state in data['states']:
+            m=state['metrics'][0]
+            m['comparisons']=[m.pop('comparison'),{'label':'上月','value':84}]
+        page=build(data)
+        self.assertIn('primaryMetric',page)
+        self.assertNotIn('__THEME__',page)
+        data['states'][0]['metrics'][0]['comparisons'][1]['label']='去年同期'
+        with self.assertRaisesRegex(ValueError,'duplicate comparison label'):
+            validate(data)
+    def test_overview_layout(self):
+        data = fixture()
+        data['layout'] = 'overview'
+        self.assertIn('<body data-layout="overview">', build(data))
+        self.assertIn('<body data-layout="brief">', build(data, 'brief'))
+        data['layout'] = 'other'
+        with self.assertRaisesRegex(ValueError, 'KPI layout'):
+            build(data)
+    def test_trend_time_contract(self):
+        def make(dates, orders=None):
+            d=fixture()
+            for state in d['states']:
+                points=[{'date':s,'value':None if i==1 else i} for i,s in enumerate(dates)]
+                if orders is not None:
+                    for p,order in zip(points,orders):p['order']=order
+                state['metrics'][1]['trend']=points
+            return d
+        for dates in [
+            ['2026-01','2026-02','2026-04'],
+            ['2026-12-31','2027-01-01','2027-01-09'],
+            ['2026-Q4','2027-Q1','2027-Q3'],
+            ['2026-W52','2026-W53','2027-W01'],
+            ['0','1','10'],
+        ]:
+            with self.subTest(valid=dates):validate(make(dates))
+        validate(make(['第一阶段','第二阶段','第三阶段'],[0,1,4]))
+        validate(make(['单期']))
+        for dates,orders in [
+            (['2026-03','2026-01','2026-02'],None),
+            (['2026-01','2026-01','2026-02'],None),
+            (['2026-01','2026-02-01'],None),
+            (['2026-02-30','2026-03-01'],None),
+            (['2026-W54','2027-W01'],None),
+            (['2026-13','2027-01'],None),
+            (['一月','二月'],None),
+            (['一月','二月'],[2,1]),
+            (['一月','二月'],[1,1]),
+            (['2026-03','2026-01'],[1,2]),
+        ]:
+            with self.subTest(invalid=dates),self.assertRaises(ValueError):validate(make(dates,orders))
     def test_script_safety(self):self.assertNotIn('</script><img',build(edge_fixture()))
     def test_giant_integer_rejected(self):
         d=fixture();d['states'][0]['metrics'][0]['value']=10**400

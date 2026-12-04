@@ -1,0 +1,52 @@
+:root{--scale:1;--paper:#EAEBED;--ink:#252326;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;overflow:hidden;background:#27252a;font-family:"Noto Sans SC","Microsoft YaHei",sans-serif;color:var(--ink)}
+button{cursor:pointer;font:inherit;color:inherit}
+button:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+.editorial{--muted:#594f54;--axis:#65575d;--rule:#c6bab9;--accent:#982e24;--sample:#53474e;--stem:#655959}
+.editorial.peaks{--paper:#222832;--ink:#f7efe4;--muted:#ccd1dc;--axis:#838a9d;--rule:#585f71;--accent:#ffb38f;--sample:#e3e6eb;--stem:#9aa7bd}
+.editorial.threshold{--paper:#e9e9e7;--ink:#252932;--muted:#59616d;--axis:#656d76;--rule:#c1c4c2;--accent:#9d3028;--sample:#4c5d72;--stem:#566378}
+.editorial h2,.editorial p,.editorial figure,.tray h2,.tray p{margin:0}
+.editorial header{position:absolute;top:91px;left:80px;z-index:1;width:935px}
+.editorial h2{font:820 72px/1.15 "Noto Serif SC","Songti SC",SimSun,serif;letter-spacing:-.058em;text-wrap:balance;width:fit-content}
+.editorial header p{font-size:24px;line-height:1.55;color:var(--muted);max-width:810px;margin-top:18px}
+.editorial figure{position:absolute;inset:0;pointer-events:none}
+.editorial figure svg{width:1600px;height:900px;display:block}
+.editorial .hero{position:absolute;top:62px;left:1110px;display:flex;align-items:baseline;gap:15px;z-index:1;color:var(--accent);font-variant-numeric:tabular-nums}
+.editorial .hero strong{font:600 160px/.98 Bahnschrift,"Arial",sans-serif;letter-spacing:-.08em}
+.editorial .hero span{font-size:31px;font-weight:600;white-space:nowrap}
+.editorial .hero-caption{position:absolute;top:220px;left:1123px;font-size:24px;font-weight:550;color:var(--ink);z-index:1}
+.editorial.peaks header{top:668px}
+.editorial.peaks h2{font-size:66px}
+.editorial.peaks figure{transform:translateY(-160px)}
+.editorial.peaks .hero{top:641px;left:1168px}
+.editorial.peaks .hero strong{font-size:136px}
+.editorial.peaks .hero-caption{top:777px;left:1180px}
+.editorial.share header{top:65px;width:1390px}
+.editorial.share h2{font-size:57px}
+.editorial.share .share-result{position:absolute;left:var(--reading-x);top:409px;transform:translateX(-50%);z-index:1}
+.editorial.share .hero{position:static;gap:11px;padding-inline:15px;background:var(--paper)}
+.editorial.share .hero strong{font-size:102px}
+.editorial.share .hero span{font-size:25px}
+.editorial.threshold .threshold-result{position:absolute;left:77px;top:671px;transform:translateY(-53%);z-index:1}
+.editorial.threshold .hero{position:static;gap:6px}
+.editorial.threshold .hero strong{font-size:var(--reading-size)}
+.editorial.threshold .hero span{font-size:23px}
+.editorial footer{position:absolute;left:80px;right:80px;bottom:36px;padding-top:15px;border-top:1px solid var(--rule);display:flex;justify-content:space-between;align-items:baseline;color:var(--muted);font-size:18px}
+.editorial svg text{fill:var(--ink);font:550 23px "Noto Sans SC","Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+.editorial svg .minor{font-size:19px;fill:var(--muted)}
+.editorial svg .lane-name .minor{font-weight:550}
+.editorial svg .value{font-weight:670}
+.editorial svg .lane-name{font-size:25px;font-weight:690}
+.editorial svg .focus-label{fill:var(--accent);font-weight:770}
+.editorial svg .axis{stroke:var(--axis);stroke-width:1.4}
+.editorial svg .stem{stroke:var(--stem);stroke-width:1.65}
+.editorial svg .sample{fill:var(--sample)}
+.editorial svg .focus{fill:var(--accent)}
+.editorial svg .share-focus,.editorial svg .share-neutral{stroke:var(--accent);stroke-width:9}
+.editorial svg .share-neutral{stroke:var(--sample)}
+.editorial svg .reference{fill:var(--paper);stroke:var(--ink);stroke-width:2.7}
+.editorial svg .ghost{stroke:var(--rule);stroke-width:9}
+.editorial svg .gap-line{stroke:var(--accent);stroke-width:2.5}
+.editorial svg .interval{stroke:var(--accent);stroke-width:16}
+.editorial svg .hint{stroke:var(--axis);stroke-width:1.2;stroke-dasharray:3 5}

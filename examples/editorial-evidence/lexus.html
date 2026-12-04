@@ -1,0 +1,114 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>雷克萨斯全球销量</title><style>*{box-sizing:border-box}
+:root{color-scheme:light;--paper:#f4efe6;--ink:#262521;--muted:#625b53;--line:#d3c5b5;--focus:#814038;--alt:#426b67;--soft:#eaded0;--serif:"Songti SC","Noto Serif CJK SC",SimSun,serif;--sans:"Microsoft YaHei","PingFang SC",sans-serif;--numeral:Georgia,"Times New Roman",serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--sans)}
+body.rail{--paper:#edf0ed;--ink:#182936;--muted:#405565;--line:#b9c8c8;--focus:#235e78;--alt:#9b502f;--soft:#dee8e9}
+main{width:min(1056px,100% - 72px);margin:auto}
+h1,h2,p,figure,dl,dd{margin:0}
+button,a{color:inherit}button{font:inherit}
+a{text-underline-offset:4px}
+:is(button,a):focus-visible{outline:2px solid var(--focus);outline-offset:4px}
+.mast{padding:19px 0 12px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:14px;font-size:13px;font-weight:720}
+.mast a{font-weight:450}
+.intro{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:32px;align-items:end;padding:25px 0 24px}
+.kicker{font-size:13px;font-weight:720;color:var(--focus);margin-bottom:9px}
+h1{font:760 clamp(34px,5.15vw,64px)/1.14 var(--serif);letter-spacing:-.06em;text-wrap:balance}
+.lead{max-width:590px;margin:11px 0 0;color:var(--muted);line-height:1.72}
+.hero-stat{border-left:1px solid var(--line);padding:0 0 1px 25px}
+.hero-stat b{display:block;color:var(--focus);font:700 clamp(49px,7.4vw,88px)/.95 var(--numeral);font-variant-numeric:lining-nums tabular-nums;letter-spacing:-.085em;white-space:nowrap}
+.hero-stat b small{font:700 clamp(14px,2.1vw,24px)/1.2 var(--sans);letter-spacing:0;margin-left:5px}
+.hero-stat p{font-size:13px;color:var(--muted);margin-top:7px}
+.hero-stat strong{color:var(--ink)}
+.plate{border-block:1px solid var(--line);padding:14px 0 0}
+.plate figcaption{display:flex;align-items:baseline;justify-content:space-between;gap:14px}
+.plate figcaption strong{font-size:18px}
+.plate figcaption span,.note{font-size:13px;color:var(--muted)}
+.draw{overflow:auto}
+svg{display:block;width:100%;font-family:var(--sans);overflow:visible}
+svg text{fill:var(--ink)}
+svg .quiet{fill:var(--muted);font-size:12px}
+svg .mark-value{font:700 24px var(--numeral);font-variant-numeric:tabular-nums}
+svg .small-value{font:700 18px var(--numeral);font-variant-numeric:tabular-nums}
+svg .core-label{font-size:14px;font-weight:720}
+svg .guide{stroke:var(--line);stroke-width:1;fill:none}
+svg .leader{stroke:var(--muted);stroke-width:1;fill:none}
+svg .primary-mark{fill:var(--focus)}
+svg .secondary-mark{fill:var(--alt)}
+svg .tint{fill:var(--soft)}
+svg .paper-mark{fill:var(--paper)}
+.readbar{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:start;gap:22px;border-top:1px solid var(--line);padding:10px 0 12px;min-height:70px}
+.choices{display:flex;gap:15px;flex-wrap:wrap}
+.choices button{background:none;border:0;border-bottom:2px solid transparent;padding:2px 1px 4px;color:var(--muted);cursor:pointer;min-height:30px;text-align:left;font-size:13px}
+.choices button[aria-pressed="true"]{color:var(--focus);border-color:var(--focus);font-weight:750}
+.selection{min-width:0;font-size:14px;font-variant-numeric:tabular-nums}
+.selection b{color:var(--focus)}
+.section{padding:25px 0 26px;border-bottom:1px solid var(--line)}
+.section h2{font:760 clamp(23px,3vw,33px)/1.22 var(--serif);margin:0 0 7px}
+.section .note{margin:0 0 12px}
+.brief-compare{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.brief-compare article{padding:11px 0;border-top:2px solid var(--line)}
+.brief-compare b{font:700 38px var(--numeral);font-variant-numeric:tabular-nums}
+.brief-compare p{font-size:13px;color:var(--muted)}
+.table-scroll{overflow:auto}
+table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{padding:9px 7px;text-align:left;border-bottom:1px solid var(--line)}
+thead th{color:var(--muted);font-size:12px;border-bottom:1px solid var(--ink)}
+td.val,th.val{text-align:right;white-space:nowrap}
+tbody .focus{color:var(--focus);font-weight:720;background:var(--soft)}
+.table-scroll small{display:block;color:var(--muted);font-size:11px}
+details{margin-top:12px;font-size:13px}
+summary{cursor:pointer}
+footer{padding:16px 0 30px;font-size:13px;color:var(--muted)}
+footer a{display:inline-block;margin-right:12px;margin-top:5px}
+[data-marker]{transition:opacity 170ms ease}
+[data-marker].quiet-mark{opacity:.24}
+svg .rail-point{stroke:var(--focus);stroke-width:1.35}
+svg .rail-point.peak{stroke:var(--focus);stroke-width:3}
+svg .axis-time{font-variant-numeric:tabular-nums}
+.js [data-reveal].entering{animation:show 500ms cubic-bezier(.22,.55,.27,1) both}
+@keyframes show{from{opacity:0;clip-path:inset(0 100% 0 0)}to{opacity:1;clip-path:inset(0 0 0 0)}}
+@media(max-width:720px){main{width:calc(100% - 32px)}.intro,.readbar{grid-template-columns:1fr;gap:13px}.intro{padding:17px 0}.hero-stat{padding-left:15px}.plate figcaption{display:block}.draw svg{min-width:680px}table{min-width:550px}.choices{gap:9px}}
+@media(prefers-reduced-motion:reduce){*,*::after,*::before{animation:none!important;transition:none!important}}
+@media print{body{background:white}.draw{overflow:visible}.choices{display:none}[data-marker]{opacity:1!important}}
+</style></head><body class="lexus"><main>
+  <header class="mast"><span>雷克萨斯全球销量</span><a href="#detail">查明细 ↓</a></header>
+  <section class="intro"><div><p class="kicker">2025 年销量</p><h1>雷克萨斯多卖的车，<br>九成来自北美</h1><p class="lead">北美卖出 408,070 辆，比上年多卖 28,481 辆。欧洲少卖 1,885 辆，是公告所列八个地区中唯一销量下降的地区。</p></div>
+  <div class="hero-stat"><b>91.8%</b><p>北美占全球销量净增的比例</p><p><strong>28,481 辆</strong> ÷ <strong>31,017 辆</strong></p></div></section>
+  <figure class="plate" id="chart"><figcaption><strong>欧洲的下降抵消了部分增长</strong><span>2025 年比 2024 年 · 辆</span></figcaption><div class="draw" tabindex="0" aria-label="图表区域"><svg viewBox="0 0 1032 236" role="img" aria-label="雷克萨斯 2025 年销量净增。两条从零开始的横带并排比较正增量与扣除欧洲下降后的全球净增。">
+    <defs><pattern id="deduct" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(38)"><path d="M0 1h6" stroke="var(--focus)" stroke-width="1.7" opacity=".75"/></pattern></defs>
+    <text x="1" y="83" class="core-label" text-anchor="start">正增长合计</text><text x="1" y="102" class="small-value" text-anchor="start">+32,902 辆</text>
+    <text x="1" y="160" class="core-label" text-anchor="start">全球销量净增</text><text x="1" y="182" class="mark-value" text-anchor="start">+31,017 辆</text>
+    <path d="M177 59L177 192" class="guide"/>
+    <path d="M873.553 109L873.553 143" class="leader"/>
+    <g data-marker="north"><text x="177" y="60" class="core-label" text-anchor="start">北美 +28,481</text><rect x="177" y="69" width="639.602" height="40" class="primary-mark" data-reveal data-amount="28481"/></g>
+    <g data-marker="others"><text x="915.885" y="60" class="core-label" text-anchor="end">其余六地 +4,421</text><rect x="816.602" y="69" width="99.283" height="40" class="secondary-mark" data-reveal data-amount="4421"/></g>
+    <rect x="177" y="143" width="696.553" height="38" class="tint" data-amount="31017"/>
+    <path d="M177 181L873.553 181" class="leader"/>
+    <g data-marker="europe"><rect x="873.553" y="143" width="42.332" height="38" class="" fill="url(#deduct)" data-amount="1885"/><path d="M915.885 160L1008 160" class="leader"/><text x="1016" y="154" class="quiet" text-anchor="end">欧洲</text><text x="1020" y="188" class="small-value" text-anchor="end">−1,885</text></g>
+    <path d="M177 194L177 200" class="leader"/><text x="177" y="218" class="quiet" text-anchor="middle">0</text><path d="M401.571 194L401.571 200" class="leader"/><text x="401.571" y="218" class="quiet" text-anchor="middle">1 万</text><path d="M626.143 194L626.143 200" class="leader"/><text x="626.143" y="218" class="quiet" text-anchor="middle">2 万</text><path d="M850.714 194L850.714 200" class="leader"/><text x="850.714" y="218" class="quiet" text-anchor="middle">3 万</text>
+  </svg></div><div class="readbar"><div class="choices" aria-label="定位图中数据"><button type="button" data-focus="all" data-summary="北美多卖 28,481 辆，另外六地多卖 4,421 辆，欧洲少卖 1,885 辆。" aria-pressed="true">增量对账</button><button type="button" data-focus="north" data-summary="北美卖了 408,070 辆，比上一年多卖 28,481 辆，占全球净增的 91.8%。" aria-pressed="false">北美</button><button type="button" data-focus="others" data-summary="其余六个地区共多卖 4,421 辆。日本和大洋洲分别多卖 1,348 辆、1,028 辆。" aria-pressed="false">其余六地</button><button type="button" data-focus="europe" data-summary="欧洲从 82,571 辆降到 80,686 辆，比上一年少卖 1,885 辆。" aria-pressed="false">欧洲</button></div><p class="selection" aria-live="polite">北美多卖 28,481 辆，另外六地多卖 4,421 辆，欧洲少卖 1,885 辆。</p></div></figure>
+  <section class="section"><h2>北美占当年销量近一半</h2><div class="brief-compare"><article><b>882,231</b><p>全球销量（辆）。2024 年为 851,214 辆，同比增长 3.6%。</p></article><article><b>46.3%</b><p>北美占 2025 年全球销量的比例，按当年销售台数计算。</p></article></div></section>
+  <section class="section" id="detail"><h2>各地区销量</h2><div class="table-scroll"><table><thead><tr><th scope="col" class="">地区</th><th scope="col" class="val">2024 年 · 辆</th><th scope="col" class="val">2025 年 · 辆</th><th scope="col" class="val">增减 · 辆</th><th scope="col" class="val">同比</th></tr></thead><tbody><tr class="focus"><th scope="row">北美</th><td class="val">379,589</td><td class="val">408,070</td><td class="val">+28,481</td><td class="val">7.5%</td></tr><tr class=""><th scope="row">日本</th><td class="val">86,070</td><td class="val">87,418</td><td class="val">+1,348</td><td class="val">1.6%</td></tr><tr class=""><th scope="row">大洋洲</th><td class="val">15,269</td><td class="val">16,297</td><td class="val">+1,028</td><td class="val">6.7%</td></tr><tr class=""><th scope="row">中东</th><td class="val">45,013</td><td class="val">45,645</td><td class="val">+632</td><td class="val">1.4%</td></tr><tr class=""><th scope="row">亚洲</th><td class="val">237,335</td><td class="val">237,946</td><td class="val">+611</td><td class="val">0.3%</td></tr><tr class=""><th scope="row">中南美</th><td class="val">4,117</td><td class="val">4,684</td><td class="val">+567</td><td class="val">13.8%</td></tr><tr class=""><th scope="row">非洲</th><td class="val">1,250</td><td class="val">1,485</td><td class="val">+235</td><td class="val">18.8%</td></tr><tr class=""><th scope="row">欧洲</th><td class="val">82,571</td><td class="val">80,686</td><td class="val">−1,885</td><td class="val">-2.3%</td></tr><tr class=""><th scope="row">全球</th><td class="val">851,214</td><td class="val">882,231</td><td class="val">+31,017</td><td class="val">3.6%</td></tr></tbody></table></div><details><summary>查看亚洲分项</summary><div class="table-scroll"><table><thead><tr><th scope="col" class="">地区</th><th scope="col" class="val">2024 年 · 辆</th><th scope="col" class="val">2025 年 · 辆</th><th scope="col" class="val">增减 · 辆</th><th scope="col" class="val">同比</th></tr></thead><tbody><tr class=""><th scope="row">中国</th><td class="val">181,906</td><td class="val">182,458</td><td class="val">+552</td><td class="val">0.3%</td></tr><tr class=""><th scope="row">东亚</th><td class="val">42,872</td><td class="val">44,145</td><td class="val">+1,273</td><td class="val">3.0%</td></tr></tbody></table></div></details></section><footer><p>中国和东亚已计入亚洲，日本与大洋洲单列。同比按各地区 2024 年销量计算。</p><p><a href="https://global.toyota/en/newsroom/lexus/43928789.html">雷克萨斯 2025 年全球销量公告</a><a href="https://global.toyota/en/newsroom/lexus/42145653.html">雷克萨斯 2024 年全球销量公告</a></p></footer></main><script id="source-data" type="application/json">{"topic":"雷克萨斯 2025 年日历年全球销量","unit":"辆","years":[2024,2025],"world":[851214,882231],"regions":[["北美",379589,408070],["中南美",4117,4684],["亚洲",237335,237946],["大洋洲",15269,16297],["日本",86070,87418],["欧洲",82571,80686],["中东",45013,45645],["非洲",1250,1485]],"asiaDetails":[["中国",181906,182458],["东亚",42872,44145]],"scope":"地区分项与全球总量对账。中国与东亚是官方表所列亚洲明细，避免再次计入全球。日本、大洋洲单列。绝对销量与同比用未四舍五入的台数计算。","sources":[["雷克萨斯 2025 年全球销量公告","https://global.toyota/en/newsroom/lexus/43928789.html"],["雷克萨斯 2024 年全球销量公告","https://global.toyota/en/newsroom/lexus/42145653.html"]]}</script><script>(() => {
+  document.documentElement.classList.add('js');
+  const figure = document.querySelector('.plate');
+  const buttons = [...figure.querySelectorAll('[data-focus]')];
+  const marks = [...figure.querySelectorAll('[data-marker]')];
+  const summary = document.querySelector('.selection');
+  function choose(button) {
+    for (const option of buttons) option.setAttribute('aria-pressed', String(option === button));
+    const key = button.dataset.focus;
+    for (const mark of marks) {
+      mark.classList.toggle('quiet-mark', key !== 'all' && mark.dataset.marker !== key);
+    }
+    summary.textContent = button.dataset.summary;
+  }
+  for (const button of buttons) button.addEventListener('click', () => choose(button));
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches && typeof IntersectionObserver !== 'undefined') {
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      for (const mark of figure.querySelectorAll('[data-reveal]')) mark.classList.add('entering');
+      observer.disconnect();
+    }, {threshold: .25});
+    observer.observe(figure);
+  }
+})();
+</script></body></html>

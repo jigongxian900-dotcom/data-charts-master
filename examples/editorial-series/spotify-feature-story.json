@@ -1,0 +1,182 @@
+{
+  "title": "Spotify 的两条收入线",
+  "series": "Spotify　/　2025 财年",
+  "topic": "finance",
+  "delivery": "briefing",
+  "visualStyle": "operating",
+  "presentationLook": "feature-story",
+  "palette": "grove",
+  "face": "sans",
+  "provenance": "Spotify Technology S.A.，2025 财年 Form 20-F。分部毛利＝收入减收入成本。金额按报告口径，单位为百万欧元。",
+  "sources": [
+    {
+      "label": "SEC · Spotify 2025 Form 20-F 分部信息",
+      "url": "https://www.sec.gov/Archives/edgar/data/1639920/000162828026006874/R30.htm"
+    },
+    {
+      "label": "Spotify 2025 年报 · 分部与经营讨论",
+      "url": "https://s29.q4cdn.com/175625835/files/doc_financials/2025/ar/Spotify-20-F-Filing.pdf"
+    }
+  ],
+  "sharedFigures": {
+    "adsBridge": {
+      "kind": "waterfall",
+      "id": "ads-bridge",
+      "title": "广告支持分部毛利",
+      "unit": "百万欧元",
+      "sequence": true,
+      "holdAfter": "成本下降",
+      "data": [
+        [
+          "2024 毛利",
+          0,
+          229
+        ],
+        [
+          "收入下滑",
+          229,
+          211
+        ],
+        [
+          "成本下降",
+          211,
+          330
+        ],
+        [
+          "2025 毛利",
+          0,
+          330
+        ]
+      ]
+    }
+  },
+  "slides": [
+    {
+      "layout": "cover",
+      "title": "广告收入跌了，\n毛利为何反而增长？",
+      "lead": "Spotify 2025 财年经营复盘",
+      "figures": [
+        {
+          "reuse": "adsBridge"
+        }
+      ]
+    },
+    {
+      "layout": "feature",
+      "title": "成本少了 119，盖过收入减少的 18",
+      "lead": "2025 年广告支持分部毛利由 229 升至 330 百万欧元，增加 101 百万欧元。",
+      "figures": [
+        {
+          "reuse": "adsBridge"
+        }
+      ]
+    },
+    {
+      "layout": "feature",
+      "title": "订阅带动了全部营收增长，\n也贡献了 87% 的毛利增量",
+      "lead": "集团营收从 15,673 增至 17,186，增加 1,513；毛利从 4,724 增至 5,496，增加 772。金额均为百万欧元。",
+      "figures": [
+        {
+          "kind": "periodContributions",
+          "id": "segment-gains",
+          "title": "两项业务对集团同比变化的贡献",
+          "unit": "百万欧元",
+          "labels": [
+            "营收增量",
+            "毛利增量"
+          ],
+          "data": [
+            [
+              "付费订阅",
+              1531,
+              671
+            ],
+            [
+              "广告支持",
+              -18,
+              101
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "evidencePair",
+      "title": "广告每赚 100 欧元收入，\n留下的毛利多了约 5.6 欧元",
+      "lead": "按年报列账口径，广告支持分部毛利率提高约 5.6 个百分点。",
+      "evidence": [
+        {
+          "label": "2024 年",
+          "part": 229,
+          "total": 1854,
+          "partLabel": "广告毛利",
+          "totalLabel": "广告收入",
+          "unit": "百万欧元",
+          "digits": 1
+        },
+        {
+          "label": "2025 年",
+          "part": 330,
+          "total": 1836,
+          "partLabel": "广告毛利",
+          "totalLabel": "广告收入",
+          "unit": "百万欧元",
+          "digits": 1
+        }
+      ]
+    },
+    {
+      "layout": "split",
+      "chartFirst": true,
+      "title": "广告成本降到三年最低，\n两年的列账有两处差别",
+      "lead": "2025 年，付费订阅新增的视频播客体验成本开始计入订阅分部，此前播客内容成本全部计入广告支持分部。2024 年广告支持分部另含 14 百万欧元房地产减值，2025 年无同类重大费用。",
+      "figures": [
+        {
+          "kind": "years",
+          "id": "ad-cost",
+          "title": "广告支持分部收入成本",
+          "unit": "百万欧元",
+          "treatment": "outline",
+          "data": [
+            [
+              "2023",
+              1619
+            ],
+            [
+              "2024",
+              1625
+            ],
+            [
+              "2025",
+              1506
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "actions",
+      "title": "下次复盘，先核对同口径广告成本",
+      "lead": "现有披露无法算出有多少降幅来自播客成本转列。",
+      "actions": [
+        {
+          "subject": "分部财务",
+          "action": "补齐两年播客成本分摊，按同一归属重列广告成本。",
+          "check": "单列房地产减值，再核对两年可比成本差额。",
+          "primary": true
+        },
+        {
+          "subject": "广告业务",
+          "action": "在同口径成本旁放上最新广告收入。",
+          "check": "核对广告收入同比是否恢复增长。"
+        }
+      ],
+      "heroNumber": {
+        "label": "需拆解的账面成本降幅",
+        "value": 119,
+        "unit": "百万欧元",
+        "context": "广告支持分部 · 2025 年对 2024 年"
+      }
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+'use strict';
+const assert=require('node:assert/strict');
+const path=require('node:path');
+const {createChartFocus}=require(process.env.CHART_FOCUS_MODULE||path.join(__dirname,'../assets/chart-focus-state.js'));
+const results=[];
+function test(name,fn){try{fn();results.push({name,pass:true});}catch(e){results.push({name,pass:false,error:e.message});}}
+const setup=()=>createChartFocus(['A','B','C']);
+test('single argument API and unchanged state shape',()=>{const c=setup();assert.deepEqual(c.preview('A'),{preview:'A',pinned:null,active:'A'});assert.deepEqual(c.preview(null),{preview:null,pinned:null,active:null});assert.deepEqual(Object.keys(c.state()),['preview','pinned','active']);});
+test('pointer departure restores keyboard source',()=>{const c=setup();c.preview('A','keyboard');c.preview('B','pointer');assert.equal(c.state().active,'B');c.preview(null,'pointer');assert.equal(c.state().active,'A');});
+test('keyboard departure preserves active pointer',()=>{const c=setup();c.preview('A','keyboard');c.preview('B','pointer');c.preview(null,'keyboard');assert.equal(c.state().active,'B');c.preview(null,'pointer');assert.equal(c.state().active,null);});
+test('same source replaces rather than stacks',()=>{const c=setup();c.preview('A','keyboard');c.preview('B','pointer');c.preview('C','pointer');c.preview(null,'pointer');assert.equal(c.state().active,'A');});
+test('repeated source call becomes most recently active',()=>{const c=setup();c.preview('A','keyboard');c.preview('B','pointer');c.preview('A','keyboard');assert.equal(c.state().active,'A');c.preview(null,'keyboard');assert.equal(c.state().active,'B');});
+test('repeated same source exits are idempotent',()=>{const c=setup();c.preview('A','keyboard');c.preview('B','pointer');c.preview(null,'pointer');c.preview(null,'pointer');assert.equal(c.state().active,'A');});
+test('pin overrides but preview recency retained',()=>{const c=setup();c.preview('A','keyboard');c.toggle('C');c.preview('B','pointer');assert.deepEqual(c.state(),{preview:'B',pinned:'C',active:'C'});c.preview(null,'pointer');assert.equal(c.state().active,'C');c.toggle('C');assert.equal(c.state().active,'A');});
+test('clear removes every source and pin',()=>{const c=setup();c.preview('A','keyboard');c.preview('B','pointer');c.toggle('C');c.clear();assert.deepEqual(c.state(),{preview:null,pinned:null,active:null});c.preview(null,'pointer');assert.equal(c.state().active,null);});
+test('reconcile deletes exited ID source and restores older source',()=>{const c=setup();c.preview('A','keyboard');c.preview('B','pointer');c.toggle('C');c.reconcile(['A']);assert.deepEqual(c.state(),{preview:'A',pinned:null,active:'A'});c.reconcile(['A','B','C']);assert.equal(c.state().active,'A');});
+test('reconcile removes all sources sharing departed ID',()=>{const c=setup();c.preview('A','keyboard');c.preview('A','pointer');c.reconcile(['B','C']);assert.equal(c.state().active,null);c.reconcile(['A','B','C']);c.preview(null,'pointer');assert.equal(c.state().active,null);});
+test('reordering IDs does not reorder preview sources',()=>{const c=setup();c.preview('A','keyboard');c.preview('B','pointer');c.reconcile(['C','B','A']);assert.equal(c.state().active,'B');});
+test('invalid ID does not erase same-source state or change recency',()=>{const c=setup();c.preview('A','keyboard');c.preview('B','pointer');assert.throws(()=>c.preview('Z','keyboard'));assert.deepEqual(c.state(),{preview:'B',pinned:null,active:'B'});c.preview(null,'pointer');assert.equal(c.state().active,'A');});
+test('invalid source atomic for addition and removal',()=>{for(const source of ['',null,0,{},[],Symbol('x')]){const c=setup();c.preview('A','keyboard');c.preview('B','pointer');assert.throws(()=>c.preview('C',source));assert.throws(()=>c.preview(null,source));assert.equal(c.state().active,'B');c.preview(null,'pointer');assert.equal(c.state().active,'A');}});
+test('invalid reconcile atomic across sources',()=>{const c=setup();c.preview('A','keyboard');c.preview('B','pointer');assert.throws(()=>c.reconcile(['A','A']));assert.equal(c.state().active,'B');c.preview(null,'pointer');assert.equal(c.state().active,'A');});
+test('default source independent and undefined preserves API default',()=>{const c=setup();c.preview('A');c.preview('B','pointer');c.preview('C',undefined);assert.equal(c.state().active,'C');c.preview(null);assert.equal(c.state().active,'B');c.preview(null,'pointer');assert.equal(c.state().active,null);});
+test('returned state remains frozen detached snapshot',()=>{const c=setup();const before=c.preview('A','keyboard');c.preview('B','pointer');assert.equal(before.active,'A');assert(Object.isFrozen(before));assert.throws(()=>before.active='C');});
+console.log(JSON.stringify({scope:'Independent source-aware focus state Node audit; not actual input routing or visual acceptance',passed:results.filter(x=>x.pass).length,total:results.length,results},null,2));if(results.some(x=>!x.pass))process.exitCode=1;

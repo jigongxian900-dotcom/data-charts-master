@@ -1,0 +1,30 @@
+{
+  "defaults": {"one-month":"wine","two-months":"navy","overview":"paper"},
+  "peakStudy": {"paper":"#F5F6F8","ink":"#222825","primary":"#28443B","muted":"#575A51","rule":"#C8C9BE","focus":"#9C442B","prior-line":"#777E71","delta":"#777E71"},
+  "styles": {
+    "paper": {
+      "name":"黑白报刊","layout":"editorial","barShape":"outline","barLabel":"线框柱","use":"研究简报、印刷、审阅",
+      "colors":{"paper":"#F0F1F3","ink":"#242320","muted":"#56534D","rule":"#CFC9BE","primary":"#32312E","ref":"#D4CEC3","focus":"#22211F","tint":"#E6E1D7","prior-line":"#6C675D","delta":"#655F55"}
+    },
+    "wine": {
+      "name":"酒红出版","layout":"editorial","barShape":"solid","barLabel":"实心方柱","use":"经营结果、消费与出版专题",
+      "colors":{"paper":"#F4F5F7","ink":"#35272C","muted":"#655553","rule":"#D8C9BF","primary":"#674750","ref":"#E1CEC8","focus":"#8D333B","tint":"#EEE1D8","prior-line":"#79635E","delta":"#87666A"}
+    },
+    "navy": {
+      "name":"海军蓝","layout":"briefing","barShape":"rounded","barLabel":"圆顶柱","use":"管理汇报、并列证据、技术比较",
+      "colors":{"paper":"#F3F5F7","ink":"#202D3D","muted":"#536177","rule":"#CBD3DD","primary":"#284867","ref":"#C9D7E1","focus":"#875421","tint":"#E1E9EE","prior-line":"#5A6F83","delta":"#64778B"}
+    },
+    "pine": {
+      "name":"松绿年鉴","layout":"folio","barShape":"rail","barLabel":"双轨线柱","use":"长期比较、自然资源、供应链",
+      "colors":{"paper":"#EDF1EA","ink":"#22332B","muted":"#505E55","rule":"#C3CEC5","primary":"#355E4B","ref":"#C2D1C4","focus":"#834627","tint":"#E0E7DA","prior-line":"#5F7264","delta":"#5F7665"}
+    },
+    "clay": {
+      "name":"陶棕图录","layout":"reverse","barShape":"stem","barLabel":"端点杆","use":"商品观察、田野记录、作品集",
+      "colors":{"paper":"#EFF0F2","ink":"#352C24","muted":"#63564A","rule":"#D4C4B1","primary":"#634C3C","ref":"#DFCFBB","focus":"#8B422A","tint":"#EEDFCF","prior-line":"#7B6755","delta":"#8A725D"}
+    },
+    "night": {
+      "name":"深夜蓝","layout":"stage","barShape":"wide","barLabel":"宽面方柱","use":"浏览器暗场、屏幕汇演",
+      "colors":{"paper":"#162532","ink":"#F5EFE4","muted":"#B9C9D1","rule":"#435563","primary":"#D0DFE7","ref":"#426277","focus":"#F2C080","tint":"#253748","prior-line":"#9AAEBB","delta":"#8CA2B0"}
+    }
+  }
+}

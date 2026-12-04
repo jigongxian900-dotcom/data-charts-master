@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>站点签收超时 · 数量与比例</title>
+<style>
+:root{--paper:#f5f6ef;--surface:#fffffb;--ink:#203c33;--muted:#596b5f;--line:#cbd5c6;--accent:#2c765e;--clay:#a9492d;--grid1:#eef3e7;--grid2:#d5e5c3;--grid3:#afcea0;--grid4:#82b27f;--grid5:#528e62;--grid6:#286746;font-family:"Microsoft YaHei","PingFang SC",sans-serif;color:var(--ink);background:var(--paper)}
+*{box-sizing:border-box}body{margin:0}main{max-width:1320px;margin:auto;padding:34px clamp(16px,4.5vw,64px) 55px}h1,h2,p{margin:0}
+header{border-top:4px solid var(--ink);padding:16px 0 26px}.meta{color:var(--muted);font-size:.86rem}
+h1{font-family:"Noto Serif CJK SC","Songti SC",SimSun,Georgia,serif;font-size:clamp(30px,4vw,55px);line-height:1.22;margin:14px 0 12px;letter-spacing:-.023em}
+p{line-height:1.65}.intro{max-width:76ch}.panels{display:grid;grid-template-columns:1fr 1fr;gap:28px}
+.panel{padding:14px 14px 12px;background:var(--surface);border-top:3px solid var(--accent);min-width:0}
+.panel h2{font-size:1.25rem;margin-bottom:4px}.sentence{font-size:.9rem;margin-bottom:11px}.sentence strong{font-size:1.04em}
+table{font-variant-numeric:tabular-nums}.matrix{border-collapse:separate;border-spacing:4px;width:100%;table-layout:fixed}
+.matrix th{font-size:.84rem;font-weight:600;white-space:nowrap;text-align:center;padding:4px 0}
+.matrix th:first-child{width:45px;text-align:left}.matrix td{padding:0;height:51px}
+button{font:inherit;color:inherit}.cell{position:relative;width:100%;height:100%;border:0;border-radius:2px;display:block;cursor:pointer;transition:box-shadow .16s ease;font-weight:700;font-size:clamp(.73rem,1.2vw,.96rem)}
+.cell:focus-visible{outline:2px solid var(--ink);outline-offset:2px;z-index:1}
+.cell[aria-pressed=true]{box-shadow:inset 0 0 0 2px #963e25}
+.cell[aria-pressed=true]::after{content:"";position:absolute;right:4px;top:4px;border-top:6px solid #963e25;border-left:6px solid transparent}
+.b1{background:var(--grid1)}.b2{background:var(--grid2)}.b3{background:var(--grid3)}.b4{background:var(--grid4);color:#152b21}.b5{background:var(--grid5);color:#09180f}.b6{background:var(--grid6);color:white}
+.missing{background:repeating-linear-gradient(130deg,#f5f5f0,#f5f5f0 4px,#e3e7dd 4px,#e3e7dd 6px)}.ineligible{background:#f1f2ec;color:#596457}
+.legend{display:flex;flex-wrap:wrap;gap:3px 10px;padding:11px 3px 0;color:var(--muted);font-size:.74rem}
+.legend-item{display:flex;align-items:center;gap:3px;white-space:nowrap}.chip{display:inline-block;width:13px;height:13px;border:1px solid #0002}
+.detail{display:grid;grid-template-columns:minmax(130px,1fr) 3fr;gap:18px;border-left:4px solid var(--clay);padding:14px 17px;margin:19px 0;background:#eaf0e4}
+.detail h2{font-size:1rem}.detail p{font-size:.93rem}summary,a{color:var(--accent);cursor:pointer}details{border-top:1px solid var(--line);padding:15px 0}.raw{width:100%;border-collapse:collapse;margin-top:12px}.raw td,.raw th{padding:5px 7px;text-align:right;border-bottom:1px solid var(--line);font-size:.86rem}.raw td:nth-child(-n+2),.raw th:nth-child(-n+2){text-align:left}footer{font-size:.83rem;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
+@media(max-width:780px){.panels{grid-template-columns:1fr;gap:16px}.detail{grid-template-columns:1fr;gap:3px}}
+@media(prefers-reduced-motion:reduce){.cell{transition:none}}
+@media print{main{padding:0}.panels{grid-template-columns:1fr 1fr;gap:13px}.cell,.chip{print-color-adjust:exact}.panel,.detail{break-inside:avoid}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<p class="meta">配送复核 · 2026 年第 45 周 · 合成案例</p>
+<h1 id="headline">各站点签收超时</h1>
+<p class="intro">按站点和承诺签收日查超时订单。超时率＝超时订单÷该日应签收订单。两张图各有固定色阶，点击或用方向键移动选中格，可以同时核对两项读数。</p>
+</header>
+<div class="panels" id="panels"></div>
+<section class="detail" aria-label="单元格核查">
+<h2 id="selection"></h2><p id="value" aria-live="polite"></p>
+</section>
+<details><summary>查看全部 20 个站点日的分子和分母</summary><table class="raw">
+<thead><tr><th scope="col">站点</th><th scope="col">承诺签收日</th><th scope="col">应签收（单）</th><th scope="col">超时（单）</th><th scope="col">超时率</th></tr></thead><tbody></tbody></table></details>
+<footer><p>未报表示来源缺失。不适用表示分母为零。已报 0 单与上述状态分开。按同一口径汇总时，先分别合计超时订单和应签收订单，再求比率。</p></footer>
+<noscript><p>启用浏览器脚本以显示矩阵和源数据。</p></noscript>
+</main>
+<script type="application/json" id="source">
+{"sites":["北站","南站","东站","西站"],"days":["周一","周二","周三","周四","周五"],"counts":[[[120,22],[130,18],[125,19],[120,13],[160,16]],[[24,6],[20,9],[32,8],[18,7],[25,6]],[[90,7],[96,8],[null,null],[0,0],[98,0]],[[60,3],[72,6],[75,8],[55,2],[65,9]]]}
+</script>
+<script>
+const data=JSON.parse(document.querySelector("#source").textContent);
+const $=id=>document.getElementById(id);
+function el(tag,text,className){
+  const node=document.createElement(tag);
+  if(text!==undefined) node.textContent=text;
+  if(className) node.className=className;
+  return node;
+}
+const records=data.counts.flatMap((days,y)=>days.map(([total,count],x)=>({
+  key:y+"-"+x, site:data.sites[y], day:data.days[x], total,count,x,y,
+  rate:total>0?count/total*100:null
+})));
+const fmt=value=>value.toFixed(1)+"%";
+const availableCount=r=>r.count===null?"未报":String(r.count);
+const availableRate=r=>r.total===null?"未报":r.total===0?"不适用":fmt(r.rate);
+const volumeMax=records.reduce((max,r)=>r.count!==null && r.count>max.count?r:max);
+const rateMax=records.filter(r=>r.rate!==null).reduce((max,r)=>r.rate>max.rate?r:max);
+$("headline").textContent=volumeMax.site+volumeMax.day+"超时最多，"+rateMax.site+rateMax.day+"超时率最高";
+const graphics=[
+  {key:"count",title:"超时数量",unit:"单",maximum:volumeMax,thresholds:[0,5,10,15,20],read:availableCount,
+   labels:["0","1–5","6–10","11–15","16–20",">20"]},
+  {key:"rate",title:"超时率",unit:"%",maximum:rateMax,thresholds:[0,10,20,30,40],read:availableRate,
+   labels:["0%","(0,10]%","(10,20]%","(20,30]%","(30,40]%",">40%"]}
+];
+const cellSets=[];
+function tone(record,metric){
+  if(record.total===null) return "missing";
+  if(metric.key==="rate" && record.total===0) return "ineligible";
+  return "b"+(1+metric.thresholds.filter(limit=>record[metric.key]>limit).length);
+}
+function pick(record){
+  for(const cells of cellSets){
+    for(const button of cells.values()){
+      const selected=button.dataset.cell===record.key;
+      button.tabIndex=selected?0:-1;
+      button.setAttribute("aria-pressed",String(selected));
+    }
+  }
+  $("selection").textContent=record.site+" · "+record.day;
+  $("value").textContent=record.total===null?"来源未报。应签收、超时订单和超时率均未知。":
+    record.total===0?"应签收 0 单，超时 0 单。分母为零，超时率不适用。":
+    "超时 "+record.count+" 单 / 应签收 "+record.total+" 单，超时率 "+fmt(record.rate)+"。";
+}
+const offsets={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]};
+for(const metric of graphics){
+  const panel=el("article",undefined,"panel");
+  const title=el("h2",metric.title+"（"+metric.unit+"）");
+  title.id=metric.key+"-title";
+  const sentence=el("p",undefined,"sentence");
+  const max=metric.maximum;
+  sentence.append(max.site+max.day+"，",el("strong",metric.read(max)+(metric.key==="count"?" 单":"")),
+    metric.key==="rate"?" · "+max.count+"/"+max.total+" 单":" · 当日应签收 "+max.total+" 单");
+  const table=el("table",undefined,"matrix");
+  table.setAttribute("aria-labelledby",title.id);
+  const head=table.createTHead().insertRow();
+  for(const day of ["站点",...data.days]){
+    const th=el("th",day);th.scope="col";head.append(th);
+  }
+  const body=table.createTBody();
+  const cells=new Map();
+  cellSets.push(cells);
+  for(const [y,site] of data.sites.entries()){
+    const line=body.insertRow();
+    const th=el("th",site);th.scope="row";line.append(th);
+    for(const record of records.filter(r=>r.y===y)){
+      const button=el("button",metric.read(record),"cell "+tone(record,metric));
+      button.type="button";
+      button.dataset.cell=record.key;
+      button.setAttribute("aria-label",site+record.day+"，"+metric.title+" "+metric.read(record));
+      button.addEventListener("click",()=>pick(record));
+      button.addEventListener("keydown",event=>{
+        const offset=offsets[event.key];
+        if(!offset) return;
+        event.preventDefault();
+        const x=record.x+offset[0],y=record.y+offset[1];
+        const next=cells.get(y+"-"+x);
+        if(next){
+          const item=records[y*data.days.length+x];
+          pick(item);next.focus();
+        }
+      });
+      line.insertCell().append(button);
+      cells.set(record.key,button);
+    }
+  }
+  const legend=el("div",undefined,"legend");
+  for(const [i,label] of [...metric.labels,"未报",...(metric.key==="rate"?["不适用"]:[])].entries()){
+    const item=el("span",undefined,"legend-item");
+    const chip=el("span",undefined,"chip "+(i<6?"b"+(i+1):i===6?"missing":"ineligible"));
+    chip.setAttribute("aria-hidden","true");
+    item.append(chip,label);legend.append(item);
+  }
+  panel.append(title,sentence,table,legend);
+  $("panels").append(panel);
+}
+const raw=document.querySelector(".raw tbody");
+for(const r of records){
+  const line=raw.insertRow();
+  for(const value of [r.site,r.day,r.total===null?"未报":String(r.total),availableCount(r),availableRate(r)]){
+    line.insertCell().textContent=value;
+  }
+}
+pick(volumeMax);
+</script>
+</body>
+</html>

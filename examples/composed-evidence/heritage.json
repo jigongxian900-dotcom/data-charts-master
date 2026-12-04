@@ -1,0 +1,22 @@
+{
+  "title":"北欧三国，多了多少处世界遗产？",
+  "intro":"2004 至 2022 年，挪威和丹麦各有增加。两国合计从 9 处增至 18 处。",
+  "scope":"丹麦、挪威与瑞典 · 2004、2022 年",
+  "unit":"处",
+  "source":"https://100.datavizproject.com/",
+  "sourceLabel":"Ferdio · 1 dataset. 100 visualizations.",
+  "groups":["2004 年","2022 年"],
+  "pair":[1,0],
+  "focusCount":2,
+  "focusLabel":"丹麦与挪威合计",
+  "differenceTitle":"丹麦增加 6 处，增量最多",
+  "categories":[
+    {"id":"denmark","name":"丹麦","values":[4,10]},
+    {"id":"norway","name":"挪威","values":[5,8]},
+    {"id":"sweden","name":"瑞典","values":[13,15]}
+  ],
+  "notes":[
+    "沿用 Ferdio 实验发布的六个原数。合计分别为 22 处和 33 处。",
+    "圆盘与直尺以当前年份为分母。跨年比较绝对数量时，用差额视图的共零点标尺。"
+  ]
+}

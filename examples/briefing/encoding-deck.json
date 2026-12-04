@@ -1,0 +1,28 @@
+{
+  "title": "三条检修线的工时变化",
+  "delivery": "briefing",
+  "visualIdentity": "jee",
+  "topic": "research",
+  "provenance": "虚构的检修排班示例，用于演示读图。",
+  "slides": [
+    {
+      "title": "哪条线的返工工时变化最大？",
+      "figures": [{
+        "id": "rework", "kind": "paired", "title": "分线返工工时", "unit": "小时", "digits": 0,
+        "labels": ["上周", "本周"],
+        "data": [["一线", 19, 11], ["二线", 0, 5], ["新线", null, 7]],
+        "missingReasons": {"新线": ["尚未开线", null]},
+        "note": "来自示例工时登记。"
+      }]
+    },
+    {
+      "title": "本周的工时用在哪里？",
+      "figures": [{
+        "id": "tasks", "kind": "composition", "title": "检修工时按任务划分", "unit": "小时",
+        "whole": 64, "wholeLabel": "本周登记总工时",
+        "data": [["返工", 23], ["定检", 31], ["其他", 10]],
+        "note": "每小时只归入一类任务。"
+      }]
+    }
+  ]
+}

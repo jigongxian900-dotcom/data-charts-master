@@ -1,0 +1,431 @@
+<!DOCTYPE html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>英国礼品电商：提前准备九至十一月旺季</title><style>.viewport{position:fixed;inset:0;display:grid;place-items:center;background:var(--stage-surround,var(--paper,transparent))}
+.frame{position:relative;width:calc(1600px * var(--scale));height:calc(900px * var(--scale));background:var(--paper)}
+.stage{width:1600px;height:900px;zoom:var(--scale)}
+@supports not (zoom:1){.stage{transform:scale(var(--scale));transform-origin:0 0}}
+.scene{width:1600px;height:900px;position:relative;overflow:hidden;background:var(--paper);color:var(--ink)}
+.scene[hidden]{display:none}
+.variant-marks.enter{animation:arrive .38s ease-out}
+@media(prefers-reduced-motion:reduce){.variant-marks.enter{animation:none}}
+.moving .draw{stroke-dasharray:1;stroke-dashoffset:1;animation:draw var(--duration,1s) cubic-bezier(.32,.05,.28,1) var(--delay,0s) both}
+.moving .trace{clip-path:inset(0 100% 0 0);animation:trace var(--duration,1.2s) cubic-bezier(.30,.07,.23,1) var(--delay,0s) both}
+.moving .arrive{animation:arrive var(--duration,.46s) cubic-bezier(.2,.65,.25,1) var(--delay,0s) both}
+.moving .lineage{animation:lineage var(--duration,.65s) cubic-bezier(.22,.61,.31,1) var(--delay,0s) both;transform-box:fill-box;transform-origin:center}
+.moving .from-left{animation:from-left var(--duration,.65s) cubic-bezier(.22,.61,.31,1) var(--delay,0s) both;transform-box:fill-box;transform-origin:left center}
+.moving .from-right{animation:from-right var(--duration,.65s) cubic-bezier(.22,.61,.31,1) var(--delay,0s) both;transform-box:fill-box;transform-origin:right center}
+.moving .from-base{animation:from-base var(--duration,.6s) cubic-bezier(.22,.61,.31,1) var(--delay,0s) both;transform-box:fill-box;transform-origin:bottom}
+.moving .from-top{animation:from-top var(--duration,.6s) cubic-bezier(.22,.61,.31,1) var(--delay,0s) both;transform-box:fill-box;transform-origin:top}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes trace{to{clip-path:inset(0 0 0 0)}}
+@keyframes arrive{from{opacity:0}to{opacity:1}}
+@keyframes lineage{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes from-left{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+@keyframes from-right{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0)}}
+@keyframes from-base{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0)}}
+@keyframes from-top{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+.dockbar{position:fixed;z-index:3;inset:auto 0 0;display:flex;justify-content:center;height:47px;pointer-events:none}
+.dockbar .dock{display:flex;gap:8px;align-items:center;background:#221b22;color:#fff2e6;padding:6px 11px;font-size:14px;transform:translateY(calc(100% + 2px));transition:transform .2s ease;pointer-events:auto}
+.dockbar.shown .dock,.dockbar:focus-within .dock,.dockbar:hover .dock{transform:none}
+.dockbar button,.tray button{border:0;background:transparent;padding:6px 9px;color:inherit}
+.dockbar button:disabled{opacity:.35;cursor:default}
+.step-count{min-width:53px;text-align:center;font-variant-numeric:tabular-nums}
+.peek{position:fixed;right:14px;top:14px;z-index:3;border:0;background:#221b22;color:#fff2e6;font-size:16px;padding:6px 13px;opacity:0;transition:opacity .2s ease}
+.peek:hover,.peek:focus-visible,.peek.revealed{opacity:1}
+.visually-hidden{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+dialog.tray{border:0;background:#302631;color:#fff2e6;width:min(1160px,92vw);max-height:88dvh;padding:25px 30px 28px}
+dialog.tray::backdrop{background:#1e161ede}
+.tray header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:17px;border-bottom:1px solid #6d5b68;margin-bottom:20px}
+.tray h2{font-size:26px}
+.tray p,.tray a{font-size:16px}
+.tray a{display:inline-block;margin:7px 16px 7px 0}
+.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.gallery button{text-align:left;border:1px solid #695667;min-height:68px;padding:9px 13px;font-size:16px}
+.gallery button:hover,.gallery button[aria-current=true]{background:#573e52}
+.gallery b{display:block;font-size:12px;color:#f7bdad}
+.gallery .thumb-frame{display:block;width:100%;aspect-ratio:16/9;position:relative;overflow:hidden;margin-bottom:6px;pointer-events:none}
+.gallery .thumb-frame .scene{position:absolute;inset:0;zoom:var(--thumb-scale,.205);display:block}
+@supports not (zoom:1){.gallery .thumb-frame .scene{transform:scale(var(--thumb-scale,.205));transform-origin:0 0}}
+.thumb-frame .scene .chooser{display:none}
+@media(max-width:760px){.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.dockbar .dock{gap:2px}.dockbar button{padding-inline:4px}.peek{opacity:1}}
+@media(prefers-reduced-motion:reduce){.moving *{animation:none!important;transition:none!important;clip-path:none}.dockbar .dock,.peek{transition:none}}
+@page{size:1600px 900px;margin:0}
+@media print{.viewport{background:transparent}}
+@media print{html,body{width:1600px;height:auto;overflow:visible}.viewport,.frame,.stage{display:block;position:static;width:1600px;height:auto;transform:none;zoom:1}.scene,.scene[hidden]{display:block;width:1600px;height:900px;break-after:page;print-color-adjust:exact}.scene:last-child{break-after:auto}.moving *{animation:none!important;transition:none!important;clip-path:none}.dockbar,.peek,.chooser,dialog{display:none!important}}
+.kit{
+  --paper:#f1eadc;--ink:#231f20;--muted:#625755;--rule:#c3b2a2;
+  --base:#854a45;--accent:#9b3829;--ghost:#d7c8b8;--counter:#e1d5c5;
+  --title:"Noto Serif SC","Songti SC",SimSun,serif;
+  --body:"Noto Sans SC","Microsoft YaHei",sans-serif;--digits:"Bahnschrift","Arial",sans-serif;
+  --slow:.88s;--hold:.56s;
+  margin:0;overflow:hidden;background:var(--paper);color:var(--ink);font-family:var(--body)
+}
+.kit[data-style="narrative"]{
+  --paper:#13252b;--ink:#f7ead1;--muted:#b4c7c6;--rule:#5c7174;
+  --base:#a8cfcb;--accent:#ffc08c;--ghost:#344e51;--counter:#21393d;
+  --slow:1.12s;--hold:.66s
+}
+.kit[data-style="audit"]{
+  --paper:#ecf1f4;--ink:#172a3b;--muted:#465d6f;--rule:#a1b5c4;
+  --base:#47738d;--accent:#9d372b;--ghost:#c6d3dd;--counter:#dce6ec;
+  --title:"Noto Sans SC","Microsoft YaHei",sans-serif;--slow:.76s;--hold:.44s
+}
+.kit,.kit *{box-sizing:border-box}
+.kit .scene{font:400 22px/1.46 var(--body)}
+.kit .scene[data-tone="counter"]{background:var(--counter)}
+.kit .page-head{position:absolute;left:84px;right:90px;top:69px;z-index:1;pointer-events:none}
+.kit .page-head .topic{margin:0;color:var(--accent);font:660 21px/1.3 var(--body);letter-spacing:.08em}
+.kit .page-head h2{margin:21px 0 0;font:620 66px/1.14 var(--title);letter-spacing:-.057em;text-wrap:balance}
+.kit .page-head h2 span{display:block}
+.kit .page-head .note{margin:21px 0 0;color:var(--muted);font-size:24px;line-height:1.5;max-width:920px}
+.kit .dominant{position:absolute;z-index:2;font-variant-numeric:tabular-nums}
+.kit .dominant b{display:block;font:620 min(var(--hero-size,111px),calc(924px / var(--digit-count,8)))/.96 var(--digits);letter-spacing:-.069em;color:var(--accent)}
+.kit .dominant span{display:block;margin-top:14px;color:var(--muted);font-size:22px;font-weight:600}
+.kit .chart-area{position:absolute;top:293px;left:82px;right:85px;bottom:104px}
+.kit .chart-area .plot{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.kit .plot text{fill:var(--ink);font-family:var(--body);font-variant-numeric:tabular-nums}
+.kit .plot .sm{font-size:23px;fill:var(--muted)}
+.kit .plot .label{font-size:25px;font-weight:650}
+.kit .plot .read{font:660 34px var(--digits);letter-spacing:-.035em}
+.kit .plot .major{font:650 62px var(--digits);fill:var(--accent);letter-spacing:-.065em}
+.kit .plot .gloss{stroke:var(--rule);fill:none;stroke-width:1.15}
+.kit .plot .main{fill:var(--accent)}
+.kit .plot .data{fill:var(--base)}
+.kit .plot .context{fill:var(--ghost)}
+.kit .plot .ink{fill:var(--ink)}
+.kit .plot .evidence-line{stroke:var(--base);fill:none;stroke-width:5.5;stroke-linecap:round;stroke-linejoin:round}
+.kit .plot .bar-dot,.kit .plot .bar-tick,.kit .plot .slender-bar{display:none}
+.kit[data-style="narrative"] .plot .broad-bar,.kit[data-style="audit"] .plot .broad-bar{display:none}
+.kit[data-style="narrative"] .plot .bar-dot,.kit[data-style="narrative"] .plot .slender-bar,
+.kit[data-style="audit"] .plot .bar-tick,.kit[data-style="audit"] .plot .slender-bar{display:inline}
+.kit .plot .point{stroke:var(--paper);stroke-width:2}
+.kit .plot .paper-label{fill:var(--paper);font-weight:660}
+.kit .plot .upper{transform-box:fill-box;transform-origin:left center}
+.kit .frame-foot{position:absolute;bottom:27px;left:84px;right:85px;display:flex;justify-content:space-between;gap:30px;padding-top:14px;border-top:1px solid var(--rule);color:var(--muted);font-size:16px}
+.kit .frame-foot time{font-variant-numeric:tabular-nums}
+.kit .scene-trajectory .page-head,.kit .scene-structure .page-head,.kit .scene-ledger .page-head,
+.kit .scene-bridge .page-head,.kit .scene-parallel .page-head{right:451px}
+.kit .scene-trajectory .dominant,.kit .scene-structure .dominant,.kit .scene-ledger .dominant,
+.kit .scene-bridge .dominant,.kit .scene-parallel .dominant{right:85px;top:74px;text-align:right}
+.kit .scene-poster .page-head{width:687px;top:121px}
+.kit .scene-poster .page-head h2{font-size:104px;max-width:680px;margin-top:30px}
+.kit .scene-poster .page-head .note{max-width:490px}
+.kit .scene-poster .dominant{left:84px;top:627px}
+.kit .scene-poster .chart-area{left:752px;top:186px;right:86px;bottom:175px}
+.kit .scene-compare .page-head,.kit .scene-rank .page-head{width:530px;top:150px}
+.kit .scene-compare .page-head h2,.kit .scene-rank .page-head h2{font-size:68px}
+.kit .scene-compare .dominant,.kit .scene-rank .dominant{left:84px;top:570px}
+.kit .scene-compare .chart-area,.kit .scene-rank .chart-area{left:646px;top:160px;right:80px;bottom:174px}
+.kit .scene-decision .page-head{top:158px;right:661px}
+.kit .scene-decision .page-head h2{font-size:87px}
+.kit .scene-decision .dominant{left:880px;right:86px;top:192px;text-align:right}
+.kit .scene-decision .dominant b{--hero-size:153px}
+.kit .scene-decision .actions{position:absolute;left:86px;right:86px;top:568px;display:flex;gap:23px}
+.kit .scene-decision .actions p{flex:1;margin:0;padding:20px 7px 15px;border-top:1px solid var(--rule);font-size:25px;line-height:1.45}
+.kit[data-style="briefing"] .page-head h2{font-family:var(--body);font-size:68px;font-weight:790;letter-spacing:-.064em}
+.kit[data-style="briefing"] .scene-ledger .page-head{top:82px}
+.kit[data-style="narrative"] .scene-trajectory .page-head{top:96px}
+.kit[data-style="narrative"] .scene-trajectory .chart-area{top:310px}
+.kit[data-style="audit"] .page-head h2{font-size:61px;letter-spacing:-.056em}
+.kit[data-style="audit"] .scene-poster .dominant b{--hero-size:110px}
+.kit[data-style="audit"] .chart-area{border-block:1px solid var(--rule)}
+.kit[data-style="audit"] .scene-ledger .dominant b{--hero-size:101px}
+/* Meeting: a colored metric field, then wide evidence that reads across the room. */
+.kit[data-style="briefing"]{
+  --paper:#f6f3ed;--ink:#24201d;--muted:#665650;--rule:#beb0a5;
+  --base:#776d62;--accent:#a72932;--counter:#eee5dc;--signal:#8e2730
+}
+.kit[data-style="briefing"] .scene-poster:before{
+  content:"";position:absolute;inset:0 auto 0 0;width:565px;background:var(--signal)
+}
+.kit[data-style="briefing"] .scene-poster .page-head{left:634px;right:84px;width:auto;top:88px}
+.kit[data-style="briefing"] .scene-poster .page-head h2{font-size:80px;max-width:none}
+.kit[data-style="briefing"] .scene-poster .page-head .note{max-width:760px}
+.kit[data-style="briefing"] .scene-poster .dominant{left:80px;top:365px;width:438px}
+.kit[data-style="briefing"] .scene-poster .dominant b{--hero-size:130px;color:#fff8ec}
+.kit[data-style="briefing"] .scene-poster .dominant span,.kit[data-style="briefing"] .scene-poster .frame-foot span{color:#fff8ec}
+.kit[data-style="briefing"] .scene-poster .chart-area{left:623px;top:382px;bottom:91px}
+.kit[data-style="briefing"] :is(.scene-compare,.scene-rank) .page-head{top:64px;width:740px}
+.kit[data-style="briefing"] :is(.scene-compare,.scene-rank) .dominant{top:113px;left:auto;right:83px;text-align:right}
+.kit[data-style="briefing"] :is(.scene-compare,.scene-rank) .chart-area{left:154px;right:131px;top:348px;bottom:76px}
+.kit[data-style="briefing"] .scene-decision .page-head h2{font-size:84px}
+.kit[data-style="briefing"] .scene-decision .actions p{border-top:5px solid var(--accent)}
+/* Narrative: open landscape across the page, asymmetry, and a restrained accent. */
+.kit[data-style="narrative"] .scene-poster .page-head{left:90px;top:80px;right:89px;width:auto}
+.kit[data-style="narrative"] .scene-poster .page-head h2{font-size:90px;max-width:800px}
+.kit[data-style="narrative"] .scene-poster .dominant{left:auto;right:91px;top:173px;text-align:right}
+.kit[data-style="narrative"] .scene-poster .dominant b{--hero-size:133px}
+.kit[data-style="narrative"] .scene-poster .chart-area{left:125px;right:100px;top:329px;bottom:86px}
+.kit[data-style="narrative"] .scene-poster .chart-area .plot{overflow:hidden}
+.kit[data-style="narrative"] .scene-poster .plot .evidence-line{stroke-width:7}
+.kit[data-style="narrative"] .scene-decision .actions p{padding-right:17px}
+/* Audit: reserve a margin index and align the entire evidence table to one spine. */
+.kit[data-style="audit"]{--paper:#edf2f7;--ink:#17273e;--base:#3b5d87;--accent:#253c9b;--counter:#e3ebf4}
+.kit[data-style="audit"] .scene:before{content:"";position:absolute;left:180px;top:73px;bottom:82px;border-left:1px solid var(--rule)}
+.kit[data-style="audit"] .scene .page-head{left:221px;top:75px}
+.kit[data-style="audit"] .scene .page-head .topic{position:absolute;left:-146px;top:11px;width:108px;font-size:18px}
+.kit[data-style="audit"] .scene .page-head h2{margin-top:0}
+.kit[data-style="audit"] .scene-poster .page-head{top:75px;width:790px}
+.kit[data-style="audit"] .scene-poster .page-head h2{font-size:73px}
+.kit[data-style="audit"] .scene-poster .dominant{top:234px;left:auto;right:100px;text-align:right}
+.kit[data-style="audit"] .scene .chart-area{left:221px;right:88px;top:302px;bottom:91px}
+.kit[data-style="audit"] .scene-poster .chart-area{top:380px}
+.kit[data-style="audit"] :is(.scene-rank,.scene-compare) .page-head{width:636px}
+.kit[data-style="audit"] :is(.scene-rank,.scene-compare) .dominant{top:92px;left:auto;right:86px;text-align:right}
+.kit[data-style="audit"] .scene-decision .actions{left:223px;top:394px;display:block}
+.kit[data-style="audit"] .scene-decision .actions p{padding:20px 5px;font-size:27px}
+.kit[data-style="audit"] .scene-decision .page-head h2{font-size:72px}
+.kit[data-style="audit"] .scene-decision .dominant{top:112px}
+.kit[data-style="audit"] .frame-foot{left:221px}
+.kit .bridge-slope,.kit .bridge-recon{display:none}
+.kit[data-style=narrative] .bridge-standard,.kit[data-style=audit] .bridge-standard{display:none}
+.kit[data-style=narrative] .bridge-slope,.kit[data-style=audit] .bridge-recon{display:inline}
+.kit .tray{background:var(--paper);color:var(--ink)}
+.kit .tray header,.kit .gallery button{border-color:var(--rule)}
+.kit .gallery button:hover,.kit .gallery button[aria-current=true]{background:var(--counter)}
+.kit .gallery b{color:var(--accent)}
+.kit .style-choices{padding-block:12px;display:flex;gap:14px;flex-wrap:wrap}
+.kit .style-choices button{border:1px solid var(--rule);color:var(--ink);background:transparent;text-decoration:none;padding:6px 11px}
+.kit .style-choices button[aria-pressed="true"]{border-color:var(--accent);color:var(--accent)}
+.kit button:focus-visible,.kit a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.kit .moving .headline-data{animation:mark-settle .28s ease var(--number-at,var(--fact-at,.85s)) both}
+.kit[data-style=narrative] .scene-bridge:has(.bridge-slope){--number-at:calc(.18s + var(--slow))}
+.kit[data-style=audit] .scene-bridge:has(.bridge-recon){--number-at:calc(.38s + var(--slow))}
+.kit .moving .score-bar{animation:band-in var(--slow) cubic-bezier(.29,.05,.2,1) var(--at,.2s) both}
+.kit .moving .score-label{animation:mark-settle .32s ease calc(var(--at,.2s) + var(--slow) + .04s) both}
+.kit .moving .receipt{animation:receipt-in .55s cubic-bezier(.2,.6,.26,1) var(--at,.2s) both}
+.kit .moving .path-line{animation:path-in var(--slow) linear .18s both}
+.kit .moving .plot-pin{animation:mark-settle .28s ease calc(.18s + var(--slow) * var(--arrival,1)) both}
+.kit .moving .bridge-rise{animation:bridge-up .50s cubic-bezier(.2,.55,.3,1) var(--at,0s) both}
+.kit .moving .bridge-rise.down{animation-name:bridge-down}
+.kit .moving .bridge-note{animation:mark-settle .22s ease calc(var(--at,0s) + .50s) both}
+.kit .moving .paired-bar.negative{animation-name:negative-band}
+@keyframes mark-settle{from{opacity:0}to{opacity:1}}
+@keyframes receipt-in{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:translateY(0)}}
+@keyframes path-in{from{clip-path:inset(-12px 100% -12px -12px)}to{clip-path:inset(-12px -12px -12px -12px)}}
+@keyframes band-in{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes negative-band{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0)}}
+@keyframes bridge-up{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0)}}
+@keyframes bridge-down{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+@media(prefers-reduced-motion:reduce){.kit .scene *{animation:none!important;clip-path:none!important}}
+@media print{.kit .moving *{animation:none!important;clip-path:none!important}}
+</style></head><body class="kit" data-style="narrative"><main class="viewport"><div class="frame"><div class="stage" tabindex="-1"><section class="scene scene-poster" data-layout="poster" data-motion="evidence" data-page="1" data-label="下次旺季，什么时候开始备？" data-tone="paper"><header class="page-head"><p class="topic">旺季窗口</p><h2><span>下次旺季，</span><span>什么时候开始备？</span></h2><p class="note">2011年，记账额九月首次突破百万英镑，十一月达到峰值。</p></header><div class="dominant headline-data" data-primary="nov-billings" title="1,453,809.79 英镑" style="--fact-at:calc(.18s + var(--slow) * 1.0000);--digit-count:6"><b>145.38</b><span>万英镑 · 11月正向商品记账额</span></div><div class="chart-area"><svg class="plot" viewBox="0 0 770 455" role="img" aria-label="1月 670,919.52 英镑；2月 506,852.06 英镑；3月 688,967.58 英镑；4月 514,414.54 英镑；5月 738,489.48 英镑；6月 736,867.98 英镑；7月 687,961.06 英镑；8月 723,813.62 英镑；9月 1,028,517.73 英镑；10月 1,104,063.49 英镑；11月 1,453,809.79 英镑"><line x1="56" x2="680" y1="354" y2="354" class="gloss"/><text x="56" y="425" class="sm" text-anchor="start">0 · 英镑</text><path class="evidence-line path-line" pathLength="1" d="M56 240.93480843872982 L118.4 268.5839052989181 L180.8 237.8933000306732 L243.2 267.30945549623794 L305.6 229.5477340677421 L368 229.8209936803356 L430.4 238.06292153253418 L492.79999999999995 232.02095011342578 L555.2 180.67138054559393 L617.6 167.94020255565894 L680 109"/><g class="plot-pin" style="--arrival:0.0000"><circle cx="56" cy="240.93480843872982" r="5" class="point data"/><text x="56" y="394" class="sm" text-anchor="middle">1月</text></g><g class="plot-pin" style="--arrival:0.1000"><circle cx="118.4" cy="268.5839052989181" r="5" class="point data"/></g><g class="plot-pin" style="--arrival:0.2000"><circle cx="180.8" cy="237.8933000306732" r="5" class="point data"/></g><g class="plot-pin" style="--arrival:0.3000"><circle cx="243.2" cy="267.30945549623794" r="5" class="point data"/></g><g class="plot-pin" style="--arrival:0.4000"><circle cx="305.6" cy="229.5477340677421" r="5" class="point data"/></g><g class="plot-pin" style="--arrival:0.5000"><circle cx="368" cy="229.8209936803356" r="5" class="point data"/></g><g class="plot-pin" style="--arrival:0.6000"><circle cx="430.4" cy="238.06292153253418" r="5" class="point data"/></g><g class="plot-pin" style="--arrival:0.7000"><circle cx="492.79999999999995" cy="232.02095011342578" r="5" class="point data"/></g><g class="plot-pin" style="--arrival:0.8000"><circle cx="555.2" cy="180.67138054559393" r="5" class="point data"/></g><g class="plot-pin" style="--arrival:0.9000"><circle cx="617.6" cy="167.94020255565894" r="5" class="point data"/></g><g class="plot-pin" style="--arrival:1.0000"><circle cx="680" cy="109" r="10" class="point main"/><text x="680" y="394" class="label" text-anchor="middle">11月</text></g></svg></div><footer class="frame-foot"><span>Daqing Chen · UCI Online Retail · CC BY 4.0</span><time>01 / 9</time></footer></section><section class="scene scene-bridge" data-layout="bridge" data-motion="evidence" data-page="2" data-label="十一月又增近35万英镑" data-tone="paper" hidden><header class="page-head"><p class="topic">旺季增量</p><h2>十一月又增近35万英镑</h2><p class="note">十月110.41万英镑，十一月145.38万英镑。冲销额单列。</p></header><div class="dominant headline-data" data-primary="billings-increase" title="+349,746.3 英镑" style="--fact-at:0.89s;--digit-count:6"><b>+34.97</b><span>万英镑 · 11月较10月正向商品记账额增量</span></div><div class="chart-area"><svg class="plot" viewBox="0 0 1300 460" role="img" aria-label="十月记账额 1,104,063.49 英镑；环比净增量 +349,746.3 英镑；十一月记账额 1,453,809.79 英镑"><g class="bridge-standard"><line x1="60" x2="1240" y1="351" y2="351" class="gloss"/><text x="35" y="359" class="sm" text-anchor="start">0</text><text x="256.66666666666663" y="402" class="label" text-anchor="middle">十月记账额</text><g class="bridge-rise" style="--at:0.07s"><rect x="181.66666666666663" y="141.39794247086476" width="150" height="209.60205752913524" class="data"/></g><g class="bridge-note" style="--at:0.07s"><text x="256.66666666666663" y="120.39794247086476" class="label" text-anchor="middle">1,104,063.49</text></g><text x="650" y="402" class="label" text-anchor="middle">环比净增量</text><g class="bridge-rise" style="--at:0.33s"><rect x="575" y="75" width="150" height="66.39794247086476" class="main"/></g><g class="bridge-note" style="--at:0.33s"><text x="650" y="54" class="read" text-anchor="middle">+349,746.3</text><line x1="331.66666666666663" x2="575" y1="141.39794247086476" y2="141.39794247086476" class="gloss"/></g><text x="1043.3333333333335" y="402" class="label" text-anchor="middle">十一月记账额</text><g class="bridge-rise" style="--at:0.5900000000000001s"><rect x="968.3333333333335" y="75" width="150" height="276" class="data"/></g><g class="bridge-note" style="--at:0.5900000000000001s"><text x="1043.3333333333335" y="54" class="label" text-anchor="middle">1,453,809.79</text><line x1="725" x2="968.3333333333335" y1="75" y2="75" class="gloss"/></g><text x="1242" y="439" class="sm" text-anchor="end">英镑</text></g><g class="bridge-slope"><line x1="60" x2="1220" y1="351" y2="351" class="gloss"/><text x="36" y="359" class="sm" text-anchor="start">0</text><path class="evidence-line path-line" d="M 166 141.39794247086476 L 903 75"/><g class="plot-pin" style="--arrival:0"><circle cx="166" cy="141.39794247086476" r="9" class="point data"/><text x="166" y="114.39794247086476" class="label" text-anchor="middle">1,104,063.49</text></g><g class="plot-pin" style="--arrival:1"><circle cx="903" cy="75" r="12" class="point main"/><text x="903" y="45" class="read" text-anchor="middle">1,453,809.79</text><line x1="903" x2="1057" y1="75" y2="75" class="gloss"/><line x1="1020" x2="1057" y1="141.39794247086476" y2="141.39794247086476" class="gloss"/><rect x="1053" y="75" width="4" height="66.39794247086476" class="main"/><text x="1075" y="116.19897123543238" class="label" text-anchor="start">+349,746.3</text></g><text x="166" y="402" class="label" text-anchor="middle">十月记账额</text><text x="903" y="402" class="label" text-anchor="middle">十一月记账额</text><text x="1242" y="438" class="sm" text-anchor="end">英镑</text></g><g class="bridge-recon"><line x1="359" x2="359" y1="76" y2="349" class="gloss"/><text x="55" y="120" class="label" text-anchor="start">十月记账额</text><g class="score-bar upper" style="--at:0.1s"><rect x="359" y="108" width="467.0480629725296" height="10" class="data"/></g><g class="score-label" style="--at:0.1s"><text x="1242" y="122" class="label" text-anchor="end">1,104,063.49</text></g><line x1="826.0480629725296" x2="826.0480629725296" y1="121" y2="202" class="gloss"/><text x="55" y="228" class="label" text-anchor="start">环比净增量</text><g class="score-bar upper" style="--at:0.33999999999999997s"><rect x="826.0480629725296" y="216" width="147.95193702747042" height="10" class="main"/></g><g class="score-label" style="--at:0.33999999999999997s"><text x="1242" y="230" class="read" text-anchor="end">+349,746.3</text></g><text x="55" y="336" class="label" text-anchor="start">十一月记账额</text><g class="score-bar upper" style="--at:0.58s"><rect x="359" y="324" width="615" height="10" class="data"/></g><g class="score-label" style="--at:0.58s"><text x="1242" y="338" class="label" text-anchor="end">1,453,809.79</text></g><text x="1242" y="429" class="sm" text-anchor="end">英镑</text></g></svg></div><footer class="frame-foot"><span>Daqing Chen · UCI Online Retail · CC BY 4.0</span><time>02 / 9</time></footer></section><section class="scene scene-trajectory" data-layout="trajectory" data-motion="evidence" data-page="3" data-label="十一月十四日记账额最高" data-tone="paper" hidden><header class="page-head"><p class="topic">单日峰值</p><h2>十一月十四日记账额最高</h2><p class="note">展示11月7—18日。12日无记录。用订单与件数复核履约负荷。</p></header><div class="dominant headline-data" data-primary="nov14-billings" title="111,531.1 英镑" style="--fact-at:calc(.18s + var(--slow) * 0.6364);--digit-count:5"><b>11.15</b><span>万英镑 · 11月14日正向商品记账额</span></div><div class="chart-area"><svg class="plot" viewBox="0 0 1300 455" role="img" aria-label="11月7日 84,169.49 英镑；11月8日 54,402.57 英镑；11月9日 65,112.73 英镑；11月10日 68,733.78 英镑；11月11日 52,836 英镑；11月13日 32,532.72 英镑；11月14日 111,531.1 英镑；11月15日 58,302.03 英镑；11月16日 62,177.2 英镑；11月17日 58,923.47 英镑；11月18日 49,417.52 英镑"><line x1="56" x2="1210" y1="354" y2="354" class="gloss"/><text x="56" y="425" class="sm" text-anchor="start">0 · 英镑</text><path class="evidence-line path-line" pathLength="1" d="M56 169.1051585611547 L160.9090909090909 234.49405367650817 L265.8181818181818 210.96708048248425 L370.7272727272727 203.01273187478648 L475.6363636363636 237.9353328354154 M685.4545454545454 282.53548113485834 L790.3636363636364 109 L895.2727272727273 225.9281227388594 L1000.1818181818182 217.41554956420228 L1105.090909090909 224.56300753780783 L1210 245.44469659135436"/><g class="plot-pin" style="--arrival:0.0000"><circle cx="56" cy="169.1051585611547" r="5" class="point data"/><text x="56" y="394" class="sm" text-anchor="middle">11月7日</text></g><g class="plot-pin" style="--arrival:0.0909"><circle cx="160.9090909090909" cy="234.49405367650817" r="5" class="point data"/><text x="160.9090909090909" y="394" class="sm" text-anchor="middle">11月8日</text></g><g class="plot-pin" style="--arrival:0.1818"><circle cx="265.8181818181818" cy="210.96708048248425" r="5" class="point data"/><text x="265.8181818181818" y="394" class="sm" text-anchor="middle">11月9日</text></g><g class="plot-pin" style="--arrival:0.2727"><circle cx="370.7272727272727" cy="203.01273187478648" r="5" class="point data"/><text x="370.7272727272727" y="394" class="sm" text-anchor="middle">11月10日</text></g><g class="plot-pin" style="--arrival:0.3636"><circle cx="475.6363636363636" cy="237.9353328354154" r="5" class="point data"/><text x="475.6363636363636" y="394" class="sm" text-anchor="middle">11月11日</text></g><g class="plot-pin" style="--arrival:0.5455"><circle cx="685.4545454545454" cy="282.53548113485834" r="5" class="point data"/><text x="685.4545454545454" y="394" class="sm" text-anchor="middle">11月13日</text></g><g class="plot-pin" style="--arrival:0.6364"><circle cx="790.3636363636364" cy="109" r="10" class="point main"/><text x="790.3636363636364" y="394" class="label" text-anchor="middle">11月14日</text></g><g class="plot-pin" style="--arrival:0.7273"><circle cx="895.2727272727273" cy="225.9281227388594" r="5" class="point data"/><text x="895.2727272727273" y="394" class="sm" text-anchor="middle">11月15日</text></g><g class="plot-pin" style="--arrival:0.8182"><circle cx="1000.1818181818182" cy="217.41554956420228" r="5" class="point data"/><text x="1000.1818181818182" y="394" class="sm" text-anchor="middle">11月16日</text></g><g class="plot-pin" style="--arrival:0.9091"><circle cx="1105.090909090909" cy="224.56300753780783" r="5" class="point data"/><text x="1105.090909090909" y="394" class="sm" text-anchor="middle">11月17日</text></g><g class="plot-pin" style="--arrival:1.0000"><circle cx="1210" cy="245.44469659135436" r="5" class="point data"/><text x="1210" y="394" class="sm" text-anchor="middle">11月18日</text></g></svg></div><footer class="frame-foot"><span>Daqing Chen · UCI Online Retail · CC BY 4.0</span><time>03 / 9</time></footer></section><section class="scene scene-parallel" data-layout="parallel" data-motion="evidence" data-page="4" data-label="订单增幅快过商品件数" data-tone="paper" hidden><header class="page-head"><p class="topic">履约准备</p><h2>订单增幅快过商品件数</h2><p class="note">十月到十一月，订单多了37.2%，商品件数多了20.6%。</p></header><div class="dominant headline-data" data-primary="nov-orders" title="2,751" style="--fact-at:calc(0.24s + var(--slow));--digit-count:5"><b>2,751</b><span>单 · 11月正向发票去重订单量</span></div><div class="chart-area"><svg class="plot" viewBox="0 0 1300 450" role="img" aria-label="订单数 十月 2,005 单，十一月 2,751 单；商品件数 十月 621,333 件，十一月 749,429 件"><text x="57" y="55" class="sm" text-anchor="start">十月 → 十一月 · 十月为基期</text><text x="805" y="55" class="sm" text-anchor="middle">0%</text><line x1="805" x2="805" y1="80" y2="395" class="gloss"/><text x="57" y="116" class="label" text-anchor="start">订单数</text><text x="57" y="155" class="sm" text-anchor="start">2,005 → 2,751 单</text><g class="score-bar paired-bar upper" style="--at:0.1s"><rect x="805" y="124" width="287.5" height="14" class="main"/></g><g class="score-label" style="--at:0.1s"><circle cx="1092.5" cy="131" r="10" class="point main"/><text x="1113.5" y="141" class="read" text-anchor="start">+37.21%</text></g><text x="57" y="217" class="label" text-anchor="start">商品件数</text><text x="57" y="256" class="sm" text-anchor="start">621,333 → 749,429 件</text><g class="score-bar paired-bar upper" style="--at:0.32s"><rect x="805" y="225" width="159.30321718708637" height="14" class="data"/></g><g class="score-label" style="--at:0.32s"><circle cx="964.3032171870864" cy="232" r="10" class="point data"/><text x="985.3032171870864" y="242" class="read" text-anchor="start">+20.62%</text></g></svg></div><footer class="frame-foot"><span>Daqing Chen · UCI Online Retail · CC BY 4.0</span><time>04 / 9</time></footer></section><section class="scene scene-rank" data-layout="rank" data-motion="evidence" data-page="5" data-label="先查兔子夜灯与圣诞纸链" data-tone="paper" hidden><header class="page-head"><p class="topic">备货取舍</p><h2><span>先查兔子夜灯</span><span>与圣诞纸链</span></h2><p class="note">兔子夜灯记账额居首。两款纸链各自核对到货时间与毛利。</p></header><div class="dominant headline-data" data-primary="rabbit-billings" title="34,556.72" style="--fact-at:calc(0.20s + var(--slow));--digit-count:9"><b>34,556.72</b><span>英镑 · 11月兔子夜灯23084记账额</span></div><div class="chart-area"><svg class="plot" viewBox="0 0 850 460" role="img" aria-label="兔子夜灯 · 23084 34,556.72 英镑；五十年代圣诞纸链 · 22086 28,985.04 英镑；爆米花容器 · 22197 14,195.6 英镑；白色心形烛台 · 85123A 14,136.7 英镑；三层蛋糕架 · 22423 13,799.58 英镑；复古圣诞纸链 · 22910 12,944.49 英镑"><text x="26" y="46" class="label" text-anchor="start">兔子夜灯 · 23084</text><g class="score-bar upper" style="--at:0.14s"><rect x="26" y="60" width="568" height="20" class="broad-bar main"/><rect x="26" y="67" width="568" height="5" class="slender-bar main"/></g><g class="score-label" style="--at:0.14s"><circle cx="594" cy="69" r="6" class="point bar-dot main"/><rect x="593" y="58" width="2" height="22" class="bar-tick main"/><text x="826" y="76" class="read" text-anchor="end">34,556.72</text></g><text x="26" y="107.66666666666666" class="sm" text-anchor="start">五十年代圣诞纸链 · 22086</text><g class="score-bar upper" style="--at:0.29000000000000004s"><rect x="26" y="121.66666666666666" width="476.41971576006057" height="20" class="broad-bar data"/><rect x="26" y="128.66666666666666" width="476.41971576006057" height="5" class="slender-bar data"/></g><g class="score-label" style="--at:0.29000000000000004s"><circle cx="502.41971576006057" cy="130.66666666666666" r="6" class="point bar-dot data"/><rect x="501.41971576006057" y="119.66666666666666" width="2" height="22" class="bar-tick data"/><text x="826" y="137.66666666666666" class="label" text-anchor="end">28,985.04</text></g><text x="26" y="169.33333333333331" class="sm" text-anchor="start">爆米花容器 · 22197</text><g class="score-bar upper" style="--at:0.44s"><rect x="26" y="183.33333333333331" width="233.32945950888856" height="20" class="broad-bar data"/><rect x="26" y="190.33333333333331" width="233.32945950888856" height="5" class="slender-bar data"/></g><g class="score-label" style="--at:0.44s"><circle cx="259.3294595088886" cy="192.33333333333331" r="6" class="point bar-dot data"/><rect x="258.3294595088886" y="181.33333333333331" width="2" height="22" class="bar-tick data"/><text x="826" y="199.33333333333331" class="label" text-anchor="end">14,195.6</text></g><text x="26" y="231" class="sm" text-anchor="start">白色心形烛台 · 85123A</text><g class="score-bar upper" style="--at:0.59s"><rect x="26" y="245" width="232.3613352193148" height="20" class="broad-bar data"/><rect x="26" y="252" width="232.3613352193148" height="5" class="slender-bar data"/></g><g class="score-label" style="--at:0.59s"><circle cx="258.3613352193148" cy="254" r="6" class="point bar-dot data"/><rect x="257.3613352193148" y="243" width="2" height="22" class="bar-tick data"/><text x="826" y="261" class="label" text-anchor="end">14,136.7</text></g><text x="26" y="292.66666666666663" class="sm" text-anchor="start">三层蛋糕架 · 22423</text><g class="score-bar upper" style="--at:0.74s"><rect x="26" y="306.66666666666663" width="226.82017969298013" height="20" class="broad-bar data"/><rect x="26" y="313.66666666666663" width="226.82017969298013" height="5" class="slender-bar data"/></g><g class="score-label" style="--at:0.74s"><circle cx="252.82017969298013" cy="315.66666666666663" r="6" class="point bar-dot data"/><rect x="251.82017969298013" y="304.66666666666663" width="2" height="22" class="bar-tick data"/><text x="826" y="322.66666666666663" class="label" text-anchor="end">13,799.58</text></g><text x="26" y="354.3333333333333" class="sm" text-anchor="start">复古圣诞纸链 · 22910</text><g class="score-bar upper" style="--at:0.89s"><rect x="26" y="368.3333333333333" width="212.7652832792001" height="20" class="broad-bar data"/><rect x="26" y="375.3333333333333" width="212.7652832792001" height="5" class="slender-bar data"/></g><g class="score-label" style="--at:0.89s"><circle cx="238.7652832792001" cy="377.3333333333333" r="6" class="point bar-dot data"/><rect x="237.7652832792001" y="366.3333333333333" width="2" height="22" class="bar-tick data"/><text x="826" y="384.3333333333333" class="label" text-anchor="end">12,944.49</text></g><text x="26" y="443" class="sm" text-anchor="start">从 0 起 · 英镑</text></svg></div><footer class="frame-foot"><span>Daqing Chen · UCI Online Retail · CC BY 4.0</span><time>05 / 9</time></footer></section><section class="scene scene-compare" data-layout="compare" data-motion="evidence" data-page="6" data-label="十一月冲销低于十月" data-tone="paper" hidden><header class="page-head"><p class="topic">冲销核查</p><h2>十一月冲销低于十月</h2><p class="note">仅比较C类负数量冲销额绝对值；未匹配原订单，不能据此判断退货率改善。</p></header><div class="dominant headline-data" data-primary="nov-credit" title="25,010.54" style="--fact-at:calc(0.35s + var(--slow));--digit-count:9"><b>25,010.54</b><span>英镑 · 11月C类冲销额绝对值</span></div><div class="chart-area"><svg class="plot" viewBox="0 0 850 460" role="img" aria-label="10月冲销 43,992.16 英镑；11月冲销 25,010.54 英镑"><text x="26" y="46" class="sm" text-anchor="start">10月冲销</text><g class="score-bar upper" style="--at:0.14s"><rect x="26" y="60" width="568" height="20" class="broad-bar data"/><rect x="26" y="67" width="568" height="5" class="slender-bar data"/></g><g class="score-label" style="--at:0.14s"><circle cx="594" cy="69" r="6" class="point bar-dot data"/><rect x="593" y="58" width="2" height="22" class="bar-tick data"/><text x="826" y="76" class="label" text-anchor="end">43,992.16</text></g><text x="26" y="231" class="label" text-anchor="start">11月冲销</text><g class="score-bar upper" style="--at:0.29000000000000004s"><rect x="26" y="245" width="322.9208731737655" height="20" class="broad-bar main"/><rect x="26" y="252" width="322.9208731737655" height="5" class="slender-bar main"/></g><g class="score-label" style="--at:0.29000000000000004s"><circle cx="348.9208731737655" cy="254" r="6" class="point bar-dot main"/><rect x="347.9208731737655" y="243" width="2" height="22" class="bar-tick main"/><text x="826" y="261" class="read" text-anchor="end">25,010.54</text></g><text x="26" y="443" class="sm" text-anchor="start">从 0 起 · 英镑</text></svg></div><footer class="frame-foot"><span>Daqing Chen · UCI Online Retail · CC BY 4.0</span><time>06 / 9</time></footer></section><section class="scene scene-structure" data-layout="structure" data-motion="evidence" data-page="7" data-label="两成记账额缺顾客编号" data-tone="counter" hidden><header class="page-head"><p class="topic">识别缺口</p><h2>两成记账额缺顾客编号</h2><p class="note">十一月145.38万英镑记账额中，31.17万英镑缺顾客编号。</p></header><div class="dominant headline-data" data-primary="nov-coverage-gap" title="21.44%" style="--fact-at:calc(0.43s + var(--slow));--digit-count:6"><b>21.44%</b><span>11月顾客编号缺失金额占比</span></div><div class="chart-area"><svg class="plot" viewBox="0 0 1300 445" role="img" aria-label="有顾客编号 1,142,145.77 英镑；缺失顾客编号 311,664.02 英镑"><g class="score-bar upper" style="--at:0.17s"><rect x="74" y="163" width="905.0371899339045" height="83" class="data"/></g><g class="score-bar upper" style="--at:0.37s"><rect x="979.0371899339045" y="163" width="246.9628100660954" height="83" class="main"/></g><g class="score-label" style="--at:0.17s"><text x="74" y="331" class="label" text-anchor="start">有顾客编号</text><text x="74" y="381" class="read" text-anchor="start">1,142,145.77 英镑</text></g><g class="score-label" style="--at:0.37s"><text x="650" y="331" class="label" text-anchor="start">缺失顾客编号</text><text x="650" y="381" class="read" text-anchor="start">311,664.02 英镑</text></g><text x="74" y="108" class="sm" text-anchor="start">全体 · 1,453,809.79 英镑</text></svg></div><footer class="frame-foot"><span>Daqing Chen · UCI Online Retail · CC BY 4.0</span><time>07 / 9</time></footer></section><section class="scene scene-ledger" data-layout="ledger" data-motion="evidence" data-page="8" data-label="1,211位顾客在前九月已有记录" data-tone="counter" hidden><header class="page-head"><p class="topic">客户判断</p><h2><span>1,211位顾客</span><span>在前九月已有记录</span></h2><p class="note">十一月有编号的1,660位顾客中，1,211位曾在1—9月出现。</p></header><div class="dominant headline-data" data-primary="nov-prior-customers" title="1,211" style="--fact-at:.87s;--digit-count:5"><b>1,211</b><span>人 · 11月可识别顾客中1—9月曾出现人数</span></div><div class="chart-area"><svg class="plot" viewBox="0 0 1300 435" role="img" aria-label="10月可识别顾客 1,361 人；其中1—9月曾出现 987 人；11月可识别顾客 1,660 人；其中1—9月曾出现 1,211 人"><line x1="57" x2="1244" y1="98" y2="98" class="gloss"/><g class="receipt" style="--at:0.17s"><text x="60" y="72" class="label" text-anchor="start">10月可识别顾客</text><text x="1241" y="72" class="label" text-anchor="end">1,361 人</text></g><line x1="57" x2="1244" y1="168" y2="168" class="gloss"/><g class="receipt" style="--at:0.39s"><text x="60" y="142" class="label" text-anchor="start">其中1—9月曾出现</text><text x="1241" y="142" class="label" text-anchor="end">987 人</text></g><line x1="57" x2="1244" y1="238" y2="238" class="gloss"/><g class="receipt" style="--at:0.61s"><text x="60" y="212" class="label" text-anchor="start">11月可识别顾客</text><text x="1241" y="212" class="label" text-anchor="end">1,660 人</text></g><line x1="57" x2="1244" y1="308" y2="308" class="gloss"/><g class="receipt" style="--at:0.8300000000000001s"><text x="60" y="282" class="label" text-anchor="start">其中1—9月曾出现</text><text x="1241" y="282" class="read" text-anchor="end">1,211 人</text></g></svg></div><footer class="frame-foot"><span>Daqing Chen · UCI Online Retail · CC BY 4.0</span><time>08 / 9</time></footer></section><section class="scene scene-decision" data-layout="decision" data-motion="evidence" data-page="9" data-label="九月前，把三件事查清" data-tone="counter" hidden><header class="page-head"><p class="topic">下次旺季</p><h2><span>九月前，</span><span>把三件事查清</span></h2><p class="note">以2011年十一月的2,751笔订单为履约复盘起点。</p></header><div class="dominant headline-data" data-primary="nov-orders" title="2,751" style="--fact-at:.2s;--digit-count:5"><b>2,751</b><span>单 · 11月正向发票去重订单量</span></div><div class="actions"><p>运营｜核对接单、拣配和发货能力。按订单和件数分别测算。</p><p>采购｜查清兔子夜灯及两款圣诞纸链的库存、交期和毛利。</p><p>数据与财务｜追查编号缺失来源，按月复核比例。关联原单核对冲销。</p></div><footer class="frame-foot"><span>Daqing Chen · UCI Online Retail · CC BY 4.0</span><time>09 / 9</time></footer></section></div></div></main><span class="visually-hidden" id="announcement" aria-live="polite"></span><button class="peek" data-action="overview">总览</button><nav class="dockbar"><div class="dock"><button id="prev" data-action="prev" aria-label="上一页">←</button><span id="count"></span><button id="next" data-action="next" aria-label="下一页">→</button><button data-action="overview">总览</button><button data-action="replay">重播</button><button id="auto" data-action="auto">连播</button><button data-action="sources">数据与版式</button><button data-action="full">全屏</button></div></nav><dialog class="tray" id="overview"><header><h2>演示总览</h2><form method="dialog"><button>关闭</button></form></header><div class="gallery"></div></dialog><dialog class="tray" id="sources"><header><h2>数据与版式</h2><form method="dialog"><button>关闭</button></form></header><p>范围为2011年1—11月完整月份，覆盖该英国电商的全部交易国家，不限英国客户。12月仅录至9日，排除。仅纳入五位数字开头、后缀至多两位大写英文字母的商品码。正向商品记账额为非C发票中数量、单价均为正的数量×单价，不代表利润或净收入；C开头且数量为负的冲销额以绝对值单列，不从正向金额中扣减。金额由整数便士换算为英镑。订单按正向发票去重，件数为正向商品数量。顾客编号缺失仅反映覆盖缺口，不能推算复购或客户流失。日图只展示所选区间内有记录的交易日，不将缺失日期补零。历史峰值用于准备检查，不作为下次旺季预测。</p><a href="https://doi.org/10.24432/C5BW33">Daqing Chen · UCI Online Retail · CC BY 4.0</a><div class="style-choices" aria-label="视觉风格"><button type="button" data-design="briefing" aria-pressed="false">朱印</button><button type="button" data-design="narrative" aria-pressed="true">夜潮</button><button type="button" data-design="audit" aria-pressed="false">经纬</button></div></dialog><script type="application/json" id="page-plan">{"title":"英国礼品电商：提前准备九至十一月旺季","style":"narrative","source":{"label":"Daqing Chen · UCI Online Retail · CC BY 4.0","url":"https://doi.org/10.24432/C5BW33","note":"范围为2011年1—11月完整月份，覆盖该英国电商的全部交易国家，不限英国客户。12月仅录至9日，排除。仅纳入五位数字开头、后缀至多两位大写英文字母的商品码。正向商品记账额为非C发票中数量、单价均为正的数量×单价，不代表利润或净收入；C开头且数量为负的冲销额以绝对值单列，不从正向金额中扣减。金额由整数便士换算为英镑。订单按正向发票去重，件数为正向商品数量。顾客编号缺失仅反映覆盖缺口，不能推算复购或客户流失。日图只展示所选区间内有记录的交易日，不将缺失日期补零。历史峰值用于准备检查，不作为下次旺季预测。"},"facts":{"jan-billings":{"value":670919.52,"unit":"英镑","format":"number","label":"1月正向商品记账额"},"feb-billings":{"value":506852.06,"unit":"英镑","format":"number","label":"2月正向商品记账额"},"mar-billings":{"value":688967.58,"unit":"英镑","format":"number","label":"3月正向商品记账额"},"apr-billings":{"value":514414.54,"unit":"英镑","format":"number","label":"4月正向商品记账额"},"may-billings":{"value":738489.48,"unit":"英镑","format":"number","label":"5月正向商品记账额"},"jun-billings":{"value":736867.98,"unit":"英镑","format":"number","label":"6月正向商品记账额"},"jul-billings":{"value":687961.06,"unit":"英镑","format":"number","label":"7月正向商品记账额"},"aug-billings":{"value":723813.62,"unit":"英镑","format":"number","label":"8月正向商品记账额"},"sep-billings":{"value":1028517.73,"unit":"英镑","format":"number","label":"9月正向商品记账额"},"oct-billings":{"value":1104063.49,"unit":"英镑","format":"number","label":"10月正向商品记账额"},"nov-billings":{"value":1453809.79,"unit":"英镑","format":"number","label":"11月正向商品记账额"},"billings-increase":{"value":349746.3,"unit":"英镑","format":"delta","label":"11月较10月正向商品记账额增量"},"nov07-billings":{"value":84169.49,"unit":"英镑","format":"number","label":"11月7日正向商品记账额"},"nov08-billings":{"value":54402.57,"unit":"英镑","format":"number","label":"11月8日正向商品记账额"},"nov09-billings":{"value":65112.73,"unit":"英镑","format":"number","label":"11月9日正向商品记账额"},"nov10-billings":{"value":68733.78,"unit":"英镑","format":"number","label":"11月10日正向商品记账额"},"nov11-billings":{"value":52836,"unit":"英镑","format":"number","label":"11月11日正向商品记账额"},"nov13-billings":{"value":32532.72,"unit":"英镑","format":"number","label":"11月13日正向商品记账额"},"nov14-billings":{"value":111531.1,"unit":"英镑","format":"number","label":"11月14日正向商品记账额"},"nov15-billings":{"value":58302.03,"unit":"英镑","format":"number","label":"11月15日正向商品记账额"},"nov16-billings":{"value":62177.2,"unit":"英镑","format":"number","label":"11月16日正向商品记账额"},"nov17-billings":{"value":58923.47,"unit":"英镑","format":"number","label":"11月17日正向商品记账额"},"nov18-billings":{"value":49417.52,"unit":"英镑","format":"number","label":"11月18日正向商品记账额"},"oct-orders":{"value":2005,"unit":"单","format":"int","label":"10月正向发票去重订单量"},"nov-orders":{"value":2751,"unit":"单","format":"int","label":"11月正向发票去重订单量"},"oct-units":{"value":621333,"unit":"件","format":"int","label":"10月正向商品件数"},"nov-units":{"value":749429,"unit":"件","format":"int","label":"11月正向商品件数"},"rabbit-billings":{"value":34556.72,"unit":"英镑","format":"number","label":"11月兔子夜灯23084记账额"},"christmas-chain-billings":{"value":28985.04,"unit":"英镑","format":"number","label":"11月五十年代圣诞纸链22086记账额"},"popcorn-billings":{"value":14195.6,"unit":"英镑","format":"number","label":"11月爆米花容器22197记账额"},"heart-holder-billings":{"value":14136.7,"unit":"英镑","format":"number","label":"11月白色心形烛台85123A记账额"},"cakestand-billings":{"value":13799.58,"unit":"英镑","format":"number","label":"11月三层蛋糕架22423记账额"},"vintage-chain-billings":{"value":12944.49,"unit":"英镑","format":"number","label":"11月复古圣诞纸链22910记账额"},"oct-credit":{"value":43992.16,"unit":"英镑","format":"number","label":"10月C类冲销额绝对值"},"nov-credit":{"value":25010.54,"unit":"英镑","format":"number","label":"11月C类冲销额绝对值"},"nov-missing-billings":{"value":311664.02,"unit":"英镑","format":"number","label":"11月缺失顾客编号的正向记账额"},"nov-known-billings":{"value":1142145.77,"unit":"英镑","format":"number","label":"11月有顾客编号的正向记账额"},"oct-known-customers":{"value":1361,"unit":"人","format":"int","label":"10月可识别顾客数"},"oct-prior-customers":{"value":987,"unit":"人","format":"int","label":"10月可识别顾客中1—9月曾出现人数"},"nov-known-customers":{"value":1660,"unit":"人","format":"int","label":"11月可识别顾客数"},"nov-prior-customers":{"value":1211,"unit":"人","format":"int","label":"11月可识别顾客中1—9月曾出现人数"},"nov-coverage-gap":{"value":21.44,"unit":"%","format":"rate","label":"11月顾客编号缺失金额占比"}},"charts":{"monthly-season":{"kind":"trend","mark":"nov-billings","rows":[{"label":"1月","fact":"jan-billings"},{"label":"2月","fact":"feb-billings"},{"label":"3月","fact":"mar-billings"},{"label":"4月","fact":"apr-billings"},{"label":"5月","fact":"may-billings"},{"label":"6月","fact":"jun-billings"},{"label":"7月","fact":"jul-billings"},{"label":"8月","fact":"aug-billings"},{"label":"9月","fact":"sep-billings"},{"label":"10月","fact":"oct-billings"},{"label":"11月","fact":"nov-billings"}]},"late-season-increase":{"kind":"bridge","mark":"billings-increase","rows":[{"label":"十月记账额","fact":"oct-billings"},{"label":"环比净增量","fact":"billings-increase"},{"label":"十一月记账额","fact":"nov-billings"}]},"daily-peak":{"kind":"trend","mark":"nov14-billings","rows":[{"label":"11月7日","fact":"nov07-billings","x":7},{"label":"11月8日","fact":"nov08-billings","x":8},{"label":"11月9日","fact":"nov09-billings","x":9},{"label":"11月10日","fact":"nov10-billings","x":10},{"label":"11月11日","fact":"nov11-billings","x":11},{"label":"11月13日","fact":"nov13-billings","x":13},{"label":"11月14日","fact":"nov14-billings","x":14},{"label":"11月15日","fact":"nov15-billings","x":15},{"label":"11月16日","fact":"nov16-billings","x":16},{"label":"11月17日","fact":"nov17-billings","x":17},{"label":"11月18日","fact":"nov18-billings","x":18}],"interval":1},"fulfilment-load":{"kind":"paired","mark":"nov-orders","periods":["十月","十一月"],"rows":[{"label":"订单数","fact":"oct-orders"},{"label":"订单数","fact":"nov-orders"},{"label":"商品件数","fact":"oct-units"},{"label":"商品件数","fact":"nov-units"}]},"product-priorities":{"kind":"bars","mark":"rabbit-billings","rows":[{"label":"兔子夜灯 · 23084","fact":"rabbit-billings"},{"label":"五十年代圣诞纸链 · 22086","fact":"christmas-chain-billings"},{"label":"爆米花容器 · 22197","fact":"popcorn-billings"},{"label":"白色心形烛台 · 85123A","fact":"heart-holder-billings"},{"label":"三层蛋糕架 · 22423","fact":"cakestand-billings"},{"label":"复古圣诞纸链 · 22910","fact":"vintage-chain-billings"}]},"separate-credit":{"kind":"bars","mark":"nov-credit","rows":[{"label":"10月冲销","fact":"oct-credit"},{"label":"11月冲销","fact":"nov-credit"}]},"customer-coverage":{"kind":"share","mark":"nov-missing-billings","rows":[{"label":"有顾客编号","fact":"nov-known-billings"},{"label":"缺失顾客编号","fact":"nov-missing-billings"}]},"identified-history":{"kind":"ledger","mark":"nov-prior-customers","rows":[{"label":"10月可识别顾客","fact":"oct-known-customers"},{"label":"其中1—9月曾出现","fact":"oct-prior-customers"},{"label":"11月可识别顾客","fact":"nov-known-customers"},{"label":"其中1—9月曾出现","fact":"nov-prior-customers"}]}},"pages":[{"layout":"poster","topic":"旺季窗口","title":"下次旺季，什么时候开始备？","note":"2011年，记账额九月首次突破百万英镑，十一月达到峰值。","fact":"nov-billings","chart":"monthly-season","titleLines":["下次旺季，","什么时候开始备？"]},{"layout":"bridge","topic":"旺季增量","title":"十一月又增近35万英镑","note":"十月110.41万英镑，十一月145.38万英镑。冲销额单列。","fact":"billings-increase","chart":"late-season-increase"},{"layout":"trajectory","topic":"单日峰值","title":"十一月十四日记账额最高","note":"展示11月7—18日。12日无记录。用订单与件数复核履约负荷。","fact":"nov14-billings","chart":"daily-peak"},{"layout":"parallel","topic":"履约准备","title":"订单增幅快过商品件数","note":"十月到十一月，订单多了37.2%，商品件数多了20.6%。","fact":"nov-orders","chart":"fulfilment-load"},{"layout":"rank","topic":"备货取舍","title":"先查兔子夜灯与圣诞纸链","note":"兔子夜灯记账额居首。两款纸链各自核对到货时间与毛利。","fact":"rabbit-billings","chart":"product-priorities","titleLines":["先查兔子夜灯","与圣诞纸链"]},{"layout":"compare","topic":"冲销核查","title":"十一月冲销低于十月","note":"仅比较C类负数量冲销额绝对值；未匹配原订单，不能据此判断退货率改善。","fact":"nov-credit","chart":"separate-credit"},{"layout":"structure","topic":"识别缺口","title":"两成记账额缺顾客编号","note":"十一月145.38万英镑记账额中，31.17万英镑缺顾客编号。","fact":"nov-coverage-gap","chart":"customer-coverage"},{"layout":"ledger","topic":"客户判断","title":"1,211位顾客在前九月已有记录","note":"十一月有编号的1,660位顾客中，1,211位曾在1—9月出现。","fact":"nov-prior-customers","chart":"identified-history","titleLines":["1,211位顾客","在前九月已有记录"]},{"layout":"decision","topic":"下次旺季","title":"九月前，把三件事查清","note":"以2011年十一月的2,751笔订单为履约复盘起点。","fact":"nov-orders","actions":["运营｜核对接单、拣配和发货能力。按订单和件数分别测算。","采购｜查清兔子夜灯及两款圣诞纸链的库存、交期和毛利。","数据与财务｜追查编号缺失来源，按月复核比例。关联原单核对冲销。"],"titleLines":["九月前，","把三件事查清"]}]}</script><script>(() => {
+  'use strict';
+  const $ = (s, el=document) => el.querySelector(s);
+  const $$ = (s, el=document) => [...el.querySelectorAll(s)];
+  const scenes = $$('.stage .scene');
+  const stage = $('.stage');
+  const dock = $('.dockbar');
+  const nav = $('.peek');
+  const gallery = $('#overview');
+  const sources = $('#sources');
+  const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
+  const variants = JSON.parse($('#variants')?.textContent ?? '{}');
+  let current = -1;
+  let dockTimer;
+  let playTimer;
+  let playing = false;
+  let gesture;
+
+  function fit() {
+    const scale = Math.min(window.innerWidth/1600, window.innerHeight/900);
+    document.documentElement.style.setProperty('--scale', scale);
+    if(gallery.open) sizeThumbnails();
+  }
+
+  function playMotion(scene) {
+    scene.classList.remove('moving');
+    if (motionPreference.matches || scene.dataset.motion === 'idle') return;
+    void scene.offsetWidth;
+    scene.classList.add('moving');
+  }
+
+  function schedule() {
+    clearTimeout(playTimer);
+    if (!playing) return;
+    playTimer = setTimeout(() => {
+      if (current === scenes.length-1) {
+        auto(false);
+      } else {
+        show(current+1);
+      }
+    }, scenes[current].dataset.motion === 'idle' ? 7600 : 9400);
+  }
+
+  function auto(run) {
+    playing = run;
+    $('#auto').textContent = playing ? '停连播' : '连播';
+    $('#auto').setAttribute('aria-pressed', String(playing));
+    if (playing) schedule();
+    else clearTimeout(playTimer);
+  }
+
+  function show(index) {
+    if (!Number.isFinite(index)) return;
+    const i = Math.max(0,Math.min(scenes.length-1,Math.trunc(index)));
+    if (i === current) return;
+    const old = scenes[current];
+    if (old) {
+      if (old.contains(document.activeElement)) stage.focus({preventScroll:true});
+      old.hidden = true;
+      old.classList.remove('moving');
+    } else {
+      scenes.forEach((scene,j)=>{scene.hidden = j!==i;});
+    }
+    current = i;
+    const scene = scenes[i];
+    scene.hidden = false;
+    syncSurround(scene);
+    $('#count').textContent = String(i+1).padStart(2,'0')+' / '+scenes.length;
+    $('#announcement').textContent = `第 ${i+1} 页，${scene.dataset.label}`;
+    $('#prev').disabled = i===0;
+    $('#next').disabled = i===scenes.length-1;
+    history.replaceState(null,'','#'+(i+1));
+    playMotion(scene);
+    schedule();
+  }
+
+  function syncSurround(scene) {
+    const canvas = stage.closest('.viewport');
+    if (canvas) canvas.style.setProperty('--stage-surround', getComputedStyle(scene).backgroundColor);
+  }
+
+  function copyThumb(scene) {
+    const clone=scene.cloneNode(true);
+    clone.hidden=false;
+    clone.classList.remove('moving');
+    clone.inert=true;
+    $$('button,a',clone).forEach(el=>{
+      const inert=document.createElement('span');
+      inert.className=el.className;
+      inert.append(...el.childNodes);
+      el.replaceWith(inert);
+    });
+    $$('[id]',clone).forEach(el=>el.removeAttribute('id'));
+    const wrapper=document.createElement('span');
+    wrapper.className='thumb-frame';
+    wrapper.setAttribute('aria-hidden','true');
+    wrapper.append(clone);
+    return wrapper;
+  }
+
+  function sizeThumbnails() {
+    $$('.thumb-frame',gallery).forEach(el=>el.style.setProperty('--thumb-scale',el.clientWidth/1600));
+  }
+
+  function openGallery() {
+    if(gallery.open){gallery.close();return;}
+    closePlayback();
+    const list = $('.gallery',gallery);
+    list.replaceChildren();
+    scenes.forEach((scene, index) => {
+      const button=document.createElement('button');
+      button.type='button';
+      button.setAttribute('aria-current',String(index===current));
+      button.setAttribute('aria-label',`第 ${index+1} 页 ${scene.dataset.label}`);
+      button.append(copyThumb(scene));
+      const number=document.createElement('b');
+      number.textContent=String(index+1).padStart(2,'0');
+      button.append(number,scene.dataset.label);
+      button.addEventListener('click',()=>{gallery.close();show(index);stage.focus({preventScroll:true})});
+      list.append(button);
+    });
+    gallery.showModal();
+    sizeThumbnails();
+    $('[aria-current="true"]',gallery)?.focus({preventScroll:true});
+  }
+
+  function closePlayback() {
+    auto(false);
+  }
+
+  function setVariant(button) {
+    const [name, value] = button.dataset.variant.split(':');
+    if (button.getAttribute('aria-pressed') === 'true') return;
+    const config = variants[name]?.[value];
+    if (!config) return;
+    closePlayback();
+    const scene = scenes[current];
+    scene.classList.remove('moving');
+    scene.dataset.state=value;
+    $$('.chooser button',scene).forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+    for (const [selector,text] of Object.entries(config.text ?? {})) {
+      const node = $(selector,scene);
+      if (node) node.textContent=text;
+    }
+    for (const [selector,markup] of Object.entries(config.html ?? {})) {
+      const node = $(selector,scene);
+      if (node) node.innerHTML=markup;
+    }
+    syncSurround(scene);
+    if (config.replay) playMotion(scene);
+  }
+
+  async function fullScreen() {
+    try{
+      if (document.fullscreenElement) await document.exitFullscreen();
+      else await document.documentElement.requestFullscreen();
+    }catch{
+      $('#announcement').textContent = '当前窗口未启用全屏。';
+      wakeDock();
+    }
+  }
+
+  function wakeDock() {
+    dock.classList.add('shown');
+    nav.classList.add('revealed');
+    clearTimeout(dockTimer);
+    dockTimer=setTimeout(()=>{dock.classList.remove('shown');nav.classList.remove('revealed')},2500);
+  }
+
+  document.addEventListener('click',event=>{
+    const button=event.target.closest('button');
+    if(!button) return;
+    if(button.hasAttribute('data-go')){closePlayback();show(Number(button.dataset.go));return;}
+    if(button.hasAttribute('data-variant')){setVariant(button);return;}
+    const action=button.dataset.action;
+    if(action==='prev'||action==='next'){closePlayback();show(current+(action==='next'?1:-1));}
+    if(action==='replay'){closePlayback();playMotion(scenes[current]);}
+    if(action==='overview')openGallery();
+    if(action==='sources'&&sources){closePlayback();sources.showModal();}
+    if(action==='auto')auto(!playing);
+    if(action==='full')fullScreen();
+  });
+
+  window.addEventListener('keydown',event=>{
+    if (gallery.open||sources?.open||event.altKey||event.ctrlKey||event.metaKey) return;
+    const key=event.key.toLowerCase();
+    if (key==='o'||key==='c'){event.preventDefault();openGallery();}
+    else if (key==='r'){closePlayback();playMotion(scenes[current]);}
+    else if (key==='f'){fullScreen();}
+    else if (key==='p'){auto(!playing);wakeDock();}
+    else if (key==='?'||key==='escape'){wakeDock();}
+    else if (['arrowright','arrowleft','pagedown','pageup','home','end',' '].includes(key)) {
+      if (event.target.closest('input,select,textarea,button,a') && key===' ') return;
+      event.preventDefault();
+      closePlayback();
+      show(key==='home'?0:key==='end'?scenes.length-1:current+(['arrowright','pagedown',' '].includes(key)?1:-1));
+    }
+  });
+
+  window.addEventListener('pointermove',event=>{if(event.clientY>window.innerHeight-55||event.clientY<48&&event.clientX>window.innerWidth-100)wakeDock()});
+  stage.addEventListener('pointerdown',event=>{
+    if(event.pointerType==='touch'&&!event.target.closest('button,a'))gesture={x:event.clientX,y:event.clientY,id:event.pointerId};
+  });
+  stage.addEventListener('pointerup',event=>{
+    if(gesture?.id!==event.pointerId)return;
+    const dx=event.clientX-gesture.x,dy=event.clientY-gesture.y;gesture=null;
+    if(Math.abs(dx)>44&&Math.abs(dx)>Math.abs(dy)*1.2){closePlayback();show(current+(dx<0?1:-1))}
+    else wakeDock();
+  });
+  stage.addEventListener('pointercancel',()=>{gesture=null});
+  window.addEventListener('resize',fit);
+  function openFromAddress(){
+    show(Math.min(scenes.length,Math.max(1,Number.parseInt(location.hash.slice(1),10)||1))-1);
+  }
+  window.addEventListener('hashchange',()=>{closePlayback();openFromAddress()});
+  motionPreference.addEventListener('change',()=>{if(motionPreference.matches)scenes[current].classList.remove('moving')});
+  window.addEventListener('beforeprint',closePlayback);
+  fit();
+  openFromAddress();
+})();
+
+document.addEventListener("click",event=>{const button=event.target.closest("[data-design]");if(!button)return;document.body.dataset.style=button.dataset.design;document.querySelectorAll("[data-design]").forEach(el=>el.setAttribute("aria-pressed",String(el===button)));const scene=document.querySelector(".stage > .scene:not([hidden])");document.querySelector(".viewport").style.setProperty("--stage-surround",getComputedStyle(scene).backgroundColor);});</script></body></html>

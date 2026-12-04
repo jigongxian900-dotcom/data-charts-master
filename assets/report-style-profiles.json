@@ -2,12 +2,14 @@
   "profiles": {
     "signal": {
       "name": "决策版",
+      "placement": "side-by-side",
       "edition": "comparison",
       "palette": "print-red",
       "intent": "短题眼、左文右证据，就地给同比、差额和原量。",
       "kinds": [
         "periodShares",
         "paired",
+        "deltaBars",
         "growthCompare",
         "referenceSpan",
         "years",
@@ -16,6 +18,7 @@
     },
     "chronicle": {
       "name": "纪事版",
+      "placement": "title-first",
       "edition": "trajectory",
       "palette": "tidal",
       "intent": "横向时间铺满图幅，标题和段落按真实转折接续。",
@@ -25,11 +28,13 @@
         "trendDelta",
         "indexedTrend",
         "chronicle",
-        "rankTimeline"
+        "rankTimeline",
+        "volumeShare"
       ]
     },
     "folio": {
       "name": "图录版",
+      "placement": "figure-first",
       "edition": "folio",
       "palette": "grove",
       "intent": "数据形态先露出，标题和释义作为下沿题签。",
@@ -47,6 +52,7 @@
     },
     "survey": {
       "name": "研究版",
+      "placement": "title-first",
       "edition": "register",
       "palette": "glacier-blue",
       "intent": "题名压实，窄侧注和可核查的大图对齐，适合原值与样本。",
@@ -81,6 +87,14 @@
     "explore": [
       "folio",
       "survey"
+    ],
+    "weekly": [
+      "signal",
+      "chronicle"
+    ],
+    "monthly": [
+      "chronicle",
+      "signal"
     ]
   }
 }

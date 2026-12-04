@@ -1,0 +1,141 @@
+{
+  "title": "服务增速更快，系统仍是最大增量",
+  "series": "ASML · 2025 年",
+  "delivery": "briefing",
+  "topic": "research",
+  "styleProfile": "auto",
+  "readingTask": "diagnose",
+  "presentationLook": "signature",
+  "provenance": "ASML 2025 年报。合并损益表及经营结果，按 US GAAP。系统与服务为两类净销售额，服务包括现场选件。",
+  "sources": [
+    {
+      "label": "ASML 2025 年报 US GAAP · 合并损益表",
+      "url": "https://ourbrand.asml.com/m/71076aaad607de4d/original/Exhibit%204.8.pdf"
+    }
+  ],
+  "signature": {
+    "labels": [
+      "系统销售",
+      "服务及现场选件"
+    ],
+    "values": [
+      2705.6,
+      1698.8
+    ],
+    "unit": "百万欧元",
+    "totalLabel": "净销售额增量",
+    "total": 4404.4
+  },
+  "slides": [
+    {
+      "layout": "cover",
+      "title": "服务增长更快，\n增量谁贡献更多？",
+      "lead": "ASML 2025 年净销售额。"
+    },
+    {
+      "layout": "feature",
+      "title": "服务增速超过系统的两倍",
+      "lead": "2025 年服务及现场选件增长 26.2%，系统销售增长 12.4%。",
+      "figures": [
+        {
+          "id": "rate",
+          "kind": "growthCompare",
+          "title": "两类净销售额的同比增速",
+          "periods": [
+            "2024 年",
+            "2025 年"
+          ],
+          "measure": "relative",
+          "digits": 1,
+          "data": [
+            [
+              "服务及现场选件",
+              "百万欧元",
+              6494.2,
+              8193
+            ],
+            [
+              "系统销售",
+              "百万欧元",
+              21768.7,
+              24474.3
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "feature",
+      "title": "系统基数大，贡献了六成新增销售额",
+      "lead": "系统增加 27.06 亿欧元，服务及现场选件增加 16.99 亿欧元。",
+      "figures": [
+        {
+          "id": "bridge",
+          "kind": "waterfall",
+          "title": "集团净销售额",
+          "unit": "百万欧元",
+          "data": [
+            [
+              "2024 年",
+              0,
+              28262.9
+            ],
+            [
+              "系统销售",
+              28262.9,
+              30968.5
+            ],
+            [
+              "服务及现场选件",
+              30968.5,
+              32667.3
+            ],
+            [
+              "2025 年",
+              0,
+              32667.3
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "evidencePair",
+      "title": "服务及现场选件收入占比升至 25.1%",
+      "lead": "系统仍占四分之三。服务占比以各年净销售额为分母。",
+      "evidence": [
+        {
+          "label": "2024 年",
+          "part": 6494.2,
+          "total": 28262.9,
+          "partLabel": "服务及现场选件",
+          "totalLabel": "净销售额",
+          "unit": "百万欧元",
+          "digits": 1
+        },
+        {
+          "label": "2025 年",
+          "part": 8193,
+          "total": 32667.3,
+          "partLabel": "服务及现场选件",
+          "totalLabel": "净销售额",
+          "unit": "百万欧元",
+          "digits": 1
+        }
+      ]
+    },
+    {
+      "layout": "actions",
+      "title": "下次先复核服务增量能否持续",
+      "signatureClose": true,
+      "actions": [
+        {
+          "primary": true,
+          "subject": "季度经营复盘",
+          "action": "分别追踪系统销售与服务及现场选件。",
+          "check": "与上年同期比较。若服务增速变化，核对装机规模、设备利用及升级需求。"
+        }
+      ]
+    }
+  ]
+}

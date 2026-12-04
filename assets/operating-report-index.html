@@ -1,0 +1,61 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>十二种经营报告 · 见数</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eeeee7;color:#232b25;font:16px/1.45 "Microsoft YaHei","PingFang SC",sans-serif}
+main{max-width:1760px;margin:auto;padding:24px 32px 44px}header{border-top:4px solid #283c32;padding-top:10px}
+header span{color:#505a52;font-size:14px}h1{font:700 clamp(35px,5.2vw,76px)/1.16 "Songti SC","Noto Serif SC",SimSun,serif;letter-spacing:-.045em;margin:15px 0 9px}header p{margin:0;color:#47544b}
+button,a{font:inherit;color:inherit}button{background:transparent;border:1px solid #a6af9f;padding:6px 11px;cursor:pointer}button:focus-visible,a:focus-visible{outline:2px solid #9a482e;outline-offset:4px}button[aria-pressed=true]{background:#263e32;color:#fcf8ee;border-color:#263e32}
+.compare-top{display:flex;gap:8px;margin:21px 0 10px;border-bottom:1px solid #aab2a2;padding-bottom:9px;flex-wrap:wrap}.compare-top #replay{margin-left:auto}
+.panes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+section[data-focus]:not([data-focus=all]) .panes{display:block;max-width:1100px;margin:auto}
+section[data-focus=monthly] article:not([data-pane=monthly]),section[data-focus=review] article:not([data-pane=review]),section[data-focus=brief] article:not([data-pane=brief]){display:none}
+article{min-width:0}article h2{font-size:15px;margin:0 0 6px;display:flex;justify-content:space-between;align-items:baseline}a{text-underline-offset:4px}
+article h2 a{font-size:13px;font-weight:400}
+.view{height:0;overflow:hidden;position:relative;border:1px solid #acb4a6;background:#f2f0e7}
+iframe{position:absolute;inset:0;width:1120px;height:950px;transform-origin:0 0;border:0;display:block}
+.catalog{margin-top:30px;border-top:2px solid #283c32}.catalog h2{font-size:20px;margin:14px 0}
+.catalog-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 24px}
+.catalog-entry{display:grid;grid-template-columns:37px 1fr 18px;gap:8px;border-top:1px solid #aeb6a8;padding:10px 2px;text-decoration:none}.catalog-entry:hover{background:#e3e7da}
+.catalog-entry b{font:700 14px/1.6 Arial,sans-serif;color:#74442f}.catalog-entry small{display:block;font-size:13px;color:#48554c;margin-top:2px}
+.catalog-entry i{font-style:normal}.source{margin-top:24px;color:#45514a;font-size:14px;display:flex;gap:18px;flex-wrap:wrap}
+@media(max-width:850px){main{padding:16px}.panes{grid-template-columns:1fr}.catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.compare-top #replay{margin-left:0}}
+@media(max-width:500px){.catalog-grid{grid-template-columns:1fr}.compare-top{gap:5px}button{padding:5px 8px;font-size:14px}}
+</style>
+<main><header><span>见数 · 经营报告选样</span><h1>同一组数据，十二种读法</h1><p>月报、长篇复盘和一页简报并看。选中一份可放大阅读。 <a href="#catalog">查看全部十二份</a></p></header>
+<section id="compare" data-focus="all" aria-label="三份同屏">
+ <nav class="compare-top" aria-label="切换比较方式"><button data-mode="all" aria-pressed="true">三份同屏</button><button data-mode="monthly" aria-pressed="false">月报</button><button data-mode="review" aria-pressed="false">长篇复盘</button><button data-mode="brief" aria-pressed="false">一页简报</button><button id="replay">播放当前预览</button></nav>
+ <div class="panes">
+  <article data-pane="monthly"><h2>运营月报 <a href="04.html">打开原幅 ↗</a></h2><div class="view"><iframe title="运营月报" src="04.html"></iframe></div></article>
+  <article data-pane="review"><h2>长篇复盘 <a href="06.html">打开原幅 ↗</a></h2><div class="view"><iframe title="长篇复盘" src="06.html"></iframe></div></article>
+  <article data-pane="brief"><h2>一页简报 <a href="11.html">打开原幅 ↗</a></h2><div class="view"><iframe title="一页简报" src="11.html"></iframe></div></article>
+ </div>
+</section>
+<section class="catalog" id="catalog"><h2>全部十二份报告</h2><div class="catalog-grid">@@CARDS@@</div></section>
+<div class="source"><a href="数据.json">同一份源数据</a></div>
+</main><script>
+const comparison=document.querySelector('#compare');
+const buttons=[...comparison.querySelectorAll('[data-mode]')];
+const views=[...comparison.querySelectorAll('.view')];
+function fit(target){
+ const width=target.clientWidth;
+ if(!width)return;
+ const narrow=width<700&&comparison.dataset.focus!=='all';
+ const frame=target.querySelector('iframe');
+ const scale=narrow?1:Math.min(1,width/1120);
+ frame.style.width=(narrow?width:1120)+'px';
+ frame.style.transform='scale('+scale+')';
+ frame.style.height=(narrow?690:950)+'px';
+ target.style.height=Math.round(scale*(narrow?690:950)+2)+'px';
+}
+const observer=new ResizeObserver(entries=>{
+ for(const {target} of entries)fit(target);
+});
+for(const view of views)observer.observe(view);
+for(const b of buttons)b.addEventListener('click',()=>{
+ comparison.dataset.focus=b.dataset.mode;
+ for(const item of buttons)item.setAttribute('aria-pressed',String(item===b));
+ for(const view of views)fit(view);
+});
+document.querySelector('#replay').addEventListener('click',()=>{
+ for(const view of views)if(view.getBoundingClientRect().width)view.querySelector('iframe').contentWindow.postMessage('jee-play-first','*');
+});
+</script></html>

@@ -1,0 +1,182 @@
+{
+  "format": "report",
+  "anonymous": false,
+  "evidenceSpread": true,
+  "visualIdentity": "jee",
+  "palette": "midnight-cyan",
+  "chapter": "卡塔尔世界杯决赛",
+  "scope": "2022 年 12 月 18 日 · 卢赛尔体育场 · 88,966 名观众",
+  "title": "法国两次扳平，\n阿根廷赢下决赛",
+  "lead": "法国在常规时间最后阶段和加时赛末段追平比分。阿根廷随后赢下点球大战。",
+  "heroChart": "score-flow",
+  "figures": [
+    {
+      "id": "score-flow",
+      "kind": "leadTrace",
+      "title": "从 0∶0 到 3∶3",
+      "context": "横向为比赛分钟 · 比分按阿根廷在前",
+      "note": "台阶每升一格，阿根廷多领先一球。90′ 和 120′ 是名义分界。80′ 和 81′ 是 FIFA 的进球分钟标注，精确秒差未列。",
+      "teams": [
+        "阿根廷",
+        "法国"
+      ],
+      "events": [
+        {
+          "minute": 23,
+          "team": 0
+        },
+        {
+          "minute": 36,
+          "team": 0
+        },
+        {
+          "minute": 80,
+          "team": 1
+        },
+        {
+          "minute": 81,
+          "team": 1
+        },
+        {
+          "minute": 108,
+          "team": 0
+        },
+        {
+          "minute": 118,
+          "team": 1
+        }
+      ],
+      "end": 120,
+      "breaks": [
+        45,
+        90,
+        105
+      ],
+      "extraTimeFrom": 90
+    }
+  ],
+  "detailMetrics": [
+    {
+      "label": "两队场上比分",
+      "value": "3∶3",
+      "unit": "",
+      "context": "加时赛结束"
+    },
+    {
+      "label": "点球大战",
+      "value": "4∶2",
+      "unit": "",
+      "context": "阿根廷胜"
+    }
+  ],
+  "table": [
+    [
+      "分钟",
+      "进球",
+      "进球方式",
+      "比分"
+    ],
+    [
+      "23′",
+      "梅西 · 阿根廷",
+      "点球",
+      "1∶0"
+    ],
+    [
+      "36′",
+      "迪马利亚 · 阿根廷",
+      "运动战",
+      "2∶0"
+    ],
+    [
+      "80′",
+      "姆巴佩 · 法国",
+      "点球",
+      "2∶1"
+    ],
+    [
+      "81′",
+      "姆巴佩 · 法国",
+      "运动战",
+      "2∶2"
+    ],
+    [
+      "108′",
+      "梅西 · 阿根廷",
+      "运动战",
+      "3∶2"
+    ],
+    [
+      "118′",
+      "姆巴佩 · 法国",
+      "点球",
+      "3∶3"
+    ]
+  ],
+  "order": [
+    [
+      "@",
+      "比赛中罚进的三个点球计入 3∶3",
+      "梅西第 23 分钟、姆巴佩第 80 和第 118 分钟的点球都是场上进球。加时赛结束后，两队进入点球大战，点球大战命中数独立计分。"
+    ],
+    [
+      "@table",
+      "六粒场上进球"
+    ]
+  ],
+  "provenance": "FIFA 官方赛记 · 赛果、进球分钟与现场信息",
+  "source": "https://www.fifa.com/en/tournaments/mens/worldcup/articles/argentina-france-2022-final-greatest-games",
+  "reportStyle": "chronicle",
+  "evidenceKpis": [
+    {
+      "kind": "timeline",
+      "label": "法国追平",
+      "valueUnit": "次",
+      "data": [
+        [
+          "81′",
+          81
+        ],
+        [
+          "118′",
+          118
+        ]
+      ],
+      "end": 120,
+      "startLabel": "开场",
+      "endLabel": "加时结束",
+      "context": "第 81、118 分钟"
+    },
+    {
+      "kind": "pair",
+      "label": "加时赛进球",
+      "unit": "球",
+      "data": [
+        [
+          "常规时间",
+          4
+        ],
+        [
+          "加时赛",
+          2
+        ]
+      ],
+      "context": "两队常规时间共进 4 球"
+    },
+    {
+      "kind": "tally",
+      "label": "点球大战命中",
+      "data": [
+        [
+          "阿根廷",
+          4
+        ],
+        [
+          "法国",
+          2
+        ]
+      ],
+      "context": "两队场上比分 3∶3"
+    }
+  ]
+}

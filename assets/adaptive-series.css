@@ -1,0 +1,61 @@
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 "Noto Sans SC","Microsoft YaHei",Arial,sans-serif}
+a{color:inherit;text-underline-offset:4px}
+.top,.sheet{width:min(1310px,calc(100% - 100px));margin-inline:auto}
+.top{display:flex;justify-content:space-between;align-items:center;gap:15px;border-bottom:1px solid var(--rule);padding:19px 0 14px}
+.top strong{font-weight:800;font-size:22px}.top span,.unit{color:var(--muted);font-size:13px}
+.sheet{padding:38px 0 44px}
+.heading{display:grid;grid-template-columns:minmax(0,1fr) minmax(245px,.31fr);gap:36px;align-items:end;padding-bottom:28px}
+.unit{margin:0 0 8px;letter-spacing:.06em;font-weight:700;color:var(--accent)}
+h1{margin:0;font:740 clamp(35px,6vw,84px)/1.12 "Noto Serif SC","Songti SC",SimSun,Georgia,serif;letter-spacing:-.06em;text-wrap:balance}
+.summary{color:var(--muted);margin:17px 0 0;max-width:750px}
+.read{padding:0 0 9px 25px;border-left:1px solid var(--rule)}
+.read strong{display:block;color:var(--accent);font:720 clamp(39px,6.2vw,95px)/.98 Bahnschrift,Arial,sans-serif;letter-spacing:-.045em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.read p{margin:8px 0 0;color:var(--muted);font-size:13px}
+.work{background:var(--card);border-top:2px solid var(--ink);padding:0 clamp(12px,2vw,35px)}
+.station{display:grid;grid-template-columns:185px minmax(0,1fr);gap:8px 18px;align-items:start;padding:11px 0 0;border-bottom:1px solid var(--rule)}
+.station h2{margin:18px 0 0;font-size:18px}.station p{margin:3px 0;color:var(--muted);font-size:13px}.narrow-peak{display:none}
+.plot{display:block;width:100%;height:auto;overflow:visible}
+.plot text{fill:var(--ink);font:650 17px "Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+.plot .scale{fill:var(--muted);font-size:13px}.plot .peak-label{fill:var(--series);font-weight:800}
+.plot .tail{font-size:13px}
+.plot line{stroke:var(--rule);stroke-width:1}
+.plot .trace{fill:none;stroke:var(--series);stroke-width:2.9;stroke-linejoin:round;stroke-linecap:round}
+.plot .sample-dot{fill:var(--series);opacity:.62}
+.plot .cursor-dot{fill:var(--series);stroke:var(--card);stroke-width:1.4}
+.plot .leader{stroke:var(--series)}
+.controls{display:flex;align-items:center;gap:8px 12px;flex-wrap:wrap;padding:11px 0}
+.controls label,.controls output{font-size:13px}.controls output{font-variant-numeric:tabular-nums;flex:1}
+.controls output span+span::before{content:" · ";padding:0 4px}
+.controls button,.controls select{font:inherit;color:inherit;background:var(--card);border:1px solid var(--rule);padding:4px 9px}
+.controls button{cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.method{margin:12px 0 20px;color:var(--muted);font-size:13px}
+.credits{display:flex;gap:7px 14px;flex-wrap:wrap;border-top:1px solid var(--rule);padding-top:10px;font-size:13px;color:var(--muted)}
+.credits span:last-child{margin-left:auto}.credits .dot-divider{display:none}
+[data-layout=reading-rail] h1{font-family:"Noto Sans SC","Microsoft YaHei",Arial,sans-serif;font-size:clamp(34px,6vw,78px)}
+[data-layout=reading-rail] .heading{grid-template-columns:minmax(0,1fr) minmax(235px,.38fr)}
+[data-layout=reading-rail] .read{padding:7px 0 7px 23px;border-left:3px solid var(--accent)}
+[data-layout=reading-rail] .station{display:block}
+[data-layout=reading-rail] .station>header{display:flex;align-items:center;justify-content:space-between;gap:15px}
+[data-layout=reading-rail] .station h2{margin:0}
+[data-layout=reading-rail] .station p span{display:inline;margin-left:5px}
+[data-layout=reading-rail] .plot{max-height:392px}
+[data-layout=reading-rail] .plot .peak-label{fill:var(--ink)}
+[data-medium=print] .work{border-top-style:double;border-top-width:4px}
+.playing .reveal-window{animation:reveal var(--reveal-time) linear both}
+.playing .evidence{animation:readout .26s ease var(--at) both}
+@keyframes readout{from{opacity:0}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){.playing *{animation:none!important;clip-path:none!important}}
+@media(max-width:760px){.top,.sheet{width:calc(100% - 32px)}.heading,[data-layout=reading-rail] .heading{grid-template-columns:1fr;gap:13px}.station{grid-template-columns:90px minmax(0,1fr)}.station h2{font-size:15px}.credits span:last-child{margin-left:0}}
+@media(max-width:540px){
+  .station{display:block}
+  .station>header{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:4px 14px}
+  .station h2{margin:0}
+  .station p span,.narrow-peak{display:inline;margin-left:5px}
+  .narrow-peak strong{margin-left:5px}
+  .controls output{flex-basis:100%;order:2}
+  .controls output span{display:block}
+  .controls output span+span::before{content:none}
+}
+@media print{.controls{display:none}.top,.sheet{width:100%}.playing *{animation:none!important}}

@@ -1,0 +1,17 @@
+{
+  "subject": "美国住宅小型光伏",
+  "metric": "发电量",
+  "measure": "估算净发电量",
+  "unit": "千兆瓦时",
+  "priorYear": 2025,
+  "currentYear": 2026,
+  "months": [[1,3711,4122],[2,3977,4354],[3,5466,6027],[4,5976,6592],[5,6277,7178],[6,6383,7203],[7,6693,7273],[8,6276,6949]],
+  "reportedYtd": {"2025":44758,"2026":49698},
+  "source": {
+    "label": "美国能源信息署 · Electric Power Monthly 1.2.E",
+    "url": "https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_1_02_e",
+    "date": "2026-10-23",
+    "note": "2026 年为初值。采用发布表的累计值，逐月读数独立四舍五入。",
+    "displayNote": "2026 年为初值，累计采用发布值，月值独立取整。"
+  }
+}

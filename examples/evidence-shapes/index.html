@@ -1,0 +1,176 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>漏斗与单项比例 · 见数</title><style>
+    body{margin:0;background:#f4f3eb;color:#233b30;font:16px/1.6 "Microsoft YaHei",sans-serif}
+    main{width:min(960px,calc(100% - 34px));margin:30px auto} h1{font-size:clamp(34px,5vw,58px);margin:0 0 16px}
+    main>.evidence-shape{margin-bottom:25px}
+.evidence-shape{--shape-ink:var(--ink,#253431);--shape-main:var(--accent,#284d42);--shape-muted:var(--muted,#514f44);--shape-pale:var(--wash,#dbe4db);color:var(--shape-ink);margin:0}
+.evidence-shape figcaption{display:flex;align-items:baseline;justify-content:space-between;gap:12px;border-top:1px solid #a9b4a8;padding-top:8px;margin:0;font-size:16px}
+.evidence-shape button{border:0;border-bottom:1px solid currentColor;padding:2px 0;background:none;color:var(--shape-muted);font:inherit;font-size:14px;white-space:nowrap;cursor:pointer}
+.evidence-shape button:focus-visible{outline:2px solid var(--shape-main);outline-offset:4px}
+.shape-context{color:var(--shape-muted);margin:7px 0;font-size:14px}
+.evidence-shape svg{display:block;width:100%;height:auto;margin:0}
+.evidence-funnel svg{max-width:850px;margin:10px auto}
+.funnel-slice{fill:var(--shape-main);fill-opacity:.13;transition:fill-opacity .32s ease}
+.funnel-step:nth-child(even) .funnel-slice{fill-opacity:.21}
+.funnel-step.current .funnel-slice{fill-opacity:.73}
+.funnel-step.past .funnel-slice{fill-opacity:.32}
+.shape-rule{stroke:var(--shape-main);stroke-width:1.4;fill:none}
+.shape-lead{stroke:#a4b3a4;stroke-width:1;fill:none}
+.funnel-step.current .shape-lead{stroke:var(--shape-main);stroke-width:2}
+.evidence-shape text{fill:var(--shape-ink);font-family:inherit}
+.evidence-shape .stage-name{font-size:18px;font-weight:700}
+.evidence-shape .stage-value{font-size:26px;font-weight:800;font-variant-numeric:tabular-nums}
+.evidence-shape .stage-rate{font-size:14px;fill:var(--shape-muted)}
+.evidence-ring svg{max-width:177px;margin:0 auto}
+.shape-ring-base,.shape-ring-value{fill:none;stroke-width:12}
+.shape-ring-base{stroke:var(--shape-pale)}
+.shape-ring-value{stroke:var(--shape-main)}
+.evidence-shape .shape-ring-number{font-size:33px;font-weight:800;letter-spacing:-.06em}
+.evidence-ring .shape-context{text-align:center;margin:2px 0 9px}
+@media(max-width:560px){
+ .evidence-shape .stage-name{font-size:23px}
+ .evidence-shape .stage-value{font-size:31px}
+ .evidence-shape .stage-rate{font-size:18px}
+}
+@media(prefers-reduced-motion:reduce){.funnel-slice{transition:none}}
+</style><main>
+    <h1>人数如何流失，目标走到哪</h1><p>演示数据。漏斗的宽度对应阶段人数，圆环的一整圈对应总目标。</p>
+    <figure class="evidence-shape evidence-funnel" data-shape="funnel">
+    <figcaption><strong>同一队列的五步转化</strong><button type="button" data-shape-play>沿阶段播放</button></figcaption>
+    <p class="shape-context">同一批次 · 同一观察窗 · 入口到终点 7.4%</p>
+    <svg viewBox="0 0 690 343" role="img" aria-label="访客 4,200 人，注册 1,900 人，激活 960 人，留存 540 人，付费 310 人">
+      <g class="funnel-step" data-shape-step="0"><title>访客 4,200 人</title>
+      <path class="funnel-slice" d="M39 39H375L283 103H131Z"/><path class="shape-rule" d="M39 39H375"/>
+      <path class="shape-lead" d="M378 39H410"/>
+      <text class="stage-name" x="425" y="37">访客</text>
+      <text class="stage-value" x="650" y="39" text-anchor="end">4,200</text>
+      <text class="stage-rate" x="425" y="63">下一步保留 45.2% · 流失 2,300 人</text>
+    </g><g class="funnel-step" data-shape-step="1"><title>注册 1,900 人</title>
+      <path class="funnel-slice" d="M131 103H283L245.4 167H168.6Z"/><path class="shape-rule" d="M131 103H283"/>
+      <path class="shape-lead" d="M286 103H410"/>
+      <text class="stage-name" x="425" y="101">注册</text>
+      <text class="stage-value" x="650" y="103" text-anchor="end">1,900</text>
+      <text class="stage-rate" x="425" y="127">下一步保留 50.5% · 流失 940 人</text>
+    </g><g class="funnel-step" data-shape-step="2"><title>激活 960 人</title>
+      <path class="funnel-slice" d="M168.6 167H245.4L228.6 231H185.4Z"/><path class="shape-rule" d="M168.6 167H245.4"/>
+      <path class="shape-lead" d="M248.4 167H410"/>
+      <text class="stage-name" x="425" y="165">激活</text>
+      <text class="stage-value" x="650" y="167" text-anchor="end">960</text>
+      <text class="stage-rate" x="425" y="191">下一步保留 56.3% · 流失 420 人</text>
+    </g><g class="funnel-step" data-shape-step="3"><title>留存 540 人</title>
+      <path class="funnel-slice" d="M185.4 231H228.6L219.4 295H194.6Z"/><path class="shape-rule" d="M185.4 231H228.6"/>
+      <path class="shape-lead" d="M231.6 231H410"/>
+      <text class="stage-name" x="425" y="229">留存</text>
+      <text class="stage-value" x="650" y="231" text-anchor="end">540</text>
+      <text class="stage-rate" x="425" y="255">下一步保留 57.4% · 流失 230 人</text>
+    </g><g class="funnel-step" data-shape-step="4"><title>付费 310 人</title>
+      <path class="funnel-slice" d="M194.6 295H219.4L219.4 314H194.6Z"/><path class="shape-rule" d="M194.6 295H219.4"/>
+      <path class="shape-lead" d="M222.4 295H410"/>
+      <text class="stage-name" x="425" y="293">付费</text>
+      <text class="stage-value" x="650" y="295" text-anchor="end">310</text>
+      <text class="stage-rate" x="425" y="319"></text>
+    </g></svg>
+  </figure>
+    <figure class="evidence-shape evidence-ring" data-shape="ring" data-shape-ratio="0.83">
+    <figcaption><strong>单项累计目标</strong><button type="button" data-shape-play>重播比例</button></figcaption>
+    <svg viewBox="0 0 170 170" role="img" aria-label="单项累计目标，83%，83 比 100">
+      <circle class="shape-ring-base" cx="85" cy="85" r="61"/>
+      <circle class="shape-ring-value" pathLength="1" cx="85" cy="85" r="61" transform="rotate(-90 85 85)" stroke-dasharray="0.83 1"/>
+      <text class="shape-ring-number" x="85" y="92" text-anchor="middle">83%</text>
+    </svg>
+    <p class="shape-context">83 / 100 单</p>
+  </figure>
+    </main><script>(function(root){
+"use strict";
+
+function create({request, cancel} = {}) {
+  const requestFrame = request ?? (callback => root.requestAnimationFrame(callback));
+  const cancelFrame = cancel ?? (id => root.cancelAnimationFrame(id));
+  let generation = 0;
+  let pending = null;
+  let running = false;
+
+  function stop() {
+    generation++;
+    if (pending !== null) cancelFrame(pending);
+    pending = null;
+    running = false;
+  }
+
+  function start(beats, paint, done = () => {}) {
+    const ends = [];
+    let total = 0;
+    for (const beat of beats) {
+      if (![beat.move, beat.hold].every(time => Number.isFinite(time) && time >= 0) ||
+          beat.move + beat.hold === 0) throw new RangeError("Each beat needs a duration.");
+      total += beat.move + beat.hold;
+      ends.push(total);
+    }
+    if (!ends.length) throw new RangeError("At least one beat is required.");
+    stop();
+    running = true;
+    const id = generation;
+    let origin;
+    function frame(time) {
+      if (id !== generation) return;
+      pending = null;
+      origin ??= time;
+      const elapsed = Math.max(0, time - origin);
+      const index = ends.findIndex(end => elapsed < end);
+      if (index === -1) {
+        running = false;
+        done();
+        return;
+      }
+      const offset = elapsed - (ends[index - 1] || 0);
+      const move = beats[index].move;
+      const progress = move ? Math.min(1, offset / move) : 1;
+      paint({index, progress, arrived: progress === 1});
+      if (id === generation) pending = requestFrame(frame);
+    }
+    pending = requestFrame(frame);
+  }
+
+  return {start, stop, isRunning: () => running};
+}
+
+const api = {create};
+if (typeof module === "object" && module.exports) module.exports = api;
+else root.JeeEvidenceTimeline = api;
+})(globalThis);
+
+
+(() => {
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  for (const figure of document.querySelectorAll('[data-shape]')) {
+    const play = figure.querySelector('[data-shape-play]');
+    const clock = JeeEvidenceTimeline.create();
+    const steps = [...figure.querySelectorAll('[data-shape-step]')];
+    const arc = figure.querySelector('.shape-ring-value');
+    const fraction = Number(figure.dataset.shapeRatio);
+    const initialLabel = play.textContent;
+    function finish() {
+      clock.stop();
+      for (const step of steps) step.classList.remove('past', 'current');
+      if (arc) arc.setAttribute('stroke-dasharray', fraction + ' 1');
+      play.textContent = initialLabel;
+    }
+    play.addEventListener('click', () => {
+      if (clock.isRunning() || reduced.matches) { finish(); return; }
+      play.textContent = '停止';
+      if (arc) {
+        clock.start([{move:1000,hold:720}], ({progress}) =>
+          arc.setAttribute('stroke-dasharray', (fraction * progress) + ' 1'), finish);
+        return;
+      }
+      clock.start(steps.map(() => ({move:280,hold:590})), ({index}) => {
+        for (const [position, step] of steps.entries()) {
+          step.classList.toggle('current', position === index);
+          step.classList.toggle('past', position < index);
+        }
+      }, finish);
+    });
+    reduced.addEventListener('change', finish);
+  }
+})();
+</script></html>

@@ -1,0 +1,19 @@
+[data-identity="jee"] :is(h1,h2){font-family:var(--jee-title)}
+[data-identity="jee"] .num{font-family:var(--jee-number)}
+.jee-theme-chapter{border-top:1px solid var(--rule);padding-top:15px}
+.jee-theme-chapter>h2{font:700 clamp(21px,2.35vw,29px)/1.25 var(--jee-title)}
+.jee-theme-chapter>p{color:var(--muted);font-size:14px;margin-top:8px}
+.jee-tick,.jee-roster-rule,.jee-comparison-reference{fill:none;stroke:var(--muted);stroke-width:1}
+.jee-tick{opacity:.62}
+.jee-tick.major{stroke:var(--ink);stroke-width:1.6;opacity:1}
+.jee-comparison-reference{stroke:var(--focus);stroke-dasharray:2.5 2.5;stroke-width:1.45}
+.jee-dial-count,.jee-roster-number{fill:var(--ink);font:400 19px var(--jee-number);font-variant-numeric:tabular-nums}
+.jee-dial-count.half,.jee-roster-item.current text{fill:var(--focus)}
+.jee-dial-count.half{font-weight:700}
+.jee-duration-bracket{fill:none;stroke:var(--focus);stroke-width:1.35}
+.jee-radius-roster{display:block;width:100%;height:auto;margin-top:23px;overflow:visible}
+.jee-roster-group,.jee-roster-name{fill:var(--muted);font:500 13px var(--jee-text)}
+.jee-roster-number{font-size:17px}
+.jee-roster-sphere{fill:#7c9ba6;stroke:var(--ink);stroke-width:1}
+.jee-roster-item.current .jee-roster-sphere{fill:var(--focus);stroke:var(--ink)}
+@media(prefers-reduced-motion:no-preference){.jee-roster-sphere{transition:fill .24s ease}}

@@ -1,322 +1,709 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>经营复盘 · 2026年10月</title><style>:root{--paper:#fbfaf8;--white:#fff;--ink:#21282e;--sub:#56616a;--rule:#d6d1c8;--rust:#a33d2f;--rust-quiet:#884133;--blue:#364f62;--wash:#ebeeec;--night:#1f2d37;--sans:"Microsoft YaHei UI","PingFang SC","Segoe UI",sans-serif;--serif:"Source Han Serif SC","Songti SC","SimSun",Georgia,serif}
-*{box-sizing:border-box}
-body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--sans);font-variant-numeric:tabular-nums}
-html{scroll-behavior:smooth}
-h1,h2,h3,p,dl,dd,ol{margin:0}
-a{color:inherit;text-underline-offset:.22em}
-button{font:inherit;color:inherit;cursor:pointer}
-:focus-visible{outline:2px solid var(--rust);outline-offset:3px}
-summary{cursor:pointer}
-.mast{display:flex;justify-content:space-between;align-items:center;gap:20px;border-top:2px solid var(--ink);border-bottom:1px solid var(--rule);padding:13px 0;font-size:14px;font-weight:700}
-.mast time{font-weight:520;color:var(--sub);white-space:nowrap}
-.source{font-size:13px;color:var(--sub);margin-top:15px}
-.materials{border-top:1px solid var(--rule);margin-top:13px;padding:12px 0 4px;color:var(--sub);font-size:13px;scroll-margin-top:48px}
-.materials summary{width:fit-content;font-weight:630}
-.materials p,.downloads{margin-top:8px}
-.downloads{display:flex;gap:6px 16px;flex-wrap:wrap}
-.table-scroll{overflow:auto;min-width:0}
-table{width:100%;border-collapse:collapse;font-size:14px}
-th,td{padding:9px 12px;border-bottom:1px solid var(--rule);text-align:right;white-space:nowrap}
-th:first-child,td:first-child{text-align:left}
-.section-title{display:flex;align-items:baseline;justify-content:space-between;gap:7px 20px;flex-wrap:wrap}
-.section-title>span:last-child,.figure-note,.section-intro{color:var(--sub)}
-.section-title>span:last-child,.figure-note{font-size:13px}
-h1{font:700 clamp(35px,4.8vw,66px)/1.15 var(--serif);letter-spacing:-.038em}
-h2{font:720 clamp(20px,2.4vw,33px)/1.24 var(--sans);letter-spacing:-.025em}
-.rank{list-style:none;padding:0;border-top:1px solid var(--rule)}
-.rank li{display:grid;grid-template-columns:6.7em minmax(0,1fr);align-items:center;gap:12px;padding:9px 0;border-bottom:1px solid var(--rule);font-size:15px}
-.rank-track{height:7px;margin-right:2.8em;position:relative}
-.rank-track b{position:absolute;left:calc(var(--value) + .55em);top:50%;transform:translateY(-50%);line-height:1.15}
-.rank-track i{display:block;height:100%;width:var(--value);background:var(--blue)}
-.rank li:last-child .rank-track i{background:#7d8990}
-.focus-track{margin-top:17px}
-.track-labels{display:flex;justify-content:space-between;gap:8px;font-size:13px}
-.track-labels span:last-child{text-align:right}
-.track{height:18px;background:#d8dadb;overflow:hidden;margin:6px 0}
-.track i{display:block;background:var(--rust);height:100%}
-.track-values{font-weight:670}
-
-.brief{max-width:1070px;width:calc(100% - 56px);margin:30px auto 48px;padding:24px 39px 28px;background:var(--white);box-shadow:0 1px 0 #dfd9d0,inset 0 0 0 1px #eeeae2}
-.brief-heading{padding:26px 0 22px}
-.brief-heading p{color:var(--sub);font-size:18px;margin-top:8px}
-.brief-proof{display:grid;grid-template-columns:minmax(0,.83fr) minmax(0,1.1fr);gap:29px;align-items:stretch}
-.feature-number{background:#f3eae5;padding:17px 25px 23px;min-width:0;display:flex;flex-direction:column;justify-content:center}
-.feature-number .big{color:var(--rust-quiet);font:600 clamp(70px,8.1vw,111px)/1 "Segoe UI",var(--sans);letter-spacing:-.09em}
-.feature-number .big small{font-size:.43em;letter-spacing:-.05em;margin-left:.13em}
-.feature-number>p{font-size:16px;font-weight:670;margin-top:4px}
-.ranking{align-self:center;border-top:1px solid var(--ink);padding-top:9px}
-.ranking h2{font-size:21px}
-.ranking .rank{margin-top:9px}
-.ranking .figure-note{margin-top:9px}
-.brief-contrast{display:grid;grid-template-columns:9em minmax(0,1fr);gap:16px;align-items:baseline;border-top:1px solid var(--rule);padding:12px 0;margin-top:20px;font-size:15px}
-.brief-contrast>div{display:flex;gap:6px 25px;flex-wrap:wrap}
-.brief-contrast b{font-size:17px;margin-left:.2em}
-.brief-action{display:grid;grid-template-columns:9em minmax(0,1fr);align-items:baseline;gap:16px;border-top:1px solid var(--ink);border-bottom:1px solid var(--rule);padding:15px 0;margin-top:0}
-.brief-action h2{font-size:17px}
-.brief-action p{font-size:15px;line-height:1.48}
-.brief-action p+p{margin-top:5px;color:var(--sub)}
-
-.report{width:min(1130px,100% - 64px);margin:33px auto 58px}
-.report-heading{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:16px 34px;align-items:end;padding:30px 0}
-.report-heading h1{font-size:clamp(35px,4.3vw,58px)}
-.report-intro{max-width:25em;border-left:2px solid var(--rust);padding-left:16px}
-.report-heading p{font-size:18px;color:var(--sub)}
-.report-heading p+p{margin-top:.36em}
-.contents{position:sticky;top:0;z-index:3;display:flex;gap:12px 29px;flex-wrap:wrap;border-block:1px solid var(--rule);background:var(--paper);padding:11px 0;margin-bottom:18px}
-.contents a{text-decoration:none;font-weight:640;font-size:14px}
-.contents a:hover,.contents a:focus-visible{color:var(--rust)}
-.report-section{padding:19px 0 28px;border-top:1px solid var(--ink);scroll-margin-top:57px}
-.report-section .section-intro{margin-top:7px}
-.market-layout{display:grid;grid-template-columns:minmax(0,2.6fr) minmax(205px,1fr);gap:22px;margin-top:15px;align-items:stretch}
-.market-table{text-align:right;background:var(--white)}
-.market-table caption{text-align:left;color:var(--sub);font-size:13px;padding:8px 11px;border-top:1px solid var(--rule)}
-.print-caption{display:none}
-.market-table th,.market-table td{padding:8px 10px}
-.market-table thead{background:#efece6}
-.market-table thead th{font-size:13px;font-weight:670}
-.market-table tbody th{font-weight:630}
-.market-table tbody button{background:none;padding:0;border:0;text-align:left;text-decoration:underline;text-underline-offset:3px;text-decoration-color:#747c83}
-.market-table .selected{background:#f5e8e4}
-.market-table .selected button,.market-table .selected .deficit,.negative{color:var(--rust-quiet);font-weight:700}
-.scroll-hint{display:none}
-.deficit div{display:grid;grid-template-columns:minmax(48px,1fr) 2.4em;gap:6px;align-items:center}
-.deficit i{display:block;height:5px;background:#81929b}
-.selected .deficit i{background:var(--rust)}
-.scale-separator{color:#707780}
-.profile{background:var(--night);color:#fff;padding:20px 20px 14px;align-content:center}
-.profile-label{font-size:18px;font-weight:690}
-.profile-rate{font:680 48px/1.18 "Segoe UI",var(--sans);letter-spacing:-.045em;margin-top:10px}
-.profile-caption{color:#d2d9df;font-size:13px}
-.attain-track{background:#526471;height:9px;margin:13px 0 16px}
-.attain-track i{background:#b4cedb;height:100%;display:block;transition:width .26s ease}
-.profile-stats div{display:flex;justify-content:space-between;gap:8px;padding:7px 0;border-top:1px solid #5d6972;align-items:baseline}
-.profile-stats dt{color:#dfe4e8;font-size:13px}
-.profile-stats dd{font-weight:650;white-space:nowrap}
-.contribution-strip{height:15px;display:flex;margin-top:16px;overflow:hidden}
-.contribution-strip i:nth-child(1){background:#364f62}
-.contribution-strip i:nth-child(2){background:#a33d2f}
-.contribution-strip i:nth-child(3){background:#677f8c}
-.contribution-strip i:nth-child(4){background:#a6acaa}
-.contribution ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));list-style:none;padding:0;margin:8px 0 0;gap:12px}
-.contribution li{display:flex;align-items:baseline;gap:12px;border-bottom:1px solid var(--rule);padding:7px 0}
-.contribution li span{color:var(--sub);font-size:14px}
-.contribution li strong{font-size:22px;white-space:nowrap}
-.contribution-strip+ul li::before{content:"";display:inline-block;width:9px;height:9px;background:#364f62;flex:none}
-.contribution-strip+ul li:nth-child(2)::before{background:#a33d2f}
-.contribution-strip+ul li:nth-child(3)::before{background:#677f8c}
-.contribution-strip+ul li:nth-child(4)::before{background:#a6acaa}
-.composition-turn{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:30px;padding-block:23px 31px}
-.composition-turn p:not(.section-label){margin-top:9px;color:var(--sub);max-width:33em}
-.section-label{font-size:13px;color:var(--rust);font-weight:700;margin-bottom:5px}
-.paired-reading{display:grid;grid-template-columns:1fr 1fr;border-block:1px solid var(--rule);align-items:center;background:#f0eee9}
-.paired-reading>div{padding:17px 19px}
-.paired-reading>div+div{border-left:1px solid var(--rule);color:var(--rust)}
-.paired-reading strong{display:block;font:680 clamp(31px,4vw,52px)/1.18 "Segoe UI",var(--sans);letter-spacing:-.055em}
-.paired-reading span{line-height:1.35;display:block;margin-top:4px;font-size:13px}
-.watch-markets{grid-column:1/-1;border-top:1px solid var(--rule);padding-top:10px}
-.watch-markets h3{font-size:15px}
-.watch-markets dl{margin-top:5px}
-.watch-markets dl div{display:grid;grid-template-columns:7em 1fr;align-items:baseline;gap:12px;padding:7px 0;border-bottom:1px solid var(--rule)}
-.watch-markets dt{font-weight:660;font-size:15px}
-.watch-markets dd{display:flex;gap:8px 21px;flex-wrap:wrap;color:var(--sub);font-size:14px}
-.watch-markets dd strong{color:var(--ink);white-space:nowrap}
-.watch-markets dd span:last-child strong{color:var(--rust-quiet)}
-.review dl{margin-top:13px}
-.review dl div{display:grid;grid-template-columns:8rem 1fr;gap:17px;padding:11px 0;border-top:1px solid var(--rule)}
-.review dt{font-weight:730}
-.review dd p{color:var(--sub);margin-top:3px}
-
-.mode-slides{background:#151d24}
-.deck{width:min(100% - 34px,calc((100dvh - 71px)*16/9));margin:15px auto 0;container-type:inline-size}
-.slide{aspect-ratio:16 / 9;background:var(--paper);padding:2.6cqw 3.4cqw 1.7cqw;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto auto;align-items:start;gap:1.2cqw;overflow:hidden}
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>园区充电周报 · 连续报告</title>
+<style>/* See references/design-language.md for the shared visual roles. */
+:root{
+  --paper:#F7F8FA;--surface:#FCFDFF;--ink:#30262d;--muted:#6e6067;--grid:#e4d9dc;
+  --accent:#a51d36;--accent2:#287c82;--neutral:#9a8c92;--positive:#167763;--negative:#af4a25;
+  --sans:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;
+  --serif:"Songti SC","Noto Serif CJK SC","SimSun",Georgia,serif;
+  --number:Georgia,"Microsoft YaHei",serif;
+  --line:color-mix(in srgb,var(--grid) 85%,var(--ink));
+  --wash:color-mix(in srgb,var(--accent) 7%,var(--paper));
+  --quiet:color-mix(in srgb,var(--neutral) 48%,var(--surface));
+}
+[data-style="scan"]{--headline:var(--sans)}
+[data-style="story"]{--headline:var(--serif)}
+[data-style="check"]{--headline:var(--sans);--number:"Consolas","Microsoft YaHei",monospace}
+[data-theme="nocturne"],[data-theme="midnight-cyan"]{color-scheme:dark}
+.jee-chart{display:block;width:100%;height:auto;overflow:visible;color:var(--ink)}
+.jee-chart text{font:15px var(--sans);fill:var(--ink);font-variant-numeric:tabular-nums}
+.jee-chart .vg-muted{fill:var(--muted)}
+.jee-chart .vg-key{font-weight:700;fill:var(--accent)}
+.jee-chart .vg-total{font-size:25px;font-weight:700}
+.jee-chart .vg-axis{stroke:var(--line);stroke-width:1;fill:none}
+.jee-chart .vg-base{stroke:var(--muted);stroke-width:1;stroke-dasharray:4 5;fill:none}
+.jee-chart .vg-trace{stroke:var(--accent);stroke-width:2.6;fill:none;stroke-linejoin:round}
+.jee-chart .vg-highlight{fill:var(--accent-mark,var(--accent));stroke:var(--accent-mark-outline,none);stroke-width:1}
+.jee-chart .vg-quiet{fill:var(--quiet)}
+.jee-chart .vg-outline{fill:none;stroke:var(--neutral);stroke-width:1}
+.jee-chart .vg-zone{fill:var(--wash)}
+.jee-chart .vg-paper{fill:var(--surface)}
+.jee-chart .vg-dot{fill:var(--surface);stroke:var(--accent);stroke-width:1.5}
+.jee-chart .vg-soft-line{fill:none;stroke:var(--neutral);stroke-width:1.7}
+.jee-chart .vg-refer{fill:var(--surface);stroke:var(--muted);stroke-width:1.4}
+.jee-chart .vg-focus{fill:var(--wash);opacity:0;pointer-events:none}
+.jee-chart .vg-focus[data-active]{opacity:1}
+@media (prefers-reduced-motion:no-preference){.jee-chart .vg-focus{transition:opacity 220ms ease-out}}
+[data-style="check"] .jee-chart .vg-key,[data-style="check"] .jee-chart .vg-mono{font-family:var(--number)}
+@media print{.jee-chart{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style>
+<style>*{box-sizing:border-box}
+html{scroll-padding-top:30px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 var(--sans)}
+.shell{width:min(1240px,calc(100% - 88px));margin:0 auto}
+a{color:var(--accent);text-underline-offset:.24em}
+button,select{border:1px solid var(--line);border-radius:0;background:var(--surface);color:var(--ink);font:inherit;font-size:13px;padding:5px 9px;cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.masthead{border-bottom:1px solid var(--ink);min-height:60px;display:flex;justify-content:space-between;align-items:center;gap:10px 17px;flex-wrap:wrap;padding:8px 0}
+.signature{font:700 23px/1.1 var(--serif);color:var(--ink);text-decoration:none;display:inline-flex;align-items:center;gap:10px}
+.signature span{font:400 12px var(--sans);padding-left:10px;border-left:1px solid var(--line);color:var(--muted)}
+.format-nav,.appearance,.dialog-tools{display:flex;align-items:center;gap:7px 17px;flex-wrap:wrap;font-size:13px}
+.format-nav a{color:var(--muted);text-decoration:none;padding:2px 0;border-bottom:1px solid transparent}
+.format-nav [aria-current]{color:var(--accent);font-weight:700}
+.format-nav a:hover,.format-nav [aria-current]{border-bottom-color:currentColor}
+.appearance label{color:var(--muted)}
+.appearance select{background:transparent;border:0;padding-inline:2px}
+h1,h2,h3,p,figure,ol,ul{margin:0}
+h1,h2{font-family:var(--headline,var(--serif));line-height:1.14}
+h1{font-size:clamp(34px,4.9vw,68px);letter-spacing:-.045em}
+h2{font-size:clamp(24px,3.2vw,43px);letter-spacing:-.022em}
+h3{font-size:17px;line-height:1.35}
+.period,.pointer,.caption,figcaption,.report-footer,.small{font-size:13px;color:var(--muted)}
+.period{font-variant-numeric:tabular-nums}
+.lead{padding:25px 0 18px}
+.lead h1{margin:7px 0 9px}
+.lead p{max-width:46rem}
+.brief-hero{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:end}
+.key-stat{border-left:2px solid var(--accent);padding:0 0 2px 13px;min-width:154px;align-self:center}
+.key-stat strong,.metric strong,.poster-value{font:700 clamp(40px,6vw,80px)/1.02 var(--number);letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+.key-stat strong{color:var(--accent)}
+.key-stat .label,.metric .label{font-size:14px;color:var(--muted)}
+.metric-band{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-block:1px solid var(--line)}
+.metric{padding:10px 12px 10px 0;border-right:1px solid var(--line);display:flex;flex-direction:column;gap:2px;min-width:0}
+.metric+.metric{padding-left:16px}
+.metric:last-child{border-right:0}
+.metric strong{font-size:clamp(23px,3.3vw,41px);white-space:nowrap}
+.metric small{font:400 13px var(--sans);padding-left:5px;color:var(--muted);letter-spacing:0}
+.metric .minor{font-size:12px;color:var(--muted)}
+.duet{display:grid;grid-template-columns:minmax(0,1.24fr) minmax(0,1fr);gap:27px;margin-top:3px}
+.plate{padding:12px 12px 8px;background:var(--surface);border-top:2px solid var(--ink);min-width:0}
+.plate h3{margin-bottom:3px}
+.plate figcaption{border-top:1px solid var(--grid);padding-top:5px}
+.plate .jee-chart{margin-top:8px}
+[data-style="scan"] .plate{border-top-color:var(--accent)}
+[data-format="brief"] .duet .plate{background:transparent;padding-inline:0}
+[data-format="brief"] .duet .plate h3{font-size:20px}
+[data-format="brief"] .metric-band{margin-top:17px;border-bottom:0}
+[data-style="scan"] h1,[data-style="scan"] h2{font-weight:750}
+[data-style="story"] .plate{background:transparent}
+[data-style="story"] .cover .plate{padding-inline:0}
+[data-style="check"] .plate{border:1px solid var(--line);border-top:2px solid var(--ink)}
+[data-style="check"] .metric strong{letter-spacing:-.05em}
+.action-line{margin:13px 0 0;display:flex;align-items:flex-start;gap:12px;background:var(--wash);padding:10px 12px;border-left:2px solid var(--accent)}
+.action-line strong{white-space:nowrap;color:var(--accent)}
+.action-line p{font-size:14px}
+.report-footer{border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap;margin-top:13px;padding:10px 0 19px}
+.cover{display:grid;grid-template-columns:minmax(0,.83fr) minmax(0,1.38fr);align-items:center;gap:35px;padding:41px 0 29px}
+.cover h1{font-size:clamp(36px,5.6vw,77px);margin:12px 0 15px}
+.cover h1 span,.stage-cover h1 span{display:block;white-space:nowrap}
+.cover .supporting{font-size:17px;max-width:29em}
+.cover .plate{border-top-color:var(--accent)}
+.chapters{display:flex;align-items:center;flex-wrap:wrap;gap:8px 20px;border-block:1px solid var(--line);padding:9px 0;font-size:14px}
+.chapters a{color:var(--muted)}
+.chapter{padding:25px 0 27px;border-bottom:1px solid var(--line);scroll-margin-top:10px}
+[data-format="report"] .masthead{position:sticky;top:0;z-index:1;background:var(--paper)}
+[data-format="report"] .chapter{scroll-margin-top:64px}
+.chapter h2{margin:4px 0 8px}
+.chapter .explanation{max-width:41em;margin-bottom:12px}
+.chapter-split{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(190px,.64fr);gap:24px;align-items:start}
+.chapter-split aside{border-top:2px solid var(--accent);padding:9px 0}
+.chapter-split aside p{margin:5px 0 10px}
+.poster-value small{font:500 .26em var(--sans);margin-left:.4em;color:var(--muted);letter-spacing:0}
+.site-tools{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:center;border-top:1px solid var(--line);padding-top:9px;color:var(--muted);font-size:13px}
+.site-tools output{color:var(--ink);font-variant-numeric:tabular-nums}
+.profit-note{border-left:1px solid var(--line);padding-left:12px}
+.decision-list{list-style:none;padding:0;margin-top:12px;display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.decision-list li{border-top:2px solid var(--ink);min-width:0;padding-top:8px}
+.decision-list h3{color:var(--accent);margin-bottom:5px}
+.stage-tools{display:flex;justify-content:space-between;gap:8px;align-items:center;flex-wrap:wrap;margin:10px auto 9px}
+.stage-tools .stage-buttons{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.stage-tools label{font-size:13px;color:var(--muted)}
+.stage-wrap{width:min(100%,calc((100dvh - 172px)*16/9));margin:auto;min-width:min(100%,620px)}
+.stage{container-type:inline-size;position:relative;aspect-ratio:16/9;background:var(--surface);border:1px solid var(--line);overflow:hidden}
+.slide{position:absolute;inset:0;padding:3.3cqw 3.8cqw;display:flex;flex-direction:column;justify-content:center;gap:1.8cqw}
+.slide h1{font-size:5.65cqw}
+.slide h2{font-size:4.28cqw}
+.slide h3{font-size:1.68cqw}
+.slide p{font-size:1.55cqw}
+.slide .period,.slide .small,.slide figcaption{font-size:1.2cqw}
+.slide .poster-value{font-size:8.8cqw;color:var(--accent)}
+.slide .stage-cover{display:grid;grid-template-columns:.82fr 1.22fr;gap:2.3cqw;align-items:center;flex:1}
+.slide .cover-proof{border-top:2px solid var(--accent);padding-top:1.25cqw}
+.slide .cover-proof .plate{border-top:0;padding:0}
+.slide .plate{padding:.9cqw 1cqw .8cqw}
+.slide .plate .jee-chart{max-height:29cqw;margin-top:.48cqw}
+.slide .stage-cover .plate .jee-chart{max-height:24cqw}
+.slide .stage-evidence{display:grid;grid-template-columns:minmax(0,.72fr) minmax(0,1.4fr);align-items:center;gap:3cqw;flex:1}
+.slide .stage-evidence h2{margin-bottom:2cqw}
+.slide .stage-evidence .poster-value{margin-bottom:.4cqw}
+.slide .stage-evidence .plate{padding-inline:0}
+.slide .metric-band strong{font-size:3.8cqw}
+.slide .metric-band .label,.slide .metric-band small,.slide .metric-band .minor{font-size:1.17cqw}
+.slide .decision-list{grid-template-columns:1fr;gap:1.4cqw;margin-top:1.6cqw}
+.slide .decision-list li{display:grid;grid-template-columns:.72fr 1.5fr;align-items:baseline;gap:2cqw;padding:1.2cqw 0}
+.slide:last-child{justify-content:center}
+.slide:last-child .stage-mark{margin-top:2.4cqw}
+.slide .stage-mark{margin-top:auto;display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:.5cqw;color:var(--muted);font-size:1.1cqw}
+.slide .stage-mark span:first-child{font-size:1.1cqw}
 .slide[hidden]{display:none}
-.slide .mast{font-size:1.23cqw;border-top:0;padding:0 0 .65cqw}
-.slide h2{font-size:3.6cqw;line-height:1.17;margin-top:.7cqw}
-.slide-foot{display:flex;align-self:end;justify-content:space-between;gap:10px;font-size:1.04cqw;color:var(--sub);border-top:1px solid var(--rule);padding-top:.5cqw}
-.slide-takeaway{font-size:1.6cqw;padding-top:.75cqw;border-top:1px solid var(--rule);font-weight:650}
-.slide-1{background:var(--night);color:#fff;grid-template-rows:auto minmax(0,1fr) auto;gap:1.6cqw}
-.slide-1 .mast,.slide-1 .mast time,.slide-1 .slide-foot{color:#dce2e6;border-color:#667683}
-.opening-main{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:3.5cqw;align-items:center;align-self:stretch}
-.opening-main h1{font-size:7.32cqw;line-height:1.11;color:#faf9f4}
-.opening-main p{font-size:1.81cqw;margin-top:1.2cqw;color:#dce1e5}
-.opening-proof{padding-left:2.6cqw;border-left:1px solid #667683}
-.opening-proof>strong{font:650 8.3cqw/.98 "Segoe UI",var(--sans);letter-spacing:-.075em;display:block;color:#f1c0a8}
-.opening-proof>strong small{font-size:.47em;margin-left:.1em}
-.opening-proof>p{font-weight:670;margin-top:.5cqw}
-.opening-proof .track{height:1.46cqw;background:#63727b}
-.opening-proof .track i{background:#e2a587}
-.opening-proof .track-labels{font-size:1.13cqw;color:#f0f1f1}
-.opening-proof .focus-track{margin-top:1.42cqw}
-.slide-comparison{display:grid;grid-template-columns:1fr 1.25fr;align-self:stretch;align-items:center;gap:2.6cqw}
-.market-trajectory{padding:1.7cqw 2cqw;background:#edece7;border-top:2px solid var(--ink)}
-.market-trajectory p{font-size:1.48cqw;font-weight:650}
-.market-trajectory p:last-child{border-top:1px solid var(--rule);margin-top:1.15cqw;padding-top:.66cqw;font-weight:500;color:var(--sub)}
-.market-trajectory strong{font:680 5.2cqw/1 "Segoe UI",var(--sans);display:block;letter-spacing:-.055em;margin:.75cqw 0 .3cqw}
-.market-trajectory strong small{font-size:.56em;vertical-align:.13em;color:var(--sub)}
-.market-trajectory span{color:var(--sub);font-size:1.3cqw}
-.signed-chart{border-top:1px solid var(--rule);display:grid;gap:1.1cqw;align-content:start;padding-top:1cqw}
-.signed-row{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:.4cqw 1cqw}
-.signed-row>span{font-size:1.58cqw;font-weight:650}
-.signed-row>b{font-size:2.65cqw;line-height:1.1}
-.signed-row>b.down{color:var(--rust)}
-.signed-plot{grid-column:1/-1;position:relative;height:1.4cqw;background:#e9e7df}
-.signed-plot::before{content:"";position:absolute;left:50%;top:-.14cqw;height:1.68cqw;border-left:1px solid var(--sub)}
-.signed-plot i{position:absolute;height:100%;background:var(--blue)}
-.signed-plot.up i{left:50%}
-.signed-plot.down i{right:50%;background:var(--rust)}
-.signed-chart>p{text-align:center;font-size:1.22cqw;line-height:1;color:var(--sub);margin-top:-.65cqw}
-.review-lanes{display:grid;grid-template-columns:1fr 1fr;gap:2.5cqw;align-self:stretch;align-content:center}
-.review-lanes section{padding:1.1cqw 1.4cqw;background:#eeece6;border-top:3px solid var(--blue)}
-.review-lanes section+section{background:#f2e7e3;border-color:var(--rust)}
-.review-lanes h3{font-size:1.62cqw;margin-bottom:.63cqw}
-.review-lanes dl>div{display:flex;justify-content:space-between;align-items:baseline;gap:1.15cqw;
- border-top:1px solid #d3cec3;padding:.55cqw 0;font-size:1.55cqw}
-.review-lanes dd{font-weight:720;font-size:2.45cqw;line-height:1.15}
-.review-lanes section+section dd{color:var(--rust-quiet)}
-.review-lanes p{color:var(--sub);font-size:1.3cqw;border-top:1px solid #d3cec3;padding-top:.63cqw}
-.review-lanes .no-watch{padding:.66cqw 0}
-.slide-4{background:#edece7;grid-template-rows:auto auto auto auto minmax(0,1fr)}
-.slide-decisions{align-self:stretch;align-content:start;display:grid;grid-template-columns:1fr 1fr;gap:2.3cqw;padding-top:2.5cqw}
-.slide-decisions article{border-top:3px solid var(--rust);padding:1.5cqw 1.4cqw 1.8cqw 0}
-.slide-decisions article+article{border-color:var(--blue)}
-.slide-decisions h3{font-size:1.56cqw;color:var(--sub);margin-bottom:.55cqw}
-.slide-decisions strong{font-size:2.55cqw;line-height:1.25}
-.slide-decisions dl{margin-top:1cqw}
-.slide-decisions dl>div{display:grid;grid-template-columns:3em 1fr;gap:.7cqw;padding:.7cqw 0;border-top:1px solid #d2cdc3;font-size:1.54cqw;line-height:1.45}
-.slide-decisions dt{font-weight:690;color:var(--sub)}
-.slide-4 .slide-takeaway{background:#e0ded4;border:0;padding:1.15cqw 1.3cqw;margin-top:.3cqw}
-.slide-4 .slide-takeaway span{font-weight:750;color:var(--rust-quiet)}
-.deck-controls{color:#e7ecee;display:flex;justify-content:center;gap:13px;align-items:center;min-height:48px;font-size:14px}
-.deck-controls button{background:transparent;border:1px solid #657480;padding:2px 12px;border-radius:2px}
-.deck-controls button:disabled{opacity:.47}
-.deck-controls output{width:45px;text-align:center}
-.mode-slides .materials{background:var(--paper);padding:12px 14px;margin:3px auto 20px;width:min(850px,100% - 36px)}
-.mode-slides .materials:not([open]){display:none}
-@media(max-width:780px){
- .brief,.report{width:calc(100% - 32px);margin-top:15px}.brief{padding:15px 19px}
- .brief-proof,.report-heading,.market-layout,.composition-turn{grid-template-columns:1fr}
- .brief-heading{padding:17px 0 16px}.feature-number{padding:14px 17px}
- .report-heading{padding:18px 0;gap:11px}.report-heading p{font-size:16px}
- .contents{gap:8px 14px}.section-title{align-items:baseline}
- .brief-action,.brief-contrast{grid-template-columns:1fr;gap:6px}
- .market-table th:first-child{position:sticky;left:0;background:var(--paper)}
- .market-table .selected th:first-child{background:#f5e8e4}
- .scroll-hint{display:block;color:var(--sub);font-size:13px;margin-top:8px}
- .market-layout{margin-top:6px}
- .review dl div{grid-template-columns:7em 1fr}
-}
+body[data-projecting]{overflow:hidden;background:var(--ink)}
+body[data-projecting] .masthead,body[data-projecting] .report-footer{display:none}
+body[data-projecting] #main{width:100%;height:calc(100dvh - 48px);display:grid;place-items:center}
+body[data-projecting] .stage-wrap{min-width:0;width:min(100vw,calc((100dvh - 48px)*16/9))}
+body[data-projecting] .stage-tools{position:fixed;inset:auto 0 0;z-index:2;justify-content:center;margin:0;height:48px;background:var(--surface);border-top:1px solid var(--line);color:var(--ink)}
+body[data-projecting] .stage-tools label{display:none}
+dialog{padding:21px;width:min(780px,calc(100% - 40px));max-height:83vh;overflow:auto;background:var(--surface);color:var(--ink);border:1px solid var(--line)}
+dialog::backdrop{background:#2520258c}
+dialog h2{font-size:25px;margin-bottom:7px}
+.table-wrap{overflow:auto}
+table{border-collapse:collapse;width:100%;font-size:14px;margin-bottom:13px}
+td,th{padding:5px 7px;border-bottom:1px solid var(--line);text-align:left;white-space:nowrap}
+th{color:var(--muted)}
+.dialog-tools{position:sticky;bottom:0;background:var(--surface);padding:8px 0 0}
+@media(max-width:800px){.shell{width:calc(100% - 36px)}.duet,.cover,.chapter-split{grid-template-columns:1fr}.cover{gap:16px}.brief-hero{grid-template-columns:1fr}.key-stat{border-left:0;padding:0}.decision-list{grid-template-columns:1fr}.decision-list li{padding-top:5px}.masthead{gap:7px 14px}.stage-wrap{min-width:0}}
 @media print{
- @page{size:A4 portrait;margin:13mm}
- body{background:#fff}
- .brief,.report{width:100%;margin:0;padding:0;box-shadow:none}
- .brief{min-height:260mm;display:flex;flex-direction:column}
- .brief-proof{grid-template-columns:1fr;gap:7mm}
- .brief-heading{padding:7mm 0 5mm}
- .brief-heading h1{font-size:36px}
- .feature-number{padding:4mm 6mm;display:grid;grid-template-columns:2fr 3fr;align-items:center;column-gap:8mm;print-color-adjust:exact}
- .feature-number .big{font-size:73px;grid-row:1;grid-column:1}
- .feature-number>p{grid-row:2;grid-column:1}
- .feature-number .focus-track{grid-row:1/3;grid-column:2;margin:0}
- .ranking .rank li{padding:6.5mm 0;print-color-adjust:exact}
- .brief-contrast{margin-top:6mm;padding:4mm 0}
- .brief-action{margin-top:5mm;padding:5mm 0}
- .brief .source{margin-top:auto;padding-top:4mm}
- .contents,.deck-controls,.materials{display:none}
- .screen-caption,.scroll-hint{display:none}
- .print-caption{display:inline}
- .market-table tbody button{text-decoration:none}
- .profile,.paired-reading{print-color-adjust:exact}
- .report-section{break-inside:avoid}
- .report .composition-turn{break-before:page}
- .report .watch-markets dl div{padding:11px 0}
- .report .review dl div{padding:15px 0}
- .deck{width:100%;margin:0}.slide,.slide[hidden]{display:grid;break-after:page;print-color-adjust:exact}
- .slide:last-child{break-after:auto}
+  .masthead,.stage-tools,.report-footer button,.chapters{display:none}
+  body[data-projecting]{overflow:visible;background:var(--paper)}
+  body[data-projecting] #main{display:block;height:auto}
+  body[data-projecting] .stage-wrap{width:100%}
+  .shell{width:100%}
+  .stage-wrap,.stage{width:100%;height:auto;aspect-ratio:auto;overflow:visible}
+  .slide,.slide[hidden]{display:flex;position:relative;aspect-ratio:16/9;break-after:page}
+  .slide:last-child{break-after:auto}
+  .plate,.chapter-split,.metric-band{break-inside:avoid}
+  body{print-color-adjust:exact;-webkit-print-color-adjust:exact}
 }
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.attain-track i{transition:none}}
-</style></head><body class="mode-report"><main class="report">
-    <header class="mast"><span>区域经营复盘</span><time>2026年10月</time></header>
-    <header class="report-heading"><h1>营业额同比增 17.7%，<br>
-      印尼占缺口 53%</h1>
-      <div class="report-intro"><p>全区净增 191，距目标差 114 百万元。</p>
-      <p>先查印尼差额，再核对同店下降涉及的金额、样本与门店。</p></div></header>
-    <nav class="contents" aria-label="章节"><a href="#markets">各市场表现</a><a href="#growth">增长来源</a><a href="#same-store">同店表现</a>
-      <a href="#review">下次复盘</a><a href="#materials">数据与口径</a></nav>
-    <section id="markets" class="report-section markets">
-      <div class="section-title"><h2>缺口集中在印尼、越南和泰国</h2>
-      <span>金额 · 百万元</span></div>
-      <p class="section-intro">三个市场合计差 98 百万元，占全区缺口 86%。</p>
-      <p class="scroll-hint">横滑表格查看同店同比</p>
-      <div class="market-layout"><div class="table-scroll" role="region" aria-label="各市场表现" tabindex="0"><table class="market-table"><caption><span class="screen-caption">选择市场可查看该市场的达成率</span><span class="print-caption">按目标缺口排序</span></caption><thead><tr><th>市场</th><th>本期 / 目标</th><th>缺口</th><th>全量同比</th><th>同店营业额同比</th></tr></thead><tbody><tr class=selected><th scope="row"><button type="button" data-market="ID" aria-pressed="true">印尼</button></th><td>340 <span class="scale-separator">/</span> 400</td><td class="deficit"><div><i style="width:100.00000000%" aria-hidden="true"></i><b>60</b></div></td><td>+13.3%</td><td class="negative">-6%</td></tr><tr><th scope="row"><button type="button" data-market="VN" aria-pressed="false">越南</button></th><td>460 <span class="scale-separator">/</span> 480</td><td class="deficit"><div><i style="width:33.33333333%" aria-hidden="true"></i><b>20</b></div></td><td>+21.1%</td><td class="">+4%</td></tr><tr><th scope="row"><button type="button" data-market="TH" aria-pressed="false">泰国</button></th><td>192 <span class="scale-separator">/</span> 210</td><td class="deficit"><div><i style="width:30.00000000%" aria-hidden="true"></i><b>18</b></div></td><td>+20%</td><td class="">+2%</td></tr><tr><th scope="row"><button type="button" data-market="LA" aria-pressed="false">老挝</button></th><td>27 <span class="scale-separator">/</span> 32</td><td class="deficit"><div><i style="width:8.33333333%" aria-hidden="true"></i><b>5</b></div></td><td>-10%</td><td class="negative">-8%</td></tr><tr><th scope="row"><button type="button" data-market="KH" aria-pressed="false">柬埔寨</button></th><td>24 <span class="scale-separator">/</span> 28</td><td class="deficit"><div><i style="width:6.66666667%" aria-hidden="true"></i><b>4</b></div></td><td>+20%</td><td class="">+1%</td></tr><tr><th scope="row"><button type="button" data-market="SG" aria-pressed="false">新加坡</button></th><td>42 <span class="scale-separator">/</span> 45</td><td class="deficit"><div><i style="width:5.00000000%" aria-hidden="true"></i><b>3</b></div></td><td>+5%</td><td class="negative">-2%</td></tr><tr><th scope="row"><button type="button" data-market="PH" aria-pressed="false">菲律宾</button></th><td>78 <span class="scale-separator">/</span> 80</td><td class="deficit"><div><i style="width:3.33333333%" aria-hidden="true"></i><b>2</b></div></td><td>+30%</td><td class="">+8%</td></tr><tr><th scope="row"><button type="button" data-market="MY" aria-pressed="false">马来西亚</button></th><td>108 <span class="scale-separator">/</span> 110</td><td class="deficit"><div><i style="width:3.33333333%" aria-hidden="true"></i><b>2</b></div></td><td>+20%</td><td class="">+5%</td></tr></tbody></table></div><div class="profile" id="profile" aria-live="polite">
-    <p class="profile-label" id="market-name">印尼</p>
-    <div class="profile-rate" id="market-attainment">85.0%</div>
-    <p class="profile-caption">目标达成率</p>
-    <div class="attain-track" role="img" id="attain-track" aria-label="目标达成率 85.0%"><i style="width:85.00000000%"></i></div>
-    <dl class="profile-stats"><div><dt>较去年同期增减</dt><dd id="market-increment">+40 百万元</dd></div>
-      <div><dt>同店营业额同比</dt><dd id="market-same">-6%</dd></div>
-      <div><dt>距目标</dt><dd id="market-gap">60 百万元</dd></div></dl></div></div>
-    </section>
-    <section class="report-section contribution" id="growth">
-      <div class="section-title"><h2>越南、印尼、泰国贡献净增量的 79.6%</h2><span>同比增量 · 百万元</span></div>
-      <p class="section-intro">全区较上年同月净增 191 百万元。</p>
-      <div class="contribution-strip" aria-hidden="true"><i style="width:41.88481675%"></i><i style="width:20.94240838%"></i><i style="width:16.75392670%"></i><i style="width:20.41884817%"></i></div><ul aria-label="地区营业额增量"><li><span>越南</span><strong>+80</strong></li><li><span>印尼</span><strong>+40</strong></li><li><span>泰国</span><strong>+32</strong></li><li><span>其余市场净额</span><strong>+39</strong></li></ul></section><section id="same-store" class="report-section composition-turn">
-      <div><p class="section-label">增量与同店</p><h2>印尼总额增长，同店下降</h2>
-        <p>印尼营业额由 300 增至 340 百万元。新加坡也出现同样的分化，但目标差额只有 3 百万元。</p></div>
-      <div class="paired-reading" aria-label="印尼的两组同比">
-        <div><strong>+13.3%</strong><span>全量营业额同比</span></div>
-        <div><strong>-6%</strong><span>同店营业额同比</span></div>
-      </div><div class="watch-markets"><h3>其他同店下行市场</h3><dl><div><dt>老挝</dt><dd><span>全量营业额 <strong>-10%</strong></span><span>同店营业额 <strong>-8%</strong></span></dd></div><div><dt>新加坡</dt><dd><span>全量营业额 <strong>+5%</strong></span><span>同店营业额 <strong>-2%</strong></span></dd></div></dl></div></section>
-    <section id="review" class="report-section review"><h2>下次复盘带回两份结果</h2>
-      <dl><div><dt>印尼营运</dt><dd><strong>门店差额清单</strong><p>核对门店目标与实际，列出主要差额。另列下月改善估算，写明措施、金额和依据。</p></dd></div>
-        <div><dt>区域分析</dt><dd><strong>市场缺口与增量拆分表</strong><p>复核越南、泰国的目标缺口。按同店、新开、退出门店拆本期增量，单列口径变化。</p><p>复核老挝、新加坡的同店名单和降幅，同店样本与全量分别报告。</p></dd></div></dl>
-    </section>
-    <footer class="source">示例数据 · 2026年10月 · 8 个市场</footer><details id="materials" class="materials">
-    <summary>原始数据与口径</summary><p>金额单位为百万元。同比对比上年同月。同店为两期均营业的相同门店。</p>
-    <div class="table-scroll"><table><thead><tr><th>市场</th><th>上年同期</th><th>本期</th><th>目标</th>
-    <th>目标缺口</th><th>全量营业额同比</th><th>同店营业额同比</th></tr></thead><tbody><tr><th scope="row">印尼</th><td>300</td><td>340</td><td>400</td><td>60</td><td>+13.3%</td><td>-6%</td></tr><tr><th scope="row">越南</th><td>380</td><td>460</td><td>480</td><td>20</td><td>+21.1%</td><td>+4%</td></tr><tr><th scope="row">泰国</th><td>160</td><td>192</td><td>210</td><td>18</td><td>+20%</td><td>+2%</td></tr><tr><th scope="row">老挝</th><td>30</td><td>27</td><td>32</td><td>5</td><td>-10%</td><td>-8%</td></tr><tr><th scope="row">柬埔寨</th><td>20</td><td>24</td><td>28</td><td>4</td><td>+20%</td><td>+1%</td></tr><tr><th scope="row">新加坡</th><td>40</td><td>42</td><td>45</td><td>3</td><td>+5%</td><td>-2%</td></tr><tr><th scope="row">菲律宾</th><td>60</td><td>78</td><td>80</td><td>2</td><td>+30%</td><td>+8%</td></tr><tr><th scope="row">马来西亚</th><td>90</td><td>108</td><td>110</td><td>2</td><td>+20%</td><td>+5%</td></tr></tbody></table></div>
-    <div class="downloads"><a href="data:application/json;charset=utf-8;base64,eyJwZXJpb2QiOiIyMDI25bm0MTDmnIjlr7nmr5QyMDI15bm0MTDmnIjvvIzlkIzluIHnp43npLrmhI8iLCJxdWVzdGlvbiI6IuaAu+ebmOiQpeS4mumineWinumVv+aXtu+8jOWTquS6m+W4guWcuui0oeeMruWkp++8jOWTquS6m+W4guWcuui/mOmcgOaguOafpeWQjOW6l+ihqOeOsO+8nyIsInJvd3MiOlt7ImlkIjoiVk4iLCJuYW1lIjoi6LaK5Y2XIiwicHJpb3IiOjM4MCwicmV2ZW51ZSI6NDYwLCJzYW1lU3RvcmVHcm93dGgiOjQsInRhcmdldCI6NDgwfSx7ImlkIjoiSUQiLCJuYW1lIjoi5Y2w5bC8IiwicHJpb3IiOjMwMCwicmV2ZW51ZSI6MzQwLCJzYW1lU3RvcmVHcm93dGgiOi02LCJ0YXJnZXQiOjQwMH0seyJpZCI6IlRIIiwibmFtZSI6IuazsOWbvSIsInByaW9yIjoxNjAsInJldmVudWUiOjE5Miwic2FtZVN0b3JlR3Jvd3RoIjoyLCJ0YXJnZXQiOjIxMH0seyJpZCI6Ik1ZIiwibmFtZSI6IumprOadpeilv+S6miIsInByaW9yIjo5MCwicmV2ZW51ZSI6MTA4LCJzYW1lU3RvcmVHcm93dGgiOjUsInRhcmdldCI6MTEwfSx7ImlkIjoiUEgiLCJuYW1lIjoi6I+y5b6L5a6+IiwicHJpb3IiOjYwLCJyZXZlbnVlIjo3OCwic2FtZVN0b3JlR3Jvd3RoIjo4LCJ0YXJnZXQiOjgwfSx7ImlkIjoiU0ciLCJuYW1lIjoi5paw5Yqg5Z2hIiwicHJpb3IiOjQwLCJyZXZlbnVlIjo0Miwic2FtZVN0b3JlR3Jvd3RoIjotMiwidGFyZ2V0Ijo0NX0seyJpZCI6IkxBIiwibmFtZSI6IuiAgeaMnSIsInByaW9yIjozMCwicmV2ZW51ZSI6MjcsInNhbWVTdG9yZUdyb3d0aCI6LTgsInRhcmdldCI6MzJ9LHsiaWQiOiJLSCIsIm5hbWUiOiLmn6zln5Tlr6giLCJwcmlvciI6MjAsInJldmVudWUiOjI0LCJzYW1lU3RvcmVHcm93dGgiOjEsInRhcmdldCI6Mjh9XSwic2FtZV9zdG9yZV9tZXRyaWMiOiLlkIzlupfokKXkuJrpop0iLCJzY29wZSI6IuWFq+S4quekuuaEj+W4guWcuuWFqOmHj+iQpeS4mumine+8m+WQjOW6l+aMh+agh+S4uuS4pOacn+Wdh+iQpeS4mueahOebuOWQjOmXqOW6l+agt+acrO+8jOWNleWIl+iAjOS4jeeUqOS6juaAu+ebmOWKoOaAuyIsInNvdXJjZSI6IueLrOeri+aehOmAoOeahOa8lOekuuaVsOaNru+8jOS4jeS7o+ihqOecn+Wunue7j+iQpeeKtuWGtSIsInN5bnRoZXRpYyI6dHJ1ZSwidGl0bGUiOiLlop7plb/ku47lk6rph4zmnaXvvIzkuIvkuIDmraXnnIvlk6rph4zvvJ8iLCJ1bml0Ijoi55m+5LiH5YWDIn0=" download="source.json">下载原始数据</a><a href="data:image/svg+xml;charset=utf-8;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA3NjAgMzYwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IuiQpeS4mumineS7jiAxLDA4MCDliLAgMSwyNzHvvIzlh4Dlj5jljJYgKzE5MeOAguWTquS6m+W4guWcuuino+mHiuS6huS4pOacn+WFqOmHj+iQpeS4mumineeahOmHkemineWPmOWMlu+8n+OAgueZvuS4h+WFg+OAguWujOaVtOaVsOWAvOingeWQjOa6kOaVsOaNruihqOOAgiIgY2xhc3M9ImRlc2t0b3Atc3ZnIj48c3R5bGU+dGV4dHtmb250LWZhbWlseTpBcmlhbCwiTWljcm9zb2Z0IFlhSGVpIixzYW5zLXNlcmlmO2ZvbnQtc2l6ZToxNHB4O2ZpbGw6IzI1MjcyN30udGlja3tmaWxsOiM2MjY1NjV9LnZhbHVlLC5sZWdlbmR7Zm9udC13ZWlnaHQ6NjAwfTwvc3R5bGU+PGRlc2M+5p2l5rqQ77ya54us56uL5p6E6YCg55qE5ryU56S65pWw5o2u77yM5LiN5Luj6KGo55yf5a6e57uP6JCl54q25Ya177yb5pyf6Ze077yaMjAyNuW5tDEw5pyI5a+55q+UMjAyNeW5tDEw5pyI77yM5ZCM5biB56eN56S65oSP77yb6IyD5Zu077ya5YWr5Liq56S65oSP5biC5Zy65YWo6YeP6JCl5Lia6aKd77yb5ZCM5bqX5oyH5qCH5Li65Lik5pyf5Z2H6JCl5Lia55qE55u45ZCM6Zeo5bqX5qC35pys77yM5Y2V5YiX6ICM5LiN55So5LqO5oC755uY5Yqg5oC777yb5Y2V5L2N77ya55m+5LiH5YWD44CC57y65aSx5YC85pyq5pu/5o2i5Li66Zu244CCPC9kZXNjPjxtZXRhZGF0YSBpZD0iY2hhcnQtc291cmNlIj57JnF1b3Q7aWQmcXVvdDs6JnF1b3Q7Z3Jvd3RoLWNvbnRyaWJ1dGlvbiZxdW90OywmcXVvdDtraW5kJnF1b3Q7OiZxdW90O3dhdGVyZmFsbCZxdW90OywmcXVvdDtub3RlJnF1b3Q7OiZxdW90O+i0oeeMrj3mnKzmnJ/okKXkuJrpop3iiJLkuIrmnJ/okKXkuJrpop3vvJvmjInotKHnjK7ph5Hpop3pmY3luo/jgILotbfngrnjgIHnu4jngrnkuI7otKHnjK7mmK/ljp/lp4vluILlnLrorrDlvZXnmoTmtL7nlJ/lgLzvvIzkuI3mmK/pop3lpJbni6znq4vop4LmtYvjgIImcXVvdDssJnF1b3Q7cGVyZm9ybWFuY2VfZGlyZWN0aW9uJnF1b3Q7OiZxdW90O2hpZ2hlciZxdW90OywmcXVvdDtwZXJpb2QmcXVvdDs6JnF1b3Q7MjAyNuW5tDEw5pyI5a+55q+UMjAyNeW5tDEw5pyI77yM5ZCM5biB56eN56S65oSPJnF1b3Q7LCZxdW90O3F1ZXN0aW9uJnF1b3Q7OiZxdW90O+WTquS6m+W4guWcuuino+mHiuS6huS4pOacn+WFqOmHj+iQpeS4mumineeahOmHkemineWPmOWMlu+8nyZxdW90OywmcXVvdDtyb3dzJnF1b3Q7Olt7JnF1b3Q7bGFiZWwmcXVvdDs6JnF1b3Q75LiK5bm05ZCM5pyfJnF1b3Q7LCZxdW90O3JvbGUmcXVvdDs6JnF1b3Q7c3RhcnQmcXVvdDssJnF1b3Q7dmFsdWUmcXVvdDs6MTA4MC4wfSx7JnF1b3Q7bGFiZWwmcXVvdDs6JnF1b3Q76LaK5Y2XJnF1b3Q7LCZxdW90O3JvbGUmcXVvdDs6JnF1b3Q7Y2hhbmdlJnF1b3Q7LCZxdW90O3ZhbHVlJnF1b3Q7OjgwLjB9LHsmcXVvdDtsYWJlbCZxdW90OzomcXVvdDvljbDlsLwmcXVvdDssJnF1b3Q7cm9sZSZxdW90OzomcXVvdDtjaGFuZ2UmcXVvdDssJnF1b3Q7dmFsdWUmcXVvdDs6NDAuMH0seyZxdW90O2xhYmVsJnF1b3Q7OiZxdW90O+azsOWbvSZxdW90OywmcXVvdDtyb2xlJnF1b3Q7OiZxdW90O2NoYW5nZSZxdW90OywmcXVvdDt2YWx1ZSZxdW90OzozMi4wfSx7JnF1b3Q7bGFiZWwmcXVvdDs6JnF1b3Q76I+y5b6L5a6+JnF1b3Q7LCZxdW90O3JvbGUmcXVvdDs6JnF1b3Q7Y2hhbmdlJnF1b3Q7LCZxdW90O3ZhbHVlJnF1b3Q7OjE4LjB9LHsmcXVvdDtsYWJlbCZxdW90OzomcXVvdDvpqazmnaXopb/kupomcXVvdDssJnF1b3Q7cm9sZSZxdW90OzomcXVvdDtjaGFuZ2UmcXVvdDssJnF1b3Q7dmFsdWUmcXVvdDs6MTguMH0seyZxdW90O2xhYmVsJnF1b3Q7OiZxdW90O+afrOWflOWvqCZxdW90OywmcXVvdDtyb2xlJnF1b3Q7OiZxdW90O2NoYW5nZSZxdW90OywmcXVvdDt2YWx1ZSZxdW90Ozo0LjB9LHsmcXVvdDtsYWJlbCZxdW90OzomcXVvdDvmlrDliqDlnaEmcXVvdDssJnF1b3Q7cm9sZSZxdW90OzomcXVvdDtjaGFuZ2UmcXVvdDssJnF1b3Q7dmFsdWUmcXVvdDs6Mi4wfSx7JnF1b3Q7bGFiZWwmcXVvdDs6JnF1b3Q76ICB5oydJnF1b3Q7LCZxdW90O3JvbGUmcXVvdDs6JnF1b3Q7Y2hhbmdlJnF1b3Q7LCZxdW90O3ZhbHVlJnF1b3Q7Oi0zLjB9LHsmcXVvdDtsYWJlbCZxdW90OzomcXVvdDvmnKzmnJ8mcXVvdDssJnF1b3Q7cm9sZSZxdW90OzomcXVvdDt0b3RhbCZxdW90OywmcXVvdDt2YWx1ZSZxdW90OzoxMjcxLjB9XSwmcXVvdDtzY29wZSZxdW90OzomcXVvdDvlhavkuKrnpLrmhI/luILlnLrlhajph4/okKXkuJrpop3vvJvlkIzlupfmjIfmoIfkuLrkuKTmnJ/lnYfokKXkuJrnmoTnm7jlkIzpl6jlupfmoLfmnKzvvIzljZXliJfogIzkuI3nlKjkuo7mgLvnm5jliqDmgLsmcXVvdDssJnF1b3Q7c291cmNlJnF1b3Q7OiZxdW90O+eLrOeri+aehOmAoOeahOa8lOekuuaVsOaNru+8jOS4jeS7o+ihqOecn+Wunue7j+iQpeeKtuWGtSZxdW90OywmcXVvdDt0aXRsZSZxdW90OzomcXVvdDvokKXkuJrpop3ku44gMSwwODAg5YiwIDEsMjcx77yM5YeA5Y+Y5YyWICsxOTEmcXVvdDssJnF1b3Q7dW5pdCZxdW90OzomcXVvdDvnmb7kuIflhYMmcXVvdDt9PC9tZXRhZGF0YT48dGl0bGU+6JCl5Lia6aKd5LuOIDEsMDgwIOWIsCAxLDI3Me+8jOWHgOWPmOWMliArMTkx44CC5ZOq5Lqb5biC5Zy66Kej6YeK5LqG5Lik5pyf5YWo6YeP6JCl5Lia6aKd55qE6YeR6aKd5Y+Y5YyW77yf44CC55m+5LiH5YWD44CC5a6M5pW05pWw5YC86KeB5ZCM5rqQ5pWw5o2u6KGo44CCPC90aXRsZT48dGV4dCB4PSI1OC4wMDAiIHk9IjE3LjAwMCIgdGV4dC1hbmNob3I9InN0YXJ0IiBjbGFzcz0iY29tcGFyaXNvbi1ub3RlIiA+5YeA5Y+Y5YyWICsxOTEg55m+5LiH5YWDPC90ZXh0PjxsaW5lIHgxPSI1OC4wMDAiIHkxPSIzMDUuMDAwIiB4Mj0iNzI1LjAwMCIgeTI9IjMwNS4wMDAiIHN0cm9rZT0iI0Q2RDhENSIgc3Ryb2tlLWRhc2hhcnJheT0iIi8+PHRleHQgeD0iNTAuMDAwIiB5PSIzMDkuMDAwIiB0ZXh0LWFuY2hvcj0iZW5kIiBjbGFzcz0idGljayIgPjA8L3RleHQ+PGxpbmUgeDE9IjU4LjAwMCIgeTE9IjIxNS4zMzMiIHgyPSI3MjUuMDAwIiB5Mj0iMjE1LjMzMyIgc3Ryb2tlPSIjRDZEOEQ1IiBzdHJva2UtZGFzaGFycmF5PSIiLz48dGV4dCB4PSI1MC4wMDAiIHk9IjIxOS4zMzMiIHRleHQtYW5jaG9yPSJlbmQiIGNsYXNzPSJ0aWNrIiA+NTAwPC90ZXh0PjxsaW5lIHgxPSI1OC4wMDAiIHkxPSIxMjUuNjY3IiB4Mj0iNzI1LjAwMCIgeTI9IjEyNS42NjciIHN0cm9rZT0iI0Q2RDhENSIgc3Ryb2tlLWRhc2hhcnJheT0iIi8+PHRleHQgeD0iNTAuMDAwIiB5PSIxMjkuNjY3IiB0ZXh0LWFuY2hvcj0iZW5kIiBjbGFzcz0idGljayIgPjEsMDAwPC90ZXh0PjxsaW5lIHgxPSI1OC4wMDAiIHkxPSIzNi4wMDAiIHgyPSI3MjUuMDAwIiB5Mj0iMzYuMDAwIiBzdHJva2U9IiNENkQ4RDUiIHN0cm9rZS1kYXNoYXJyYXk9IiIvPjx0ZXh0IHg9IjUwLjAwMCIgeT0iNDAuMDAwIiB0ZXh0LWFuY2hvcj0iZW5kIiBjbGFzcz0idGljayIgPjEsNTAwPC90ZXh0PjxyZWN0IHg9IjcwLjAwNiIgeT0iMTExLjMyMCIgd2lkdGg9IjQyLjY4OCIgaGVpZ2h0PSIxOTMuNjgwIiBmaWxsPSIjMjUyNzI3IiB0YWJpbmRleD0iMCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSLkuIrlubTlkIzmnJ/vvJoxLDA4MCDnmb7kuIflhYMiIGRhdGEtdmFsdWU9IjEwODAuMCIgZGF0YS1zdGFydD0iMCIgZGF0YS1lbmQ9IjEwODAuMCIgZGF0YS1zY2FsZT0iMC4xNzkzMzMzMzMzMzMzMzMzNCIgZGF0YS1heGlzPSJ5Ij48dGl0bGU+5LiK5bm05ZCM5pyf77yaMSwwODAg55m+5LiH5YWDPC90aXRsZT48L3JlY3Q+PHJlY3QgeD0iNzAuMDA2IiB5PSIxMTEuMzIwIiB3aWR0aD0iNDIuNjg4IiBoZWlnaHQ9IjE5My42ODAiIGZpbGw9IiNGRkZGRkYiIHN0cm9rZT0iIzI1MjcyNyIgc3Ryb2tlLXdpZHRoPSIxLjYiIHN0cm9rZS1kYXNoYXJyYXk9IjQgMyIgcG9pbnRlci1ldmVudHM9Im5vbmUiLz48dGV4dCB4PSI5MS4zNTAiIHk9IjEwMi4zMjAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGNsYXNzPSJ2YWx1ZSIgPjEsMDgwPC90ZXh0Pjx0ZXh0IHg9IjkxLjM1MCIgeT0iMzI4LjAwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgY2xhc3M9ImNhdGVnb3J5IiA+5LiK5bm05ZCM5pyfPC90ZXh0PjxsaW5lIHgxPSIxMTIuNjk0IiB5MT0iMTExLjMyMCIgeDI9IjEzNi43MDYiIHkyPSIxMTEuMzIwIiBzdHJva2U9IiNENkQ4RDUiIHN0cm9rZS1kYXNoYXJyYXk9IjMgMyIvPjxyZWN0IHg9IjEzNi43MDYiIHk9Ijk2Ljk3MyIgd2lkdGg9IjQyLjY4OCIgaGVpZ2h0PSIxNC4zNDciIGZpbGw9IiM0MDRBNDgiIHRhYmluZGV4PSIwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9Iui2iuWNl++8mjgwIOeZvuS4h+WFgyIgZGF0YS12YWx1ZT0iODAuMCIgZGF0YS1zdGFydD0iMTA4MC4wIiBkYXRhLWVuZD0iMTE2MC4wIiBkYXRhLXNjYWxlPSIwLjE3OTMzMzMzMzMzMzMzMzM0IiBkYXRhLWF4aXM9InkiPjx0aXRsZT7otorljZfvvJo4MCDnmb7kuIflhYM8L3RpdGxlPjwvcmVjdD48dGV4dCB4PSIxNTguMDUwIiB5PSI4Ny45NzMiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGNsYXNzPSJ2YWx1ZSIgPis4MDwvdGV4dD48dGV4dCB4PSIxNTguMDUwIiB5PSIzMjguMDAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBjbGFzcz0iY2F0ZWdvcnkiID7otorljZc8L3RleHQ+PGxpbmUgeDE9IjE3OS4zOTQiIHkxPSI5Ni45NzMiIHgyPSIyMDMuNDA2IiB5Mj0iOTYuOTczIiBzdHJva2U9IiNENkQ4RDUiIHN0cm9rZS1kYXNoYXJyYXk9IjMgMyIvPjxyZWN0IHg9IjIwMy40MDYiIHk9Ijg5LjgwMCIgd2lkdGg9IjQyLjY4OCIgaGVpZ2h0PSI3LjE3MyIgZmlsbD0iIzQwNEE0OCIgdGFiaW5kZXg9IjAiIHJvbGU9ImltZyIgYXJpYS1sYWJlbD0i5Y2w5bC877yaNDAg55m+5LiH5YWDIiBkYXRhLXZhbHVlPSI0MC4wIiBkYXRhLXN0YXJ0PSIxMTYwLjAiIGRhdGEtZW5kPSIxMjAwLjAiIGRhdGEtc2NhbGU9IjAuMTc5MzMzMzMzMzMzMzMzMzQiIGRhdGEtYXhpcz0ieSI+PHRpdGxlPuWNsOWwvO+8mjQwIOeZvuS4h+WFgzwvdGl0bGU+PC9yZWN0Pjx0ZXh0IHg9IjIyNC43NTAiIHk9IjgwLjgwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgY2xhc3M9InZhbHVlIiA+KzQwPC90ZXh0Pjx0ZXh0IHg9IjIyNC43NTAiIHk9IjMyOC4wMDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGNsYXNzPSJjYXRlZ29yeSIgPuWNsOWwvDwvdGV4dD48bGluZSB4MT0iMjQ2LjA5NCIgeTE9Ijg5LjgwMCIgeDI9IjI3MC4xMDYiIHkyPSI4OS44MDAiIHN0cm9rZT0iI0Q2RDhENSIgc3Ryb2tlLWRhc2hhcnJheT0iMyAzIi8+PHJlY3QgeD0iMjcwLjEwNiIgeT0iODQuMDYxIiB3aWR0aD0iNDIuNjg4IiBoZWlnaHQ9IjUuNzM5IiBmaWxsPSIjNDA0QTQ4IiB0YWJpbmRleD0iMCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSLms7Dlm73vvJozMiDnmb7kuIflhYMiIGRhdGEtdmFsdWU9IjMyLjAiIGRhdGEtc3RhcnQ9IjEyMDAuMCIgZGF0YS1lbmQ9IjEyMzIuMCIgZGF0YS1zY2FsZT0iMC4xNzkzMzMzMzMzMzMzMzMzNCIgZGF0YS1heGlzPSJ5Ij48dGl0bGU+5rOw5Zu977yaMzIg55m+5LiH5YWDPC90aXRsZT48L3JlY3Q+PHRleHQgeD0iMjkxLjQ1MCIgeT0iNzUuMDYxIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBjbGFzcz0idmFsdWUiID4rMzI8L3RleHQ+PHRleHQgeD0iMjkxLjQ1MCIgeT0iMzI4LjAwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgY2xhc3M9ImNhdGVnb3J5IiA+5rOw5Zu9PC90ZXh0PjxsaW5lIHgxPSIzMTIuNzk0IiB5MT0iODQuMDYxIiB4Mj0iMzM2LjgwNiIgeTI9Ijg0LjA2MSIgc3Ryb2tlPSIjRDZEOEQ1IiBzdHJva2UtZGFzaGFycmF5PSIzIDMiLz48cmVjdCB4PSIzMzYuODA2IiB5PSI4MC44MzMiIHdpZHRoPSI0Mi42ODgiIGhlaWdodD0iMy4yMjgiIGZpbGw9IiM0MDRBNDgiIHRhYmluZGV4PSIwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IuiPsuW+i+Wuvu+8mjE4IOeZvuS4h+WFgyIgZGF0YS12YWx1ZT0iMTguMCIgZGF0YS1zdGFydD0iMTIzMi4wIiBkYXRhLWVuZD0iMTI1MC4wIiBkYXRhLXNjYWxlPSIwLjE3OTMzMzMzMzMzMzMzMzM0IiBkYXRhLWF4aXM9InkiPjx0aXRsZT7oj7Llvovlrr7vvJoxOCDnmb7kuIflhYM8L3RpdGxlPjwvcmVjdD48dGV4dCB4PSIzNTguMTUwIiB5PSI3MS44MzMiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGNsYXNzPSJ2YWx1ZSIgPisxODwvdGV4dD48dGV4dCB4PSIzNTguMTUwIiB5PSIzMjguMDAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBjbGFzcz0iY2F0ZWdvcnkiID7oj7Llvovlrr48L3RleHQ+PGxpbmUgeDE9IjM3OS40OTQiIHkxPSI4MC44MzMiIHgyPSI0MDMuNTA2IiB5Mj0iODAuODMzIiBzdHJva2U9IiNENkQ4RDUiIHN0cm9rZS1kYXNoYXJyYXk9IjMgMyIvPjxyZWN0IHg9IjQwMy41MDYiIHk9Ijc3LjYwNSIgd2lkdGg9IjQyLjY4OCIgaGVpZ2h0PSIzLjIyOCIgZmlsbD0iIzQwNEE0OCIgdGFiaW5kZXg9IjAiIHJvbGU9ImltZyIgYXJpYS1sYWJlbD0i6ams5p2l6KW/5Lqa77yaMTgg55m+5LiH5YWDIiBkYXRhLXZhbHVlPSIxOC4wIiBkYXRhLXN0YXJ0PSIxMjUwLjAiIGRhdGEtZW5kPSIxMjY4LjAiIGRhdGEtc2NhbGU9IjAuMTc5MzMzMzMzMzMzMzMzMzQiIGRhdGEtYXhpcz0ieSI+PHRpdGxlPumprOadpeilv+S6mu+8mjE4IOeZvuS4h+WFgzwvdGl0bGU+PC9yZWN0Pjx0ZXh0IHg9IjQyNC44NTAiIHk9IjY4LjYwNSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgY2xhc3M9InZhbHVlIiA+KzE4PC90ZXh0Pjx0ZXh0IHg9IjQyNC44NTAiIHk9IjMyOC4wMDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGNsYXNzPSJjYXRlZ29yeSIgPumprOadpeilv+S6mjwvdGV4dD48bGluZSB4MT0iNDQ2LjE5NCIgeTE9Ijc3LjYwNSIgeDI9IjQ3MC4yMDYiIHkyPSI3Ny42MDUiIHN0cm9rZT0iI0Q2RDhENSIgc3Ryb2tlLWRhc2hhcnJheT0iMyAzIi8+PHJlY3QgeD0iNDcwLjIwNiIgeT0iNzYuODg4IiB3aWR0aD0iNDIuNjg4IiBoZWlnaHQ9IjAuNzE3IiBmaWxsPSIjNDA0QTQ4IiB0YWJpbmRleD0iMCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSLmn6zln5Tlr6jvvJo0IOeZvuS4h+WFgyIgZGF0YS12YWx1ZT0iNC4wIiBkYXRhLXN0YXJ0PSIxMjY4LjAiIGRhdGEtZW5kPSIxMjcyLjAiIGRhdGEtc2NhbGU9IjAuMTc5MzMzMzMzMzMzMzMzMzQiIGRhdGEtYXhpcz0ieSI+PHRpdGxlPuafrOWflOWvqO+8mjQg55m+5LiH5YWDPC90aXRsZT48L3JlY3Q+PHRleHQgeD0iNDkxLjU1MCIgeT0iNjcuODg4IiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBjbGFzcz0idmFsdWUiID4rNDwvdGV4dD48dGV4dCB4PSI0OTEuNTUwIiB5PSIzMjguMDAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBjbGFzcz0iY2F0ZWdvcnkiID7mn6zln5Tlr6g8L3RleHQ+PGxpbmUgeDE9IjUxMi44OTQiIHkxPSI3Ni44ODgiIHgyPSI1MzYuOTA2IiB5Mj0iNzYuODg4IiBzdHJva2U9IiNENkQ4RDUiIHN0cm9rZS1kYXNoYXJyYXk9IjMgMyIvPjxyZWN0IHg9IjUzNi45MDYiIHk9Ijc2LjUyOSIgd2lkdGg9IjQyLjY4OCIgaGVpZ2h0PSIwLjM1OSIgZmlsbD0iIzQwNEE0OCIgdGFiaW5kZXg9IjAiIHJvbGU9ImltZyIgYXJpYS1sYWJlbD0i5paw5Yqg5Z2h77yaMiDnmb7kuIflhYMiIGRhdGEtdmFsdWU9IjIuMCIgZGF0YS1zdGFydD0iMTI3Mi4wIiBkYXRhLWVuZD0iMTI3NC4wIiBkYXRhLXNjYWxlPSIwLjE3OTMzMzMzMzMzMzMzMzM0IiBkYXRhLWF4aXM9InkiPjx0aXRsZT7mlrDliqDlnaHvvJoyIOeZvuS4h+WFgzwvdGl0bGU+PC9yZWN0Pjx0ZXh0IHg9IjU1OC4yNTAiIHk9IjY3LjUyOSIgdGV4dC1hbmNob3I9Im1pZGRsZSIgY2xhc3M9InZhbHVlIiA+KzI8L3RleHQ+PHRleHQgeD0iNTU4LjI1MCIgeT0iMzI4LjAwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgY2xhc3M9ImNhdGVnb3J5IiA+5paw5Yqg5Z2hPC90ZXh0PjxsaW5lIHgxPSI1NzkuNTk0IiB5MT0iNzYuNTI5IiB4Mj0iNjAzLjYwNiIgeTI9Ijc2LjUyOSIgc3Ryb2tlPSIjRDZEOEQ1IiBzdHJva2UtZGFzaGFycmF5PSIzIDMiLz48cmVjdCB4PSI2MDMuNjA2IiB5PSI3Ni41MjkiIHdpZHRoPSI0Mi42ODgiIGhlaWdodD0iMC41MzgiIGZpbGw9IiM2RTYyNUUiIHRhYmluZGV4PSIwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IuiAgeaMne+8mi0zIOeZvuS4h+WFgyIgZGF0YS12YWx1ZT0iLTMuMCIgZGF0YS1zdGFydD0iMTI3NC4wIiBkYXRhLWVuZD0iMTI3MS4wIiBkYXRhLXNjYWxlPSIwLjE3OTMzMzMzMzMzMzMzMzM0IiBkYXRhLWF4aXM9InkiPjx0aXRsZT7ogIHmjJ3vvJotMyDnmb7kuIflhYM8L3RpdGxlPjwvcmVjdD48dGV4dCB4PSI2MjQuOTUwIiB5PSI2Ny41MjkiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGNsYXNzPSJ2YWx1ZSIgPi0zPC90ZXh0Pjx0ZXh0IHg9IjYyNC45NTAiIHk9IjMyOC4wMDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGNsYXNzPSJjYXRlZ29yeSIgPuiAgeaMnTwvdGV4dD48bGluZSB4MT0iNjQ2LjI5NCIgeTE9Ijc3LjA2NyIgeDI9IjY3MC4zMDYiIHkyPSI3Ny4wNjciIHN0cm9rZT0iI0Q2RDhENSIgc3Ryb2tlLWRhc2hhcnJheT0iMyAzIi8+PHJlY3QgeD0iNjcwLjMwNiIgeT0iNzcuMDY3IiB3aWR0aD0iNDIuNjg4IiBoZWlnaHQ9IjIyNy45MzMiIGZpbGw9IiMyNTI3MjciIHRhYmluZGV4PSIwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IuacrOacn++8mjEsMjcxIOeZvuS4h+WFgyIgZGF0YS12YWx1ZT0iMTI3MS4wIiBkYXRhLXN0YXJ0PSIwIiBkYXRhLWVuZD0iMTI3MS4wIiBkYXRhLXNjYWxlPSIwLjE3OTMzMzMzMzMzMzMzMzM0IiBkYXRhLWF4aXM9InkiPjx0aXRsZT7mnKzmnJ/vvJoxLDI3MSDnmb7kuIflhYM8L3RpdGxlPjwvcmVjdD48dGV4dCB4PSI2OTEuNjUwIiB5PSI2OC4wNjciIHRleHQtYW5jaG9yPSJtaWRkbGUiIGNsYXNzPSJ2YWx1ZSIgPjEsMjcxPC90ZXh0Pjx0ZXh0IHg9IjY5MS42NTAiIHk9IjMyOC4wMDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGNsYXNzPSJjYXRlZ29yeSIgPuacrOacnzwvdGV4dD48L3N2Zz4=" download="growth-contribution.svg">营业额增量 SVG</a><a href="data:image/svg+xml;charset=utf-8;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA3NjAgNDcyIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9Iui3neebruagh+S7jeW3riAxMTQg55m+5LiH5YWD44CC5oyJ5bCa6ZyA6L+96LW255qE6YeR6aKd5o6S5bqP77yM5YWI5qC45p+l5ZOq5Lqb55uu5qCH5beu6aKd77yf44CC55m+5LiH5YWD44CC5a6M5pW05pWw5YC86KeB5ZCM5rqQ5pWw5o2u6KGo44CCIiBjbGFzcz0iZGVza3RvcC1zdmciPjxzdHlsZT50ZXh0e2ZvbnQtZmFtaWx5OkFyaWFsLCJNaWNyb3NvZnQgWWFIZWkiLHNhbnMtc2VyaWY7Zm9udC1zaXplOjE0cHg7ZmlsbDojMjUyNzI3fS50aWNre2ZpbGw6IzYyNjU2NX0udmFsdWUsLmxlZ2VuZHtmb250LXdlaWdodDo2MDB9PC9zdHlsZT48ZGVzYz7mnaXmupDvvJrni6znq4vmnoTpgKDnmoTmvJTnpLrmlbDmja7vvIzkuI3ku6PooajnnJ/lrp7nu4/okKXnirblhrXvvJvmnJ/pl7TvvJoyMDI25bm0MTDmnIjlr7nmr5QyMDI15bm0MTDmnIjvvIzlkIzluIHnp43npLrmhI/vvJvojIPlm7TvvJrlhavkuKrnpLrmhI/luILlnLrlhajph4/okKXkuJrpop3vvJvlkIzlupfmjIfmoIfkuLrkuKTmnJ/lnYfokKXkuJrnmoTnm7jlkIzpl6jlupfmoLfmnKzvvIzljZXliJfogIzkuI3nlKjkuo7mgLvnm5jliqDmgLvvvJvljZXkvY3vvJrnmb7kuIflhYPjgILnvLrlpLHlgLzmnKrmm7/mjaLkuLrpm7bjgII8L2Rlc2M+PG1ldGFkYXRhIGlkPSJjaGFydC1zb3VyY2UiPnsmcXVvdDtpZCZxdW90OzomcXVvdDt0YXJnZXQtZ2FwJnF1b3Q7LCZxdW90O2tpbmQmcXVvdDs6JnF1b3Q7YmFyJnF1b3Q7LCZxdW90O25vdGUmcXVvdDs6JnF1b3Q75beu6aKdPeebruagh+KIkuacrOacn+iQpeS4mumine+8m+ato+aVsOS4uuW+hei/vei1tu+8jOi0n+aVsOS4uui2hemineOAguaMiemHkeminemZjeW6j++8jOacquefpee9ruWQjuOAgumHkemineaOkuW6j+S4jeS7o+ihqOaKleWFpeS8mOWFiOe6p++8m+acque7meWumuWJqeS9meaXtumXtOOAgei1hOa6kOWSjOWPr+i/veWbnuaAp+OAgiZxdW90OywmcXVvdDtwZXJmb3JtYW5jZV9kaXJlY3Rpb24mcXVvdDs6JnF1b3Q7bG93ZXImcXVvdDssJnF1b3Q7cGVyaW9kJnF1b3Q7OiZxdW90OzIwMjblubQxMOaciOWvueavlDIwMjXlubQxMOaciO+8jOWQjOW4geenjeekuuaEjyZxdW90OywmcXVvdDtxdWVzdGlvbiZxdW90OzomcXVvdDvmjInlsJrpnIDov73otbbnmoTph5Hpop3mjpLluo/vvIzlhYjmoLjmn6Xlk6rkupvnm67moIflt67pop3vvJ8mcXVvdDssJnF1b3Q7cm93cyZxdW90OzpbeyZxdW90O2hpZ2hsaWdodCZxdW90Ozp0cnVlLCZxdW90O2xhYmVsJnF1b3Q7OiZxdW90O+WNsOWwvCZxdW90OywmcXVvdDt2YWx1ZSZxdW90Ozo2MC4wfSx7JnF1b3Q7aGlnaGxpZ2h0JnF1b3Q7OmZhbHNlLCZxdW90O2xhYmVsJnF1b3Q7OiZxdW90O+i2iuWNlyZxdW90OywmcXVvdDt2YWx1ZSZxdW90OzoyMC4wfSx7JnF1b3Q7aGlnaGxpZ2h0JnF1b3Q7OmZhbHNlLCZxdW90O2xhYmVsJnF1b3Q7OiZxdW90O+azsOWbvSZxdW90OywmcXVvdDt2YWx1ZSZxdW90OzoxOC4wfSx7JnF1b3Q7aGlnaGxpZ2h0JnF1b3Q7OmZhbHNlLCZxdW90O2xhYmVsJnF1b3Q7OiZxdW90O+iAgeaMnSZxdW90OywmcXVvdDt2YWx1ZSZxdW90Ozo1LjB9LHsmcXVvdDtoaWdobGlnaHQmcXVvdDs6ZmFsc2UsJnF1b3Q7bGFiZWwmcXVvdDs6JnF1b3Q75p+s5Z+U5a+oJnF1b3Q7LCZxdW90O3ZhbHVlJnF1b3Q7OjQuMH0seyZxdW90O2hpZ2hsaWdodCZxdW90OzpmYWxzZSwmcXVvdDtsYWJlbCZxdW90OzomcXVvdDvmlrDliqDlnaEmcXVvdDssJnF1b3Q7dmFsdWUmcXVvdDs6My4wfSx7JnF1b3Q7aGlnaGxpZ2h0JnF1b3Q7OmZhbHNlLCZxdW90O2xhYmVsJnF1b3Q7OiZxdW90O+iPsuW+i+WuviZxdW90OywmcXVvdDt2YWx1ZSZxdW90OzoyLjB9LHsmcXVvdDtoaWdobGlnaHQmcXVvdDs6ZmFsc2UsJnF1b3Q7bGFiZWwmcXVvdDs6JnF1b3Q76ams5p2l6KW/5LqaJnF1b3Q7LCZxdW90O3ZhbHVlJnF1b3Q7OjIuMH1dLCZxdW90O3Njb3BlJnF1b3Q7OiZxdW90O+WFq+S4quekuuaEj+W4guWcuuWFqOmHj+iQpeS4mumine+8m+WQjOW6l+aMh+agh+S4uuS4pOacn+Wdh+iQpeS4mueahOebuOWQjOmXqOW6l+agt+acrO+8jOWNleWIl+iAjOS4jeeUqOS6juaAu+ebmOWKoOaAuyZxdW90OywmcXVvdDtzb3VyY2UmcXVvdDs6JnF1b3Q754us56uL5p6E6YCg55qE5ryU56S65pWw5o2u77yM5LiN5Luj6KGo55yf5a6e57uP6JCl54q25Ya1JnF1b3Q7LCZxdW90O3RpdGxlJnF1b3Q7OiZxdW90O+i3neebruagh+S7jeW3riAxMTQg55m+5LiH5YWDJnF1b3Q7LCZxdW90O3VuaXQmcXVvdDs6JnF1b3Q755m+5LiH5YWDJnF1b3Q7fTwvbWV0YWRhdGE+PHRpdGxlPui3neebruagh+S7jeW3riAxMTQg55m+5LiH5YWD44CC5oyJ5bCa6ZyA6L+96LW255qE6YeR6aKd5o6S5bqP77yM5YWI5qC45p+l5ZOq5Lqb55uu5qCH5beu6aKd77yf44CC55m+5LiH5YWD44CC5a6M5pW05pWw5YC86KeB5ZCM5rqQ5pWw5o2u6KGo44CCPC90aXRsZT48bGluZSB4MT0iMjA1LjAwMCIgeTE9IjI5LjAwMCIgeDI9IjIwNS4wMDAiIHkyPSI0MzQuMDAwIiBzdHJva2U9IiNENkQ4RDUiIHN0cm9rZS1kYXNoYXJyYXk9IiIvPjx0ZXh0IHg9IjIwNS4wMDAiIHk9IjQ2MC4wMDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGNsYXNzPSJ0aWNrIiA+MDwvdGV4dD48dGV4dCB4PSIxOTMuMDAwIiB5PSI1MS4wMDAiIHRleHQtYW5jaG9yPSJlbmQiIGNsYXNzPSJjYXRlZ29yeSIgPuWNsOWwvDwvdGV4dD48cmVjdCB4PSIyMDUuMDAwIiB5PSIzOC4wMDAiIHdpZHRoPSI0NDIuNzI3IiBoZWlnaHQ9IjIxLjAwMCIgZmlsbD0iIzkyM0MzOCIgdGFiaW5kZXg9IjAiIHJvbGU9ImltZyIgYXJpYS1sYWJlbD0i5Y2w5bC877yaNjAg55m+5LiH5YWDIiBkYXRhLXZhbHVlPSI2MC4wIiBkYXRhLXN0YXJ0PSIwIiBkYXRhLWVuZD0iNjAuMCIgZGF0YS1zY2FsZT0iNy4zNzg3ODc4Nzg3ODc4NzkiIGRhdGEtYXhpcz0ieCI+PHRpdGxlPuWNsOWwvO+8mjYwIOeZvuS4h+WFgzwvdGl0bGU+PC9yZWN0Pjx0ZXh0IHg9Ijc1Ni4wMDAiIHk9IjU0LjAwMCIgdGV4dC1hbmNob3I9ImVuZCIgY2xhc3M9InZhbHVlIiA+NjA8L3RleHQ+PHRleHQgeD0iMTkzLjAwMCIgeT0iMTAwLjAwMCIgdGV4dC1hbmNob3I9ImVuZCIgY2xhc3M9ImNhdGVnb3J5IiA+6LaK5Y2XPC90ZXh0PjxyZWN0IHg9IjIwNS4wMDAiIHk9Ijg3LjAwMCIgd2lkdGg9IjE0Ny41NzYiIGhlaWdodD0iMjEuMDAwIiBmaWxsPSIjN0E4MDgyIiB0YWJpbmRleD0iMCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSLotorljZfvvJoyMCDnmb7kuIflhYMiIGRhdGEtdmFsdWU9IjIwLjAiIGRhdGEtc3RhcnQ9IjAiIGRhdGEtZW5kPSIyMC4wIiBkYXRhLXNjYWxlPSI3LjM3ODc4Nzg3ODc4Nzg3OSIgZGF0YS1heGlzPSJ4Ij48dGl0bGU+6LaK5Y2X77yaMjAg55m+5LiH5YWDPC90aXRsZT48L3JlY3Q+PHRleHQgeD0iNzU2LjAwMCIgeT0iMTAzLjAwMCIgdGV4dC1hbmNob3I9ImVuZCIgY2xhc3M9InZhbHVlIiA+MjA8L3RleHQ+PHRleHQgeD0iMTkzLjAwMCIgeT0iMTQ5LjAwMCIgdGV4dC1hbmNob3I9ImVuZCIgY2xhc3M9ImNhdGVnb3J5IiA+5rOw5Zu9PC90ZXh0PjxyZWN0IHg9IjIwNS4wMDAiIHk9IjEzNi4wMDAiIHdpZHRoPSIxMzIuODE4IiBoZWlnaHQ9IjIxLjAwMCIgZmlsbD0iIzdBODA4MiIgdGFiaW5kZXg9IjAiIHJvbGU9ImltZyIgYXJpYS1sYWJlbD0i5rOw5Zu977yaMTgg55m+5LiH5YWDIiBkYXRhLXZhbHVlPSIxOC4wIiBkYXRhLXN0YXJ0PSIwIiBkYXRhLWVuZD0iMTguMCIgZGF0YS1zY2FsZT0iNy4zNzg3ODc4Nzg3ODc4NzkiIGRhdGEtYXhpcz0ieCI+PHRpdGxlPuazsOWbve+8mjE4IOeZvuS4h+WFgzwvdGl0bGU+PC9yZWN0Pjx0ZXh0IHg9Ijc1Ni4wMDAiIHk9IjE1Mi4wMDAiIHRleHQtYW5jaG9yPSJlbmQiIGNsYXNzPSJ2YWx1ZSIgPjE4PC90ZXh0Pjx0ZXh0IHg9IjE5My4wMDAiIHk9IjE5OC4wMDAiIHRleHQtYW5jaG9yPSJlbmQiIGNsYXNzPSJjYXRlZ29yeSIgPuiAgeaMnTwvdGV4dD48cmVjdCB4PSIyMDUuMDAwIiB5PSIxODUuMDAwIiB3aWR0aD0iMzYuODk0IiBoZWlnaHQ9IjIxLjAwMCIgZmlsbD0iIzdBODA4MiIgdGFiaW5kZXg9IjAiIHJvbGU9ImltZyIgYXJpYS1sYWJlbD0i6ICB5oyd77yaNSDnmb7kuIflhYMiIGRhdGEtdmFsdWU9IjUuMCIgZGF0YS1zdGFydD0iMCIgZGF0YS1lbmQ9IjUuMCIgZGF0YS1zY2FsZT0iNy4zNzg3ODc4Nzg3ODc4NzkiIGRhdGEtYXhpcz0ieCI+PHRpdGxlPuiAgeaMne+8mjUg55m+5LiH5YWDPC90aXRsZT48L3JlY3Q+PHRleHQgeD0iNzU2LjAwMCIgeT0iMjAxLjAwMCIgdGV4dC1hbmNob3I9ImVuZCIgY2xhc3M9InZhbHVlIiA+NTwvdGV4dD48dGV4dCB4PSIxOTMuMDAwIiB5PSIyNDcuMDAwIiB0ZXh0LWFuY2hvcj0iZW5kIiBjbGFzcz0iY2F0ZWdvcnkiID7mn6zln5Tlr6g8L3RleHQ+PHJlY3QgeD0iMjA1LjAwMCIgeT0iMjM0LjAwMCIgd2lkdGg9IjI5LjUxNSIgaGVpZ2h0PSIyMS4wMDAiIGZpbGw9IiM3QTgwODIiIHRhYmluZGV4PSIwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IuafrOWflOWvqO+8mjQg55m+5LiH5YWDIiBkYXRhLXZhbHVlPSI0LjAiIGRhdGEtc3RhcnQ9IjAiIGRhdGEtZW5kPSI0LjAiIGRhdGEtc2NhbGU9IjcuMzc4Nzg3ODc4Nzg3ODc5IiBkYXRhLWF4aXM9IngiPjx0aXRsZT7mn6zln5Tlr6jvvJo0IOeZvuS4h+WFgzwvdGl0bGU+PC9yZWN0Pjx0ZXh0IHg9Ijc1Ni4wMDAiIHk9IjI1MC4wMDAiIHRleHQtYW5jaG9yPSJlbmQiIGNsYXNzPSJ2YWx1ZSIgPjQ8L3RleHQ+PHRleHQgeD0iMTkzLjAwMCIgeT0iMjk2LjAwMCIgdGV4dC1hbmNob3I9ImVuZCIgY2xhc3M9ImNhdGVnb3J5IiA+5paw5Yqg5Z2hPC90ZXh0PjxyZWN0IHg9IjIwNS4wMDAiIHk9IjI4My4wMDAiIHdpZHRoPSIyMi4xMzYiIGhlaWdodD0iMjEuMDAwIiBmaWxsPSIjN0E4MDgyIiB0YWJpbmRleD0iMCIgcm9sZT0iaW1nIiBhcmlhLWxhYmVsPSLmlrDliqDlnaHvvJozIOeZvuS4h+WFgyIgZGF0YS12YWx1ZT0iMy4wIiBkYXRhLXN0YXJ0PSIwIiBkYXRhLWVuZD0iMy4wIiBkYXRhLXNjYWxlPSI3LjM3ODc4Nzg3ODc4Nzg3OSIgZGF0YS1heGlzPSJ4Ij48dGl0bGU+5paw5Yqg5Z2h77yaMyDnmb7kuIflhYM8L3RpdGxlPjwvcmVjdD48dGV4dCB4PSI3NTYuMDAwIiB5PSIyOTkuMDAwIiB0ZXh0LWFuY2hvcj0iZW5kIiBjbGFzcz0idmFsdWUiID4zPC90ZXh0Pjx0ZXh0IHg9IjE5My4wMDAiIHk9IjM0NS4wMDAiIHRleHQtYW5jaG9yPSJlbmQiIGNsYXNzPSJjYXRlZ29yeSIgPuiPsuW+i+WuvjwvdGV4dD48cmVjdCB4PSIyMDUuMDAwIiB5PSIzMzIuMDAwIiB3aWR0aD0iMTQuNzU4IiBoZWlnaHQ9IjIxLjAwMCIgZmlsbD0iIzdBODA4MiIgdGFiaW5kZXg9IjAiIHJvbGU9ImltZyIgYXJpYS1sYWJlbD0i6I+y5b6L5a6+77yaMiDnmb7kuIflhYMiIGRhdGEtdmFsdWU9IjIuMCIgZGF0YS1zdGFydD0iMCIgZGF0YS1lbmQ9IjIuMCIgZGF0YS1zY2FsZT0iNy4zNzg3ODc4Nzg3ODc4NzkiIGRhdGEtYXhpcz0ieCI+PHRpdGxlPuiPsuW+i+Wuvu+8mjIg55m+5LiH5YWDPC90aXRsZT48L3JlY3Q+PHRleHQgeD0iNzU2LjAwMCIgeT0iMzQ4LjAwMCIgdGV4dC1hbmNob3I9ImVuZCIgY2xhc3M9InZhbHVlIiA+MjwvdGV4dD48dGV4dCB4PSIxOTMuMDAwIiB5PSIzOTQuMDAwIiB0ZXh0LWFuY2hvcj0iZW5kIiBjbGFzcz0iY2F0ZWdvcnkiID7pqazmnaXopb/kupo8L3RleHQ+PHJlY3QgeD0iMjA1LjAwMCIgeT0iMzgxLjAwMCIgd2lkdGg9IjE0Ljc1OCIgaGVpZ2h0PSIyMS4wMDAiIGZpbGw9IiM3QTgwODIiIHRhYmluZGV4PSIwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IumprOadpeilv+S6mu+8mjIg55m+5LiH5YWDIiBkYXRhLXZhbHVlPSIyLjAiIGRhdGEtc3RhcnQ9IjAiIGRhdGEtZW5kPSIyLjAiIGRhdGEtc2NhbGU9IjcuMzc4Nzg3ODc4Nzg3ODc5IiBkYXRhLWF4aXM9IngiPjx0aXRsZT7pqazmnaXopb/kuprvvJoyIOeZvuS4h+WFgzwvdGl0bGU+PC9yZWN0Pjx0ZXh0IHg9Ijc1Ni4wMDAiIHk9IjM5Ny4wMDAiIHRleHQtYW5jaG9yPSJlbmQiIGNsYXNzPSJ2YWx1ZSIgPjI8L3RleHQ+PC9zdmc+" download="target-gap.svg">各市场差额 SVG</a><a href="data:image/svg+xml;charset=utf-8;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA3NjAgMzYwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IjIg5Liq5biC5Zy65Ye6546w5oC76aKd5aKe6ZW/44CB5ZCM5bqX5LiL6ZmN44CC5oC755uY5aKe6ZW/5piv5ZCm5LiO5ZCM5bqX6KGo546w5ZCM5pe25pS55ZaE77yf44CCJeOAguWujOaVtOaVsOWAvOingeWQjOa6kOaVsOaNruihqOOAgiIgY2xhc3M9ImRlc2t0b3Atc3ZnIj48c3R5bGU+dGV4dHtmb250LWZhbWlseTpBcmlhbCwiTWljcm9zb2Z0IFlhSGVpIixzYW5zLXNlcmlmO2ZvbnQtc2l6ZToxNHB4O2ZpbGw6IzI1MjcyN30udGlja3tmaWxsOiM2MjY1NjV9LnZhbHVlLC5sZWdlbmR7Zm9udC13ZWlnaHQ6NjAwfTwvc3R5bGU+PGRlc2M+5p2l5rqQ77ya54us56uL5p6E6YCg55qE5ryU56S65pWw5o2u77yM5LiN5Luj6KGo55yf5a6e57uP6JCl54q25Ya177yb5pyf6Ze077yaMjAyNuW5tDEw5pyI5a+55q+UMjAyNeW5tDEw5pyI77yM5ZCM5biB56eN56S65oSP77yb6IyD5Zu077ya5YWr5Liq56S65oSP5biC5Zy65YWo6YeP6JCl5Lia6aKd77yb5ZCM5bqX5oyH5qCH5Li65Lik5pyf5Z2H6JCl5Lia55qE55u45ZCM6Zeo5bqX5qC35pys77yM5Y2V5YiX6ICM5LiN55So5LqO5oC755uY5Yqg5oC777yb5Y2V5L2N77yaJeOAgue8uuWkseWAvOacquabv+aNouS4uumbtuOAgjwvZGVzYz48bWV0YWRhdGEgaWQ9ImNoYXJ0LXNvdXJjZSI+eyZxdW90O2lkJnF1b3Q7OiZxdW90O2dyb3d0aC1zYW1lLXN0b3JlJnF1b3Q7LCZxdW90O2tpbmQmcXVvdDs6JnF1b3Q7c2NhdHRlciZxdW90OywmcXVvdDtsYWJlbF9leHRyZW1lcyZxdW90OzpmYWxzZSwmcXVvdDtub3RlJnF1b3Q7OiZxdW90O+acieaViOaIkOWvueiusOW9lSA4LzjjgILmqKrovbQ9KOacrOacn8O35LiK5pyf4oiSMSnDlzEwMO+8m+S4iuacn+S4ujDmiJbmnKrnn6Xml7bkuI3orqHnrpfjgILnurXovbTmsr/nlKjmupDlrZfmrrUgc2FtZVN0b3JlR3Jvd3Ro77yM5Y2V5L2N5Li6JeOAguWujOaVtOaVsOWAvOS/neeVmeWcqOa0vueUn+WbvuihqOaVsOaNruWSjOWOn+Wni+a6kOihqOS4reOAgiZxdW90OywmcXVvdDtwZXJpb2QmcXVvdDs6JnF1b3Q7MjAyNuW5tDEw5pyI5a+55q+UMjAyNeW5tDEw5pyI77yM5ZCM5biB56eN56S65oSPJnF1b3Q7LCZxdW90O3F1ZXN0aW9uJnF1b3Q7OiZxdW90O+aAu+ebmOWinumVv+aYr+WQpuS4juWQjOW6l+ihqOeOsOWQjOaXtuaUueWWhO+8nyZxdW90OywmcXVvdDtyb3dzJnF1b3Q7Olt7JnF1b3Q7aGlnaGxpZ2h0JnF1b3Q7OmZhbHNlLCZxdW90O2xhYmVsJnF1b3Q7OiZxdW90O+i2iuWNlyZxdW90OywmcXVvdDt4JnF1b3Q7OjIxLjA1MjYzMTU3ODk0NzM2NiwmcXVvdDt5JnF1b3Q7OjR9LHsmcXVvdDtoaWdobGlnaHQmcXVvdDs6dHJ1ZSwmcXVvdDtsYWJlbCZxdW90OzomcXVvdDvljbDlsLwmcXVvdDssJnF1b3Q7eCZxdW90OzoxMy4zMzMzMzMzMzMzMzMzMzQsJnF1b3Q7eSZxdW90OzotNn0seyZxdW90O2hpZ2hsaWdodCZxdW90OzpmYWxzZSwmcXVvdDtsYWJlbCZxdW90OzomcXVvdDvms7Dlm70mcXVvdDssJnF1b3Q7eCZxdW90OzoyMC4wLCZxdW90O3kmcXVvdDs6Mn0seyZxdW90O2hpZ2hsaWdodCZxdW90OzpmYWxzZSwmcXVvdDtsYWJlbCZxdW90OzomcXVvdDvpqazmnaXopb/kupomcXVvdDssJnF1b3Q7eCZxdW90OzoyMC4wLCZxdW90O3kmcXVvdDs6NX0seyZxdW90O2hpZ2hsaWdodCZxdW90OzpmYWxzZSwmcXVvdDtsYWJlbCZxdW90OzomcXVvdDvoj7Llvovlrr4mcXVvdDssJnF1b3Q7eCZxdW90OzozMC4wLCZxdW90O3kmcXVvdDs6OH0seyZxdW90O2hpZ2hsaWdodCZxdW90Ozp0cnVlLCZxdW90O2xhYmVsJnF1b3Q7OiZxdW90O+aWsOWKoOWdoSZxdW90OywmcXVvdDt4JnF1b3Q7OjUuMCwmcXVvdDt5JnF1b3Q7Oi0yfSx7JnF1b3Q7aGlnaGxpZ2h0JnF1b3Q7OmZhbHNlLCZxdW90O2xhYmVsJnF1b3Q7OiZxdW90O+iAgeaMnSZxdW90OywmcXVvdDt4JnF1b3Q7Oi0xMC4wLCZxdW90O3kmcXVvdDs6LTh9LHsmcXVvdDtoaWdobGlnaHQmcXVvdDs6ZmFsc2UsJnF1b3Q7bGFiZWwmcXVvdDs6JnF1b3Q75p+s5Z+U5a+oJnF1b3Q7LCZxdW90O3gmcXVvdDs6MjAuMCwmcXVvdDt5JnF1b3Q7OjF9XSwmcXVvdDtzY29wZSZxdW90OzomcXVvdDvlhavkuKrnpLrmhI/luILlnLrlhajph4/okKXkuJrpop3vvJvlkIzlupfmjIfmoIfkuLrkuKTmnJ/lnYfokKXkuJrnmoTnm7jlkIzpl6jlupfmoLfmnKzvvIzljZXliJfogIzkuI3nlKjkuo7mgLvnm5jliqDmgLsmcXVvdDssJnF1b3Q7c291cmNlJnF1b3Q7OiZxdW90O+eLrOeri+aehOmAoOeahOa8lOekuuaVsOaNru+8jOS4jeS7o+ihqOecn+Wunue7j+iQpeeKtuWGtSZxdW90OywmcXVvdDt0aXRsZSZxdW90OzomcXVvdDsyIOS4quW4guWcuuWHuueOsOaAu+mineWinumVv+OAgeWQjOW6l+S4i+mZjSZxdW90OywmcXVvdDt1bml0JnF1b3Q7OiZxdW90OyUmcXVvdDssJnF1b3Q7eF91bml0JnF1b3Q7OiZxdW90O+WFqOmHj+iQpeS4mumineWQjOavlO+8iCXvvIkmcXVvdDssJnF1b3Q7eV91bml0JnF1b3Q7OiZxdW90O+WQjOW6l+iQpeS4mumineWQjOavlO+8iCXvvIkmcXVvdDt9PC9tZXRhZGF0YT48dGl0bGU+MiDkuKrluILlnLrlh7rnjrDmgLvpop3lop7plb/jgIHlkIzlupfkuIvpmY3jgILmgLvnm5jlop7plb/mmK/lkKbkuI7lkIzlupfooajnjrDlkIzml7bmlLnlloTvvJ/jgIIl44CC5a6M5pW05pWw5YC86KeB5ZCM5rqQ5pWw5o2u6KGo44CCPC90aXRsZT48bGluZSB4MT0iNTguMDAwIiB5MT0iMzA1LjAwMCIgeDI9IjcyNS4wMDAiIHkyPSIzMDUuMDAwIiBzdHJva2U9IiNENkQ4RDUiIHN0cm9rZS1kYXNoYXJyYXk9IiIvPjx0ZXh0IHg9IjUwLjAwMCIgeT0iMzA5LjAwMCIgdGV4dC1hbmNob3I9ImVuZCIgY2xhc3M9InRpY2siID4tMTA8L3RleHQ+PGxpbmUgeDE9IjU4LjAwMCIgeTE9IjIzNy43NTAiIHgyPSI3MjUuMDAwIiB5Mj0iMjM3Ljc1MCIgc3Ryb2tlPSIjRDZEOEQ1IiBzdHJva2UtZGFzaGFycmF5PSIiLz48dGV4dCB4PSI1MC4wMDAiIHk9IjI0MS43NTAiIHRleHQtYW5jaG9yPSJlbmQiIGNsYXNzPSJ0aWNrIiA+LTU8L3RleHQ+PGxpbmUgeDE9IjU4LjAwMCIgeTE9IjE3MC41MDAiIHgyPSI3MjUuMDAwIiB5Mj0iMTcwLjUwMCIgc3Ryb2tlPSIjRDZEOEQ1IiBzdHJva2UtZGFzaGFycmF5PSIiLz48dGV4dCB4PSI1MC4wMDAiIHk9IjE3NC41MDAiIHRleHQtYW5jaG9yPSJlbmQiIGNsYXNzPSJ0aWNrIiA+MDwvdGV4dD48bGluZSB4MT0iNTguMDAwIiB5MT0iMTAzLjI1MCIgeDI9IjcyNS4wMDAiIHkyPSIxMDMuMjUwIiBzdHJva2U9IiNENkQ4RDUiIHN0cm9rZS1kYXNoYXJyYXk9IiIvPjx0ZXh0IHg9IjUwLjAwMCIgeT0iMTA3LjI1MCIgdGV4dC1hbmNob3I9ImVuZCIgY2xhc3M9InRpY2siID41PC90ZXh0PjxsaW5lIHgxPSI1OC4wMDAiIHkxPSIzNi4wMDAiIHgyPSI3MjUuMDAwIiB5Mj0iMzYuMDAwIiBzdHJva2U9IiNENkQ4RDUiIHN0cm9rZS1kYXNoYXJyYXk9IiIvPjx0ZXh0IHg9IjUwLjAwMCIgeT0iNDAuMDAwIiB0ZXh0LWFuY2hvcj0iZW5kIiBjbGFzcz0idGljayIgPjEwPC90ZXh0Pjx0ZXh0IHg9IjU4LjAwMCIgeT0iMzMwLjAwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgY2xhc3M9InRpY2siID4tMTQ8L3RleHQ+PHRleHQgeD0iMjgwLjMzMyIgeT0iMzMwLjAwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgY2xhc3M9InRpY2siID4yPC90ZXh0Pjx0ZXh0IHg9IjUwMi42NjciIHk9IjMzMC4wMDAiIHRleHQtYW5jaG9yPSJtaWRkbGUiIGNsYXNzPSJ0aWNrIiA+MTg8L3RleHQ+PHRleHQgeD0iNzI1LjAwMCIgeT0iMzMwLjAwMCIgdGV4dC1hbmNob3I9Im1pZGRsZSIgY2xhc3M9InRpY2siID4zNDwvdGV4dD48Y2lyY2xlIGN4PSI1NDUuMDg2IiBjeT0iMTE2LjcwMCIgcj0iNSIgZmlsbD0iIzkyM0MzOCIgc3Ryb2tlPSIjRkZGRkZGIiBzdHJva2Utd2lkdGg9IjEiIHRhYmluZGV4PSIwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9Iui2iuWNl++8mjIxLjA1MjYzMTU3ODk0NzM2NiDlhajph4/okKXkuJrpop3lkIzmr5TvvIgl77yJ77yMNCDlkIzlupfokKXkuJrpop3lkIzmr5TvvIgl77yJIj48dGl0bGU+6LaK5Y2X77yaMjEuMDUyNjMxNTc4OTQ3MzY2IOWFqOmHj+iQpeS4mumineWQjOavlO+8iCXvvInvvIw0IOWQjOW6l+iQpeS4mumineWQjOavlO+8iCXvvIk8L3RpdGxlPjwvY2lyY2xlPjxjaXJjbGUgY3g9IjQzNy44MTkiIGN5PSIyNTEuMjAwIiByPSI1IiBmaWxsPSIjOTIzQzM4IiBzdHJva2U9IiNGRkZGRkYiIHN0cm9rZS13aWR0aD0iMSIgdGFiaW5kZXg9IjAiIHJvbGU9ImltZyIgYXJpYS1sYWJlbD0i5Y2w5bC877yaMTMuMzMzMzMzMzMzMzMzMzM0IOWFqOmHj+iQpeS4mumineWQjOavlO+8iCXvvInvvIwtNiDlkIzlupfokKXkuJrpop3lkIzmr5TvvIgl77yJIj48dGl0bGU+5Y2w5bC877yaMTMuMzMzMzMzMzMzMzMzMzM0IOWFqOmHj+iQpeS4mumineWQjOavlO+8iCXvvInvvIwtNiDlkIzlupfokKXkuJrpop3lkIzmr5TvvIgl77yJPC90aXRsZT48L2NpcmNsZT48dGV4dCB4PSI0NDYuODE5IiB5PSIyNDAuMjAwIiB0ZXh0LWFuY2hvcj0ic3RhcnQiIGNsYXNzPSJ2YWx1ZSIgPuWNsOWwvCDCtyAtNjwvdGV4dD48Y2lyY2xlIGN4PSI1MzAuNDU4IiBjeT0iMTQzLjYwMCIgcj0iNSIgZmlsbD0iIzkyM0MzOCIgc3Ryb2tlPSIjRkZGRkZGIiBzdHJva2Utd2lkdGg9IjEiIHRhYmluZGV4PSIwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IuazsOWbve+8mjIwIOWFqOmHj+iQpeS4mumineWQjOavlO+8iCXvvInvvIwyIOWQjOW6l+iQpeS4mumineWQjOavlO+8iCXvvIkiPjx0aXRsZT7ms7Dlm73vvJoyMCDlhajph4/okKXkuJrpop3lkIzmr5TvvIgl77yJ77yMMiDlkIzlupfokKXkuJrpop3lkIzmr5TvvIgl77yJPC90aXRsZT48L2NpcmNsZT48Y2lyY2xlIGN4PSI1MzAuNDU4IiBjeT0iMTAzLjI1MCIgcj0iNSIgZmlsbD0iIzkyM0MzOCIgc3Ryb2tlPSIjRkZGRkZGIiBzdHJva2Utd2lkdGg9IjEiIHRhYmluZGV4PSIwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IumprOadpeilv+S6mu+8mjIwIOWFqOmHj+iQpeS4mumineWQjOavlO+8iCXvvInvvIw1IOWQjOW6l+iQpeS4mumineWQjOavlO+8iCXvvIkiPjx0aXRsZT7pqazmnaXopb/kuprvvJoyMCDlhajph4/okKXkuJrpop3lkIzmr5TvvIgl77yJ77yMNSDlkIzlupfokKXkuJrpop3lkIzmr5TvvIgl77yJPC90aXRsZT48L2NpcmNsZT48Y2lyY2xlIGN4PSI2NjkuNDE3IiBjeT0iNjIuOTAwIiByPSI1IiBmaWxsPSIjOTIzQzM4IiBzdHJva2U9IiNGRkZGRkYiIHN0cm9rZS13aWR0aD0iMSIgdGFiaW5kZXg9IjAiIHJvbGU9ImltZyIgYXJpYS1sYWJlbD0i6I+y5b6L5a6+77yaMzAg5YWo6YeP6JCl5Lia6aKd5ZCM5q+U77yIJe+8ie+8jDgg5ZCM5bqX6JCl5Lia6aKd5ZCM5q+U77yIJe+8iSI+PHRpdGxlPuiPsuW+i+Wuvu+8mjMwIOWFqOmHj+iQpeS4mumineWQjOavlO+8iCXvvInvvIw4IOWQjOW6l+iQpeS4mumineWQjOavlO+8iCXvvIk8L3RpdGxlPjwvY2lyY2xlPjxjaXJjbGUgY3g9IjMyMi4wMjEiIGN5PSIxOTcuNDAwIiByPSI1IiBmaWxsPSIjOTIzQzM4IiBzdHJva2U9IiNGRkZGRkYiIHN0cm9rZS13aWR0aD0iMSIgdGFiaW5kZXg9IjAiIHJvbGU9ImltZyIgYXJpYS1sYWJlbD0i5paw5Yqg5Z2h77yaNSDlhajph4/okKXkuJrpop3lkIzmr5TvvIgl77yJ77yMLTIg5ZCM5bqX6JCl5Lia6aKd5ZCM5q+U77yIJe+8iSI+PHRpdGxlPuaWsOWKoOWdoe+8mjUg5YWo6YeP6JCl5Lia6aKd5ZCM5q+U77yIJe+8ie+8jC0yIOWQjOW6l+iQpeS4mumineWQjOavlO+8iCXvvIk8L3RpdGxlPjwvY2lyY2xlPjx0ZXh0IHg9IjMzMS4wMjEiIHk9IjE4Ni40MDAiIHRleHQtYW5jaG9yPSJzdGFydCIgY2xhc3M9InZhbHVlIiA+5paw5Yqg5Z2hIMK3IC0yPC90ZXh0PjxjaXJjbGUgY3g9IjExMy41ODMiIGN5PSIyNzguMTAwIiByPSI1IiBmaWxsPSIjOTIzQzM4IiBzdHJva2U9IiNGRkZGRkYiIHN0cm9rZS13aWR0aD0iMSIgdGFiaW5kZXg9IjAiIHJvbGU9ImltZyIgYXJpYS1sYWJlbD0i6ICB5oyd77yaLTEwIOWFqOmHj+iQpeS4mumineWQjOavlO+8iCXvvInvvIwtOCDlkIzlupfokKXkuJrpop3lkIzmr5TvvIgl77yJIj48dGl0bGU+6ICB5oyd77yaLTEwIOWFqOmHj+iQpeS4mumineWQjOavlO+8iCXvvInvvIwtOCDlkIzlupfokKXkuJrpop3lkIzmr5TvvIgl77yJPC90aXRsZT48L2NpcmNsZT48Y2lyY2xlIGN4PSI1MzAuNDU4IiBjeT0iMTU3LjA1MCIgcj0iNSIgZmlsbD0iIzkyM0MzOCIgc3Ryb2tlPSIjRkZGRkZGIiBzdHJva2Utd2lkdGg9IjEiIHRhYmluZGV4PSIwIiByb2xlPSJpbWciIGFyaWEtbGFiZWw9IuafrOWflOWvqO+8mjIwIOWFqOmHj+iQpeS4mumineWQjOavlO+8iCXvvInvvIwxIOWQjOW6l+iQpeS4mumineWQjOavlO+8iCXvvIkiPjx0aXRsZT7mn6zln5Tlr6jvvJoyMCDlhajph4/okKXkuJrpop3lkIzmr5TvvIgl77yJ77yMMSDlkIzlupfokKXkuJrpop3lkIzmr5TvvIgl77yJPC90aXRsZT48L2NpcmNsZT48dGV4dCB4PSIzOTEuNTAwIiB5PSIzNTQuMDAwIiB0ZXh0LWFuY2hvcj0ibWlkZGxlIiBjbGFzcz0idGljayIgPuWFqOmHj+iQpeS4mumineWQjOavlO+8iCXvvIk8L3RleHQ+PHRleHQgeD0iNi4wMDAiIHk9IjE2LjAwMCIgdGV4dC1hbmNob3I9InN0YXJ0IiBjbGFzcz0idGljayIgPuWQjOW6l+iQpeS4mumineWQjOavlO+8iCXvvIk8L3RleHQ+PC9zdmc+" download="growth-same-store.svg">全量与同店营业额同比 SVG</a></div></details>
-    </main><script type="application/json" id="source-data">{"period":"2026年10月对比2025年10月，同币种示意","question":"总盘营业额增长时，哪些市场贡献大，哪些市场还需核查同店表现？","rows":[{"id":"VN","name":"越南","prior":380,"revenue":460,"sameStoreGrowth":4,"target":480},{"id":"ID","name":"印尼","prior":300,"revenue":340,"sameStoreGrowth":-6,"target":400},{"id":"TH","name":"泰国","prior":160,"revenue":192,"sameStoreGrowth":2,"target":210},{"id":"MY","name":"马来西亚","prior":90,"revenue":108,"sameStoreGrowth":5,"target":110},{"id":"PH","name":"菲律宾","prior":60,"revenue":78,"sameStoreGrowth":8,"target":80},{"id":"SG","name":"新加坡","prior":40,"revenue":42,"sameStoreGrowth":-2,"target":45},{"id":"LA","name":"老挝","prior":30,"revenue":27,"sameStoreGrowth":-8,"target":32},{"id":"KH","name":"柬埔寨","prior":20,"revenue":24,"sameStoreGrowth":1,"target":28}],"same_store_metric":"同店营业额","scope":"八个示意市场全量营业额；同店指标为两期均营业的相同门店样本，单列而不用于总盘加总","source":"独立构造的演示数据，不代表真实经营状况","synthetic":true,"title":"增长从哪里来，下一步看哪里？","unit":"百万元"}</script><script type="application/json" id="market-data">{"ID":{"attainment":85.0,"gap":"60 百万元","increment":"+40 百万元","name":"印尼","same":"-6%"},"KH":{"attainment":85.71428571428571,"gap":"4 百万元","increment":"+4 百万元","name":"柬埔寨","same":"+1%"},"LA":{"attainment":84.375,"gap":"5 百万元","increment":"-3 百万元","name":"老挝","same":"-8%"},"MY":{"attainment":98.18181818181819,"gap":"2 百万元","increment":"+18 百万元","name":"马来西亚","same":"+5%"},"PH":{"attainment":97.5,"gap":"2 百万元","increment":"+18 百万元","name":"菲律宾","same":"+8%"},"SG":{"attainment":93.33333333333333,"gap":"3 百万元","increment":"+2 百万元","name":"新加坡","same":"-2%"},"TH":{"attainment":91.42857142857143,"gap":"18 百万元","increment":"+32 百万元","name":"泰国","same":"+2%"},"VN":{"attainment":95.83333333333334,"gap":"20 百万元","increment":"+80 百万元","name":"越南","same":"+4%"}}</script><script>const slides = Array.from(document.querySelectorAll('[data-slide]'));
-const materials = document.getElementById('materials');
-document.querySelectorAll('a[href="#materials"]').forEach(a => a.addEventListener('click', () => { materials.open = true; }));
+</style>
+</head>
+<body data-format="report">
+<header class="masthead shell">
+  <a href="../../catalog.html" class="signature">见数<span>园区充电周报</span></a>
+  <nav aria-label="报告形式" class="format-nav">
+    <a href="brief.html" data-route="brief">一页简报</a>
+    <a href="report.html" data-route="report">连续报告</a>
+    <a href="slides.html" data-route="slides">16:9 演示</a>
+  </nav>
+  <div class="appearance">
+    <label>配色 <select id="theme"></select></label>
+    <label>风格 <select id="style"></select></label>
+  </div>
+</header>
+<main id="main" class="shell"></main>
+<footer class="shell report-footer">
+  <span id="source-note"></span>
+  <button id="data-open" aria-haspopup="dialog">核对原值</button>
+</footer>
+<dialog id="data-dialog" aria-labelledby="data-title">
+  <h2 id="data-title">园区充电周报 · 原值</h2>
+  <div id="data-detail"></div>
+  <div class="dialog-tools"><button id="download">下载源数据</button><button id="data-close">关闭</button></div>
+</dialog>
+<script id="palette-data" type="application/json">[{"id": "ruby", "name": "石榴红 · Ruby", "use": "强调重点与差额的原创石榴红；冷灰底色，青瓷作第二比较色", "paper": "#F7F8FA", "surface": "#FFFFFF", "ink": "#30262D", "muted": "#6E6067", "grid": "#E4D9DC", "accent": "#A51D36", "accent2": "#287C82", "positive": "#167763", "negative": "#AF4A25", "neutral": "#9A8C92", "categorical": ["#A51D36", "#287C82", "#A77B27", "#79618F", "#42759A", "#B45D71", "#58764C", "#76656B"], "sequential": ["#FBEDEF", "#F3CDD4", "#E7A4B0", "#D57286", "#B94660", "#8E1D38"], "diverging": ["#2F6B83", "#77A5B8", "#CADFE5", "#F2EEEB", "#F0C6CF", "#D67B90", "#A51D36"]}, {"id": "tidal", "name": "墨海 · 珊瑚", "use": "编辑式经营分析与对比叙事", "paper": "#F4F5F7", "surface": "#FFFFFF", "ink": "#162F40", "muted": "#596974", "grid": "#D8DFDF", "accent": "#176B87", "accent2": "#C65338", "positive": "#087F73", "negative": "#B83D45", "neutral": "#87969E", "categorical": ["#176B87", "#C65338", "#67823D", "#7D62A3", "#B47C16", "#A74978", "#3B8880", "#686173"], "sequential": ["#EAF3F3", "#C4DEDF", "#93BFC6", "#609DAB", "#337A90", "#15536E"], "diverging": ["#A6334E", "#D5788D", "#EFC1CB", "#ECEBE7", "#B6DADB", "#5FA7AD", "#176B78"]}, {"id": "cobalt", "name": "钴蓝 · 银灰", "use": "钴蓝、钢蓝和银灰适合产品数据、趋势转折与投屏精确比较。", "paper": "#F3F6FC", "surface": "#FFFFFF", "ink": "#1E2C48", "muted": "#4C5D78", "grid": "#D8E0EE", "accent": "#284DB4", "accent2": "#4C607E", "accentMark": "#3860D8", "neutral": "#7485A1", "positive": "#1D6C5D", "negative": "#A63A4B", "categorical": ["#284DB4", "#4C607E", "#946724", "#347C6E", "#8E4C83", "#AE5345", "#637B3C", "#776154"], "sequential": ["#E7EDFD", "#C7D4FA", "#9CB2EF", "#698BE0", "#3860D8", "#28469C"], "diverging": ["#95601E", "#C1904B", "#E9CFA6", "#F3F6FC", "#C3D0F1", "#7995DB", "#284DB4"]}, {"id": "grove", "name": "森林绿 · 鼠尾草", "use": "森林绿、鼠尾草色与绿调冷白适合门店、履约、长期运营和地理情报。", "paper": "#F4F7F5", "surface": "#FFFFFF", "ink": "#22322B", "muted": "#51645A", "grid": "#D4DFD6", "accent": "#265C47", "accent2": "#566443", "accentMark": "#367757", "neutral": "#728575", "positive": "#217249", "negative": "#A44241", "categorical": ["#265C47", "#566443", "#566E91", "#8B527B", "#89682A", "#914A37", "#406F76", "#6E6253"], "sequential": ["#ECF4EC", "#CFE1D0", "#A6C4A9", "#79A583", "#4A8260", "#265C47"], "diverging": ["#A44241", "#CF826E", "#E8C5B6", "#F4F7F5", "#BFD8C5", "#78AB90", "#265C47"]}, {"id": "iris", "name": "烟紫 · 橄榄", "use": "灰紫与橄榄绿适合客群画像、专题报告和作品集，用小面积颜色区分两个对象。", "paper": "#F7F5FA", "surface": "#FFFFFF", "ink": "#342B40", "muted": "#615769", "grid": "#E0DAE6", "accent": "#674381", "accent2": "#52633B", "accentMark": "#9068A5", "neutral": "#817687", "positive": "#3C684A", "negative": "#A13956", "categorical": ["#674381", "#52633B", "#9E583E", "#426985", "#8C4C66", "#367470", "#896927", "#666472"], "sequential": ["#EFE9F5", "#DFD2E8", "#C4ACD3", "#AA87BF", "#9068A5", "#674381"], "diverging": ["#674381", "#A380B4", "#DBC7E3", "#F7F5FA", "#CCD8BC", "#859C6C", "#52633B"]}, {"id": "nocturne", "name": "夜航 · 流光", "use": "屏幕探索与演示；打印切换浅色主题", "paper": "#101C2C", "surface": "#16263A", "ink": "#F0F5F9", "muted": "#ACBBCB", "grid": "#35495F", "accent": "#ACDE6B", "accent2": "#77C6F0", "positive": "#63D5B1", "negative": "#FF9589", "neutral": "#879AAE", "categorical": ["#ACDE6B", "#77C6F0", "#F5AD79", "#C3A2EA", "#64D4C0", "#F28BB2", "#E9D178", "#BBC8D5"], "sequential": ["#263E4D", "#365F64", "#4A8280", "#63A79A", "#82C9A9", "#B1E5BC"], "diverging": ["#F49A99", "#B8798B", "#735A74", "#354153", "#406F7D", "#58ABB0", "#83DDD3"]}, {"id": "graphite", "name": "石墨 · 印刷", "use": "黑白打印与无彩色检查；必须加线型/纹理/直接标签", "paper": "#F8F9FB", "surface": "#FFFFFF", "ink": "#252727", "muted": "#626565", "grid": "#D6D8D5", "accent": "#353A3C", "accent2": "#7A8082", "positive": "#404A48", "negative": "#6E625E", "neutral": "#929695", "categorical": ["#353A3C", "#6D7476", "#7D8687", "#545859", "#858D88", "#6E7B73", "#484D4C", "#7C8076"], "sequential": ["#ECEEEB", "#D2D6D2", "#B4BAB6", "#909994", "#68736D", "#3D4A42"], "diverging": ["#414141", "#7C7C7C", "#BABABA", "#F2F2F2", "#B4BDBA", "#75867F", "#33483F"]}, {"id": "burgundy", "name": "勃艮第红 · 冰蓝", "use": "勃艮第红与冰蓝灰给年度总结、消费和财务报告建立清晰主次。", "paper": "#F5F7FA", "surface": "#FFFFFF", "ink": "#2B2029", "muted": "#625860", "grid": "#D9DDE5", "accent": "#772B45", "accent2": "#405F7E", "accentMark": "#88344F", "neutral": "#687482", "positive": "#35604A", "negative": "#A12D47", "categorical": ["#772B45", "#405F7E", "#82652D", "#5F657F", "#4E6B4C", "#8C5C42", "#7A5074", "#606469"], "sequential": ["#F3E5EC", "#E5C5D2", "#CB99AF", "#AC6786", "#772B45", "#501A31"], "diverging": ["#772B45", "#AB6783", "#DABACB", "#F5F7FA", "#C0D0E0", "#7999B8", "#405F7E"]}, {"id": "saddle-orange", "name": "爱马仕橙调 · 咖啡", "use": "鲜橙与深咖啡色适合新品、商品和渠道。大图形用亮橙，数字和细线用深橙。", "paper": "#F7F8FA", "surface": "#FFFFFF", "ink": "#2C251F", "muted": "#655951", "grid": "#DDDAD6", "accent": "#AC430C", "accent2": "#554036", "accentMark": "#EE7428", "neutral": "#81756C", "positive": "#326449", "negative": "#993548", "categorical": ["#AC430C", "#554036", "#356481", "#526943", "#76547E", "#9A4357", "#327079", "#626770"], "sequential": ["#FBE6D8", "#F8C5A5", "#F39457", "#DB621D", "#AC430C", "#6C2E10"], "diverging": ["#AC430C", "#DB8858", "#F2CBB1", "#F7F8FA", "#D6C9C0", "#988476", "#554036"]}, {"id": "amber-night", "name": "夜色金", "use": "暗场专题与现场大屏；焦墨底、琥珀焦点、铜橘次证据。用于明确的起始、终点或关键变化。", "paper": "#1D1D19", "surface": "#25251F", "ink": "#F3E9D5", "muted": "#C4B8A2", "grid": "#4F4C40", "accent": "#F6C56E", "accent2": "#E79A70", "neutral": "#A79C84", "positive": "#AFC494", "negative": "#EEA293", "categorical": ["#F6C56E", "#E79A70", "#606B60", "#9B947C", "#9A775D", "#757F83", "#484A41", "#B1AA99"], "sequential": ["#302E24", "#53462C", "#7F6234", "#B48A4D", "#F6C56E", "#FFE2A7"], "diverging": ["#E79780", "#AB6E5A", "#6C4E40", "#302E24", "#514F36", "#A47F48", "#F6C56E"]}, {"id": "lacquer-red", "name": "朱漆红", "use": "消费品、零售与中文经营年报；冷灰底，朱漆红聚焦，胡桃褐支撑对照。", "paper": "#EFF0F2", "surface": "#F7F8FA", "ink": "#2F2322", "muted": "#66564E", "grid": "#D3C4B8", "accent": "#8D263B", "accent2": "#85512F", "neutral": "#796B62", "positive": "#3C6454", "negative": "#7D4637", "categorical": ["#8D263B", "#85512F", "#636D60", "#A39B8D", "#B56861", "#8B766C", "#C7B9AA", "#535D6D"], "sequential": ["#F6E8E1", "#E8C6C1", "#CC938F", "#AE615F", "#8D263B", "#5F1828"], "diverging": ["#7D4637", "#AC7661", "#D8B1A0", "#EFF0F2", "#BBC7B9", "#799282", "#3C6454"]}, {"id": "glacier-blue", "name": "冰川蓝", "use": "产品、科技与试点对照；冷瓷白底、矿物蓝焦点、低饱和苔色第二证据。", "paper": "#EDF3F5", "surface": "#F6FAFB", "ink": "#202D35", "muted": "#475E69", "grid": "#C2D0D6", "accent": "#275B83", "accent2": "#4F633B", "neutral": "#647985", "positive": "#426548", "negative": "#855342", "categorical": ["#275B83", "#4F633B", "#5A7584", "#91A6AB", "#8D7773", "#788E98", "#B0BCC3", "#6A6282"], "sequential": ["#E7EFF3", "#C7DCE7", "#A2C2D4", "#6794B3", "#275B83", "#173C59"], "diverging": ["#855342", "#B9826D", "#DDBCB0", "#EDF3F5", "#AEC8D9", "#7297B3", "#275B83"]}, {"id": "print-red", "name": "胶印红", "use": "看净变动与动作优先级。冷灰纸面、深炭正文、浆果红决策焦点。", "paper": "#EBECEE", "surface": "#F9FAFC", "ink": "#27201F", "muted": "#62514B", "grid": "#CFC0B4", "accent": "#A02248", "accent2": "#624F63", "neutral": "#766A65", "positive": "#36624D", "negative": "#A02248", "categorical": ["#A02248", "#62566A", "#9B512F", "#375C50", "#7D493A", "#725875", "#415469", "#685629"], "sequential": ["#F8EEE9", "#E7BEC8", "#D7879C", "#BF4E72", "#A02248", "#661631"], "diverging": ["#9A2E44", "#C85B72", "#EAA3A8", "#EBECEE", "#ADD0B9", "#608971", "#365B4A"]}, {"id": "midnight-cyan", "name": "午夜青 · 暖金", "use": "墨蓝深底、浅翡翠和暖金，给暗场演示留出明确的读数与参照。", "paper": "#152129", "surface": "#20303A", "ink": "#EFF4EF", "muted": "#BCC9C8", "grid": "#3E5460", "accent": "#7BD7C2", "accent2": "#F2BB83", "neutral": "#8BA4AC", "positive": "#7BD7C2", "negative": "#F4A69D", "categorical": ["#7BD7C2", "#F2BB83", "#B0A7E1", "#7BB8E7", "#F0A6B9", "#A7C57F", "#C3B59F", "#88CAD5"], "sequential": ["#203D44", "#2F5D60", "#3C7980", "#4EA39A", "#7BD7C2", "#CBF3DC"], "diverging": ["#C36C73", "#BA9C87", "#8D7570", "#20303A", "#397D79", "#65B4A5", "#A2E1CB"]}, {"id": "shop-blue", "name": "工装蓝", "use": "指标核对、计划与实绩的并读。高明度冷白、深蓝数字和带条件的橙色偏差。", "paper": "#ECF0F6", "surface": "#F9FBFE", "ink": "#152743", "muted": "#4D5E73", "grid": "#B8C5D8", "accent": "#1946A4", "accent2": "#965025", "neutral": "#657895", "positive": "#27604F", "negative": "#97432F", "categorical": ["#1946A4", "#965025", "#376E70", "#684979", "#6E6542", "#8D405B", "#415C78", "#5D6C37"], "sequential": ["#E6EDF9", "#BCD1F0", "#8FB1E4", "#5183CB", "#1946A4", "#102961"], "diverging": ["#96472B", "#BB734C", "#E3AF93", "#ECF0F6", "#9FBCE5", "#5A86C5", "#1946A4"]}, {"id": "harbor-finance", "name": "港湾财务", "use": "预算差额、现金流、成本与对账。底色冷白，参照用灰蓝，差额用独立正负色。", "paper": "#F2F5F8", "surface": "#FFFFFF", "ink": "#243748", "muted": "#4C6070", "grid": "#D3DDE5", "accent": "#254F71", "accent2": "#866225", "positive": "#33624F", "negative": "#963E32", "neutral": "#6A7C89", "categorical": ["#254F71", "#866225", "#33624F", "#963E32", "#665B87", "#6B5A50", "#376775", "#7C4966"], "sequential": ["#EAF1F7", "#C8D8E5", "#A2BED0", "#7299B6", "#487493", "#254F71"], "diverging": ["#963E32", "#D39B87", "#F2F5F8", "#90AF9D", "#33624F"]}, {"id": "copper-retail", "name": "陶铜零售", "use": "门店、品类和渠道结构。浅冷灰配陶铜与橄榄，门店比较另保留形状和名称。", "paper": "#EFF0F2", "surface": "#F9FAFC", "ink": "#3B2D27", "muted": "#635448", "grid": "#DED0BE", "accent": "#963F2B", "accent2": "#536236", "positive": "#34624B", "negative": "#992F48", "neutral": "#88715F", "categorical": ["#963F2B", "#536236", "#73527D", "#336579", "#8A5C21", "#974E66", "#625344", "#4B6960"], "sequential": ["#FBEADB", "#EFCCB4", "#DEA788", "#C47B57", "#AD5638", "#963F2B"], "diverging": ["#992F48", "#CE96A1", "#EFF0F2", "#96B69E", "#34624B"]}, {"id": "azure-growth", "name": "晴蓝增长", "use": "漏斗、留存和渠道分析。冷白加群青与浆果紫，成熟度和缺报独立标记。", "paper": "#EFF4F8", "surface": "#FFFFFF", "ink": "#233448", "muted": "#4E5E71", "grid": "#D4E0E9", "accent": "#28539B", "accent2": "#963A71", "positive": "#306650", "negative": "#9F402C", "neutral": "#718098", "categorical": ["#28539B", "#963A71", "#36715E", "#9F402C", "#765D30", "#655697", "#326F81", "#6F5D52"], "sequential": ["#EDF3FF", "#CDDBF4", "#A7BEE6", "#7D9FD3", "#547CB8", "#28539B"], "diverging": ["#9F402C", "#DEA78D", "#EFF4F8", "#94B8A7", "#306650"]}, {"id": "ink-research", "name": "墨青", "use": "论文图、区间估计和方法核查。白底、墨青和褐橙，保留灰度分辨。", "paper": "#FAFAF7", "surface": "#FFFFFF", "ink": "#263135", "muted": "#536066", "grid": "#D5DDDE", "accent": "#185967", "accent2": "#925016", "positive": "#33644D", "negative": "#9E4551", "neutral": "#68787C", "categorical": ["#185967", "#925016", "#6B527E", "#38704F", "#9E4551", "#525E86", "#5D6664", "#796347"], "sequential": ["#ECF3F2", "#CEDFDB", "#AACAC5", "#81B0AC", "#548987", "#185967"], "diverging": ["#9E4551", "#D4A2A8", "#FAFAF7", "#96B8AB", "#33644D"]}, {"id": "wine-brief", "name": "酒红经营简报", "use": "管理层快扫目标差，浅冷灰、单重点、右栏大数", "paper": "#EFF0F2", "surface": "#F9FAFC", "ink": "#332328", "muted": "#675052", "grid": "#DFCDC7", "accent": "#882255", "accent2": "#332288", "positive": "#305443", "negative": "#9A4332", "neutral": "#826C70", "categorical": ["#882255", "#332288", "#556564", "#A3593D", "#6D536D", "#79663A", "#396857", "#795246"], "sequential": ["#F9E9E9", "#EACBD7", "#DDA9BC", "#BC7396", "#A24575", "#882255"], "diverging": ["#9A4332", "#CD887A", "#F7ECE4", "#7EAA96", "#305443"], "attribution": "重点色取样 Paul Tol Muted（酒红、靛蓝）；原色见 https://sronpersonalpages.nl/~pault/。角色与其余配色由见数设计。"}, {"id": "violet-editorial", "name": "紫墨编辑复盘", "use": "深读长文、可审阅的费用或贡献分解", "paper": "#F9FAFC", "surface": "#F9FAFC", "ink": "#2C2635", "muted": "#5D5364", "grid": "#DED7DF", "accent": "#542788", "accent2": "#A45006", "positive": "#46644D", "negative": "#A45006", "neutral": "#786380", "categorical": ["#542788", "#A45006", "#446965", "#7A536C", "#676C4D", "#8A5B29", "#4A5876", "#685C59"], "sequential": ["#F3EDF5", "#E2D9EA", "#CAC0DF", "#B2ABD2", "#7960A5", "#542788"], "diverging": ["#A45006", "#FDB863", "#F9FAFC", "#B2ABD2", "#542788"], "attribution": "紫、灰紫和橙色取样 ColorBrewer PuOr（© Cynthia Brewer、Mark Harrower、The Pennsylvania State University，https://colorbrewer2.org/）；角色与其他颜色由见数设计。"}, {"id": "moss-monitor", "name": "苔绿运营监测", "use": "屏幕监测和共享尺度小多图；打印切回浅底松绿", "paper": "#202720", "surface": "#272E24", "ink": "#F2F2D9", "muted": "#CCCDB5", "grid": "#57614E", "accent": "#D9F0A3", "accent2": "#ADDD8E", "positive": "#ADDD8E", "negative": "#FFBB96", "neutral": "#A4AC94", "categorical": ["#D9F0A3", "#F9C582", "#BBD5EA", "#E7B5CD", "#ADDD8E", "#F4DFAE", "#ABC1C4", "#CCBCEC"], "sequential": ["#485340", "#626F53", "#7E8A60", "#A0AD72", "#ADDD8E", "#D9F0A3"], "diverging": ["#FFBB96", "#B78369", "#4D5445", "#8AA46E", "#D9F0A3"], "print_theme": "grove", "attribution": "绿调取样 ColorBrewer YlGn（© Cynthia Brewer、Mark Harrower、The Pennsylvania State University，https://colorbrewer2.org/）；角色与其他颜色由见数设计。"}, {"id": "carto-antique", "name": "CARTO · Antique", "use": "柔和分类色与中性冷底；颜色改编自 CARTOColors，见引用与许可", "paper": "#F4F5F7", "surface": "#FFFFFF", "ink": "#292630", "muted": "#625B60", "grid": "#DFD9D7", "accent": "#855C75", "accent2": "#526A83", "positive": "#316A55", "negative": "#9F463D", "neutral": "#87827E", "categorical": ["#855C75", "#D9AF6B", "#AF6458", "#736F4C", "#526A83", "#625377", "#68855C", "#7C7C7C"], "sequential": ["#FBE6C5", "#F5BA98", "#EE8A82", "#DC7176", "#C8586C", "#9C3F5D", "#70284A"], "diverging": ["#A16928", "#BD925A", "#D6BD8D", "#EDEAC2", "#B5C8B8", "#79A7AC", "#2887A1"], "attribution": "CARTOColors Antique 7+other, BurgYl 7, Earth 7, © CARTO. Source: https://github.com/CartoDB/CartoColor. License: https://creativecommons.org/licenses/by/4.0/. Combined with independent role colors."}, {"id": "carbon-light", "name": "IBM Carbon · Light", "use": "清晰的冷中性色与分类色；分类色及蓝阶来自 IBM Carbon，见来源说明", "paper": "#F5F7FA", "surface": "#FFFFFF", "ink": "#202632", "muted": "#505C6E", "grid": "#D6DCE5", "accent": "#002D9C", "accent2": "#9F1853", "positive": "#176B42", "negative": "#A53F38", "neutral": "#798493", "categorical": ["#6929C4", "#1192E8", "#005D5D", "#9F1853", "#FA4D56", "#570408", "#198038", "#002D9C"], "sequential": ["#EDF5FF", "#D0E2FF", "#A6C8FF", "#78A9FF", "#4589FF", "#0F62FE", "#0043CE", "#002D9C"], "diverging": ["#A16928", "#BD925A", "#D6BD8D", "#EDEAC2", "#B5C8B8", "#79A7AC", "#2887A1"], "attribution": "IBM Carbon chart colors: https://v10.carbondesignsystem.com/data-visualization/color-palettes/. Earth diverging © CARTO, https://github.com/CartoDB/CartoColor, https://creativecommons.org/licenses/by/4.0/. Combined with independent role colors."}, {"id": "amber-ochre", "name": "黄油黄 · 石墨", "use": "浅黄和炭灰适合目标进度、预算和重点提醒。浅黄只填图，深赭负责文字和关键边界。", "paper": "#F7F8F8", "surface": "#FFFFFF", "ink": "#262722", "muted": "#5A5D51", "grid": "#DADCD6", "accent": "#835100", "accent2": "#474A51", "accentMark": "#EFD05C", "neutral": "#73776D", "positive": "#32644B", "negative": "#982C43", "categorical": ["#835100", "#474A51", "#773E60", "#577143", "#355F7F", "#9A4C37"], "sequential": ["#FBF2CD", "#F3DE90", "#E4BE42", "#BC8C24", "#835100"], "diverging": ["#982C43", "#BA6979", "#E3BEC6", "#F4F2EC", "#C8DAD2", "#659483", "#32644B"]}]</script>
+<script id="business-data" type="application/json">{"title": "园区充电周报", "question": "下周能否全场统一加推充电优惠，还是先调整峰时配额？", "scope": "五个充电场站", "source": "见数合成样例", "periods": [{"id": "current", "label": "11 月 9–15 日", "dates": ["11.9", "11.10", "11.11", "11.12", "11.13", "11.14", "11.15"], "dailyPeak": [386, 405, 397, 409, 414, 418, 428], "dailyRevenue": [21800, 22800, 23200, 24400, 27600, 31400, 35200], "availability": {"online": 9680, "planned": 10000}, "energy": {"offPeak": 20150, "total": 47300}, "limit": 420, "offPeakGoal": 48, "snapshot": "11 月 15 日 19:15", "sites": [{"id": "north", "name": "北园", "actual": 128, "allocation": 120}, {"id": "east", "name": "东园", "actual": 103, "allocation": 105}, {"id": "expo", "name": "会展站", "actual": 80, "allocation": 75}, {"id": "south", "name": "南园", "actual": 69, "allocation": 70}, {"id": "west", "name": "西园", "actual": 48, "allocation": 50}]}, {"id": "previous", "label": "11 月 2–8 日", "dates": ["11.2", "11.3", "11.4", "11.5", "11.6", "11.7", "11.8"], "dailyPeak": [374, 389, 392, 393, 410, 405, 414], "dailyRevenue": [21200, 22100, 22800, 23500, 24700, 27300, 31400], "availability": {"online": 9740, "planned": 10000}, "energy": {"offPeak": 20525, "total": 44500}, "limit": 420, "offPeakGoal": 48, "snapshot": "11 月 8 日 19:15", "sites": [{"id": "north", "name": "北园", "actual": 121, "allocation": 120}, {"id": "east", "name": "东园", "actual": 100, "allocation": 105}, {"id": "expo", "name": "会展站", "actual": 74, "allocation": 75}, {"id": "south", "name": "南园", "actual": 69, "allocation": 70}, {"id": "west", "name": "西园", "actual": 50, "allocation": 50}]}]}</script>
+<script>(function(root){
+"use strict";
+const styles={scan:"速读",story:"叙事",check:"核查"};
+const readingStyles={result:"scan",process:"story",lookup:"check"};
+const colorRoles=["paper","surface","ink","muted","grid","accent","accent2","neutral","positive","negative"];
+const fmt=new Intl.NumberFormat("zh-CN",{maximumFractionDigits:1});
+const n=value=>fmt.format(value);
+const sign=value=>(value>0?"+":"")+n(value);
+const safe=value=>String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const sum=items=>items.reduce((a,b)=>a+b,0);
+const reduced=matchMedia("(prefers-reduced-motion: reduce)");
+const running=new Map();
 
-if (slides.length) {
-  let active = 0;
-  const back = document.getElementById('previous');
-  const next = document.getElementById('next');
-  const page = document.getElementById('page');
-  const show = index => {
-    active = Math.max(0, Math.min(slides.length - 1, index));
-    slides.forEach((slide, i) => { slide.hidden = i !== active; });
-    back.disabled = active === 0;
-    next.disabled = active === slides.length - 1;
-    page.value = `${active + 1} / ${slides.length}`;
+function defaults(palettes, task="process"){
+  const params=new URLSearchParams(location.search);
+  const allowed=palettes.find(theme=>theme.id===params.get("theme"));
+  const requested=params.get("style");
+  return {
+    theme:allowed?.id??palettes[0].id,
+    task,
+    styleOverride:Object.hasOwn(styles,requested)?requested:null,
+    get autoStyle(){return Object.hasOwn(readingStyles,this.task)?readingStyles[this.task]:"story"},
+    get style(){return this.styleOverride??this.autoStyle}
   };
-  back.addEventListener('click', () => show(active - 1));
-  next.addEventListener('click', () => show(active + 1));
-  addEventListener('keydown', event => {
-    if (event.altKey || event.ctrlKey || event.metaKey || event.target.closest('input,textarea,select,[contenteditable]')) return;
-    const targets = {ArrowLeft:active - 1,PageUp:active - 1,ArrowRight:active + 1,PageDown:active + 1,Home:0,End:slides.length - 1};
-    if (!(event.key in targets)) return;
-    event.preventDefault();
-    show(targets[event.key]);
+}
+function apply(palettes,state,element=document.documentElement){
+  const theme=palettes.find(item=>item.id===state.theme)??palettes[0];
+  element.dataset.theme=theme.id;
+  element.dataset.style=Object.hasOwn(styles,state.style)?state.style:"story";
+  for(const role of colorRoles)element.style.setProperty("--"+role,theme[role]);
+  element.style.setProperty("--accent-mark",theme.accentMark??theme.accent);
+  element.style.setProperty("--accent-mark-outline",theme.accentMark?theme.accent:"none");
+}
+function link(href,state){
+  const target=new URL(href,location.href);
+  target.searchParams.set("theme",state.theme);
+  if(state.styleOverride)target.searchParams.set("style",state.styleOverride);
+  else target.searchParams.delete("style");
+  return target.href;
+}
+function frame(w,h,title,axis,marks,anchors=""){
+  return `<svg class="jee-chart" viewBox="0 0 ${w} ${h}" role="img" aria-label="${safe(title)}">${axis}${marks}${anchors}</svg>`;
+}
+function line(x1,y1,x2,y2,kind="vg-axis"){
+  return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="${kind}"/>`;
+}
+function text(x,y,label,align="start",kind=""){
+  return `<text x="${x}" y="${y}" text-anchor="${align}" class="${kind}">${safe(label)}</text>`;
+}
+function rect(x,y,w,h,kind){
+  return `<rect x="${x}" y="${y}" width="${Math.max(0,w)}" height="${Math.max(0,h)}" class="${kind}"/>`;
+}
+function dot(x,y,r,kind="vg-highlight"){
+  return `<circle cx="${x}" cy="${y}" r="${r}" class="${kind}"/>`;
+}
+function mark(motion,markup){
+  return `<g data-visual-motion="${motion}">${markup}</g>`;
+}
+function evidenceBeats(count,{stops=[],segmentMs=150,holdMs=380}={}){
+  const holdAfter=new Set(stops);
+  let at=70;
+  return Array.from({length:count},(_,i)=>{
+    const start=at;
+    if(i>0)at+=segmentMs;
+    const reached=at;
+    if(holdAfter.has(i))at+=holdMs;
+    return {start,reached};
   });
-  show(0);
+}
+function arrived(at,markup){
+  return `<g data-visual-motion="arrival" data-visual-start="${at}">${markup}</g>`;
+}
+function trend(period,style,compact){
+  const values=period.dailyPeak,cap=period.limit,peak=Math.max(...values),which=values.indexOf(peak);
+  const w=760,h=compact?254:300,l=52,right=641,top=32,b=h-47;
+  const x=i=>72+(right-72)*i/(values.length-1);
+  const lo=style==="scan"?0:Math.floor((Math.min(...values,cap)-10)/10)*10;
+  const hi=Math.ceil((Math.max(peak,cap)+12)/10)*10;
+  const y=v=>b-(v-lo)/(hi-lo)*(b-top);
+  const guide=y(cap);
+  let axis=style==="story"?rect(l,top,right+32-l,guide-top,"vg-zone"):"";
+  axis+=text(l,18,"日峰值 / kW","start","vg-muted")+line(l,b,right+32,b)+
+    text(l-8,b+4,lo,"end","vg-muted")+line(l,guide,right+32,guide,"vg-base")+
+    text(right+42,guide+5,"上限 "+cap,"start","vg-muted");
+  period.dates.forEach((date,i)=>{axis+=text(x(i),h-16,date,"middle","vg-muted")});
+  let marks="",anchors="";
+  if(style==="scan"){
+    marks=values.map((v,i)=>mark("appear",rect(x(i)-19,y(v),38,b-y(v),i===which?"vg-highlight":"vg-quiet"))).join("");
+  }else if(style==="story"){
+    const crossing=values.findIndex(value=>value>cap);
+    const before=crossing>0?crossing-1:-1;
+    const beats=evidenceBeats(values.length,{stops:[before]});
+    marks=values.map((value,i)=>{
+      const beat=beats[i];
+      const segment=i===0?"":`<path class="vg-trace" data-visual-motion="trace" data-visual-start="${beat.start}"
+        data-visual-duration="${beat.reached-beat.start}" pathLength="1" d="M${x(i-1)},${y(values[i-1])} L${x(i)},${y(value)}"/>`;
+      let label=i===which?`<g data-visual-anchor="peak">${dot(x(i),y(value),4.5)}${text(x(i)-9,y(value)-9,value,"end","vg-key")}</g>`:
+        dot(x(i),y(value),3.1,"vg-dot");
+      if(i===before&&i!==which)label+=text(x(i)-6,y(value)+20,n(value),"end","vg-muted");
+      return segment+arrived(beat.reached,label);
+    }).join("");
+  }else{
+    marks=values.map((v,i)=>line(x(i),b,x(i),y(v),"vg-soft-line")+
+      (i===which?"":mark("appear",dot(x(i),y(v),4.1,"vg-refer")+text(x(i),y(v)-12,v,"middle","vg-mono")))).join("");
+  }
+  if(style!=="story")anchors=`<g data-visual-anchor="peak">${dot(x(which),y(peak),4.5)}${text(x(which)-9,y(peak)-9,peak,"end","vg-key")}</g>`;
+  return frame(w,h,"各日峰值 "+values.join("、")+" 千瓦，上限 "+cap+" 千瓦",axis,marks,anchors);
+}
+function sites(period,style,compact){
+  const list=period.sites.map(site=>({...site,delta:site.actual-site.allocation})).sort((a,b)=>b.delta-a.delta);
+  const w=compact?620:760,h=compact?246:300,top=compact?46:57,s=compact?34:42;
+  const sx=value=>value*w/760;
+  const maximum=Math.max(1,...list.map(site=>Math.abs(site.delta))),zero=sx(377),scale=sx(190)/(maximum+1);
+  const ceiling=Math.ceil(Math.max(...list.flatMap(site=>[site.actual,site.allocation]))/20)*20;
+  const x=value=>sx(152+value/ceiling*336);
+  let axis=list.map((site,i)=>`<rect x="0" y="${top+i*s-s/2}" width="${sx(730)}" height="${s}" class="vg-focus" data-site-highlight="${safe(site.id)}"/>`).join("");
+  axis+=text(7,18,"场站","start","vg-muted")+text(sx(719),18,"差额 / kW","end","vg-muted");
+  if(style==="check"){
+    axis+=text(sx(156),18,"配额与实际 / kW","start","vg-muted")+text(sx(570),18,"实际 / 配额","middle","vg-muted");
+  }else{
+    axis+=line(zero,30,zero,h-18,"vg-base")+text(zero,18,"0","middle","vg-muted");
+  }
+  let marks="";
+  list.forEach((site,i)=>{
+    const y=top+i*s;
+    const color=site.delta>0?"vg-key":"vg-muted";
+    axis+=text(7,y+4,site.name)+text(sx(719),y+4,sign(site.delta),"end",color)+line(7,y+s/2,sx(723),y+s/2);
+    const end=zero+site.delta*scale;
+    if(style==="scan"){
+      if(site.delta!==0)axis+=rect(Math.min(zero,end),y-9,Math.abs(end-zero),18,"vg-outline");
+      marks+=site.delta===0?dot(zero,y,4,"vg-refer"):mark(site.delta>0?"right":"left",
+        rect(Math.min(zero,end),y-9,Math.abs(end-zero),18,site.delta>0?"vg-highlight":"vg-quiet"));
+    }else if(style==="story"){
+      axis+=dot(end,y,3.1,"vg-refer");
+      marks+=mark(site.delta>0?"right":"left",line(zero,y,end,y,"vg-soft-line")+
+        dot(end,y,5.3,site.delta>0?"vg-highlight":"vg-refer"));
+    }else{
+      axis+=text(sx(570),y+4,site.actual+" / "+site.allocation,"middle","vg-mono");
+      marks+=line(x(0),y,x(ceiling),y)+line(x(site.allocation),y-8,x(site.allocation),y+8,"vg-base")+
+        mark("appear",dot(x(site.actual),y,5,"vg-highlight"));
+    }
+  });
+  return frame(w,h,list.map(site=>site.name+" "+site.actual+" 比 "+site.allocation+" 千瓦").join("；"),axis,marks);
+}
+function targets(period,style,compact){
+  const avail=period.availability.online/period.availability.planned*100;
+  const off=period.energy.offPeak/period.energy.total*100,goal=period.offPeakGoal;
+  const w=760,h=compact?193:230,x=v=>188+v*4.8,a=57,b=h-70;
+  let axis=text(7,a+4,"设备可用率")+text(7,b+4,"非峰充电量占比")+
+    text(x(0),h-18,"0%","middle","vg-muted")+text(x(100),h-18,"100%","middle","vg-muted");
+  const track=(y)=>style==="scan"?rect(x(0),y-7,480,14,"vg-quiet"):line(x(0),y,x(100),y);
+  axis+=track(a)+track(b)+line(x(goal),b-18,x(goal),b+13,"vg-base")+
+    text(x(goal),b-21,"目标 "+n(goal)+"%","middle","vg-muted");
+  let marks="";
+  for(const [y,value] of [[a,avail],[b,off]]){
+    marks+=style==="scan"?mark("right",rect(x(0),y-7,x(value)-x(0),14,"vg-highlight")):
+      style==="story"?mark("right",line(x(0),y,x(value),y,"vg-trace")+dot(x(value),y,5)):
+        mark("appear",dot(x(value),y,5,"vg-dot"));
+  }
+  const anchors=text(x(100)+15,a+4,n(avail)+"%","start","vg-key")+
+    text(x(100)+15,b+4,n(off)+"%","start","vg-key");
+  return frame(w,h,"设备可用率 "+n(avail)+"%，非峰充电量 "+n(off)+"%，目标 "+n(goal)+"%",axis,marks,anchors);
+}
+function capacity(period,style){
+  const actual=sum(period.sites.map(site=>site.actual)),cap=period.limit;
+  const w=730,h=style==="story"?222:210,start=98,end=635,a=58,b=137;
+  const x=value=>start+value/Math.max(actual,cap)*(end-start);
+  const limit=x(cap),point=x(actual);
+  let axis=text(start,16,"五站合计功率 / kW","start","vg-muted")+line(limit,27,limit,165,"vg-base")+
+    text(0,a+5,"总上限")+text(0,b+5,"峰时实测")+text(w-2,a+8,n(cap),"end","vg-total vg-mono")+
+    text(w-2,b+8,n(actual),"end","vg-total vg-key")+text(start,182,"0","middle","vg-muted");
+  let marks="";
+  if(style==="story"){
+    axis+=rect(start,a-17,limit-start,34,"vg-outline")+rect(start,b-23,point-start,46,"vg-outline");
+    const step=Math.max(10,Math.ceil(cap/500)*10);
+    for(let tick=step;tick<cap;tick+=step)axis+=line(x(tick),a-17,x(tick),a+17,tick%(5*step)===0?"vg-soft-line":"vg-axis");
+    axis+=text(start,a+36,"上限刻线每格 "+step+" kW","start","vg-muted");
+    let offset=0;
+    period.sites.forEach((site,index)=>{
+      const left=x(offset);
+      offset+=site.actual;
+      const right=x(offset);
+      marks+=mark("appear",rect(left,b-23,right-left,46,index%2===0?"vg-quiet":"vg-zone"));
+      const center=(left+right)/2;
+      axis+=`<g data-visual-site="${safe(site.id)}">${text(center,182,site.name,"middle","vg-muted")}${text(center,204,n(site.actual),"middle","vg-mono")}</g>`;
+      if(index<period.sites.length-1)axis+=line(right,b+21,right,162,"vg-axis");
+    });
+  }else if(style==="scan"){
+    axis+=rect(start,a-13,limit-start,26,"vg-quiet")+rect(start,b-20,point-start,40,"vg-outline");
+    marks=mark("appear",rect(start,b-20,point-start,40,"vg-quiet"));
+  }else{
+    axis+=line(start,a,end,a)+line(start,b,end,b)+dot(limit,a,5,"vg-refer")+dot(point,b,6);
+    marks=mark("appear",line(start,b,point,b,"vg-soft-line"));
+  }
+  const excess=actual>cap?text(limit-9,100,"合计超出","end","vg-key")+
+    mark("appear",rect(limit,93,point-limit,7,"vg-highlight")):"";
+  const details=style==="story"?"。"+period.sites.map(site=>site.name+" "+n(site.actual)+" 千瓦").join("，"):"";
+  return frame(w,h,"同一时点五站合计实测 "+actual+" 千瓦，总上限 "+cap+" 千瓦"+details,axis,marks+excess,
+    line(point,91,point,b+25,"vg-base"));
+}
+const pictures={trend,sites,targets,capacity};
+function picture(kind,period,style,{compact=false}={}){
+  if(!Object.hasOwn(pictures,kind))throw new Error("Unknown picture: "+kind);
+  return pictures[kind](period,Object.hasOwn(styles,style)?style:"story",compact);
+}
+function settle(scope=document){
+  for(const [element,effect] of running){
+    if(scope.contains(element)||!element.isConnected){effect.cancel();running.delete(element)}
+  }
+}
+function play(scope){
+  settle(scope);
+  if(reduced.matches||!Element.prototype.animate)return;
+  const frames={
+    trace:[{strokeDasharray:"1 1",strokeDashoffset:1},{strokeDasharray:"1 1",strokeDashoffset:0}],
+    right:[{clipPath:"inset(0 100% 0 0)"},{clipPath:"inset(0)"}],
+    left:[{clipPath:"inset(0 0 0 100%)"},{clipPath:"inset(0)"}],
+    appear:[{opacity:.08},{opacity:1}],
+    arrival:[{opacity:0},{opacity:1}],
+  };
+  const nodes=[...scope.querySelectorAll("[data-visual-motion]")];
+  nodes.forEach((element,i)=>{
+    const mode=element.dataset.visualMotion;
+    const effect=element.animate(frames[mode],{
+      duration:Number(element.dataset.visualDuration??(mode==="arrival"?160:mode==="trace"?960:mode==="appear"?350:520)),
+      delay:Number(element.dataset.visualStart??(mode==="trace"?70:Math.min(8,i)*(mode==="appear"?58:43))),fill:"backwards",
+      easing:mode==="trace"&&element.hasAttribute("data-visual-start")?"linear":"cubic-bezier(.22,.63,.24,1)"
+    });
+    running.set(element,effect);
+    effect.addEventListener("finish",()=>{if(running.get(element)===effect)running.delete(element)},{once:true});
+  });
+}
+reduced.addEventListener("change",event=>{if(event.matches)settle()});
+addEventListener("beforeprint",()=>settle());
+root.JeeVisual={styles,defaults,apply,link,picture,play,settle,evidenceBeats};
+})(globalThis);
+</script>
+<script>"use strict";
+const $=id=>document.getElementById(id);
+const library=JeeVisual;
+const palette=JSON.parse($("palette-data").textContent);
+const data=JSON.parse($("business-data").textContent);
+const mode=document.body.dataset.format;
+const state=library.defaults(palette,data.readingTask??(mode==="brief"?"result":"process"));
+const period=data.periods[0],prior=data.periods[1];
+const main=$("main");
+const motionPreference=matchMedia("(prefers-reduced-motion: reduce)");
+const peak=Math.max(...period.dailyPeak),delta=peak-period.limit;
+const snapshotTotal=period.sites.reduce((sum,site)=>sum+site.actual,0);
+const snapshotDelta=snapshotTotal-period.limit;
+const overAllocation=period.sites.reduce((sum,site)=>sum+Math.max(site.actual-site.allocation,0),0);
+const pct=(part,total)=>(100*part/total).toFixed(1);
+const avail=pct(period.availability.online,period.availability.planned);
+const share=pct(period.energy.offPeak,period.energy.total);
+const revenue=period.dailyRevenue.reduce((a,b)=>a+b,0);
+const beforeRevenue=prior.dailyRevenue.reduce((a,b)=>a+b,0);
+const mainTitle=delta>0?"先错峰，再加推":"先核对各站余量";
+const coverTitle=delta>0?"<span>先错峰，</span><span>再加推</span>":mainTitle;
+const thesis=delta>0?`五站峰值 ${peak} kW，超过总上限 ${delta} kW。先调峰时用电，再决定是否全场加推优惠。`:
+  `五站峰值 ${peak} kW，总上限 ${period.limit} kW。核对站点配额后再决定优惠范围。`;
+const stamp="2026 年 · "+period.label+" · "+data.scope;
+const captions={
+  capacity:period.snapshot+" · 五站同时点实测。",
+  trend:"逐日峰值；虚线为五站总上限。",
+  sites:period.snapshot+" · 同一时点，五站实际与各自配额之差。",
+  targets:"可用率按排班枪位小时计算。非峰占比按全部充电量计算，目标 "+period.offPeakGoal+"%。"
+};
+const chapters=[
+  ["cover","本周判断"],
+  ["trend","峰值变化"],
+  ["sites","场站配额"],
+  ["targets","运营背景"],
+  ["actions","处理与复核"]
+];
+let current=0,observer=null,queue=0,focusedSite="";
+
+function escape(value){
+  return String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+}
+const graphic=(kind,title,compact=false)=>`<figure class="plate" data-picture="${kind}">
+  ${title?`<h3>${escape(title)}</h3>`:""}${library.picture(kind,period,state.style,{compact})}
+  <figcaption>${escape(captions[kind])}</figcaption></figure>`;
+function metrics(){
+  return `<div class="metric-band">
+    <div class="metric"><span class="label">收费收入</span><strong>${(revenue/10000).toFixed(2)}<small>万</small></strong><span class="minor">较上周 +${((revenue-beforeRevenue)/10000).toFixed(2)} 万</span></div>
+    <div class="metric"><span class="label">设备可用率</span><strong>${avail}<small>%</small></strong><span class="minor">${period.availability.online.toLocaleString("zh-CN")} / ${period.availability.planned.toLocaleString("zh-CN")} 枪位小时</span></div>
+    <div class="metric"><span class="label">非峰充电量占比</span><strong>${share}<small>%</small></strong><span class="minor">目标 ${period.offPeakGoal}%</span></div>
+  </div>`;
+}
+function actions(){
+  return `<ol class="decision-list">
+    <li><h3>先检查北园、会展站</h3><p>场站运营核对功率限制和实际峰时排队。</p></li>
+    <li><h3>把优惠放在非峰</h3><p>活动运营先采用非峰时段优惠，保留本周非峰充电量基线。</p></li>
+    <li><h3>下周复核</h3><p>五站峰值以 ${period.limit} kW 为上限，逐站对回当时的配额和实际值。</p></li>
+  </ol>`;
+}
+function shortPage(){
+  return `<article aria-label="园区充电周报一页简报">
+    <header class="lead brief-hero">
+      <div><p class="period">${escape(stamp)}</p><h1>${mainTitle}</h1><p>${thesis}</p></div>
+      <div class="key-stat"><div class="label">峰值 / kW</div><strong>${peak}</strong><div class="label">上限 ${period.limit} kW</div></div>
+    </header>
+    <div class="duet">${graphic("trend","峰值在哪天越线",true)}${graphic("sites","同一峰时，哪些场站超配",true)}</div>
+    <div class="action-line"><strong>下周复核</strong><p>场站运营核对北园和会展站的峰时限制。优惠先放非峰，下一周以五站总峰值 ${period.limit} kW 为复核上限。</p></div>
+    ${metrics()}
+  </article>`;
+}
+function longPage(){
+  return `<article aria-label="园区充电连续周报">
+    <header id="cover" class="cover">
+      <div><p class="period">${escape(stamp)}</p><h1>${coverTitle}</h1><p class="supporting">${thesis}</p></div>
+      ${graphic("trend","五站每日峰值")}
+    </header>
+    <nav class="chapters" aria-label="报告章节">
+      <a href="#sites">场站配额</a><a href="#targets">运营背景</a><a href="#actions">处理与复核</a><button type="button" data-open-detail>查每日原值</button>
+    </nav>
+    <section id="sites" class="chapter">
+      <div class="chapter-split">
+        <div><h2>北园、会展站同一峰时超配</h2><p class="explanation">北园超 8 kW、会展站超 5 kW，其余三站合计低于配额 5 kW。</p>${graphic("sites","实际功率与配额差额")}
+          <div class="site-tools"><label>查单站 <select id="site-focus"><option value="">五站概览</option>${period.sites.map(site=>`<option value="${escape(site.id)}">${escape(site.name)}</option>`).join("")}</select></label><output id="site-reading" for="site-focus" aria-live="polite"></output></div></div>
+        <aside><h3>五站合计差额</h3><div class="poster-value">${delta>0?"+":""}${delta}<small>kW</small></div><p>下周复核五站合计是否回到 ${period.limit} kW 以内。</p></aside>
+      </div>
+    </section>
+    <section id="targets" class="chapter">
+      <h2>优惠优先放在非峰时段</h2><p class="explanation">本周非峰充电量占比 ${share}%，离 ${period.offPeakGoal}% 目标差 ${(period.offPeakGoal-Number(share)).toFixed(1)} 个百分点。</p>
+      ${metrics()}
+      <div class="chapter-split" style="margin-top:12px">
+        ${graphic("targets","可用率与非峰占比")}
+        <div class="profit-note"><h3>收入与用电分开看</h3><p>收入较上周增加 ${((revenue-beforeRevenue)/10000).toFixed(2)} 万。现有数据可以对照收入与负荷，优惠效果仍需按试行时段复核。</p></div>
+      </div>
+    </section>
+    <section id="actions" class="chapter">
+      <h2>先调峰时限制，再复核优惠</h2>${actions()}
+    </section>
+  </article>`;
+}
+function slideContent(){
+  return [
+    `<div class="stage-cover"><div><p class="period">${escape(stamp)}</p><h1>${coverTitle}</h1><p>${delta>0?"优惠先放非峰。五站峰时用电回到总上限以内，再评估全场加推。":thesis}</p></div>
+      <div class="cover-proof"><p class="small">峰时实测与总上限之差 / kW</p><div class="poster-value">${snapshotDelta>0?"+":""}${snapshotDelta}</div>${graphic("capacity","")}</div></div>`,
+    `<h2>11 月 15 日越过总上限</h2><p>${period.snapshot} 达到 ${peak} kW，超过上限 ${delta} kW。</p>${graphic("trend","每日峰值",true)}`,
+    `<div class="stage-evidence"><div><h2>先处理北园<br>与会展站</h2><div class="poster-value">+${overAllocation}<small>kW</small></div><p>两站合计超配。其他三站合计余 5 kW。</p></div>${graphic("sites","同一峰时站点差额",true)}</div>`,
+    `<h2>把优惠放在非峰</h2>${metrics()}${graphic("targets","运营读数",true)}`,
+    `<h2>下周以 420 kW 为复核上限</h2>${actions()}`
+  ];
+}
+function deck(){
+  const slides=slideContent().map((content,i)=>`<section class="slide" id="slide-${i+1}" ${i===current?"":"hidden"}>
+      ${content}<div class="stage-mark"><span>${escape(period.label)}</span><span>${chapters[i][1]} · ${i+1} / ${chapters.length}</span></div></section>`).join("");
+  return `<div class="stage-wrap">
+    <div class="stage-tools"><label>跳到 <select id="jump">${chapters.map((chapter,i)=>`<option value="${i}">${chapter[1]}</option>`).join("")}</select></label>
+      <div class="stage-buttons"><button id="previous">上一页</button><span id="slide-counter" aria-live="polite"></span><button id="next">下一页</button><button id="repeat">重看本页</button><button id="project" aria-pressed="false">放映</button></div>
+    </div>
+    <div class="stage" aria-label="园区充电周报 16:9">${slides}</div>
+  </div>`;
 }
 
-const markets = JSON.parse(document.getElementById('market-data').textContent);
-const marketButtons = Array.from(document.querySelectorAll('[data-market]'));
-marketButtons.forEach(button => button.addEventListener('click', () => {
-  const row = markets[button.dataset.market];
-  for (const [field, value] of Object.entries(row)) {
-    document.getElementById('market-'+field).textContent = field === 'attainment' ? row.attainment.toFixed(1)+'%' : value;
+function animateVisible(){
+  if(mode==="slides"){
+    const figure=document.querySelector(".slide:not([hidden]) [data-picture]");
+    if(figure)library.play(figure);
+  }else if(mode==="brief"){
+    const figures=[...main.querySelectorAll("[data-picture]")];
+    library.play(figures[0]);
+    clearTimeout(queue);
+    if(!motionPreference.matches)queue=setTimeout(()=>library.play(figures[1]),state.style==="story"?1530:870);
+  }else if("IntersectionObserver" in window){
+    observer=new IntersectionObserver(entries=>{
+      const visible=entries.filter(entry=>entry.isIntersecting&&entry.intersectionRatio>=.5)
+        .sort((a,b)=>b.intersectionRatio-a.intersectionRatio);
+      if(!visible.length)return;
+      playReportFigure(visible[0].target);
+    },{threshold:[.5,.84]});
+    main.querySelectorAll("[data-picture]").forEach(node=>observer.observe(node));
   }
-  const track = document.getElementById('attain-track');
-  track.querySelector('i').style.width = row.attainment+'%';
-  track.setAttribute('aria-label', '目标达成率 '+row.attainment.toFixed(1)+'%');
-  marketButtons.forEach(other => {
-    other.setAttribute('aria-pressed', String(other === button));
-    other.closest('tr').classList.toggle('selected', other === button);
-  });
-}));
-document.documentElement.dataset.ready = 'true';
-</script></body></html>
+}
+function playReportFigure(figure){
+  if(!figure)return;
+  observer?.unobserve(figure);
+  if(motionPreference.matches)return;
+  library.settle(main);
+  library.play(figure);
+}
+function stageNavigation(){
+  const slides=[...document.querySelectorAll(".slide")];
+  function changeSlide(next,animate=true){
+    if(next<0||next>=slides.length)return;
+    library.settle(main);
+    current=next;
+    slides.forEach((slide,i)=>{slide.hidden=i!==current});
+    $("jump").value=String(current);
+    $("slide-counter").textContent=(current+1)+" / "+slides.length;
+    $("previous").disabled=current===0;
+    $("next").disabled=current===slides.length-1;
+    $("repeat").disabled=!slides[current].querySelector("[data-picture]");
+    if(animate)animateVisible();
+  }
+  $("previous").onclick=()=>changeSlide(current-1);
+  $("next").onclick=()=>changeSlide(current+1);
+  $("repeat").onclick=()=>changeSlide(current);
+  $("jump").onchange=e=>changeSlide(Number(e.target.value));
+  $("project").onclick=()=>setProjection(!document.body.hasAttribute("data-projecting"));
+  changeSlide(current,false);
+}
+function setProjection(active){
+  document.body.toggleAttribute("data-projecting",active);
+  const control=$("project");
+  control.setAttribute("aria-pressed",String(active));
+  control.textContent=active?"退出放映":"放映";
+  control.focus({preventScroll:true});
+}
+function showSite(){
+  const chart=$("sites").querySelector("[data-picture]");
+  for(const row of chart.querySelectorAll("[data-site-highlight]"))row.toggleAttribute("data-active",row.dataset.siteHighlight===focusedSite);
+  const site=period.sites.find(item=>item.id===focusedSite);
+  $("site-reading").textContent=site?`${site.name}实测 ${site.actual} kW · 配额 ${site.allocation} kW · 差额 ${site.actual>=site.allocation?"+":""}${site.actual-site.allocation} kW`:"同一时点 · 五站同轴比较";
+}
+function buildContent(){
+  const visible=mode==="report"?[...main.querySelectorAll("header[id],section[id]")].find(node=>node.getBoundingClientRect().bottom>100):null;
+  const restore=visible?{id:visible.id,top:visible.getBoundingClientRect().top}:null;
+  observer?.disconnect();observer=null;
+  clearTimeout(queue);library.settle(main);
+  main.innerHTML=mode==="brief"?shortPage():mode==="report"?longPage():deck();
+  if(mode==="slides")stageNavigation();
+  if(mode==="report"){
+    $("site-focus").value=focusedSite;
+    $("site-focus").onchange=event=>{focusedSite=event.target.value;showSite()};
+    showSite();
+  }
+  if(restore){
+    const next=$(restore.id);
+    window.scrollBy(0,next.getBoundingClientRect().top-restore.top);
+  }
+  for(const button of main.querySelectorAll("[data-open-detail]"))button.onclick=()=>openDetails(button);
+  for(const anchor of main.querySelectorAll(".chapters a"))anchor.onclick=event=>{
+    const figure=$(event.currentTarget.hash.slice(1))?.querySelector("[data-picture]");
+    requestAnimationFrame(()=>{
+      if(figure?.isConnected)playReportFigure(figure);
+    });
+  };
+  animateVisible();
+}
+function applyAppearance(){
+  library.apply(palette,state);
+  document.querySelector(".signature").href=library.link("../../catalog.html",state);
+  for(const anchor of document.querySelectorAll("[data-route]")){
+    anchor.href=library.link(anchor.dataset.route+".html",state);
+    if(anchor.dataset.route===mode)anchor.setAttribute("aria-current","page");
+  }
+}
+function selectMenu(control,items,value){
+  control.replaceChildren(...items.map(([id,name])=>new Option(name,id)));
+  control.value=value;
+}
+selectMenu($("theme"),palette.map(item=>[item.id,item.name]),state.theme);
+selectMenu($("style"),[["","自动选用"+library.styles[state.autoStyle]],...Object.entries(library.styles)],state.styleOverride??"");
+function rememberView(){
+  history.replaceState(null,"",library.link(location.href,state));
+}
+$("theme").onchange=e=>{state.theme=e.target.value;applyAppearance();rememberView()};
+$("style").onchange=e=>{
+  const previous=state.style;
+  state.styleOverride=e.target.value||null;
+  applyAppearance();
+  rememberView();
+  if(state.style!==previous)buildContent();
+};
+
+const dialog=$("data-dialog");
+let openedBy;
+function openDetails(button){openedBy=button;dialog.showModal()}
+$("data-open").onclick=()=>openDetails($("data-open"));
+$("data-close").onclick=()=>dialog.close();
+dialog.addEventListener("close",()=>openedBy?.focus({preventScroll:true}));
+const rows=period.dates.map((day,i)=>`<tr><td>${escape(day)}</td><td>${period.dailyPeak[i]}</td><td>${period.dailyRevenue[i]}</td></tr>`).join("");
+const stations=period.sites.map(site=>`<tr><td>${escape(site.name)}</td><td>${site.actual}</td><td>${site.allocation}</td><td>${site.actual-site.allocation}</td></tr>`).join("");
+$("data-detail").innerHTML=`<p class="caption">${escape(stamp)} · 合成样例</p>
+  <div class="table-wrap"><table><caption>逐日观测</caption><thead><tr><th scope="col">日期</th><th scope="col">峰值 / kW</th><th scope="col">收费收入 / 样例金额单位</th></tr></thead><tbody>${rows}</tbody></table>
+  <table><caption>${escape(period.snapshot)} · 五站同一时点</caption><thead><tr><th scope="col">场站</th><th scope="col">实测 / kW</th><th scope="col">配额 / kW</th><th scope="col">差额 / kW</th></tr></thead><tbody>${stations}</tbody></table></div>
+  <p class="caption">可用率分子 ${period.availability.online}、分母 ${period.availability.planned} 枪位小时。非峰充电量 ${period.energy.offPeak}、全部充电量 ${period.energy.total} kWh。</p>`;
+$("download").onclick=()=>{
+  const url=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:"application/json"}));
+  const a=document.createElement("a");a.href=url;a.download="园区充电周报原值.json";a.click();
+  setTimeout(()=>URL.revokeObjectURL(url),2000);
+};
+document.addEventListener("keydown",e=>{
+  if(mode!=="slides"||dialog.open||e.altKey||e.ctrlKey||e.metaKey)return;
+  if(e.key==="Escape"&&document.body.hasAttribute("data-projecting")){setProjection(false);return}
+  if(e.target.closest("select,input,textarea"))return;
+  const commands={ArrowRight:"next",PageDown:"next",ArrowLeft:"previous",PageUp:"previous",r:"repeat",R:"repeat"};
+  if(commands[e.key]){e.preventDefault();$(commands[e.key]).click()}
+  if(e.key==="Home"||e.key==="End"){
+    e.preventDefault();$("jump").value=String(e.key==="Home"?0:chapters.length-1);$("jump").dispatchEvent(new Event("change"));
+  }
+});
+motionPreference.addEventListener("change",event=>{if(event.matches)clearTimeout(queue)});
+addEventListener("beforeprint",()=>clearTimeout(queue));
+$("source-note").textContent="来源："+data.source+" · "+period.label+"。";
+applyAppearance();
+buildContent();
+</script>
+</body>
+</html>

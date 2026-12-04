@@ -1,6 +1,8 @@
 
 'use strict';
 
+const assert = require('node:assert/strict');
+
 module.exports = function specialties(C) {
   const {h,n,svg,group,tx,dot,line,area,title,key,fill,polar,seriesPath,max} = C;
   const path = (d,attrs) => '<path d="'+d+'" '+attrs+'/>';
@@ -82,6 +84,71 @@ module.exports = function specialties(C) {
     }).join('')+tx(56,251,'第 1 日','tick')+tx(x(Math.floor(periods/2)),251,'第 '+(Math.floor(periods/2)+1)+' 日','tick','middle')+
       tx(712,251,'第 '+periods+' 日','tick','end'));
   }
+  function volumeShare(f) {
+    const {data, totalLabel, partLabel, unit} = f;
+    assert.ok([totalLabel,partLabel,unit].every(value=>typeof value==='string'&&value.trim()),
+      'Label the total, subset and unit');
+    assert.ok(Array.isArray(data)&&data.length>=2&&data.length<=15&&data.every(row=>
+      Array.isArray(row)&&row.length===3&&typeof row[0]==='string'&&row[0].trim()&&
+      row.slice(1).every(value=>value===null||Number.isFinite(value)&&value>=0)&&
+      (row[1]===null||row[2]===null||row[2]<=row[1])), 'Use 2–15 periods with a nonnegative subset within each total');
+    assert.equal(new Set(data.map(([label])=>label)).size,data.length,'Period labels must be unique');
+    const record=data.map(([label,total,part])=>({label,total,part,ratio:total>0&&part!==null?part/total:null}));
+    const maximum=Math.max(0,...record.map(({total})=>total??0))||1;
+    const w=920, z=311, first=92, step=752/record.length, base=135, ratioBase=273;
+    const x=i=>first+(i+.5)*step;
+    const yTotal=scale([0,maximum],base,34), yRatio=scale([0,1],ratioBase,180);
+    const number=value=>value===null?'缺报':n(value)+' '+unit;
+    const selected=record.length-1;
+    const percent=new Intl.NumberFormat('zh-CN',{style:'percent',maximumFractionDigits:1});
+    const ratio=value=>value===null?'无可比占比':percent.format(value);
+    const reading=({label,total,part,ratio:share})=>label+' · '+totalLabel+' '+number(total)+' · '+partLabel+' '+number(part)+' · '+ratio(share);
+    const guides=record.map((_,i)=>area(x(i)-step*.42,25,step*.84,ratioBase-25,
+      'volume-focus'+(i===selected?' period-selected':''),'data-period-index="'+i+'"')).join('');
+    const bars=record.map(({label,total},i)=>{
+      const width=Math.min(47,step*.53);
+      const mark=total===null?tx(x(i),base-8,'—','volume-label','middle'):
+        total===0?dot(x(i),base,3.4,'volume-column'):
+        area(x(i)-width/2,yTotal(total),width,base-yTotal(total),'volume-column volume-grow');
+      const read=(i===selected||total===maximum)&&total!==null?
+        '<g data-jee-read>'+tx(x(i),yTotal(total)-9,n(total),'volume-label','middle')+'</g>':'';
+      return '<g data-period-index="'+i+'" class="'+(i===selected?'period-selected':'')+'">'+
+        group(Math.min(i,4),mark+read,label+' · '+number(total))+'</g>';
+    }).join('');
+    let coords=[], paths=[];
+    const flush=()=>{
+      if(coords.length>1) paths.push(path(seriesPath(coords),'class="volume-ratio" pathLength="1" data-jee-draw'));
+      coords=[];
+    };
+    record.forEach(({ratio:share},i)=>{
+      if(share===null)flush();
+      else coords.push([x(i),yRatio(share)]);
+    });
+    flush();
+    const dots=record.map(({label,ratio:share},i)=>'<g data-jee-read data-period-index="'+i+'"'+
+      (i===selected?' class="period-selected"':'')+'>'+
+      (share===null?tx(x(i),ratioBase-6,'—','volume-label','middle'):
+        dot(x(i),yRatio(share),4.4,'volume-ratio-point')+
+        (i===selected?tx(x(i),yRatio(share)-12,ratio(share),'volume-label','middle'):''))+
+      title(label+' · '+ratio(share))+'</g>').join('');
+    const end=first+step*record.length;
+    const axis=tx(first,20,totalLabel+' · '+unit,'volume-label')+
+      line(first,base,end,base)+tx(first-10,base+5,'0','volume-label','end')+
+      tx(first-10,yTotal(maximum)+5,n(maximum),'volume-label','end')+
+      tx(first,166,partLabel+'占比','volume-label')+
+      line(first,yRatio(.5),end,yRatio(.5),'volume-reference')+tx(first-10,yRatio(.5)+5,'50%','volume-label','end')+
+      line(first,ratioBase,end,ratioBase)+tx(first-10,ratioBase+5,'0%','volume-label','end')+
+      tx(first-10,yRatio(1)+5,'100%','volume-label','end')+
+      record.map(({label},i)=>record.length<=9||i===selected||i%2===0?
+        tx(x(i),300,label,'volume-label','middle'):'').join('');
+    const menu=record.map((item,i)=>'<option value="'+i+'" data-reading="'+h(reading(item))+'"'+
+      (i===selected?' selected':'')+'>'+h(item.label)+'</option>').join('');
+    return '<div class="volume-share" data-volume-share data-jee-proof style="--jee-start:810ms;--jee-travel:520ms">'+
+      svg(f,w,z,guides+axis+'<g style="--jee-start:0ms;--jee-travel:710ms">'+bars+'</g>'+
+        '<g>'+paths.join('')+dots+'</g>')+
+      '<div class="period-inspector"><label>查看期间 <select data-period-inspector>'+menu+
+      '</select></label><output data-period-reading aria-live="polite">'+h(reading(record[selected]))+'</output></div></div>';
+  }
   function tree(f){
     const rows=f.data, groups=[...new Set(rows.map(r=>r[0]))], w=780,z=290, total=rows.reduce((s,r)=>s+r[2],0);
     const readings=[];
@@ -120,28 +187,6 @@ module.exports = function specialties(C) {
         (f.peakLabels?dot(x(peakPoint[0]),base-peakPoint[1]/peak*40,3.2)+
           tx(x(peakPoint[0])+7,base-peakPoint[1]/peak*40-3,n(f.centerLabels?stat:peakPoint[0])+' h','small map-label'):''));
     }).join('')+ticks.filter(t=>t<=hi).map(t=>line(x(t),z-26,x(t),z-21)+tx(x(t),z-7,n(t),'tick','middle')).join(''));
-  }
-  function violin(f) {
-    const w=740,z=309, top=34,base=251;
-    const data=[...f.series].sort((a,b)=>a[2]-b[2]);
-    const maxHour=Math.ceil(Math.max(...data.flatMap(r=>r[1].map(x=>x[0])))/5)*5;
-    const densityMax=Math.max(...data.flatMap(r=>r[1].map(x=>x[1])));
-    const y=scale([0,maxHour],base,top);
-    const x=i=>137+i*163;
-    const skirts=data.map(([label,seq,median],i)=>{
-      const xx=x(i);
-      const right=seq.map(([q,d])=>[xx+41*d/densityMax,y(q)]);
-      const left=[...seq].reverse().map(([q,d])=>[xx-41*d/densityMax,y(q)]);
-      const stat=seq.reduce((best,item)=>Math.abs(item[0]-median)<Math.abs(best[0]-median)?item:best,seq[0]);
-      const edge=41*stat[1]/densityMax;
-      const full=seriesPath(right)+seriesPath(left).replace(/^M/,'L')+'Z';
-      return group(i,path(full,'fill="var(--accent)" fill-opacity="'+(.47+i*.14)+'"')+
-        line(xx-edge,y(median),xx+edge,y(median),'white-marker')+
-        tx(xx+edge+8,y(median)+5,n(median)+' h','read map-label')+tx(xx,282,label,'tick','middle'),
-        label+' · 中位数 '+n(median)+' 小时');
-    }).join('');
-    const ticks=Array.from({length:maxHour/5+1},(_,i)=>i*5).map(t=>line(49,y(t),55,y(t))+tx(43,y(t)+4,t,'tick','end')).join('');
-    return svg(f,w,z,line(55,top,55,base)+line(55,base,712,base)+tx(55,21,'小时','tick')+ticks+skirts);
   }
   function scatterCloud(f){
     const series=f.series,w=745,z=57+series.length*65,maxX=max(series.flatMap(r=>r[1]));
@@ -202,26 +247,110 @@ module.exports = function specialties(C) {
       rows.map(([key,v])=>'<option value="'+key+'">'+h(v)+'</option>').join('')+
       '</select></label><output class="ed-status" aria-live="polite" data-trace-read data-initial="'+h(initial)+'">'+h(initial)+'</output></div>';
   }
+  function beeswarm(f) {
+    const rows=f.data;
+    const text=value=>typeof value==='string'&&Boolean(value.trim());
+    assert.ok(Array.isArray(rows)&&rows.length&&rows.every(row=>Array.isArray(row)&&row.length===4&&
+      row.slice(0,3).every(text)&&Number.isFinite(row[3]))&&new Set(rows.map(row=>row[1])).size===rows.length,
+      'Bee swarm needs [group, record id, label, finite value] and unique record ids');
+    assert.ok(text(f.unit),'Name the common measurement unit');
+    const digits=f.digits;
+    assert.ok(digits===undefined||(Number.isInteger(digits)&&digits>=0&&digits<=8),'Use zero to eight decimals for bee swarm labels');
+    const read=new Intl.NumberFormat('zh-CN',digits===undefined?{maximumSignificantDigits:15}:
+      {minimumFractionDigits:digits,maximumFractionDigits:digits}).format;
+    const w=780,z=440,left=75,right=758,base=382,top=34;
+    const extent=getRange(rows.map(row=>row[3]));
+    const spread=extent[1]-extent[0];
+    const pad=spread?spread*.05:Math.max(1,Math.abs(extent[0])*.05);
+    const domain=f.domain??[extent[0]-pad,extent[1]+pad];
+    assert.ok(Array.isArray(domain)&&domain.length===2&&domain.every(Number.isFinite)&&domain[0]<domain[1]&&
+      domain[0]<=extent[0]&&domain[1]>=extent[1],'The bee swarm domain must contain every observation');
+    const y=scale(domain,base,top);
+    const ticks=f.valueTicks??[domain[0],(domain[0]+domain[1])/2,domain[1]];
+    assert.ok(Array.isArray(ticks)&&ticks.every((value,i)=>Number.isFinite(value)&&value>=domain[0]&&value<=domain[1]&&
+      (!i||value>ticks[i-1])),'Use ordered bee swarm tick values inside the measurement domain');
+    const groups=new Map();
+    rows.forEach((row,index)=>{
+      const [label,id,,value]=row;
+      if(!groups.has(label))groups.set(label,[]);
+      groups.get(label).push({id,index,y:y(value)});
+    });
+    const step=(right-left)/groups.size;
+    const parts=[...groups].map(([label,items])=>[label,items.sort((a,b)=>a.y-b.y||(a.id<b.id?-1:1))]);
+    const pack=(items,radius)=>{
+      const gap=radius*2+1.3,limit=step/2-radius-4;
+      const placed=[];
+      for(const item of items){
+        const nearby=[];
+        for(let i=placed.length-1;i>=0&&item.y-placed[i].y<gap;i--)nearby.push(placed[i]);
+        const candidates=[0];
+        for(const point of nearby){
+          const distance=Math.sqrt(Math.max(0,gap**2-(item.y-point.y)**2));
+          candidates.push(point.offset-distance,point.offset+distance);
+        }
+        candidates.sort((a,b)=>Math.abs(a)-Math.abs(b)||a-b);
+        const offset=candidates.find(x=>Math.abs(x)<=limit&&nearby.every(point=>
+          (x-point.offset)**2+(item.y-point.y)**2>=gap**2-1e-5));
+        if(offset===undefined)return null;
+        placed.push({...item,offset});
+      }
+      return placed;
+    };
+    let radius,layout;
+    for(const size of [5.8,5.1,4.4,3.8,3.2,2.8]){
+      const attempt=parts.map(([,items])=>pack(items,size));
+      if(attempt.every(Boolean)){radius=size;layout=attempt;break;}
+    }
+    assert.ok(layout,'Bee swarm cannot separate the observations in this frame; use facets or a distribution summary');
+    const axis=line(left,top,left,base)+line(left,base,right,base)+ticks.map(value=>
+      line(left-4,y(value),left,y(value))+tx(left-9,y(value)+4,read(value),'tick','end')).join('');
+    const descriptions=rows.map(([label,,name,value])=>name+' · '+label+' · '+read(value)+' '+f.unit);
+    const marks=parts.map(([label,items],i)=>{
+      const x=left+step*(i+.5);
+      const middle=(items.length-1)/2;
+      const median=f.showMedian?(rows[items[Math.floor(middle)].index][3]+rows[items[Math.ceil(middle)].index][3])/2:null;
+      const summary=(median===null?'':'中位数 '+read(median)+' · ')+items.length+' 条';
+      return group(i,layout[i].map(({id,index,y,offset})=>
+        '<g data-swarm-point data-record="p'+index+'" data-observation-id="'+h(id)+'" data-value="'+rows[index][3]+
+        '" data-tip="'+h(descriptions[index])+'" role="button" aria-label="'+h(descriptions[index])+'" tabindex="'+
+        (rows.length<=40?'0':'-1')+'">'+title(descriptions[index])+dot(x+offset,y,radius,label===f.focus?'core':'swarm-point')+'</g>').join(''))+
+        tx(x,base+21,label,'read','middle')+tx(x,base+41,summary,'tick swarm-summary','middle');
+    }).join('');
+    return svg(f,w,z,axis+marks).replace('role="img"','role="group"')+
+      lookup(descriptions.map((description,i)=>['p'+i,description]),rows.length+' 条观测 · '+parts.length+' 组','查看记录');
+  }
   function network(f) {
     const {nodes,edges}=f,w=760,z=427,cx=375,cy=211;
     const directed=f.directed===true, joiner=directed?' → ':' — ';
     const force=f.networkLayout==='force';
     if(f.networkLayout!==undefined&&!['force','ring'].includes(f.networkLayout))throw new RangeError('Choose force or ring for the network layout');
+    assert.ok(Array.isArray(nodes)&&nodes.length&&nodes.every(node=>Array.isArray(node)&&typeof node[0]==='string'&&
+      node[0].trim()&&Number.isFinite(node[1])&&node[1]>=0)&&new Set(nodes.map(node=>node[0])).size===nodes.length,
+      'Network nodes need unique labels and nonnegative weights');
     const weight=max(nodes.map(r=>r[1]));
+    const showNodeWeight=Boolean(f.nodeUnit)||nodes.some(([,value])=>value!==nodes[0][1]);
     const radii=nodes.map(([,val])=>2+Math.sqrt(val/weight)*(nodes.length<17?13:5));
     const lookupTable=new Map(nodes.map(([label],i)=>[label,i]));
-    const pairs=edges.map(([a,b])=>[lookupTable.get(a),lookupTable.get(b)]).filter(pair=>pair.every(i=>i!==undefined));
+    assert.ok(Array.isArray(edges)&&edges.every(edge=>Array.isArray(edge)&&lookupTable.has(edge[0])&&
+      lookupTable.has(edge[1])&&(edge[2]==null||Number.isFinite(edge[2]))),'Every network edge must link two known nodes');
+    const pairs=edges.map(([a,b])=>[lookupTable.get(a),lookupTable.get(b)]);
     const degree=nodes.map(()=>0);
     for(const [a,b] of pairs){degree[a]++;if(a!==b)degree[b]++;}
     const {forcePositions,placeNetworkLabels}=require('./editorial-force.cjs');
     const xy=force?forcePositions(radii,pairs,w,z):
       nodes.map((node,i)=>polar(cx,cy,nodes.length>100?(i%3)*36+102:155,i*360/nodes.length-90));
-    const links=edges.flatMap(([a,b,v],i)=>{
+    const arrowId='network-arrow-'+Buffer.from(String(f.id||f.title)).toString('hex');
+    const arrows=directed?'<defs>'+radii.map((radius,i)=>'<marker id="'+arrowId+'-'+i+
+      '" markerWidth="10" markerHeight="10" refX="'+(radius+11)+'" refY="5" orient="auto" markerUnits="userSpaceOnUse" overflow="visible">'+
+      '<path d="M1 1L10 5L1 9Z" fill="var(--accent)"/></marker>').join('')+'</defs>':'';
+    const links=edges.map(([a,b,v],i)=>{
       const src=lookupTable.get(a),dst=lookupTable.get(b);
-      if(src===undefined||dst===undefined)return [];
       const [x,y]=xy[src],[u,v2]=xy[dst];
-      return '<g class="route" data-source="'+src+'" data-target="'+dst+'" data-record="e'+i+'" data-tip="'+h(a+joiner+b+(v==null?'':' · '+n(v)))+'">'+title(a+joiner+b)+
-        path('M'+x+' '+y+(force?(src===dst?'c-20 -27 20 -27 0 0':'L'+u+' '+v2):'Q'+cx+' '+cy+' '+u+' '+v2),'stroke="var(--accent)" stroke-width="'+(nodes.length>30?.62:1.75)+'" fill="none" class="tracked" pathLength="1"')+'</g>';
+      const description=a+joiner+b+(v==null?'':' · '+n(v)+(f.edgeUnit?' '+f.edgeUnit:''));
+      return '<g class="route" data-source="'+src+'" data-target="'+dst+'" data-record="e'+i+'" data-tip="'+h(description)+'">'+title(description)+
+        path('M'+x+' '+y+(src===dst?'c-24 -45 24 -45 0 0':force?'L'+u+' '+v2:'Q'+cx+' '+cy+' '+u+' '+v2),
+          'stroke="var(--accent)" stroke-width="'+(nodes.length>30?.62:1.75)+'" fill="none"'+
+          (directed?' marker-end="url(#'+arrowId+'-'+dst+')"':' class="tracked" pathLength="1"'))+'</g>';
     }).join('');
     const priority=nodes.map((_,i)=>i).sort((a,b)=>degree[b]-degree[a]).slice(0,nodes.length>30?7:nodes.length);
     const leaders=new Set(priority);
@@ -231,9 +360,9 @@ module.exports = function specialties(C) {
       const caption=placed?(labelPosition?tx(labelPosition.x,labelPosition.y,label,'map-label tick',labelPosition.anchor):''):
         (leaders.has(i)?tx(x+(x>cx?12:-12),y+(y>cy?15:-11),label,'map-label tick',x>cx?'start':'end'):'');
       return '<g class="network-node" data-record="n'+i+'" data-node="'+i+'" data-label="'+h(label)+'" data-x="'+x+'" data-y="'+y+'" aria-label="'+h(label)+'" role="button" tabindex="'+(nodes.length<=24?'0':'-1')+'">'+group(i%13,dot(x,y,radius,i%4?'ink':'core')+
-        caption,label+' · '+n(val))+'</g>';
+        caption,label+(showNodeWeight?' · '+n(val)+(f.nodeUnit?' '+f.nodeUnit:''):''))+'</g>';
     }).join('');
-    return svg(f,w,z,links+dots).replace('role="img"','role="group" '+(force?'data-network-layout="force" ':'')+'data-network="'+(directed?'directed':'undirected')+'"')+
+    return svg(f,w,z,arrows+links+dots).replace('role="img"','role="group" '+(force?'data-network-layout="force" ':'')+'data-network="'+(directed?'directed':'undirected')+'"')+
       lookup([...nodes.map(([label],i)=>['n'+i,'节点 · '+label]),...edges.map(([a,b],i)=>['e'+i,a+joiner+b])],nodes.length+' 节点 · '+edges.length+' 条连接','查看关联')+
       '<button type="button" data-network-reset hidden>恢复全图</button>';
   }
@@ -376,5 +505,5 @@ module.exports = function specialties(C) {
         label+' · '+values.join(' → '));
     }).join('')+Array.from({length},(_,i)=>tx(x(i),240,f.labels?.[i]||'第 '+(i+1)+' 期','tick','middle')).join(''));
   }
-  return {histogram,boxplot,ohlc,stackArea,pairedTimeline,tree,density,violin,scatterCloud,adoption,parallel,spectrum,network,unitNetwork,routes,branches,map,calendars,rank};
+  return {histogram,boxplot,ohlc,stackArea,pairedTimeline,volumeShare,tree,density,scatterCloud,adoption,parallel,spectrum,beeswarm,network,unitNetwork,routes,branches,map,calendars,rank};
 };

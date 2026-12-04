@@ -1,0 +1,62 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>24 小时事件环 · 见数</title><style>/* See references/design-language.md for the shared visual roles. */
+:root{
+  --paper:#fbf8f5;--surface:#fffdfa;--ink:#30262d;--muted:#6e6067;--grid:#e4d9dc;
+  --accent:#a51d36;--accent2:#287c82;--neutral:#9a8c92;--positive:#167763;--negative:#af4a25;
+  --sans:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;
+  --serif:"Songti SC","Noto Serif CJK SC","SimSun",Georgia,serif;
+  --number:Georgia,"Microsoft YaHei",serif;
+  --line:color-mix(in srgb,var(--grid) 85%,var(--ink));
+  --wash:color-mix(in srgb,var(--accent) 7%,var(--paper));
+  --quiet:color-mix(in srgb,var(--neutral) 48%,var(--surface));
+}
+[data-style="scan"]{--headline:var(--sans)}
+[data-style="story"]{--headline:var(--serif)}
+[data-style="check"]{--headline:var(--sans);--number:"Consolas","Microsoft YaHei",monospace}
+[data-theme="nocturne"]{color-scheme:dark}
+.jee-chart{display:block;width:100%;height:auto;overflow:visible;color:var(--ink)}
+.jee-chart text{font:15px var(--sans);fill:var(--ink);font-variant-numeric:tabular-nums}
+.jee-chart .vg-muted{fill:var(--muted)}
+.jee-chart .vg-key{font-weight:700;fill:var(--accent)}
+.jee-chart .vg-total{font-size:25px;font-weight:700}
+.jee-chart .vg-axis{stroke:var(--line);stroke-width:1;fill:none}
+.jee-chart .vg-base{stroke:var(--muted);stroke-width:1;stroke-dasharray:4 5;fill:none}
+.jee-chart .vg-trace{stroke:var(--accent);stroke-width:2.6;fill:none;stroke-linejoin:round}
+.jee-chart .vg-highlight{fill:var(--accent)}
+.jee-chart .vg-quiet{fill:var(--quiet)}
+.jee-chart .vg-outline{fill:none;stroke:var(--neutral);stroke-width:1}
+.jee-chart .vg-zone{fill:var(--wash)}
+.jee-chart .vg-paper{fill:var(--surface)}
+.jee-chart .vg-dot{fill:var(--surface);stroke:var(--accent);stroke-width:1.5}
+.jee-chart .vg-soft-line{fill:none;stroke:var(--neutral);stroke-width:1.7}
+.jee-chart .vg-refer{fill:var(--surface);stroke:var(--muted);stroke-width:1.4}
+.jee-chart .vg-focus{fill:var(--wash);opacity:0;pointer-events:none}
+.jee-chart .vg-focus[data-active]{opacity:1}
+@media (prefers-reduced-motion:no-preference){.jee-chart .vg-focus{transition:opacity 220ms ease-out}}
+[data-style="check"] .jee-chart .vg-key,[data-style="check"] .jee-chart .vg-mono{font-family:var(--number)}
+@media print{.jee-chart{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#fbfaf7;color:#243550;font:16px/1.65 "Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}main{max-width:1130px;margin:auto;padding:28px clamp(20px,5vw,76px) 60px}.mast{border-top:5px solid #243550;border-bottom:1px solid #bcc1c3;display:flex;align-items:center;justify-content:space-between;padding:9px 0;font:700 14px/1.5 Arial,sans-serif;letter-spacing:.05em}.mast small{font:13px/1.5 "Microsoft YaHei",sans-serif;letter-spacing:0}h1,h2,h3,p,figure{margin:0}h1,h2,strong.headline{font-family:"Songti SC","SimSun",Georgia,serif}h1{font-size:clamp(37px,5.2vw,76px);line-height:1.17;letter-spacing:-.045em;margin:34px 0 19px}h2{font-size:clamp(24px,3vw,40px);line-height:1.3}h3{font-size:19px;line-height:1.4}.lead{font-size:18px;max-width:48em}.spread{display:grid;grid-template-columns:1fr 1.17fr;gap:5%;align-items:center;padding:34px 0 38px}.spread .number{font:normal clamp(77px,9vw,129px)/.98 Georgia,serif;letter-spacing:-.075em;color:#aa412c}.number small{font:600 16px "Microsoft YaHei";letter-spacing:0;margin-left:8px}.spread .summary{font-size:18px;margin-top:14px}.chapter{border-top:1px solid #aeb6bd;padding:29px 0 24px;display:grid;grid-template-columns:minmax(180px,.77fr) 1.6fr;gap:6%;align-items:start}.chapter p{margin-top:14px}.plots{display:grid;grid-template-columns:1fr 1fr;gap:26px 32px;margin-top:24px}.specimen{border-top:1px solid #aeb6bd;padding:17px 0 12px;min-width:0;scroll-margin-top:15px}.plot .unit,.specimen .unit{font-size:13px;color:#4f5e6c}.plot svg,.specimen svg{display:block;width:100%;height:auto}.plot text,.specimen text{font:15px "Microsoft YaHei",sans-serif;fill:#29394c}.plot text.key,.specimen text.key{font:600 28px Georgia,serif}.specimen text.big{font:74px Georgia,serif}.controls{display:flex;align-items:center;justify-content:space-between;gap:9px;margin-top:8px;min-height:26px}.controls output{font-size:13px;color:#334a61}.replay,.evidence-shape button{background:transparent;color:#3c5367;border:0;border-bottom:1px solid #aab6bf;padding:3px;cursor:pointer;font:12px "Microsoft YaHei"}.mark[tabindex]{cursor:pointer}.mark:focus-visible{outline:2px solid #aa412c}.plot .chosen,.specimen .chosen{filter:drop-shadow(0 0 1px #243550)}.has-choice .mark:not(.chosen){opacity:.34}.keylist{display:flex;flex-wrap:wrap;gap:5px 17px;margin:18px 0 25px}.keylist a,a{color:#435c76;text-underline-offset:.18em}.keylist a{font-size:14px}.foot{border-top:2px solid #243550;margin-top:25px;padding-top:15px;color:#4f5e6c;font-size:13px}.thesis{margin:18px 0;font-size:20px}.plot .evidence-shape,.specimen .evidence-shape{margin:0;padding:8px;border:0;background:transparent}.evidence-shape figcaption{gap:10px}.sample-num{color:#aa412c;font-size:12px}.guide{font-size:14px;color:#526073}.basis{font-size:13px;color:#586a79;margin:4px 0}.mark.run{animation:arrive 550ms both;animation-delay:var(--delay)}.form-columns .mark.run rect,.form-stack .mark.run rect,.form-bullet .mark.run rect,.form-composition .mark.run rect{transform-box:fill-box;transform-origin:left;animation:extend 600ms both;animation-delay:var(--delay)}.form-trace .mark.run path:first-of-type,.form-paired .mark.run line,.form-fan .mark.run line{stroke-dasharray:1;stroke-dashoffset:0;animation:trace 690ms both;animation-delay:var(--delay)}@keyframes arrive{from{opacity:.14}to{opacity:1}}@keyframes extend{from{transform:scaleX(0)}to{transform:scaleX(1)}}@keyframes trace{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}@media(max-width:730px){.chapter,.spread,.plots{grid-template-columns:1fr}.plot{margin-top:17px}.spread{padding:20px 0}.plots{gap:15px}.mast small{max-width:65%;text-align:right}.chapter{gap:5px}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.mark,.mark *{animation:none!important}}
+.series-key{display:flex;gap:16px;align-items:center;color:#485568;font-size:14px}.series-key span:before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--swatch);margin-right:5px}.plot{--ink:#243550;--accent:#aa412c;--muted:#526073;--wash:#e7e2db}.specimen .plot>svg{min-height:115px}.form-value .big{font:74px Georgia,serif}
+.has-choice .mark.run{animation:none}.form-trace .mark text{pointer-events:all}
+
+body{background:var(--paper);color:var(--ink)}main{max-width:880px}.mast{border-top:3px solid var(--ink)}h1{font:700 clamp(30px,5vw,48px)/1.2 var(--serif)}.mast a{color:var(--accent)}.plot{margin:30px 0}.plot svg{max-height:420px}.plot text{fill:var(--ink)}.basis{color:var(--muted)}</style><main><header class="mast"><a href="../../catalog.html#chart-clock">见数 / 图表目录</a><small>24 小时事件环</small></header><h1>一天里的交接集中在几点？</h1><p>圆周走完一圈是 24 小时。点的位置给出交接时间，点选可读到具体事项。</p><figure class="plot form-clock" data-form="clock"><svg role="group" aria-label="一天里的交接集中在几点？" viewBox="0 0 600 315"><circle cx="300" cy="160" r="116" fill="none" stroke="#dfd4d7"/><text x="300" y="25" text-anchor="middle" class="">00</text><text x="445" y="165" text-anchor="start" class="">06</text><text x="300" y="306" text-anchor="middle" class="">12</text><text x="154" y="165" text-anchor="end" class="">18</text><text x="300" y="161" text-anchor="middle" class="key">7 次</text><text x="300" y="184" text-anchor="middle" class="">北京时间</text><g class="mark" style="--i:0" tabindex="0" role="button" data-read="01:12 · 紧急交接" aria-label="01:12 · 紧急交接"><title>01:12 · 紧急交接</title><line x1="325.9574275274956" y1="80.11125263120711" x2="335.8459713474939" y2="49.67744410976219" stroke="#dfd4d7" stroke-width="2"/><circle cx="335.8459713474939" cy="49.67744410976219" r="4" fill="#a51d36"/></g><g class="mark" style="--i:1" tabindex="0" role="button" data-read="06:25 · 夜班交班" aria-label="06:25 · 夜班交班"><title>06:25 · 夜班交班</title><line x1="383.50073241067486" y1="169.14481748756504" x2="415.3105352337891" y2="172.6285574828279" stroke="#dfd4d7" stroke-width="2"/><circle cx="415.3105352337891" cy="172.6285574828279" r="4" fill="#a51d36"/></g><g class="mark" style="--i:2" tabindex="0" role="button" data-read="08:04 · 晨间复核" aria-label="08:04 · 晨间复核"><title>08:04 · 晨间复核</title><line x1="372.0020532589774" y1="203.26319829244454" x2="399.431406881445" y2="219.74441668956626" stroke="#dfd4d7" stroke-width="2"/><circle cx="399.431406881445" cy="219.74441668956626" r="4" fill="#a51d36"/></g><g class="mark" style="--i:3" tabindex="0" role="button" data-read="09:42 · 派车" aria-label="09:42 · 派车"><title>09:42 · 派车</title><line x1="347.57812390168596" y1="229.2265998442493" x2="365.70312348328065" y2="255.5986378801538" stroke="#dfd4d7" stroke-width="2"/><circle cx="365.70312348328065" cy="255.5986378801538" r="4" fill="#a51d36"/></g><g class="mark" style="--i:4" tabindex="0" role="button" data-read="13:18 · 午后补给" aria-label="13:18 · 午后补给"><title>13:18 · 午后补给</title><line x1="271.96022382436325" y1="239.18188525174298" x2="261.2784043288826" y2="269.3464129666927" stroke="#dfd4d7" stroke-width="2"/><circle cx="261.2784043288826" cy="269.3464129666927" r="4" fill="#a51d36"/></g><g class="mark" style="--i:5" tabindex="0" role="button" data-read="17:55 · 晚班接班" aria-label="17:55 · 晚班接班"><title>17:55 · 晚班接班</title><line x1="216.01998972528764" y1="161.83245034290312" x2="184.02760485873054" y2="162.53052666400905" stroke="#dfd4d7" stroke-width="2"/><circle cx="184.02760485873054" cy="162.53052666400905" r="4" fill="#a51d36"/></g><g class="mark" style="--i:6" tabindex="0" role="button" data-read="21:07 · 收仓" aria-label="21:07 · 收仓"><title>21:07 · 收仓</title><line x1="242.44462881258582" y1="98.8168385298784" x2="220.5187731221423" y2="75.50896749364159" stroke="#dfd4d7" stroke-width="2"/><circle cx="220.5187731221423" cy="75.50896749364159" r="4" fill="#a51d36"/></g></svg><figcaption class="controls"><output aria-live="polite" data-initial="点选记录查看原值">点选记录查看原值</output><button class="replay">重播</button></figcaption></figure><footer class="foot">见数示例数据</footer></main><script>'use strict';
+for(const chart of document.querySelectorAll('[data-form]')){
+ const marks=Array.from(chart.querySelectorAll('.mark')),out=chart.querySelector('output');
+ if(!marks.length) continue;
+ for(const segment of chart.querySelectorAll('.mark line,.mark path')) segment.setAttribute('pathLength','1');
+ function play(){
+   chart.classList.remove('has-choice');
+   for(const m of marks) m.classList.remove('run','chosen');
+   if(out)out.textContent=out.dataset.initial;
+   void chart.offsetWidth;
+   marks.forEach((m,i)=>{m.style.setProperty('--delay',Math.min(i*120,1600)+'ms');m.classList.add('run')});
+ }
+ for(const m of marks.filter(m=>m.hasAttribute('tabindex'))){
+   function pick(){for(const n of marks)n.classList.toggle('chosen',n===m);chart.classList.add('has-choice');if(out)out.textContent=m.dataset.read}
+   m.addEventListener('click',pick);m.addEventListener('focus',pick);
+   m.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick()}if(e.key==='Escape')play()});
+ }
+ chart.querySelector('.replay')?.addEventListener('click',play);
+ new IntersectionObserver((entries,obs)=>{if(entries.some(e=>e.isIntersecting)){play();obs.disconnect()}},{threshold:.18}).observe(chart);
+}
+</script></html>

@@ -1,4 +1,4 @@
-/* ChartMotion 1.0.1 | optional, dependency-free scene transitions | SPDX-License-Identifier: PolyForm-Noncommercial-1.0.0 */
+/* ChartMotion 1.0.1 | optional, dependency-free scene transitions | MIT */
 (function (root, factory) {
   'use strict';
   var api = factory();

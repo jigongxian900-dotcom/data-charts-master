@@ -1,0 +1,116 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>高峰列车负载率</title><style>*{box-sizing:border-box}
+:root{color-scheme:light;--paper:#f4efe6;--ink:#262521;--muted:#625b53;--line:#d3c5b5;--focus:#814038;--alt:#426b67;--soft:#eaded0;--serif:"Songti SC","Noto Serif CJK SC",SimSun,serif;--sans:"Microsoft YaHei","PingFang SC",sans-serif;--numeral:Georgia,"Times New Roman",serif}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--sans)}
+body.rail{--paper:#edf0ed;--ink:#182936;--muted:#405565;--line:#b9c8c8;--focus:#235e78;--alt:#9b502f;--soft:#dee8e9}
+main{width:min(1056px,100% - 72px);margin:auto}
+h1,h2,p,figure,dl,dd{margin:0}
+button,a{color:inherit}button{font:inherit}
+a{text-underline-offset:4px}
+:is(button,a):focus-visible{outline:2px solid var(--focus);outline-offset:4px}
+.mast{padding:19px 0 12px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:14px;font-size:13px;font-weight:720}
+.mast a{font-weight:450}
+.intro{display:grid;grid-template-columns:minmax(0,1.75fr) minmax(0,1fr);gap:32px;align-items:end;padding:25px 0 24px}
+.kicker{font-size:13px;font-weight:720;color:var(--focus);margin-bottom:9px}
+h1{font:760 clamp(34px,5.15vw,64px)/1.14 var(--serif);letter-spacing:-.06em;text-wrap:balance}
+.lead{max-width:590px;margin:11px 0 0;color:var(--muted);line-height:1.72}
+.hero-stat{border-left:1px solid var(--line);padding:0 0 1px 25px}
+.hero-stat b{display:block;color:var(--focus);font:700 clamp(49px,7.4vw,88px)/.95 var(--numeral);font-variant-numeric:lining-nums tabular-nums;letter-spacing:-.085em;white-space:nowrap}
+.hero-stat b small{font:700 clamp(14px,2.1vw,24px)/1.2 var(--sans);letter-spacing:0;margin-left:5px}
+.hero-stat p{font-size:13px;color:var(--muted);margin-top:7px}
+.hero-stat strong{color:var(--ink)}
+.plate{border-block:1px solid var(--line);padding:14px 0 0}
+.plate figcaption{display:flex;align-items:baseline;justify-content:space-between;gap:14px}
+.plate figcaption strong{font-size:18px}
+.plate figcaption span,.note{font-size:13px;color:var(--muted)}
+.draw{overflow:auto}
+svg{display:block;width:100%;font-family:var(--sans);overflow:visible}
+svg text{fill:var(--ink)}
+svg .quiet{fill:var(--muted);font-size:12px}
+svg .mark-value{font:700 24px var(--numeral);font-variant-numeric:tabular-nums}
+svg .small-value{font:700 18px var(--numeral);font-variant-numeric:tabular-nums}
+svg .core-label{font-size:14px;font-weight:720}
+svg .guide{stroke:var(--line);stroke-width:1;fill:none}
+svg .leader{stroke:var(--muted);stroke-width:1;fill:none}
+svg .primary-mark{fill:var(--focus)}
+svg .secondary-mark{fill:var(--alt)}
+svg .tint{fill:var(--soft)}
+svg .paper-mark{fill:var(--paper)}
+.readbar{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);align-items:start;gap:22px;border-top:1px solid var(--line);padding:10px 0 12px;min-height:70px}
+.choices{display:flex;gap:15px;flex-wrap:wrap}
+.choices button{background:none;border:0;border-bottom:2px solid transparent;padding:2px 1px 4px;color:var(--muted);cursor:pointer;min-height:30px;text-align:left;font-size:13px}
+.choices button[aria-pressed="true"]{color:var(--focus);border-color:var(--focus);font-weight:750}
+.selection{min-width:0;font-size:14px;font-variant-numeric:tabular-nums}
+.selection b{color:var(--focus)}
+.section{padding:25px 0 26px;border-bottom:1px solid var(--line)}
+.section h2{font:760 clamp(23px,3vw,33px)/1.22 var(--serif);margin:0 0 7px}
+.section .note{margin:0 0 12px}
+.brief-compare{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+.brief-compare article{padding:11px 0;border-top:2px solid var(--line)}
+.brief-compare b{font:700 38px var(--numeral);font-variant-numeric:tabular-nums}
+.brief-compare p{font-size:13px;color:var(--muted)}
+.table-scroll{overflow:auto}
+table{width:100%;border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{padding:9px 7px;text-align:left;border-bottom:1px solid var(--line)}
+thead th{color:var(--muted);font-size:12px;border-bottom:1px solid var(--ink)}
+td.val,th.val{text-align:right;white-space:nowrap}
+tbody .focus{color:var(--focus);font-weight:720;background:var(--soft)}
+.table-scroll small{display:block;color:var(--muted);font-size:11px}
+details{margin-top:12px;font-size:13px}
+summary{cursor:pointer}
+footer{padding:16px 0 30px;font-size:13px;color:var(--muted)}
+footer a{display:inline-block;margin-right:12px;margin-top:5px}
+[data-marker]{transition:opacity 170ms ease}
+[data-marker].quiet-mark{opacity:.24}
+svg .rail-point{stroke:var(--focus);stroke-width:1.35}
+svg .rail-point.peak{stroke:var(--focus);stroke-width:3}
+svg .axis-time{font-variant-numeric:tabular-nums}
+.js [data-reveal].entering{animation:show 500ms cubic-bezier(.22,.55,.27,1) both}
+@keyframes show{from{opacity:0;clip-path:inset(0 100% 0 0)}to{opacity:1;clip-path:inset(0 0 0 0)}}
+@media(max-width:720px){main{width:calc(100% - 32px)}.intro,.readbar{grid-template-columns:1fr;gap:13px}.intro{padding:17px 0}.hero-stat{padding-left:15px}.plate figcaption{display:block}.draw svg{min-width:680px}table{min-width:550px}.choices{gap:9px}}
+@media(prefers-reduced-motion:reduce){*,*::after,*::before{animation:none!important;transition:none!important}}
+@media print{body{background:white}.draw{overflow:visible}.choices{display:none}[data-marker]{opacity:1!important}}
+</style></head><body class="rail"><main>
+  <header class="mast"><span>高峰列车负载率</span><a href="#detail">查明细 ↓</a></header>
+  <section class="intro"><div><p class="kicker">英格兰和威尔士 · 2025 年秋季典型工作日</p><h1>最挤的十班列车<br>有六班集中在早上</h1><p class="lead">08:09 到圣潘克拉斯国际站的列车负载率为 176%，比 17:46 到尤斯顿站的 170% 高 6 个百分点。</p></div>
+  <div class="hero-stat"><b>19<small>分钟</small></b><p>08:09–08:28，六班车先后到达各自最挤的站点。</p></div></section>
+  <figure class="plate" id="chart"><figcaption><strong>两段高峰的十班列车</strong><span>横向是到达最挤站点的时刻，纵向是负载率</span></figcaption><div class="draw" tabindex="0" aria-label="图表区域"><svg viewBox="0 0 1032 249" role="img" aria-label="每个点为一班车。两个高峰面板共用分钟和负载率的比例。"><g data-marker="am">
+      <text x="42" y="33" class="core-label" text-anchor="start">早高峰 · 6 班</text>
+      <rect x="207.983" y="52" width="45.706" height="160" class="tint" data-band="am"/>
+      <path d="M36 212L42 212" class="leader"/><text x="31" y="216" class="quiet" text-anchor="end">140%</text><path d="M36 140L42 140" class="leader"/><text x="31" y="144" class="quiet" text-anchor="end">160%</text><path d="M36 68L42 68" class="leader"/><text x="31" y="72" class="quiet" text-anchor="end">180%</text>
+      <path d="M42 212L475 212" class="guide"/>
+      <path d="M42 212L42 218" class="leader"/><text x="42" y="236" class="quiet axis-time" text-anchor="middle">07:00</text><path d="M186.333 212L186.333 218" class="leader"/><text x="186.333" y="236" class="quiet axis-time" text-anchor="middle">08:00</text><path d="M330.667 212L330.667 218" class="leader"/><text x="330.667" y="236" class="quiet axis-time" text-anchor="middle">09:00</text><path d="M475 212L475 218" class="leader"/><text x="475" y="236" class="quiet axis-time" text-anchor="middle">10:00</text>
+      <g data-rank="1"><title>08:09 · St Pancras International · 176%</title><circle cx="207.983" cy="82.4" r="5" class="rail-point primary-mark peak"/><text x="220.983" y="75.4" class="mark-value" text-anchor="start">176%</text></g><g data-rank="6"><title>08:19 · Vauxhall（for Waterloo） · 151%</title><circle cx="232.039" cy="172.4" r="2.45" class="rail-point paper-mark"/></g><g data-rank="4"><title>08:22 · Vauxhall（for Waterloo） · 159%</title><circle cx="239.256" cy="143.6" r="2.45" class="rail-point paper-mark"/></g><g data-rank="5"><title>08:24 · St Pancras International · 155%</title><circle cx="244.067" cy="158" r="2.45" class="rail-point paper-mark"/></g><g data-rank="8"><title>08:27 · Vauxhall（for Waterloo） · 149%</title><circle cx="251.283" cy="179.6" r="2.45" class="rail-point paper-mark"/></g><g data-rank="7"><title>08:28 · London Bridge · 150%</title><circle cx="253.689" cy="176" r="2.45" class="rail-point paper-mark"/></g>
+    </g><g data-marker="pm">
+      <text x="582" y="33" class="core-label" text-anchor="start">晚高峰 · 4 班</text>
+      <rect x="836.989" y="52" width="24.056" height="160" class="tint" data-band="pm"/>
+      <path d="M576 212L582 212" class="leader"/><text x="571" y="216" class="quiet" text-anchor="end">140%</text><path d="M576 140L582 140" class="leader"/><text x="571" y="144" class="quiet" text-anchor="end">160%</text><path d="M576 68L582 68" class="leader"/><text x="571" y="72" class="quiet" text-anchor="end">180%</text>
+      <path d="M582 212L1015 212" class="guide"/>
+      <path d="M582 212L582 218" class="leader"/><text x="582" y="236" class="quiet axis-time" text-anchor="middle">16:00</text><path d="M726.333 212L726.333 218" class="leader"/><text x="726.333" y="236" class="quiet axis-time" text-anchor="middle">17:00</text><path d="M870.667 212L870.667 218" class="leader"/><text x="870.667" y="236" class="quiet axis-time" text-anchor="middle">18:00</text><path d="M1015 212L1015 218" class="leader"/><text x="1015" y="236" class="quiet axis-time" text-anchor="middle">19:00</text>
+      <g data-rank="3"><title>16:45 · Llanishen · 161%</title><circle cx="690.25" cy="136.4" r="2.45" class="rail-point paper-mark"/></g><g data-rank="2"><title>17:46 · Euston · 170%</title><circle cx="836.989" cy="104" r="5" class="rail-point primary-mark peak"/><text x="849.989" y="97" class="mark-value" text-anchor="start">170%</text></g><g data-rank="9"><title>17:50 · Vauxhall（for Waterloo） · 147%</title><circle cx="846.611" cy="186.8" r="2.45" class="rail-point paper-mark"/></g><g data-rank="10"><title>17:56 · Euston · 146%</title><circle cx="861.044" cy="190.4" r="2.45" class="rail-point paper-mark"/></g>
+    </g></svg></div><div class="readbar"><div class="choices" aria-label="定位图中数据"><button type="button" data-focus="all" data-summary="早高峰六班集中在 08:09–08:28。晚高峰有一班在 16:45，另外三班集中在 17:46–17:56。" aria-pressed="true">早晚一起看</button><button type="button" data-focus="am" data-summary="榜首 08:09 到圣潘克拉斯国际站，负载率 176%。其余五班在 08:19–08:28 到达各自最挤的站点。" aria-pressed="false">看早高峰</button><button type="button" data-focus="pm" data-summary="一班在 16:45 到达最挤站点。其余三班在 17:46–17:56，其中 17:46 到尤斯顿站的一班为 170%。" aria-pressed="false">看晚高峰</button></div><p class="selection" aria-live="polite">早高峰六班集中在 08:09–08:28。晚高峰有一班在 16:45，另外三班集中在 17:46–17:56。</p></div></figure>
+  <section class="section"><h2>榜首负载率是高峰平均的三倍多</h2><div class="brief-compare"><article><b>176%</b><p>榜首车次，第二名为 170%。</p></article><article><b>53%</b><p>报告覆盖的主要城市，高峰列车的平均负载率。100% 指总运力，适用时计入站位。</p></article></div></section>
+  <section class="section" id="detail"><h2>十班列车明细</h2><p class="note">按负载率排序。时刻是到达负载率最高站点的时间。</p><div class="table-scroll"><table><thead><tr><th scope="col" class="">排名</th><th scope="col" class="">车次及运营商</th><th scope="col" class="">负载最高的站点</th><th scope="col" class="val">时刻</th><th scope="col" class="val">负载率</th></tr></thead><tbody><tr class="focus"><th scope="row">1</th><td>Bedford → Three Bridges<small>Govia Thameslink（Thameslink）</small></td><td>St Pancras International</td><td class="val">08:09</td><td class="val">176%</td></tr><tr class=""><th scope="row">2</th><td>London Euston → Crewe<small>West Midlands</small></td><td>Euston</td><td class="val">17:46</td><td class="val">170%</td></tr><tr class=""><th scope="row">3</th><td>Bridgend → Rhymney<small>TfW</small></td><td>Llanishen</td><td class="val">16:45</td><td class="val">161%</td></tr><tr class=""><th scope="row">4</th><td>Alton → London Waterloo<small>South Western</small></td><td>Vauxhall（for Waterloo）</td><td class="val">08:22</td><td class="val">159%</td></tr><tr class=""><th scope="row">5</th><td>Bedford → Three Bridges<small>Govia Thameslink（Thameslink）</small></td><td>St Pancras International</td><td class="val">08:24</td><td class="val">155%</td></tr><tr class=""><th scope="row">6</th><td>Fareham → London Waterloo<small>South Western</small></td><td>Vauxhall（for Waterloo）</td><td class="val">08:19</td><td class="val">151%</td></tr><tr class=""><th scope="row">7</th><td>Epsom → London Bridge<small>Govia Thameslink（Southern）</small></td><td>London Bridge</td><td class="val">08:28</td><td class="val">150%</td></tr><tr class=""><th scope="row">8</th><td>Portsmouth Harbour → London Waterloo<small>South Western</small></td><td>Vauxhall（for Waterloo）</td><td class="val">08:27</td><td class="val">149%</td></tr><tr class=""><th scope="row">9</th><td>London Waterloo → Basingstoke<small>South Western</small></td><td>Vauxhall（for Waterloo）</td><td class="val">17:50</td><td class="val">147%</td></tr><tr class=""><th scope="row">10</th><td>London Euston → Birmingham New Street<small>West Midlands</small></td><td>Euston</td><td class="val">17:56</td><td class="val">146%</td></tr></tbody></table></div></section><footer><p>按标准车厢乘客数除以总运力。榜单只有十班，单班估计的样本量也较小。</p><p><a href="https://www.gov.uk/government/statistics/rail-passenger-numbers-and-crowding-on-weekdays-in-major-cities-in-england-and-wales-2025/rail-passenger-numbers-and-crowding-on-weekdays-in-major-cities-in-england-and-wales-2025">英国交通部 2025 年铁路客流与拥挤统计 · Table 1</a></p></footer></main><script id="source-data" type="application/json">{"topic":"2025 年英格兰和威尔士高峰时段负载率最高的十班列车","overallPeakLoad":53,"overallAllDayLoad":29,"windows":{"morning":["07:00","09:59"],"evening":["16:00","18:59"]},"columns":["operator","service","station","time","load"],"services":[["Govia Thameslink（Thameslink）","Bedford → Three Bridges","St Pancras International","08:09",176],["West Midlands","London Euston → Crewe","Euston","17:46",170],["TfW","Bridgend → Rhymney","Llanishen","16:45",161],["South Western","Alton → London Waterloo","Vauxhall（for Waterloo）","08:22",159],["Govia Thameslink（Thameslink）","Bedford → Three Bridges","St Pancras International","08:24",155],["South Western","Fareham → London Waterloo","Vauxhall（for Waterloo）","08:19",151],["Govia Thameslink（Southern）","Epsom → London Bridge","London Bridge","08:28",150],["South Western","Portsmouth Harbour → London Waterloo","Vauxhall（for Waterloo）","08:27",149],["South Western","London Waterloo → Basingstoke","Vauxhall（for Waterloo）","17:50",147],["West Midlands","London Euston → Birmingham New Street","Euston","17:56",146]],"scope":"2025 年秋季典型工作日的观测，DfT Table 1 的十班高峰列车。时刻是到达该趟车最大负载点的时间，不等于始发时间。高峰样本的六早四晚不代表全网。个别车次样本量小，精度低于站点与城市汇总。","definition":"负载率为标准车厢乘客数除以标准车厢总运力，适用时包含站位。100% 是总运力，不是座席线。53% 是报告内所有主要城市高峰列车的总体平均。","sources":[["英国交通部 2025 年铁路客流与拥挤统计 · Table 1","https://www.gov.uk/government/statistics/rail-passenger-numbers-and-crowding-on-weekdays-in-major-cities-in-england-and-wales-2025/rail-passenger-numbers-and-crowding-on-weekdays-in-major-cities-in-england-and-wales-2025"]]}</script><script>(() => {
+  document.documentElement.classList.add('js');
+  const figure = document.querySelector('.plate');
+  const buttons = [...figure.querySelectorAll('[data-focus]')];
+  const marks = [...figure.querySelectorAll('[data-marker]')];
+  const summary = document.querySelector('.selection');
+  function choose(button) {
+    for (const option of buttons) option.setAttribute('aria-pressed', String(option === button));
+    const key = button.dataset.focus;
+    for (const mark of marks) {
+      mark.classList.toggle('quiet-mark', key !== 'all' && mark.dataset.marker !== key);
+    }
+    summary.textContent = button.dataset.summary;
+  }
+  for (const button of buttons) button.addEventListener('click', () => choose(button));
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches && typeof IntersectionObserver !== 'undefined') {
+    const observer = new IntersectionObserver(([entry]) => {
+      if (!entry.isIntersecting) return;
+      for (const mark of figure.querySelectorAll('[data-reveal]')) mark.classList.add('entering');
+      observer.disconnect();
+    }, {threshold: .25});
+    observer.observe(figure);
+  }
+})();
+</script></body></html>

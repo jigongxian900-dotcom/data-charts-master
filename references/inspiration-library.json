@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "researched_at": "2026-11-13",
-  "scope": "9件用于自主组合/变形推理的具体作品；不是模板复制清单或性能/审美评分。",
+  "scope": "cases 保留 9 件既有作品及核验；tableau 收录图鉴、关系入口与机制实例；learning_collections 收录用于制作的跨领域教程和图鉴。",
   "discovery_entry": "https://www.dkmeco.com/community/visual",
   "selection_basis": "按可迁移的数据关系和组合机制挑选；DKMECO策展与官方比赛背景仅为发现/认可线索，不把浏览量、入选或作品称号等同业务正确性。",
   "verification_summary": {
@@ -12,6 +12,488 @@
     "actual_interactions_exercised": 0,
     "live_browser_boundary": "后台headless Edge；原作应用页受Cookie/提示弹层影响，采用公开PNG导出核看；没有操作用户前台。",
     "source_images_policy": "静态图片只保留在scratch私有核验目录；研究交付仅含链接与原创文字，不把第三方图像/代码/模板进入公开包。"
+  },
+  "learning_reviewed_on": "2026-12-01",
+  "learning_collections": [
+    {
+      "id": "tableau-five",
+      "step": "五类基础图",
+      "title": "Build Your Data Analytics Portfolio with These 5 Essential Chart Types",
+      "author": "Tableau",
+      "primary_url": "https://www.tableau.com/blog/build-your-data-analytics-portfolio-these-5-essential-chart-types",
+      "lesson": "把基础图拆成柱形、折线、地图、突出显示表／热图和文本表，并连到作者样例。",
+      "action": "先按关系选图。对同一二维格既要找聚集又要查值时，用颜色扫描、数字核对。若数量和率都重要，分成两张对齐矩阵并各设标尺。",
+      "evidence": "已读 Tableau 正文。Sylwia Kołodziejska 原作的公开缩略图为占位图，未从该图推断设计。",
+      "source_url": "https://public.tableau.com/app/profile/sylwia.ko.odziejska/viz/HighlightTableHeatMap/Dashboard"
+    },
+    {
+      "id": "big-book-line",
+      "step": "时序变体",
+      "title": "Big Book of Line Charts",
+      "author": "Robbin Vernooij",
+      "primary_url": "https://public.tableau.com/app/profile/robbin.vernooij/viz/BigBookofLineCharts/BBLC11",
+      "lesson": "特殊场景分组对照名次、两端变化、两线之间和日期聚合。",
+      "action": "名次与幅度分开。两条线只有单位、时间窗和时间点同口径时才能画差带。日周月切换各自重算度量，率从分子分母重算。",
+      "evidence": "已核看作者 BBLC11 静态预览，未验证粒度按钮。",
+      "source_url": "https://www.tableau.com/blog/build-your-data-analytics-portfolio-these-5-essential-chart-types"
+    },
+    {
+      "id": "line-dancing",
+      "step": "线形与数据语义",
+      "title": "Line Dancing: Theme and Variations on a Line Chart",
+      "author": "Jeffrey Shaffer / Andy Cotgreave",
+      "primary_url": "https://public.tableau.com/app/profile/jeffrey.shaffer/viz/LineDancingThemeandVariationsonaLineChart/LineDancing",
+      "lesson": "对照直线、阶梯、观测点、定量坡度、名次坡度和多期名次线。",
+      "action": "已知状态在下一次变更前持续才用阶梯线。周期汇总值不假定持续；两端式不说明中途。",
+      "evidence": "已核看作者原作静态预览。",
+      "source_url": "https://www.tableau.com/blog/build-your-data-analytics-portfolio-these-5-essential-chart-types"
+    },
+    {
+      "id": "table-rules",
+      "step": "表格分组与精度",
+      "title": "Tables Rules and Tips",
+      "author": "Anastasiia Kuznetsova",
+      "primary_url": "https://public.tableau.com/app/profile/nastengraph/viz/TablesRulesandTips/Basic",
+      "lesson": "对照表头层次、轻分隔、数字右对齐、重复单位、例外强调和分组留白。",
+      "action": "核对表逐列写单位、统一精度，弱化网格。表首先按查找任务分组，警示只指向有依据的例外。",
+      "evidence": "已看 Basic 原作静态预览。",
+      "source_url": "https://www.tableau.com/blog/build-your-data-analytics-portfolio-these-5-essential-chart-types"
+    },
+    {
+      "id": "oops-tables",
+      "step": "同题改稿",
+      "title": "Oops to Better — Tables",
+      "author": "Ludovic Tavernier",
+      "primary_url": "https://public.tableau.com/app/profile/ludovic.tavernier/viz/OopstoBetter-Tables/table",
+      "lesson": "同一组发货数据由字段型表格改为便于扫读订单状态的视图。",
+      "action": "浏览态可把主对象、等待时长和状态放前。核查面或导出保留订单键、原始时间与完整字段，避免把空发货日期当成已有状态。",
+      "evidence": "已看前后对照静态预览。原作未用于验证系统状态。",
+      "source_url": "https://www.tableau.com/blog/build-your-data-analytics-portfolio-these-5-essential-chart-types"
+    },
+    {
+      "id": "lilla-tutorials",
+      "step": "复杂图制作教程",
+      "title": "Tutorials of Visualizations",
+      "author": "Lilla Rasztik",
+      "primary_url": "https://public.tableau.com/app/profile/lilla.rasztik/viz/Tutorialsofvisualizations/Tutorial",
+      "lesson": "按图形提供社区文章与视频入口，包括分歧条、哑铃、蜂群变形和流向类教程。",
+      "action": "已有合适的业务关系时再查做法。链接到具体作者；使用前先说出该画法需要什么数据，避免把教程可实现性当作选型理由。",
+      "evidence": "已看教程索引静态预览。优阅达文章转载解读了 Tableau 官方历史收藏榜。",
+      "source_url": "https://www.dkmeco.com/community/visual/detail-898"
+    },
+    {
+      "id": "data-to-viz-bins",
+      "step": "分布与分箱",
+      "title": "From Data to Viz · Histogram bin size",
+      "author": "From Data to Viz",
+      "primary_url": "https://www.data-to-viz.com/caveat/bin_size.html",
+      "lesson": "同一租金样本改分箱就会改变分布形状的印象。",
+      "action": "多组比较固定分箱边界和尺度；组规模悬殊时另给组内比例和 n。小样本优先原始点或经验累计分布，口径敏感时保留边界选择依据。",
+      "evidence": "已读作者正文及图例说明。",
+      "source_url": "https://www.data-to-viz.com/"
+    },
+    {
+      "id": "plot-transforms",
+      "step": "派生数据与视觉编码",
+      "title": "Observable Plot · Transforms",
+      "author": "Observable",
+      "primary_url": "https://observablehq.github.io/plot/features/transforms",
+      "lesson": "同一交通记录以分组、汇总和分箱得到多种表达。原作含按小时和地点聚合的二维矩阵。",
+      "action": "先写清粒度和汇总函数，再绑定标记。率由分子之和除以分母之和计算，不平均格子率；保留原记录、样本与派生对应关系。",
+      "evidence": "已读官方文档和示例代码。没有引入库依赖。",
+      "source_url": "https://observablehq.github.io/plot/transforms/bin"
+    },
+    {
+      "id": "ons-uncertainty",
+      "step": "统计不确定性",
+      "title": "ONS · Showing uncertainty in charts",
+      "author": "英国国家统计局 ONS",
+      "primary_url": "https://service-manual.ons.gov.uk/data-visualisation/guidance/showing-uncertainty-in-charts",
+      "lesson": "离散值用点与区间，趋势用带状区间。需要让读者知道什么时候区间会改变原结论。",
+      "action": "区间旁说明区间种类、水平与来源；阈值落在区间内时保持结论未定。分别估计的区间重不重叠，不能代替差值区间或正式检验。",
+      "evidence": "已读 ONS 正文。区间比较的统计边界由见数补充。"
+    },
+    {
+      "id": "pudding-stepper",
+      "step": "浏览器叙事与交互",
+      "title": "The Pudding · Responsive scrollytelling best practices",
+      "author": "Russell Samora / The Pudding",
+      "primary_url": "https://pudding.cool/process/responsive-scrollytelling/",
+      "lesson": "对比滚动驱动、显式逐步和静态堆叠，按读者是否必须追踪变化取舍。",
+      "action": "同页证据静态已可比时保留并置。叙事确实按步骤累积时提供直接选章、正反向，以及打印的静态关键帧。",
+      "evidence": "已读原作者文章。",
+      "source_url": "https://pudding.cool/resources/"
+    },
+    {
+      "id": "pudding-headline-evidence",
+      "step": "总览到原始证据",
+      "title": "The World through the Eyes of the US",
+      "author": "Russell Samora / The Pudding",
+      "primary_url": "https://pudding.cool/2018/12/countries/",
+      "lesson": "概览与标题列表服务两层读法。作品提供显示原标题的入口，并说明档案覆盖和筛选。",
+      "action": "在读者选中的对象旁给核查下一步。展开继承对象、期间和适用口径。保留全局比较，记录覆盖不完整时列出已知明细。",
+      "evidence": "已核对作者原作页面的标题入口和数据说明。"
+    },
+    {
+      "id": "tableau-filter-fields",
+      "step": "下钻与返回",
+      "title": "Filter Actions",
+      "author": "Tableau",
+      "primary_url": "https://help.tableau.com/current/pro/desktop/en-us/actions_filter.htm",
+      "lesson": "由选中标记的指定字段驱动目标视图。清除选择后的目标状态需要明确配置。",
+      "action": "在报告内按稳定父子键与期间筛明细。区分从属明细和改变全局分母的筛选。返回时恢复原比较位置与焦点。",
+      "evidence": "已读官方文档的房屋案例和字段、清除选中行为。"
+    },
+    {
+      "id": "uw-aggregate-stages",
+      "step": "解释抵消或聚合",
+      "title": "Designing Animated Transitions to Convey Aggregate Operations",
+      "author": "Younghoon Kim, Michael Correll, Jeffrey Heer",
+      "primary_url": "https://idl.uw.edu/papers/animated-aggregate-operations",
+      "lesson": "论文演示残差相互抵消后得到平均值。实验中，针对算式设计的分段动效有助识别聚合方式，部分任务用时增加。",
+      "action": "只给关键运算分段，显示什么被抵消、地点与稳定读数。瀑布保持总数和参照可核对，并提供静态读法。",
+      "evidence": "已核对原论文作者页面、分段平均值示意和摘要。"
+    },
+    {
+      "id": "ft-visual-vocabulary",
+      "step": "先定要看出的关系",
+      "title": "Financial Times Visual Vocabulary",
+      "author": "Financial Times Visual Journalism",
+      "primary_url": "https://github.com/Financial-Times/chart-doctor/tree/main/visual-vocabulary",
+      "lesson": "同一张表能回答偏差、排序、分布或时间变化，每种问题用不同的视觉关系。",
+      "action": "先写出读者需要从图上判断什么，再从见数的图表目录找真能证明它的形态。偏差明确基准，排名共用刻度。",
+      "evidence": "已读原仓库的词汇表、分类说明和对应例图入口。"
+    },
+    {
+      "id": "ons-same-period-context",
+      "step": "在同一时间对照两种口径",
+      "title": "Economic activity and social change in the UK, real-time indicators: seasonal adjustment",
+      "author": "Office for National Statistics",
+      "primary_url": "https://www.ons.gov.uk/economy/economicoutputandproductivity/output/articles/economicactivityandsocialchangeintheukrealtimeindicatorsseasonaladjustment/2025-06-25",
+      "source_url": "https://www2.census.gov/retail/releases/historical/ecomm/25q4.pdf",
+      "lesson": "季调处理用于比较趋势中的日历和季节影响，原值仍能回答某期实际发生了多少。",
+      "action": "用同一发布批次、日期和单位组织两条折线或并排图。标明两种口径和读法，不拿两者的差额推定单个事件的影响。",
+      "evidence": "已读 ONS 2025 方法说明和 Census 2025 年第四季度公告的原表及页首结论。"
+    },
+    {
+      "id": "observable-plot-facets",
+      "step": "让同类趋势按一把尺展开",
+      "title": "Observable Plot · Facets",
+      "author": "Observable",
+      "primary_url": "https://observablehq.com/plot/features/facets",
+      "lesson": "按一个或两个分类维度重复同一张图。原作示例把不同地点的大麦品种数据分成可对照的图组。",
+      "action": "按照真实类目排小图，保持共同日期、单位和范围。用直接标签声明每个对象；尺度不同的视图明确写出各自的范围。",
+      "evidence": "已读官方分面实例、通道选择和排序说明。"
+    },
+    {
+      "id": "pudding-casting-evidence",
+      "step": "从个体故事进入总体比较",
+      "title": "How Accurately Are Asian Americans Cast in Hollywood?",
+      "author": "Dorothy Lu and Anna Li, The Pudding",
+      "primary_url": "https://pudding.cool/2025/05/aapi-casting/",
+      "lesson": "以能理解的一个角色和一个问题开头，再引入角色与演员的总体数据，读者知道后面的分组为何存在。",
+      "action": "先展示一个有原始证据的对象，让读者认出图形语法。随后展开为可核对的分布与差异，保留统计范围。",
+      "evidence": "已读原作标题、署名、开篇角色例子及统计叙事。"
+    }
+  ],
+  "tableau": {
+    "reviewed_on": "2026-11-18",
+    "discovery": [
+      {
+        "title": "Tableau Public · 发现作品",
+        "url": "https://public.tableau.com/app/discover"
+      },
+      {
+        "title": "Tableau 官方历年收藏精选",
+        "url": "https://www.tableau.com/blog/most-favorited-data-visualizations-tableau-public"
+      },
+      {
+        "title": "Tableau 官方可视化检查",
+        "url": "https://help.tableau.com/current/blueprint/en-us/bp_visual_best_practices.htm"
+      }
+    ],
+    "collections": [
+      {
+        "id": "vocabulary",
+        "step": "按问题选图",
+        "title": "Visual Vocabulary",
+        "author": "Andy Kriebel",
+        "primary_url": "https://public.tableau.com/app/profile/andy.kriebel/viz/VisualVocabulary/VisualVocabulary",
+        "lesson": "九类数据关系提供第一层入口，先说明读者要发现什么。",
+        "action": "从下方关系入口确定主比较，再用输入条件排除不成立的画法。",
+        "evidence": "已看原作静态预览。Tableau 2024 年收藏榜第 1。",
+        "source_url": "https://www.tableau.com/blog/most-favorited-data-visualizations-tableau-public"
+      },
+      {
+        "id": "catalog",
+        "step": "用同数据比较变体",
+        "title": "The Tableau Chart Catalog",
+        "author": "Kevin Flerlage",
+        "primary_url": "https://public.tableau.com/app/profile/kevin.flerlage/viz/TheTableauChartCatalog/TableauChartExamples",
+        "lesson": "把同名图和变体指向实际作者。官方文章记录 100 个图型及变体、74 位作者。",
+        "action": "保留数据关系，换一次排列、分面或编码，再比较哪个更容易读准。",
+        "evidence": "已看原作静态预览及作者正文。Tableau 2024 年收藏榜第 2。",
+        "source_url": "https://www.flerlagetwins.com/2019/08/the-tableau-chart-catalog_97.html"
+      },
+      {
+        "id": "handbook",
+        "step": "用实图验首屏",
+        "title": "Data Visualization Best Practices Handbook",
+        "author": "Thiago Lima",
+        "primary_url": "https://public.tableau.com/app/profile/mlima.thiago/viz/DataVisualizationBestPracticesHandbook/DataVisualizationBestPracticesHandbook",
+        "lesson": "用同一指标的简化前后对照，说明删减装饰、聚焦颜色与安排文字的作用。",
+        "action": "先给关键值、单位、参照放好位置，再逐项移除无助判断的元素。检查首次打开与选中状态。",
+        "evidence": "已看原作静态预览及可见首段。从该预览未核实收藏和浏览量。"
+      }
+    ],
+    "extended_collections": [
+      {
+        "id": "time-21",
+        "step": "时间序列",
+        "title": "21 Ways to Visualise Time in Tableau",
+        "author": "Angela Drucioc",
+        "primary_url": "https://public.tableau.com/app/profile/angela.drucioc/viz/TimeSeriesAnalyse/Tableaudebord2",
+        "lesson": "同样是按时间排列，原作并排展示 100% 堆叠、绝对量堆叠、参考线等各自能回答的问题。",
+        "action": "先判读者要看水平、累计、份额、周期还是偏差。总量与份额都重要时，两图共用时间轴，各自保留单位。",
+        "evidence": "已看静态预览；Tableau 2024 年度收藏精选。",
+        "source_url": "https://www.tableau.com/blog/2024-data-visualizations-tableau-public"
+      },
+      {
+        "id": "drill-downs",
+        "step": "下钻与返回",
+        "title": "All Different Types of Drill-Downs in Tableau",
+        "author": "Alfred Chan",
+        "primary_url": "https://public.tableau.com/app/profile/alfred.chan8757/viz/AllDifferentTypesofDrill-DownsinTableau/Dashboard",
+        "lesson": "同一销售数据对照展开一个类别和展开多个类别。原作预览可见未展开的同级与已展开的明细。",
+        "action": "查对象用单选展开；需要并读才多选。显示当前层级并保留同级上下文。切换期间后清理失效子项；提供可见的返回与复位。",
+        "evidence": "已看静态预览中的单选、多选和复位说明；Tableau 2024 年度收藏精选。",
+        "source_url": "https://www.tableau.com/blog/2024-data-visualizations-tableau-public"
+      },
+      {
+        "id": "tables-nine",
+        "step": "精确读数与核查",
+        "title": "Tableau Tables",
+        "author": "Adrian Zinovei",
+        "primary_url": "https://public.tableau.com/app/profile/adrian.zinovei/viz/TablesTypes/TABLES",
+        "lesson": "原作九种表格包括差额着色、热度、趋势、分组与下钻。",
+        "action": "要查精确数值时让表成为主视觉。一个单元格用数字和一种辅助编码即可；表头写指标与单位，保留底层数据。",
+        "evidence": "已看九宫格静态预览；Tableau 2024 年度收藏精选。",
+        "source_url": "https://www.tableau.com/blog/2024-data-visualizations-tableau-public"
+      },
+      {
+        "id": "kpi-twenty",
+        "step": "KPI 表达",
+        "title": "20 ways to design your KPIs",
+        "author": "Gbolahan Adebayo / Idris Akilapa",
+        "primary_url": "https://public.tableau.com/app/profile/gbolahan.adebayo/viz/20waystodesignyourKPIs/Dashboard1",
+        "lesson": "同一指标组固定数值及变化参照，再比较折线、面积、柱等不同时间表达。",
+        "action": "卡片先确定需要读规模、目标差、同比环比或走势。只加真正回答该问题的辅图，无可比参照时保留原指标。",
+        "evidence": "已看静态预览；Tableau 2024 年发布的历史收藏榜第 10。",
+        "source_url": "https://www.tableau.com/blog/most-favorited-data-visualizations-tableau-public"
+      },
+      {
+        "id": "dashboard-hacks",
+        "step": "可读性与布局",
+        "title": "10 hacks to make your dashboard GREAT!",
+        "author": "Louis Yu",
+        "primary_url": "https://public.tableau.com/app/profile/louisyu/viz/10hackstomakeyourdashboardGREAT/Menu",
+        "lesson": "同一手册分开演示轴端标注、数值格式、图例与容器等具体问题。",
+        "action": "重要标注应有独立空间；同量纲比较仍共用尺度。用实际尺寸检查标签是否裁切，图例能否被直标取代。",
+        "evidence": "已看十项技巧目录静态预览；Tableau 2024 年发布的历史收藏榜第 5。",
+        "source_url": "https://www.tableau.com/blog/most-favorited-data-visualizations-tableau-public"
+      }
+    ],
+    "relations": [
+      {
+        "id": "deviation",
+        "label": "偏差与达成",
+        "question": "目标差多少，什么最急？",
+        "data_contract": "实绩与基准必须同对象、同期间、同单位。",
+        "encoding": "目标刻度或零线两侧偏差；绝对缺口和达成率是两种任务时用对齐双列。",
+        "fallback": "跨方向先定义好坏；分母较小的低达成率不等于缺口最大。"
+      },
+      {
+        "id": "correlation",
+        "label": "关联与权衡",
+        "question": "两个量是否一起变化？",
+        "data_contract": "相同实体的两项原始观测；注明样本与缺测。",
+        "encoding": "散点加参照；仅按真实时间或明确顺序连接完整配对。",
+        "fallback": "缺一项时单独展示已知值；不补点，不从共变得出因果。"
+      },
+      {
+        "id": "ranking",
+        "label": "排序",
+        "question": "谁领先，谁需要先核查？",
+        "data_contract": "同指标、单位、边界；给并列和缺报规则。",
+        "encoding": "排序点图或横条；双指标可能反转时同对象对齐，不共用数轴。",
+        "fallback": "不同统计窗或层级不能排入同榜；缺报与零分开。"
+      },
+      {
+        "id": "distribution",
+        "label": "分布与尾部",
+        "question": "通常是多少，超线发生在哪？",
+        "data_contract": "有样本或明确分箱；分组需知道各自分母。",
+        "encoding": "原始点加阈值、箱线配原始点，或经验累积分布。",
+        "fallback": "无稳定配对不画连线；均值和过线率要与长尾分开读。"
+      },
+      {
+        "id": "time",
+        "label": "随时间变化",
+        "question": "何时变化，变化持续吗？",
+        "data_contract": "有顺序、观测频率和范围；识别缺测和口径变化。",
+        "encoding": "折线、分面或共同日期轴；事件单独注释。",
+        "fallback": "断点处留空，避免把缺测跨连、把估计连成实测。"
+      },
+      {
+        "id": "part",
+        "label": "构成与占比",
+        "question": "总量来自哪里，份额怎么变？",
+        "data_contract": "分类边界清楚，合计可核算，共享同一分母。",
+        "encoding": "排序条查分项大小；定宽堆叠看份额，另给实际总量。",
+        "fallback": "分组重叠或有未知量时需标记；份额增加可能伴随绝对值下降。"
+      },
+      {
+        "id": "magnitude",
+        "label": "规模",
+        "question": "多少，差多少？",
+        "data_contract": "量纲相同；说明计数对象或聚合口径。",
+        "encoding": "横条供精确比较；单位图只在每枚标记对应清楚数量时使用。",
+        "fallback": "柱条从零起；比较比例和总量时分面或另列单位。"
+      },
+      {
+        "id": "spatial",
+        "label": "地理",
+        "question": "位置或空间邻近是否影响判断？",
+        "data_contract": "有匹配的地理粒度；必要时给适用分母与地理时点。",
+        "encoding": "用地图说明位置关系，配排序条查规模；强度色使用归一指标。",
+        "fallback": "位置不影响决策时优先排序；染色面积不代表总量。"
+      },
+      {
+        "id": "flow",
+        "label": "路径与流向",
+        "question": "从哪里来，经过什么，到哪里？",
+        "data_contract": "连续路径须有稳定身份或完整路径汇总。",
+        "encoding": "同批次路径用分支或流图，局部值可回读；只知道相邻两段时分别画。",
+        "fallback": "阶段总数不能推出真实路径；当期未完和确认流失分开。"
+      }
+    ],
+    "case_relations": {
+      "lending-kpi-matrix": [
+        "deviation",
+        "time"
+      ],
+      "channel-effectiveness-aligned-multiples": [
+        "ranking",
+        "magnitude"
+      ],
+      "co2-linked-polar-and-cartesian": [
+        "ranking",
+        "correlation",
+        "time"
+      ],
+      "operations-state-units-and-timeline": [
+        "part",
+        "time"
+      ],
+      "pricing-context-forecast-action-table": [
+        "deviation",
+        "time"
+      ],
+      "confection-ownership-history": [
+        "time",
+        "part",
+        "flow"
+      ],
+      "dim-sum-multiview-nutrient-composition": [
+        "part",
+        "magnitude"
+      ],
+      "mars-density-productivity-constraint": [
+        "correlation",
+        "ranking"
+      ],
+      "portfolio-price-allocation-crossed-counterfactual": [
+        "time",
+        "part",
+        "deviation"
+      ]
+    },
+    "additional_cases": [
+      {
+        "id": "kpi-same-metric-designs",
+        "title": "20 ways to design your KPIs",
+        "author": "Gbolahan Adebayo / Idris Akilapa",
+        "primary_url": "https://public.tableau.com/app/profile/gbolahan.adebayo/viz/20waystodesignyourKPIs/Dashboard1",
+        "source_url": "https://www.tableau.com/blog/most-favorited-data-visualizations-tableau-public",
+        "relations": [
+          "deviation",
+          "time"
+        ],
+        "business_question": "同一组指标中，读者要先认出规模、最近差距还是近期走势？",
+        "data_relation": "每一列固定指标及数值，各行保留同一读数与变化参照。",
+        "mechanism": "静态预览的前两行用相同读数，对照面积/折线与柱形的阅读差别。迁移时先固定数值和基准，再更换视觉表达。",
+        "fallback": "只有一个期间时保留总量和可比参照；没有时间序列时删趋势槽。",
+        "evidence": "已看原作静态预览和 Tableau 2024 年收藏榜第 10 的说明。"
+      },
+      {
+        "id": "attrition-overview-to-detail",
+        "title": "HR Attrition Dashboard",
+        "author": "Pradeep Kumar G",
+        "primary_url": "https://public.tableau.com/app/profile/pradeepkumar.g/viz/HRAttritionDashboardRWFD_16570446563570/viz",
+        "source_url": "https://www.tableau.com/blog/most-favorited-data-visualizations-tableau-public",
+        "relations": [
+          "ranking",
+          "part",
+          "time"
+        ],
+        "business_question": "总体离职情况如何，哪些人群或月份值得进入明细核查？",
+        "data_relation": "原作并排规模、结构、时间与记录。迁移时统一人群和统计窗，并为每组写明风险人口。",
+        "mechanism": "同屏放总体、分组和趋势，把个体记录留给有对象的核查；用持续一致的对象标识串联。",
+        "fallback": "绝对离职人数不能替代离职率。缺分母时只排人数；组间差异不等于离职原因。",
+        "evidence": "已看原作静态预览。Tableau 2024 年收藏榜第 4，文章交代为社区练习数据；未验证交互。"
+      },
+      {
+        "id": "arrangement-affords-comparison",
+        "title": "Visual Arrangements of Bar Charts Influence Comparisons in Viewer Takeaways",
+        "author": "Cindy Xiong 等 · Tableau Research",
+        "primary_url": "https://www.tableau.com/research/publications/visual-arrangements-bar-charts-influence-comparisons-viewer-takeaways",
+        "relations": [
+          "magnitude",
+          "ranking",
+          "part"
+        ],
+        "business_question": "同一数据放成并列、独立分面或堆叠，读者首先会比较哪一项？",
+        "data_relation": "原研究比较四种条图排列；见数迁移到同数据、同量纲、有两个可比维度的构图试验。",
+        "mechanism": "固定数据和编码，改排列再问读者第一眼看到哪个比较；关键比较依赖共基线时先试并列或对齐的分面。",
+        "fallback": "研究针对条图；其他编码仍需实看。如任务是总量和构成，保留总高和可直接比较的标注。",
+        "evidence": "已读 Tableau Research 的原作者研究摘要。"
+      },
+      {
+        "id": "home-price-distribution-and-counts",
+        "title": "Closing prices and sales counts across five cities",
+        "author": "Tableau",
+        "primary_url": "https://origin-tableau-www.tableau.com/sites/default/files/2022-03/which_chart_or_graph_is_right_for_youwp.pdf#page=14",
+        "relations": ["distribution", "magnitude"],
+        "business_question": "哪个城市成交价分布更宽，样本量又有多大？",
+        "data_relation": "五座城市两周的成交记录，分布来自成交价，分组条来自各城成交数。",
+        "mechanism": "沿城市对齐成交价箱线和成交数量，各层保留自己的尺度。迁移到质检小样本时，可保留每个观测点和阈值。",
+        "fallback": "只掌握均值或样本量时，不能还原分布；使用箱线时注明须的定义、各组样本量和时间窗。",
+        "evidence": "已读 Tableau 官方白皮书第 14 页的实例说明。"
+      },
+      {
+        "id": "singapore-spatial-overlays",
+        "title": "Singapore · Population, Housing & Infrastructure",
+        "author": "Thi Ho",
+        "primary_url": "https://public.tableau.com/app/profile/thi.ho/viz/SingaporePopulationHousingInfrastructure/Singapore",
+        "source_url": "https://www.tableau.com/blog/guide-to-mapping-in-tableau",
+        "relations": ["spatial", "magnitude", "ranking"],
+        "business_question": "住房、人口和轨道设施在哪些区域相邻，哪些区域规模最大？",
+        "data_relation": "同一底图上的区域面、轨道线与设施点。区域汇总另保留明确粒度。",
+        "mechanism": "用不同图层展示拓扑与邻近关系，用同页排行补足数量比较。重要一层保持可辨认，次要图层按需聚焦。",
+        "fallback": "缺少坐标或形状时不能推断邻近。需要比较数量而无空间问题时，把排序作为主图。",
+        "evidence": "已看原作静态预览并读 Tableau 官方文章。图层选择和联动未操作。"
+      }
+    ]
   },
   "cases": [
     {

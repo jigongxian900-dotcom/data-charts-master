@@ -1,0 +1,8 @@
+/* Mark numeric headers, body cells and totals with data-number, including cells after a colspan. */
+table[data-evidence-table] :is(th,td) {
+  text-align: start;
+}
+table[data-evidence-table] :is(th,td)[data-number] {
+  text-align: end;
+  font-variant-numeric: tabular-nums;
+}

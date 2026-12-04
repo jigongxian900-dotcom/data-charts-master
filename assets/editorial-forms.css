@@ -339,7 +339,7 @@
   [data-rate-sequence="playing"] .growth-compare .ed-bar{animation:none}
   [data-rate-sequence="playing"] .growth-compare .track::before{animation:bar-reading 160ms ease-out 150ms both}
   [data-rate-sequence="playing"] .growth-compare .ed-bar .bar{animation:bar-in 680ms cubic-bezier(.22,.65,.25,1) 310ms both}
-  [data-rate-sequence="playing"] .growth-compare .ed-bar b{animation:bar-reading 170ms ease-out 820ms both}
+  [data-rate-sequence="playing"] .growth-compare .ed-bar b{animation:bar-reading 170ms ease-out 990ms both}
   [data-rate-sequence="playing"] .growth-compare .rate-gap{animation:rate-gap-arrival 260ms ease-out 1160ms both}
   @keyframes rate-gap-arrival{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:translateY(0)}}
 }
@@ -348,6 +348,7 @@
   [data-rate-sequence] .growth-compare .bar{transform:none}
   [data-rate-sequence] .growth-compare :is(.rate-gap,.ed-bar b){opacity:1}
 }
+.plate .trend-gap-band{fill:color-mix(in srgb,var(--accent) 16%,transparent);stroke:none;pointer-events:none}
 .plate .end-gap-brace{fill:none;stroke:var(--ink);stroke-width:1.7}
 .plate .end-gap-direct{font-size:17px;font-weight:700;fill:var(--accent)}
 .plate .end-gap-direct.alternate{fill:var(--accent2)}
@@ -355,6 +356,11 @@
 .plate .end-gap-name{font-size:16px;fill:var(--ink);font-weight:650}
 .plate .end-gap-number{font-family:var(--metric-face,var(--sans));font-size:31px;font-weight:700;fill:var(--ink)}
 .plate .end-gap-unit{font-size:13px;fill:var(--muted)}
+.plate .trend-gap-context .gap-guide{stroke:var(--muted);stroke-width:1.35}
+.plate .trend-gap-context .gap-guide-point{fill:var(--paper);stroke:var(--muted);stroke-width:1.35}
+.plate .gap-context-read{font:650 18px var(--metric-face,var(--sans));fill:var(--ink);stroke:var(--paper);stroke-width:3px;paint-order:stroke}
+.plate .trend-cover-ratio{display:none}
+.plate .gap-ratio-value{font:720 31px var(--metric-face,var(--sans));fill:var(--accent)}
 @media(prefers-reduced-motion:no-preference){
   .moving .end-gap-proof{animation:end-gap-show .24s ease-out 1.78s both}
   @keyframes end-gap-show{from{opacity:0}to{opacity:1}}

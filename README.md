@@ -59,13 +59,19 @@ GIF 是实物界面录制。点任一画面进入可操作页面；下面三案�
 
 [下载练习题和输入](docs/showcase/retail-style/brief.md) · [查看 A/B 方法与数据出处](docs/showcase/retail-style/method.md) · [下载图表计划 JSON](docs/showcase/retail-style/retail-plan.json)
 
-## 5.66.30 技能更新
+## 5.81.1 技能更新
 
-新版从真数生成[两期开场与完整演示](examples/briefing/README.md)，支持同源两套构图实渲选稿。密集散点可用鼠标或键盘[定位原始记录](examples/structure-density/index.html)。[图表引擎选法](references/chart-engines.md)覆盖七套常用方案。
+年度复盘把两期规模、同月走势与差额放在一个阅读区。季度和经营交叉矩阵先读两期原值，可切到净变化或变动率。自读报告和 16:9 演示会核对主图每一行的对象与读数。打开 [年度复盘制作方法](references/annual-review.md)、[完整图表目录](catalog.html)、[报告版式](report-catalog.md)和[演示版式](presentation-catalog.md)。
 
 ## 安装与第一次使用
 
-在项目根目录执行一条命令。根据你使用的 Agent 选对应路径。
+在项目根目录运行安装命令，再选择你正在用的 Agent。
+
+```sh
+npx skills add jigongxian900-dotcom/data-charts-master --skill jee-charts
+```
+
+也可以用 Git 安装整个技能目录。
 
 **Codex**
 
@@ -83,11 +89,15 @@ git clone https://github.com/jigongxian900-dotcom/data-charts-master.git .claude
 
 ```text
 用 Jee Charts 把这份运营数据做成带交互的 16:9 HTML 演示。
-开场回答一个经营问题，按数据证据组织页面，最后给出动作和复核时点。
-遇到缺报时，算出它要变化多少才会改变当前决定。
+开场回答一个经营问题，两期原值和走势先给全，再拆主要变化。
+最后给出动作和复核时点。
 ```
 
 [安装、更新和排错](docs/usage.md) · [技能入口](SKILL.md)
+
+## 配置与依赖
+
+查看单文件 HTML 用现代浏览器，无需额外配置。制作入口使用 Node.js 或 Python，按所选入口准备。自动比较报告或演示首稿需要 Playwright 和 Chromium，可用 `JEE_BROWSER_PATH` 指定浏览器。可编辑 PPTX 交给原生演示工具制作并保存复核。
 
 ## 图表与制作索引
 

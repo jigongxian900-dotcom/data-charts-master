@@ -1,0 +1,180 @@
+{
+  "title": "Spotify 的广告毛利从哪里来",
+  "series": "Spotify  /  2025 财年",
+  "topic": "finance",
+  "delivery": "briefing",
+  "visualStyle": "editorial",
+  "presentationLook": "signature",
+  "palette": "grove",
+  "face": "mixed",
+  "provenance": "Spotify Technology S.A.，2025 财年 Form 20-F，分部信息及经营讨论。金额单位为百万欧元，毛利按年报披露口径计算。",
+  "sources": [
+    {
+      "label": "SEC · Spotify 2025 Form 20-F 分部信息",
+      "url": "https://www.sec.gov/Archives/edgar/data/1639920/000162828026006874/R30.htm"
+    },
+    {
+      "label": "Spotify · 2025 年报与经营讨论",
+      "url": "https://s29.q4cdn.com/175625835/files/doc_financials/2025/ar/Spotify-20-F-Filing.pdf"
+    }
+  ],
+  "signature": {
+    "labels": [
+      "收入减少",
+      "成本下降"
+    ],
+    "values": [
+      -18,
+      119
+    ],
+    "unit": "百万欧元",
+    "totalLabel": "广告毛利净增",
+    "total": 101
+  },
+  "slides": [
+    {
+      "layout": "cover",
+      "title": "广告收入少了，\n毛利为何更多？",
+      "lead": "Spotify 的订阅与广告业务"
+    },
+    {
+      "layout": "feature",
+      "title": "少收 18，少花 119",
+      "lead": "广告收入减少 18 百万欧元，收入成本下降 119 百万欧元。广告毛利从 229 升至 330 百万欧元。",
+      "figures": [
+        {
+          "kind": "waterfall",
+          "id": "gross-bridge",
+          "title": "广告毛利的两年对账",
+          "unit": "百万欧元",
+          "sequence": true,
+          "holdAfter": "成本下降",
+          "data": [
+            [
+              "2024 毛利",
+              0,
+              229
+            ],
+            [
+              "收入减少",
+              229,
+              211
+            ],
+            [
+              "成本下降",
+              211,
+              330
+            ],
+            [
+              "2025 毛利",
+              0,
+              330
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "feature",
+      "title": "订阅撑起了集团增长",
+      "lead": "付费订阅增收 1,531 百万欧元，超过集团净增的 1,513。集团新增 772 百万欧元毛利，订阅贡献 671，占 87%。",
+      "figures": [
+        {
+          "kind": "periodContributions",
+          "id": "segments",
+          "title": "2025 年较 2024 年的变化",
+          "unit": "百万欧元",
+          "labels": [
+            "营收增量",
+            "毛利增量"
+          ],
+          "data": [
+            [
+              "付费订阅",
+              1531,
+              671
+            ],
+            [
+              "广告支持",
+              -18,
+              101
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "evidencePair",
+      "title": "每百欧元广告收入，多留 5.6 欧元毛利",
+      "lead": "按年报口径，广告毛利率从 12.4% 升至 18.0%。",
+      "evidence": [
+        {
+          "label": "2024 年",
+          "part": 229,
+          "total": 1854,
+          "partLabel": "广告毛利",
+          "totalLabel": "广告收入",
+          "unit": "百万欧元",
+          "digits": 1
+        },
+        {
+          "label": "2025 年",
+          "part": 330,
+          "total": 1836,
+          "partLabel": "广告毛利",
+          "totalLabel": "广告收入",
+          "unit": "百万欧元",
+          "digits": 1
+        }
+      ]
+    },
+    {
+      "layout": "split",
+      "chartFirst": true,
+      "title": "成本降了，\n列账口径也变了",
+      "lead": "2025 年，付费订阅新增的视频播客体验成本转由订阅分部承担。此前，播客内容成本全计入广告分部。另有一笔 14 百万欧元的房地产减值计入 2024 年广告成本，次年无同类重大费用。",
+      "figures": [
+        {
+          "kind": "years",
+          "id": "ad-cost",
+          "title": "广告支持分部收入成本",
+          "unit": "百万欧元",
+          "treatment": "outline",
+          "data": [
+            [
+              "2023",
+              1619
+            ],
+            [
+              "2024",
+              1625
+            ],
+            [
+              "2025",
+              1506
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "layout": "actions",
+      "signatureClose": true,
+      "title": "先把两年的广告成本算在同一口径下",
+      "lead": "年报披露了分摊方式的变化，尚无法据此算出转列的金额。",
+      "actions": [
+        {
+          "subject": "分部财务",
+          "primary": true,
+          "action": "取两年播客成本明细，按同一规则归属。",
+          "check": "单列房地产减值，复核广告成本的可比降幅。"
+        },
+        {
+          "subject": "广告业务",
+          "action": "核对下期广告收入是否恢复增长。",
+          "check": "与同期可比成本并读，复核毛利变化。"
+        }
+      ]
+    }
+  ]
+}

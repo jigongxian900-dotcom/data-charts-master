@@ -1,0 +1,13 @@
+{
+  "title": "五国区域运营地图",
+  "period": "2026 年 11 月 9–15 日",
+  "scope": "印度尼西亚、越南、马来西亚、菲律宾和孟加拉国",
+  "source": "见数合成样例",
+  "rows": [
+    {"region_id":"IDN","inspected":116,"planned":200,"deliveries_10k":180},
+    {"region_id":"VNM","inspected":91,"planned":100,"deliveries_10k":80},
+    {"region_id":"MYS","inspected":39,"planned":50,"deliveries_10k":40},
+    {"region_id":"PHL","inspected":0,"planned":24,"deliveries_10k":0},
+    {"region_id":"BGD","inspected":null,"planned":null,"deliveries_10k":null}
+  ]
+}

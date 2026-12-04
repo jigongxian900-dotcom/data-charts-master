@@ -1,0 +1,302 @@
+{
+  "id": "levi-2025-channel-brief",
+  "delivery": "briefing",
+  "title": "谁撑起了净营收增长？",
+  "series": "LEVI STRAUSS & CO.  /  2025 财年",
+  "visualStyle": "operating",
+  "palette": "shop-blue",
+  "face": "mixed",
+  "provenance": "2025 年 10-K 附注 17，分部及渠道净营收，按报告值。2023/24/25 财年分别截止 2023-11-26、2024-12-01、2025-11-30。数据以该 10-K 的可比披露为准；直营是 Direct-to-consumer 营收，不能等同电商或利润。只用公开数字。",
+  "sources": [
+    {
+      "label": "Levi Strauss & Co. FY2025 Form 10-K，Note 17 · Net Revenues",
+      "url": "https://s23.q4cdn.com/172692177/files/doc_financials/2025/q4/LS-Co-2025-YE-Form-10-K.pdf"
+    },
+    {
+      "label": "SEC 年报备份",
+      "url": "https://www.sec.gov/Archives/edgar/data/94845/000009484526000013/levistraussco2025annualrep.pdf"
+    }
+  ],
+  "sourceData": {
+    "unit": "百万美元",
+    "groupLabels": [
+      "美洲",
+      "欧洲",
+      "亚洲",
+      "Beyond Yoga"
+    ],
+    "years": [
+      {
+        "year": 2023,
+        "wholesale": [
+          1981.4,
+          804.7,
+          485,
+          49.2
+        ],
+        "dtc": [
+          1105.5,
+          774.8,
+          574.7,
+          66.8
+        ],
+        "total": 5842.1
+      },
+      {
+        "year": 2024,
+        "wholesale": [
+          1919.8,
+          756.4,
+          493.3,
+          53.4
+        ],
+        "dtc": [
+          1280.8,
+          861.5,
+          589.1,
+          77.7
+        ],
+        "total": 6032
+      },
+      {
+        "year": 2025,
+        "wholesale": [
+          1921.5,
+          756.6,
+          477.7,
+          49.4
+        ],
+        "dtc": [
+          1375.5,
+          942.7,
+          656.7,
+          101.9
+        ],
+        "total": 6282
+      }
+    ]
+  },
+  "presenter": {
+    "plannedDurationSeconds": 355,
+    "mainPages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ]
+  },
+  "slides": [
+    {
+      "layout": "cover",
+      "title": "收入增长，\n来自哪条渠道？",
+      "lead": "Levi Strauss 2025 财年业绩",
+      "foot": "Levi Strauss & Co. · 2025 财年 10-K，附注 17",
+      "presenter": {
+        "seconds": 40,
+        "notes": "先说集团结果，再分开问两件事：谁带来增长，谁的规模更大？答案未必是同一条渠道。"
+      }
+    },
+    {
+      "layout": "feature",
+      "title": "直营多收的部分，抵消了批发回落",
+      "lead": "直营增加 2.677 亿美元，批发减少 1,770 万美元。两项相抵，集团净增 2.50 亿美元。",
+      "figures": [
+        {
+          "id": "net-change",
+          "kind": "waterfall",
+          "title": "两条渠道如何合成集团增量",
+          "unit": "百万美元",
+          "sequence": true,
+          "holdAfter": "批发",
+          "data": [
+            [
+              "直营",
+              0,
+              267.7
+            ],
+            [
+              "批发",
+              267.7,
+              250
+            ],
+            [
+              "净营收增量",
+              0,
+              250
+            ]
+          ]
+        }
+      ],
+      "presenter": {
+        "seconds": 55,
+        "notes": "沿着桥从左向右看。直营新增额比集团合计还高。中间的负项指批发比上年少收的金额。最后一柱回到开场的2.50亿美元。"
+      }
+    },
+    {
+      "layout": "feature",
+      "title": "四个分部直营都增长，美洲贡献最多",
+      "lead": "美洲直营增加 9,470 万美元；亚洲批发减少 1,560 万美元，是最大的批发减项。",
+      "figures": [
+        {
+          "id": "segment-change",
+          "kind": "periodContributions",
+          "title": "各分部净营收同比增减",
+          "unit": "百万美元",
+          "labels": [
+            "直营",
+            "批发"
+          ],
+          "data": [
+            [
+              "美洲",
+              94.7,
+              1.7
+            ],
+            [
+              "欧洲",
+              81.2,
+              0.2
+            ],
+            [
+              "亚洲",
+              67.6,
+              -15.6
+            ],
+            [
+              "Beyond Yoga",
+              24.2,
+              -4
+            ]
+          ]
+        }
+      ],
+      "presenter": {
+        "seconds": 70,
+        "notes": "逐行看美洲、欧洲、亚洲和Beyond Yoga。四个分部直营都增长，但亚洲和Beyond Yoga的批发减少。金额能说明增量发生在哪里；客流、单价和利润需要单独的证据。"
+      }
+    },
+    {
+      "layout": "feature",
+      "title": "直营占 49%，批发仍多收 1.284 亿美元",
+      "lead": "三年间，直营收入增加 5.55 亿美元，批发收入减少 1.151 亿美元。",
+      "figures": [
+        {
+          "id": "distance",
+          "kind": "line",
+          "endGap": true,
+          "title": "直营与批发净营收",
+          "unit": "百万美元",
+          "digits": 1,
+          "labels": [
+            "2023 财年",
+            "2024 财年",
+            "2025 财年"
+          ],
+          "domain": [
+            2400,
+            3400
+          ],
+          "series": [
+            [
+              "直营",
+              [
+                2521.8,
+                2809.1,
+                3076.8
+              ]
+            ],
+            [
+              "批发",
+              [
+                3320.3,
+                3222.9,
+                3205.2
+              ]
+            ]
+          ]
+        }
+      ],
+      "presenter": {
+        "seconds": 65,
+        "notes": "比较每年两条渠道的差距，同一把尺。2025财年直营30.768亿、批发32.052亿美元。现有数据无法确定反超会发生在哪一季。"
+      }
+    },
+    {
+      "layout": "feature",
+      "title": "美洲的批发优势，盖过其余分部的直营优势",
+      "lead": "同期以「批发减直营」计算。两边相抵，集团批发仍领先。",
+      "presenter": {
+        "seconds": 65,
+        "notes": "美洲批发比直营多5.46亿美元，其余三个分部直营比批发多4.176亿美元。两者相抵，就是集团的1.284亿美元。这一页比较规模，与第三页的增量分开读。"
+      },
+      "figures": [
+        {
+          "id": "balance",
+          "kind": "bar",
+          "title": "2025 财年 · 批发减直营",
+          "unit": "百万美元",
+          "signed": true,
+          "data": [
+            [
+              "美洲",
+              546
+            ],
+            [
+              "其余三个分部",
+              -417.6
+            ]
+          ],
+          "netChange": {
+            "label": "集团净差额",
+            "before": 3076.8,
+            "after": 3205.2
+          },
+          "scaleMin": -600,
+          "scaleMax": 600,
+          "highlight": [
+            "美洲"
+          ],
+          "proofStep": 0.37
+        }
+      ]
+    },
+    {
+      "layout": "actions",
+      "title": "下季先复核美洲，按上年同季比",
+      "actions": [
+        {
+          "primary": true,
+          "subject": "美洲渠道负责人",
+          "action": "复算美洲批发与直营的差额",
+          "check": "与上年同季比较。差额缩小后，分开核对直营增长和批发回落。"
+        }
+      ],
+      "reviewMetric": {
+        "label": "2025 财年基线",
+        "name": "美洲批发比直营多收 5.46 亿美元",
+        "scope": "年度基线。下一次按同季计算。"
+      },
+      "presenter": {
+        "seconds": 60,
+        "notes": "取美洲当季批发减去直营的净营收差额，与上年同季比较。若差额缩小，再拆两条渠道的同比增量。全年5.46亿美元是年度基线，不能和单季直接作差。"
+      },
+      "signatureClose": true
+    }
+  ],
+  "presentationLook": "signature",
+  "signature": {
+    "labels": [
+      "直营收入增加",
+      "批发收入减少"
+    ],
+    "values": [
+      267.7,
+      -17.7
+    ],
+    "unit": "百万美元",
+    "totalLabel": "集团净营收增量",
+    "total": 250
+  }
+}

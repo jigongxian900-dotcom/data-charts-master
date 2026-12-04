@@ -1,0 +1,580 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>从偏差到处置 · 从依赖到交期</title>
+<style>:root{--paper:#FFFFFF;--bg:#F7F5F0;--ink:#162F40;--muted:#596974;--rule:#D8DFDF;--accent:#176B87;--series:#C65338;--positive:#087F73;--negative:#B83D45;--category0:#176B87;--category1:#C65338;--category2:#67823D;--category3:#7D62A3;--category4:#B47C16;--category5:#A74978;--category6:#3B8880;--category7:#686173}
+button,select{background:var(--paper);border-color:var(--muted)}
+.notice{color:var(--ink)}:focus-visible{outline-color:var(--accent)}
+.layout-focus nav{background:var(--paper)}
+@media print{:root{--paper:#FFFFFF;--bg:#FFFFFF;--ink:#162F40;--muted:#596974;--rule:#D8DFDF;--accent:#176B87;--series:#C65338;--positive:#087F73;--negative:#B83D45;--category0:#176B87;--category1:#C65338;--category2:#67823D;--category3:#7D62A3;--category4:#B47C16;--category5:#A74978;--category6:#3B8880;--category7:#686173}}</style>
+<style>
+  :root{--text:"Microsoft YaHei UI","PingFang SC",sans-serif;--edit:"Noto Serif CJK SC","Songti SC",SimSun,serif;font-family:var(--text);color:var(--ink);background:var(--paper);font-variant-numeric:tabular-nums}
+  *{box-sizing:border-box}body{width:min(1160px,92vw);margin:32px auto 50px;line-height:1.55}
+  header,section,footer{border-top:1px solid var(--rule);padding:15px 0 24px}
+  body>header{border-top:2px solid var(--ink);padding-bottom:16px}
+  header>span{font-size:13px;color:var(--muted);font-weight:660}
+  h1,h2,p{margin:0}
+  h1{font:720 clamp(29px,3.7vw,51px)/1.15 var(--edit);margin-top:5px;letter-spacing:-.04em}
+  h2{font-size:clamp(21px,2.4vw,32px);line-height:1.24;letter-spacing:-.025em}
+  .heading{display:flex;justify-content:space-between;align-items:end;gap:12px 28px;flex-wrap:wrap;margin-bottom:14px}
+  .summary{color:var(--muted);font-size:14px;margin-top:5px}
+  .spread{display:grid;grid-template-columns:minmax(0,2.52fr) minmax(235px,1fr);gap:27px;align-items:start}
+  .chart{overflow-x:auto;border-block:1px solid var(--rule);min-width:0}
+  svg{display:block;width:100%;min-width:495px;height:auto;overflow:visible}
+  svg text{font:14px var(--text);fill:var(--ink)}
+  svg .tick{font-size:12px;fill:var(--muted)}
+  svg .duration{paint-order:stroke;stroke:var(--paper);stroke-width:4}
+  .grid{stroke:var(--rule);stroke-width:1}
+  .plan{stroke:var(--muted);stroke-width:2;stroke-dasharray:5 4;fill:none}
+  .actual{stroke:var(--accent);stroke-width:2.5;fill:none}
+  .cursor{stroke:var(--accent);opacity:.58;stroke-width:1}
+  .datepoint{fill:var(--paper);stroke:var(--muted);stroke-width:2}
+  .measured{fill:var(--accent);stroke:var(--paper);stroke-width:1}
+  .gapline{stroke:var(--accent);stroke-width:2}
+  .baseline{fill:none;stroke:var(--muted);stroke-width:1;stroke-dasharray:3 2;opacity:.66}
+  .activity{fill:var(--muted);opacity:.66}.activity[data-critical=true]{fill:var(--accent);opacity:1}
+  .joint{stroke:var(--muted);stroke-width:1;fill:none}
+  .joint[data-critical=true]{stroke:var(--accent);stroke-width:2}
+  .controls{display:flex;align-items:center;gap:8px;font-size:14px}
+  select{font:inherit;border:1px solid var(--muted);max-width:100%;color:var(--ink);background:var(--paper);padding:5px 8px}
+  select:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+  #verdict{color:var(--accent);font-size:18px;font-weight:700;min-height:56px;padding:4px 0 10px}
+  #verdict span{white-space:nowrap}
+  .condition{margin:0;padding:0;list-style:none;border-top:1px solid var(--rule)}
+  .condition li{border-bottom:1px solid var(--rule);padding:8px 10px;font-size:14px}
+  .condition li.active{background:color-mix(in srgb,var(--accent) 8%,var(--paper));border-left:3px solid var(--accent);padding-left:7px;font-weight:650}
+  .footnote{color:var(--muted);font-size:13px;margin-top:7px}
+  .schedule .chart svg{max-width:1000px;margin-inline:auto}
+  .schedule-notes{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px 28px;margin-top:12px}
+  .schedule-notes .footnote{max-width:47ch;margin:0}
+  #status{font-weight:700;color:var(--accent)}
+  #slack{font-size:14px}
+  footer{padding:11px 0;color:var(--muted);font-size:13px}footer a{color:var(--ink);text-underline-offset:3px}
+  @media(max-width:760px){.spread{grid-template-columns:1fr;gap:13px}}
+</style>
+</head>
+<body>
+<header><span>设备巡检 · 冷库验收</span><h1>项目进度复核</h1></header>
+<main>
+<section aria-labelledby="progress-title">
+  <div class="heading">
+    <div><h2 id="progress-title">设备巡检在哪一期需要升级</h2><p class="summary">同一批设备的累计巡检覆盖率</p></div>
+    <div class="controls"><label for="checkpoint">报告日期</label><select id="checkpoint"></select></div>
+  </div>
+  <div class="spread">
+    <div class="chart"><svg id="progress" viewBox="0 0 740 298" role="img" aria-label="累计巡检覆盖率，计划与已报实际对比"></svg></div>
+    <aside>
+      <p id="verdict" aria-live="polite"></p>
+      <ul class="condition" id="routes"></ul>
+      <p class="footnote">高亮表示该日期适用的处理规则。</p>
+    </aside>
+  </div>
+</section>
+<section class="schedule" aria-labelledby="schedule-title">
+  <div class="heading">
+    <h2 id="schedule-title">探头校准拖几天会影响验收</h2>
+    <div class="controls"><label for="delay">工期假设</label>
+      <select id="delay"><option value="0">原排期</option><option value="2">校准延长 2 天</option><option value="3">校准延长 3 天</option></select></div>
+  </div>
+  <div class="chart"><svg id="schedule" viewBox="0 0 740 287" role="img" aria-label="冷库验收的计划任务和工期依赖"></svg></div>
+  <aside class="schedule-notes"><div><p id="status" aria-live="polite"></p><p id="slack"></p></div><p class="footnote">深色为关键路径，虚线框为原排期。连接线表示前置任务。工期变化为演算假设。</p></aside>
+</section>
+</main>
+<footer>合成案例 · <a href="data:application/json;base64,eyJwcm9ncmVzcyI6IFt7ImRhdGUiOiAiMjAyNi0wNS0wNiIsICJwbGFuIjogNDIsICJhY3R1YWwiOiA0MX0sIHsiZGF0ZSI6ICIyMDI2LTA1LTEzIiwgInBsYW4iOiA2MCwgImFjdHVhbCI6IDUyfSwgeyJkYXRlIjogIjIwMjYtMDUtMjAiLCAicGxhbiI6IDc4LCAiYWN0dWFsIjogNjh9LCB7ImRhdGUiOiAiMjAyNi0wNS0yNyIsICJwbGFuIjogOTAsICJhY3R1YWwiOiBudWxsfV0sICJsaW1pdHMiOiB7ImludmVzdGlnYXRlIjogNSwgImVzY2FsYXRlIjogMTB9LCAidGFza3MiOiBbeyJpZCI6ICJzaXRlIiwgIm5hbWUiOiAi5Zy65Zyw56Gu6K6kIiwgImR1cmF0aW9uIjogMiwgImFmdGVyIjogW119LCB7ImlkIjogImNvb2xpbmciLCAibmFtZSI6ICLlhrfmnLrogZTosIMiLCAiZHVyYXRpb24iOiA0LCAiYWZ0ZXIiOiBbInNpdGUiXX0sIHsiaWQiOiAicHJvYmUiLCAibmFtZSI6ICLmjqLlpLTmoKHlh4YiLCAiZHVyYXRpb24iOiAyLCAiYWZ0ZXIiOiBbInNpdGUiXX0sIHsiaWQiOiAiYWNjZXB0IiwgIm5hbWUiOiAi6aqM5pS26K6w5b2VIiwgImR1cmF0aW9uIjogMiwgImFmdGVyIjogWyJjb29saW5nIiwgInByb2JlIl19XX0=" download="chart-workflow-input.json">下载原始数据及规则</a></footer>
+<script id="source" type="application/json">{"progress": [{"date": "2026-05-06", "plan": 42, "actual": 41}, {"date": "2026-05-13", "plan": 60, "actual": 52}, {"date": "2026-05-20", "plan": 78, "actual": 68}, {"date": "2026-05-27", "plan": 90, "actual": null}], "limits": {"investigate": 5, "escalate": 10}, "tasks": [{"id": "site", "name": "场地确认", "duration": 2, "after": []}, {"id": "cooling", "name": "冷机联调", "duration": 4, "after": ["site"]}, {"id": "probe", "name": "探头校准", "duration": 2, "after": ["site"]}, {"id": "accept", "name": "验收记录", "duration": 2, "after": ["cooling", "probe"]}]}</script>
+<script>/* ChartMotion 1.0.1 | optional, dependency-free scene transitions | MIT */
+(function (root, factory) {
+  'use strict';
+  var api = factory();
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  else root.ChartMotion = api;
+})(typeof globalThis !== 'undefined' ? globalThis : this, function () {
+  'use strict';
+
+  function clone(value, path) {
+    path = path || 'geometry';
+    if (typeof value === 'number') {
+      if (!Number.isFinite(value)) throw new TypeError(path + ': expected a finite number');
+      return value;
+    }
+    if (value === null || typeof value === 'string' || typeof value === 'boolean') return value;
+    if (Array.isArray(value)) {
+      for (var i = 0; i < value.length; i += 1) {
+        if (!Object.prototype.hasOwnProperty.call(value, i)) throw new TypeError(path + ': sparse arrays are not supported');
+      }
+      return value.map(function (v, index) { return clone(v, path + '[' + index + ']'); });
+    }
+    if (value && (Object.getPrototypeOf(value) === Object.prototype || Object.getPrototypeOf(value) === null)) {
+      var copy = Object.create(null);
+      Object.keys(value).forEach(function (key) { copy[key] = clone(value[key], path + '.' + key); });
+      return copy;
+    }
+    throw new TypeError(path + ': expected numbers, static strings/booleans/null, arrays or plain objects');
+  }
+  function scene(input) {
+    var result = new Map();
+    var entries;
+    if (input instanceof Map) entries = input.entries();
+    else if (input && (Object.getPrototypeOf(input) === Object.prototype || Object.getPrototypeOf(input) === null)) entries = Object.entries(input);
+    else throw new TypeError('scene must be a Map or plain object keyed by stable string IDs');
+    for (var pair of entries) {
+      if (typeof pair[0] !== 'string' || !pair[0]) throw new TypeError('scene IDs must be nonempty strings');
+      result.set(pair[0], clone(pair[1], pair[0]));
+    }
+    return result;
+  }
+  function equal(a, b) {
+    if (a === b) return true;
+    if (!a || !b || typeof a !== 'object' || typeof b !== 'object' || Array.isArray(a) !== Array.isArray(b)) return false;
+    var ak = Object.keys(a), bk = Object.keys(b);
+    return ak.length === bk.length && ak.every(function (key) { return Object.prototype.hasOwnProperty.call(b, key) && equal(a[key], b[key]); });
+  }
+  function equalScene(a, b) {
+    return a.size === b.size && Array.from(a).every(function (pair) { return b.has(pair[0]) && equal(pair[1], b.get(pair[0])); });
+  }
+  function compatible(a, b, path) {
+    if (typeof a === 'number' && typeof b === 'number') return;
+    if (a === b) return;
+    if (a && b && typeof a === 'object' && typeof b === 'object' && Array.isArray(a) === Array.isArray(b)) {
+      var ak = Object.keys(a), bk = Object.keys(b);
+      if (ak.length === bk.length && ak.every(function (k) { return Object.prototype.hasOwnProperty.call(b, k); })) {
+        ak.forEach(function (k) { compatible(a[k], b[k], path + '.' + k); });
+        return;
+      }
+    }
+    throw new TypeError(path + ': incompatible geometry; supply interpolate or make an explicit staged transition (SVG path strings are never number-morphed)');
+  }
+  function interpolateNumbers(a, b, t) {
+    if (typeof a === 'number' && typeof b === 'number') return a * (1 - t) + b * t;
+    if (a === b) return a;
+    var output = Array.isArray(a) ? [] : Object.create(null);
+    Object.keys(a).forEach(function (k) { output[k] = interpolateNumbers(a[k], b[k], t); });
+    return output;
+  }
+  function create(options) {
+    options = options || {};
+    if (typeof options.paint !== 'function') throw new TypeError('paint is required');
+    var host = typeof window !== 'undefined' ? window : null;
+    var env = options.environment || {};
+    var now = env.now || function () { return typeof performance !== 'undefined' ? performance.now() : Date.now(); };
+    var raf = env.requestFrame || (host && host.requestAnimationFrame ? host.requestAnimationFrame.bind(host) : function (fn) { return setTimeout(fn, 16); });
+    var caf = env.cancelFrame || (host && host.cancelAnimationFrame ? host.cancelAnimationFrame.bind(host) : clearTimeout);
+    var eventTarget = Object.prototype.hasOwnProperty.call(env, 'eventTarget') ? env.eventTarget : host;
+    var media = Object.prototype.hasOwnProperty.call(env, 'mediaQuery') ? env.mediaQuery : (host && host.matchMedia ? host.matchMedia('(prefers-reduced-motion: reduce)') : null);
+    var current = scene(options.scene || {}), destination = scene(current);
+    var job = null, pending = null, frame = null, generation = 0, destroyed = false, stableDepth = 0;
+    var reduced = !!(media && media.matches), lastMeta = options.meta, visiblePhase = 'settled', visibleProgress = 1;
+    function alive() { if (destroyed) throw new Error('ChartMotion has been destroyed'); }
+    function invalidate() {
+      generation += 1;
+      if (frame !== null) caf(frame);
+      frame = null;
+      job = null;
+      return generation;
+    }
+    function info(phase, progress, reason, active) {
+      return { phase: phase, progress: progress, reason: reason, meta: active ? active.meta : lastMeta,
+        entering: active ? active.entering.slice() : [], exiting: active ? active.exiting.slice() : [] };
+    }
+    function paint(phase, progress, reason, active) {
+      visiblePhase = phase; visibleProgress = progress;
+      options.paint(scene(current), info(phase, progress, reason, active));
+    }
+    function settle(active, reason) {
+      var token = invalidate();
+      pending = null;
+      current = scene(active.target);
+      destination = scene(active.target);
+      lastMeta = active.meta;
+      paint('settled', 1, reason, active);
+      if (!destroyed && token === generation && typeof options.onSettled === 'function') options.onSettled(scene(current), info('settled', 1, reason, active));
+    }
+    function finish(reason) {
+      alive();
+      if (job || pending) settle(job || pending, reason || 'finish');
+      return scene(current);
+    }
+    function tick(token, active) {
+      if (destroyed || token !== generation || job !== active) return;
+      frame = null;
+      try {
+        var elapsed = Math.max(0, now() - active.start);
+        var progress = Math.min(1, elapsed / active.duration);
+        if (progress >= 1) { settle(active, 'complete'); return; }
+        var eased = active.ease(progress);
+        if (destroyed || generation !== token || job !== active) return;
+        if (!Number.isFinite(eased)) throw new TypeError('ease must return a finite number');
+        eased = Math.max(0, Math.min(1, eased));
+        var next = new Map();
+        active.from.forEach(function (from, id) {
+          if (destroyed || generation !== token || job !== active) return;
+          var value = active.interpolate ? active.interpolate(clone(from), clone(active.to.get(id)), eased, id,
+            { progress: progress, meta: active.meta, entering: active.entering.includes(id), exiting: active.exiting.includes(id) }) : interpolateNumbers(from, active.to.get(id), eased);
+          next.set(id, clone(value, id));
+        });
+        if (destroyed || generation !== token || job !== active) return;
+        current = next;
+        active.progress = progress;
+        paint('transition', progress, 'frame', active);
+        if (!destroyed && generation === token && job === active) frame = raf(function () { tick(token, active); });
+      } catch (error) {
+        // Never erase a replacement transition created by a reentrant author callback.
+        if (generation === token) invalidate();
+        throw error;
+      }
+    }
+    function to(input, settings) {
+      alive();
+      settings = settings || {};
+      var target = scene(input);
+      var duration = settings.duration === undefined ? (options.duration === undefined ? 320 : options.duration) : settings.duration;
+      if (!Number.isFinite(duration) || duration < 0) throw new RangeError('duration must be a finite nonnegative number');
+      var custom = settings.interpolate || options.interpolate;
+      if (custom !== undefined && typeof custom !== 'function') throw new TypeError('interpolate must be a function');
+      var ease = settings.ease || options.ease || function (t) { return t; };
+      if (typeof ease !== 'function') throw new TypeError('ease must be a function');
+      var from = scene(current), aligned = new Map(), entering = [], exiting = [];
+      var preparationGeneration = generation;
+      var enter = settings.enter || options.enter, exit = settings.exit || options.exit;
+      target.forEach(function (value, id) {
+        if (!from.has(id)) { entering.push(id); from.set(id, enter ? clone(enter(id, clone(value)), id) : clone(value)); }
+        aligned.set(id, clone(value));
+      });
+      Array.from(from).forEach(function (pair) {
+        if (!target.has(pair[0])) {
+          exiting.push(pair[0]);
+          if (exit) aligned.set(pair[0], clone(exit(pair[0], clone(pair[1])), pair[0]));
+          else from.delete(pair[0]); // Explicit default: membership switches immediately, never by index.
+        }
+      });
+      if (destroyed || generation !== preparationGeneration) return api;
+      if (!custom) from.forEach(function (value, id) { compatible(value, aligned.get(id), id); });
+      // Validate first; an invalid request must not interrupt the current animation.
+      var token = invalidate();
+      destination = scene(target);
+      var active = { from: from, to: aligned, target: target, duration: duration, start: now(), progress: 0, ease: ease,
+        interpolate: custom, entering: entering, exiting: exiting, meta: settings.meta === undefined ? options.meta : settings.meta };
+      job = active;
+      pending = active;
+      lastMeta = active.meta;
+      try {
+        if (typeof options.onStart === 'function') options.onStart(scene(current), scene(target), info('start', 0, 'to', active));
+      } catch (error) {
+        if (generation === token) invalidate();
+        throw error;
+      }
+      if (destroyed || generation !== token || job !== active) return api;
+      if (reduced || stableDepth || duration === 0 || equalScene(current, target)) {
+        settle(active, reduced ? 'reduced-motion' : stableDepth ? 'stable-frame' : duration === 0 ? 'immediate' : 'unchanged');
+        return api;
+      }
+      current = scene(from);
+      try { paint('transition', 0, 'start', active); }
+      catch (error) {
+        if (generation === token) invalidate();
+        throw error;
+      }
+      if (!destroyed && generation === token && job === active) frame = raf(function () { tick(token, active); });
+      return api;
+    }
+    function withStableFrame(callback) {
+      alive();
+      if (typeof callback !== 'function') throw new TypeError('callback is required');
+      stableDepth += 1;
+      try {
+        finish('export');
+        if (job || pending) throw new Error('Stable frame was interrupted by an author callback; finish the retained target before exporting');
+        return callback(scene(current));
+      }
+      finally { stableDepth -= 1; }
+    }
+    function mediaChange(event) {
+      reduced = !!event.matches;
+      if (!destroyed && reduced) finish('reduced-motion');
+    }
+    function beforePrint() { if (!destroyed) withStableFrame(function () {}); }
+    function afterPrint() { if (!destroyed) paint(visiblePhase, visibleProgress, 'afterprint', job); }
+    if (media) {
+      if (media.addEventListener) media.addEventListener('change', mediaChange);
+      else if (media.addListener) media.addListener(mediaChange);
+    }
+    if (eventTarget && eventTarget.addEventListener) {
+      eventTarget.addEventListener('beforeprint', beforePrint);
+      eventTarget.addEventListener('afterprint', afterPrint);
+    }
+    var api = {
+      to: to, transition: to, finish: finish,
+      cancel: function () {
+        alive();
+        var active = job;
+        invalidate();
+        if (active) paint('cancelled', active.progress, 'cancel', active);
+        return scene(current);
+      },
+      snapshot: function () { return scene(current); }, target: function () { return scene(destination); },
+      isRunning: function () { return !!job; }, withStableFrame: withStableFrame,
+      destroy: function () {
+        if (destroyed) return;
+        invalidate(); pending = null; destroyed = true;
+        if (media) {
+          if (media.removeEventListener) media.removeEventListener('change', mediaChange);
+          else if (media.removeListener) media.removeListener(mediaChange);
+        }
+        if (eventTarget && eventTarget.removeEventListener) {
+          eventTarget.removeEventListener('beforeprint', beforePrint);
+          eventTarget.removeEventListener('afterprint', afterPrint);
+        }
+      }
+    };
+    try { paint('settled', 1, 'initial', null); }
+    catch (error) { api.destroy(); throw error; }
+    return api;
+  }
+  function captureFocus(root, attribute) {
+    attribute = attribute || 'data-focus-key';
+    var active = root && root.ownerDocument && root.ownerDocument.activeElement;
+    if (!active || !root.contains(active) || !active.hasAttribute(attribute)) return null;
+    var token = { key: active.getAttribute(attribute), attribute: attribute };
+    if (typeof active.selectionStart === 'number') {
+      token.start = active.selectionStart; token.end = active.selectionEnd; token.direction = active.selectionDirection;
+    }
+    return token;
+  }
+  function restoreFocus(root, token) {
+    if (!root || !token) return false;
+    var nodes = Array.from(root.querySelectorAll('*'));
+    if (root.getAttribute) nodes.unshift(root);
+    var matches = nodes.filter(function (node) { return node.getAttribute(token.attribute) === token.key; });
+    if (matches.length !== 1 || typeof matches[0].focus !== 'function' || matches[0].disabled) return false;
+    var node = matches[0];
+    node.focus({ preventScroll: true });
+    if (typeof token.start === 'number' && node.setSelectionRange) {
+      try { node.setSelectionRange(token.start, token.end, token.direction); } catch (_) { /* non-text controls */ }
+    }
+    return root.ownerDocument.activeElement === node;
+  }
+  function preserveFocus(root, render) {
+    var token = captureFocus(root);
+    var result = render();
+    restoreFocus(root, token);
+    return result;
+  }
+  return { version: '1.0.1', create: create, captureFocus: captureFocus, restoreFocus: restoreFocus, preserveFocus: preserveFocus };
+});
+</script>
+<script>const $ = id => document.getElementById(id);
+const source = JSON.parse($('source').textContent);
+const ns = 'http://www.w3.org/2000/svg';
+function attrs(el, values) {
+  for (const [key, value] of Object.entries(values)) el.setAttribute(key, value);
+}
+function svg(parent, name, values, text) {
+  const el = document.createElementNS(ns, name);
+  attrs(el, values);
+  if (text !== undefined) el.textContent = text;
+  return parent.appendChild(el);
+}
+const ease = t => 1 - (1 - t) ** 3;
+const monthDay = value => value.slice(5).replace('-', '/');
+
+function checkpoints() {
+  const {progress: rows, limits} = source;
+  const plot = $('progress');
+  const select = $('checkpoint');
+  const date = row => Date.parse(row.date);
+  const x = row => 85 + 570 * (date(row) - date(rows[0])) / (date(rows.at(-1)) - date(rows[0]));
+  const y = pct => 242 - pct * 2.03;
+  for (const tick of [0,25,50,75,100]) {
+    svg(plot, 'line', {x1:71,x2:704,y1:y(tick),y2:y(tick),class:'grid'});
+    svg(plot, 'text', {x:63,y:y(tick)+4,'text-anchor':'end',class:'tick'},tick+'%');
+  }
+  for (const [i, row] of rows.entries()) {
+    select.add(new Option(monthDay(row.date), String(i)));
+    svg(plot,'text',{x:x(row),y:267,'text-anchor':'middle',class:'tick'},monthDay(row.date));
+  }
+  for (const series of ['plan','actual']) {
+    let open = false;
+    let path = '';
+    for (const row of rows) {
+      const value = row[series];
+      if (value === null) { open = false; continue; }
+      path += (open?'L':'M') + x(row) + ' ' + y(value) + ' ';
+      open = true;
+    }
+    svg(plot,'path',{class:series,d:path});
+    for (const row of rows.filter(r=>r[series]!==null)) {
+      svg(plot,'circle',{cx:x(row),cy:y(row[series]),r:4.5,class:series==='actual'?'measured':'datepoint',
+        'data-series':series,'data-date':row.date});
+    }
+  }
+  for (const [series,label,offset] of [['plan','计划',-7],['actual','已报实际',15]]) {
+    const last=rows.findLast(row=>row[series]!==null);
+    if(last) svg(plot,'text',{x:x(last)+9,y:y(last[series])+offset,class:'tick'},label);
+  }
+  const cursor = svg(plot,'line',{y1:34,y2:242,class:'cursor'});
+  const gap = svg(plot,'line',{class:'gapline'});
+  const routeLabels = {
+    monitor: '差额小于 '+limits.investigate+' 个百分点 → 项目组跟踪',
+    inspect: '差额达到 '+limits.investigate+'、低于 '+limits.escalate+' 个百分点 → 运营复核',
+    escalate: '差额达到 '+limits.escalate+' 个百分点 → 交付负责人协调',
+    unknown: '实际缺报 → 数据岗核对'
+  };
+  for (const [key,label] of Object.entries(routeLabels)) {
+    const li = document.createElement('li');
+    li.dataset.route = key;
+    li.textContent = label;
+    $('routes').append(li);
+  }
+  let selected = Math.max(0,rows.findLastIndex(row=>row.actual!==null));
+  select.value = String(selected);
+  function updateVerdict(row) {
+    const delta=row.actual===null?null:row.plan-row.actual;
+    const route=delta===null?'unknown':delta>=limits.escalate?'escalate':delta>=limits.investigate?'inspect':'monitor';
+    plot.dataset.route=route;
+    plot.dataset.date=row.date;
+    for (const li of $('routes').children) li.classList.toggle('active',li.dataset.route===route);
+    const lead=`${monthDay(row.date)} 计划 ${row.plan}%，`;
+    if(delta===null||delta===0) {
+      $('verdict').textContent=lead+(delta===null?'实际未报。':`实际 ${row.actual}%，与计划持平。`);
+    } else {
+      const amount=document.createElement('span');
+      amount.textContent=`${delta>0?'落后':'领先'} ${Math.abs(delta)} 个百分点。`;
+      $('verdict').replaceChildren(lead+`实际 ${row.actual}%，`,amount);
+    }
+  }
+  const motion = ChartMotion.create({
+    scene:{cursor:{x:x(rows[selected])}},
+    paint(scene,info) {
+      const row=rows[selected];
+      const px=scene.get('cursor').x;
+      attrs(cursor,{x1:px,x2:px});
+      attrs(gap,{x1:x(row),x2:x(row),y1:y(row.plan),y2:y(row.actual??row.plan),
+        visibility:row.actual!==null&&info.phase==='settled'?'visible':'hidden'});
+      plot.dataset.phase=info.phase;
+      if(info.phase==='settled') updateVerdict(row);
+      else if(info.progress===0) {
+        delete plot.dataset.route;
+        delete plot.dataset.date;
+        for(const li of $('routes').children) li.classList.remove('active');
+        $('verdict').textContent='定位到 '+monthDay(row.date)+'…';
+      }
+    }
+  });
+  function selectRow() {
+    selected=Number(select.value);
+    const row=rows[selected];
+    motion.to({cursor:{x:x(row)}},{duration:350,ease});
+  }
+  select.addEventListener('change',selectRow);
+  selectRow();
+}
+
+function calculateSchedule(tasks) {
+  const byId = new Map(tasks.map(t=>[t.id,t]));
+  const visiting = new Set();
+  const ordered = new Map();
+  function visit(id) {
+    if (ordered.has(id)) return ordered.get(id);
+    if (visiting.has(id) || !byId.has(id)) throw new Error('排期存在循环或缺少前置任务');
+    visiting.add(id);
+    const task = byId.get(id);
+    const start = Math.max(0, ...task.after.map(parent=>visit(parent).end));
+    const result = {start,end:start+task.duration,task};
+    ordered.set(id,result);
+    visiting.delete(id);
+    return result;
+  }
+  tasks.forEach(task=>visit(task.id));
+  const finish = Math.max(...[...ordered.values()].map(row=>row.end));
+  const successors = new Map(tasks.map(t=>[t.id,[]]));
+  for (const row of tasks) for (const parent of row.after) successors.get(parent).push(row.id);
+  for (const [id,row] of [...ordered].reverse()) {
+    const latestEnd = Math.min(finish, ...successors.get(id).map(next=>ordered.get(next).latestStart));
+    row.latestStart = latestEnd - row.task.duration;
+    row.critical = row.start === row.latestStart;
+  }
+  return {finish,ordered};
+}
+
+function schedule() {
+  const plot=$('schedule'), tasks=source.tasks, x=day=>142+52*day, y=i=>56+i*53;
+  const base=calculateSchedule(tasks);
+  const scene=result=>new Map([...result.ordered].map(([id,row])=>[id,{start:row.start,end:row.end}]));
+  let selected=base;
+  const indices=new Map(tasks.map((row,i)=>[row.id,i]));
+  const bars=new Map(), connections=[];
+  for (let day=0;day<=10;day++) {
+    svg(plot,'line',{x1:x(day),x2:x(day),y1:28,y2:253,class:'grid'});
+    svg(plot,'text',{x:x(day),y:20,'text-anchor':'middle',class:'tick'},day);
+  }
+  svg(plot,'text',{x:705,y:20,'text-anchor':'end',class:'tick'},'天');
+  for (const task of tasks) {
+    for (const parent of task.after) {
+      connections.push({from:parent,to:task.id,path:svg(plot,'path',{class:'joint','data-link':parent+':'+task.id})});
+    }
+  }
+  for (const [i,task] of tasks.entries()) {
+    const initial=base.ordered.get(task.id);
+    svg(plot,'text',{x:14,y:y(i)+5},task.name);
+    svg(plot,'rect',{x:x(initial.start),y:y(i)+11,width:x(initial.end)-x(initial.start),height:10,class:'baseline'});
+    const bar=svg(plot,'rect',{y:y(i)-11,height:19,class:'activity','data-task':task.id});
+    const value=svg(plot,'text',{y:y(i)-15,class:'tick duration'});
+    bars.set(task.id,{bar,value});
+  }
+  const motion=ChartMotion.create({
+    scene:scene(base),
+    paint(geometry,info) {
+      const settled=info.phase==='settled';
+      plot.dataset.phase=info.phase;
+      for (const [id, track] of geometry) {
+        const {bar,value}=bars.get(id);
+        attrs(bar,{x:x(track.start),width:x(track.end)-x(track.start),
+          'data-critical':settled&&selected.ordered.get(id).critical});
+        attrs(value,{x:x(track.end)+7,visibility:settled?'visible':'hidden'});
+        if(settled) value.textContent=(track.end-track.start)+' 天';
+      }
+      for (const edge of connections) {
+        const a=geometry.get(edge.from),b=geometry.get(edge.to);
+        const from=indices.get(edge.from),to=indices.get(edge.to),ya=y(from),yb=y(to);
+        const mid=x(a.end)+(x(b.start)-x(a.end))*.48;
+        const intervening=tasks.slice(Math.min(from,to)+1,Math.max(from,to)).map(task=>geometry.get(task.id));
+        const blocked=intervening.some(track=>mid>=x(track.start)-1&&mid<=x(track.end)+1);
+        let elbow=mid;
+        if(blocked) {
+          const left=Math.min(...intervening.map(track=>x(track.start)));
+          const right=Math.max(...intervening.map(track=>x(track.end)));
+          elbow=Math.abs(mid-left)<Math.abs(right-mid)?left-9:right+9;
+        }
+        attrs(edge.path,{d:`M${x(a.end)} ${ya} H${elbow} V${yb} H${x(b.start)}`,
+          visibility:settled?'visible':'hidden',
+          'data-critical':settled && selected.ordered.get(edge.from).critical &&
+            selected.ordered.get(edge.to).critical && a.end===b.start});
+      }
+      if (settled) {
+        plot.dataset.finish=selected.finish;
+        const branches=['cooling','probe'].filter(id=>selected.ordered.get(id).critical);
+        const labels=branches.map(id=>selected.ordered.get(id).task.name);
+        $('status').textContent=`第 ${selected.finish} 天验收完成。关键分支：${labels.join('、')}${labels.length>1?'并列':''}。`;
+        const probe=selected.ordered.get('probe');
+        const float=probe.latestStart-probe.start;
+        $('slack').textContent=float>0?`探头校准还可延长 ${float} 天，验收日期不变。`:'探头校准已没有工期余量。';
+      } else if(info.progress===0) {
+        delete plot.dataset.finish;
+        $('status').textContent='按选定工期重新排期…';
+        $('slack').textContent='';
+      }
+    }
+  });
+  $('delay').addEventListener('change',event=>{
+    const extra=Number(event.target.value);
+    selected=calculateSchedule(tasks.map(task=>task.id==='probe'?{...task,duration:task.duration+extra}:task));
+    motion.to(scene(selected),{duration:510,ease});
+  });
+}
+
+checkpoints();
+schedule();
+</script>
+</body>
+</html>

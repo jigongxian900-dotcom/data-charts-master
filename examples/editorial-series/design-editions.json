@@ -1,0 +1,51 @@
+[
+  {
+    "id":"parks",
+    "edition":"auto",
+    "format":"report",
+    "title":"美国国家公园",
+    "scope":"2025 年 · 游憩访问量",
+    "lead":"2025 年，大烟山是游憩访问量最高的国家公园。",
+    "headerMetrics":[{"value":"2.31 倍","label":"大烟山访问量与第二名锡安之比"}],
+    "source":"https://home.nps.gov/orgs/1207/03-13-26-2025-visitation-statsitics.htm",
+    "provenance":"数据来源 · 美国国家公园管理局 2025 游憩访问统计",
+    "heroChart":"visits",
+    "figures":[
+      {"id":"visits","kind":"bar","title":"访问量前五的国家公园","unit":"人次","treatment":"direct","labelWidth":5,
+        "data":[["大烟山",11527939],["锡安",4984525],["黄石",4762988],["大峡谷",4430653],["优胜美地",4278413]]}
+    ],
+    "order":[["@aside","第二到第五名相差约 71 万人次","大烟山与锡安之间相差约 654 万人次。"]]
+  },
+  {
+    "id":"carbon",
+    "edition":"auto",
+    "format":"report",
+    "title":"二氧化碳年均值",
+    "scope":"2020–2025 年 · 莫纳罗亚序列",
+    "lead":"2020 至 2025 年，年均浓度增加了 13.14 ppm。2024 年增幅最大，比上年高 3.53 ppm。",
+    "source":"https://gml.noaa.gov/webdata/ccgg/trends/co2/co2_annmean_mlo.txt",
+    "provenance":"数据来源 · NOAA/GML 与 Scripps 莫纳罗亚年均值序列",
+    "heroChart":"annual-concentration",
+    "figures":[
+      {"id":"annual-concentration","kind":"trendDelta","title":"逐年浓度和较上年增量","unit":"ppm","domain":[410,430],
+        "data":[["2020",414.21],["2021",416.41],["2022",418.53],["2023",421.08],["2024",424.61],["2025",427.35]]}
+    ],
+    "order":[["@aside","观测站调整","2022 年 12 月至 2023 年 7 月 4 日，序列采用附近莫纳克亚站点的观测。"]]
+  },
+  {
+    "id":"regions",
+    "edition":"auto",
+    "format":"report",
+    "title":"美国人口分布",
+    "scope":"2020 年人口普查 · 四大地区",
+    "lead":"南部人口最多，约 1.26 亿。其次是西部，约 7,859 万。",
+    "source":"https://tigerweb.geo.census.gov/tigerwebmain/Files/acs24/tigerweb_acs24_region_2020_tab20_us.html",
+    "provenance":"数据来源 · 美国人口普查局 2020 Census TIGERweb",
+    "heroChart":"region-share",
+    "figures":[
+      {"id":"region-share","kind":"shareStrip","title":"四区合计 331,449,281 人","unit":"人",
+        "data":[["南部",126266107],["西部",78588572],["中西部",68985454],["东北部",57609148]]}
+    ],
+    "order":[["@aside","南部与西部约占六成","两区合计约 2.05 亿人，占四区人口的 61.8%。"]]
+  }
+]

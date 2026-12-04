@@ -71,5 +71,10 @@ jobs:
           node scripts/build_editorial_deck.cjs examples/briefing/source.json examples/briefing/index.html
           python3 examples/structure-density/build.py
           git diff --exit-code -- examples/briefing/index.html examples/structure-density/index.html
+      - name: Verify report routing and annual comparisons
+        run: |
+          node scripts/check_skill_routes.cjs
+          node scripts/test_annual_review.cjs
+          node scripts/test_report_encoding_source.cjs
       - name: Verify release package
         run: python3 scripts/verify_release.py

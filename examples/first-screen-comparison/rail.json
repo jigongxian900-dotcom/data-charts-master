@@ -1,0 +1,22 @@
+{
+  "topic": "2025 年英格兰和威尔士高峰时段负载率最高的十班列车",
+  "overallPeakLoad": 53,
+  "overallAllDayLoad": 29,
+  "windows": {"morning": ["07:00", "09:59"], "evening": ["16:00", "18:59"]},
+  "columns": ["operator","service","station","time","load"],
+  "services": [
+    ["Govia Thameslink（Thameslink）", "Bedford → Three Bridges", "St Pancras International", "08:09", 176],
+    ["West Midlands", "London Euston → Crewe", "Euston", "17:46", 170],
+    ["TfW", "Bridgend → Rhymney", "Llanishen", "16:45", 161],
+    ["South Western", "Alton → London Waterloo", "Vauxhall（for Waterloo）", "08:22", 159],
+    ["Govia Thameslink（Thameslink）", "Bedford → Three Bridges", "St Pancras International", "08:24", 155],
+    ["South Western", "Fareham → London Waterloo", "Vauxhall（for Waterloo）", "08:19", 151],
+    ["Govia Thameslink（Southern）", "Epsom → London Bridge", "London Bridge", "08:28", 150],
+    ["South Western", "Portsmouth Harbour → London Waterloo", "Vauxhall（for Waterloo）", "08:27", 149],
+    ["South Western", "London Waterloo → Basingstoke", "Vauxhall（for Waterloo）", "17:50", 147],
+    ["West Midlands", "London Euston → Birmingham New Street", "Euston", "17:56", 146]
+  ],
+  "scope": "2025 年秋季典型工作日的观测，DfT Table 1 的十班高峰列车。时刻是到达该趟车最大负载点的时间，不等于始发时间。高峰样本的六早四晚不代表全网。个别车次样本量小，精度低于站点与城市汇总。",
+  "definition": "负载率为标准车厢乘客数除以标准车厢总运力，适用时包含站位。100% 是总运力，不是座席线。53% 是报告内所有主要城市高峰列车的总体平均。",
+  "sources": [["英国交通部 2025 年铁路客流与拥挤统计 · Table 1", "https://www.gov.uk/government/statistics/rail-passenger-numbers-and-crowding-on-weekdays-in-major-cities-in-england-and-wales-2025/rail-passenger-numbers-and-crowding-on-weekdays-in-major-cities-in-england-and-wales-2025"]]
+}

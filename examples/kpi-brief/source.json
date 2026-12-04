@@ -1,0 +1,89 @@
+{
+  "title": "签收表现",
+  "scope": "城市配送站 · 月度签收回顾",
+  "source": "见数示例数据",
+  "theme": "ruby",
+  "primaryMetric": "on-time",
+  "states": [
+    {
+      "id": "aug",
+      "label": "2026 年 8 月",
+      "metrics": [
+        {
+          "id": "on-time", "label": "准时签收率", "value": 92.4, "unit": "%",
+          "kind": "percent", "precision": 1, "polarity": "higher", "period": "2026 年 8 月",
+          "definition": "准时签收件数 ÷ 当月有效签收件数",
+          "comparisons": [{"label": "上月", "value": 91.5}, {"label": "去年同期", "value": 93.4}],
+          "target": 95, "targetPeriod": "2026 年 8 月",
+          "trendLabel": "近八个月准时签收率",
+          "trend": [
+            {"date": "2026-01", "value": 92.1}, {"date": "2026-02", "value": 91.1},
+            {"date": "2026-03", "value": null}, {"date": "2026-04", "value": 92.8},
+            {"date": "2026-05", "value": 94.3}, {"date": "2026-06", "value": 92.9},
+            {"date": "2026-07", "value": 91.5}, {"date": "2026-08", "value": 92.4}
+          ]
+        },
+        {
+          "id": "volume", "label": "签收件数", "value": 14260, "unit": "件",
+          "kind": "number", "precision": 0, "polarity": "neutral", "period": "2026 年 8 月",
+          "definition": "当月有效签收件数",
+          "comparison": {"label": "上月", "value": 13680},
+          "trendLabel": "近八个月签收件数",
+          "trend": [
+            {"date": "2026-01", "value": 11090}, {"date": "2026-02", "value": 10440},
+            {"date": "2026-03", "value": 11690}, {"date": "2026-04", "value": 12020},
+            {"date": "2026-05", "value": 12900}, {"date": "2026-06", "value": 13350},
+            {"date": "2026-07", "value": 13680}, {"date": "2026-08", "value": 14260}
+          ]
+        },
+        {
+          "id": "damage", "label": "破损率", "value": 0.6, "unit": "%",
+          "kind": "percent", "precision": 1, "polarity": "lower", "period": "2026 年 8 月",
+          "definition": "已确认破损件数 ÷ 当月有效签收件数",
+          "comparison": {"label": "上月", "value": 0.8},
+          "target": 0.8, "targetPeriod": "2026 年 8 月"
+        }
+      ]
+    },
+    {
+      "id": "jul",
+      "label": "2026 年 7 月",
+      "metrics": [
+        {
+          "id": "on-time", "label": "准时签收率", "value": 91.5, "unit": "%",
+          "kind": "percent", "precision": 1, "polarity": "higher", "period": "2026 年 7 月",
+          "definition": "准时签收件数 ÷ 当月有效签收件数",
+          "comparisons": [{"label": "上月", "value": 92.9}, {"label": "去年同期", "value": 92.5}],
+          "target": 95, "targetPeriod": "2026 年 7 月",
+          "trendLabel": "年内准时签收率",
+          "trend": [
+            {"date": "2026-01", "value": 92.1}, {"date": "2026-02", "value": 91.1},
+            {"date": "2026-03", "value": null}, {"date": "2026-04", "value": 92.8},
+            {"date": "2026-05", "value": 94.3}, {"date": "2026-06", "value": 92.9},
+            {"date": "2026-07", "value": 91.5}
+          ]
+        },
+        {
+          "id": "volume", "label": "签收件数", "value": 13680, "unit": "件",
+          "kind": "number", "precision": 0, "polarity": "neutral", "period": "2026 年 7 月",
+          "definition": "当月有效签收件数",
+          "comparison": {"label": "上月", "value": 13350},
+          "trendLabel": "年内签收件数",
+          "trend": [
+            {"date": "2026-01", "value": 11090}, {"date": "2026-02", "value": 10440},
+            {"date": "2026-03", "value": 11690}, {"date": "2026-04", "value": 12020},
+            {"date": "2026-05", "value": 12900}, {"date": "2026-06", "value": 13350},
+            {"date": "2026-07", "value": 13680}
+          ]
+        },
+        {
+          "id": "damage", "label": "破损率", "value": 0.8, "unit": "%",
+          "kind": "percent", "precision": 1, "polarity": "lower", "period": "2026 年 7 月",
+          "definition": "已确认破损件数 ÷ 当月有效签收件数",
+          "comparison": {"label": "上月", "value": 0.6},
+          "target": 0.8, "targetPeriod": "2026 年 7 月"
+        }
+      ]
+    }
+  ]
+}

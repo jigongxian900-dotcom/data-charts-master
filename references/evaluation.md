@@ -1,14 +1,28 @@
-# Evaluation
+# 验收与9.5分目标
 
-Separate numerical correctness, reading quality and user acceptance. A runnable chart is not automatically the right chart.
+数据/实现检查、阅读效果和用户接受分别记录，不能互相代替。未测标未测，不补满分。
 
-Suggested review weights: business question and comparison 35%, composition and reading 35%, data and definitions 20%, required interaction/delivery 5%, transfer to unfamiliar data 5%. Set criteria before review; do not change weights to obtain a target score.
+| 维度 | 满分 | 证据 |
+|---|---:|---|
+| 业务选图与比较 | 35 | 问题、管理判断、首选与备选理由、基准、尺度和例外 |
+| 审美与阅读 | 35 | 构图、层级、标签与焦点、配色、留白、真实尺寸截图和读者复述 |
+| 数据与口径 | 20 | 来源、期间、单位、分母、缺失、统计与同源表 |
+| 交付与交互 | 5 | 按本次格式检查：HTML交互/动效、SVG独立阅读、PPTX编辑能力；不要求无关格式 |
+| 迁移与复用 | 5 | 陌生问题与数据，变更单位、长度、缺失后重算；跨格式保留口径 |
 
-Hard failures include wrong values, missing-as-zero, undisclosed filtering, incompatible denominators, distorted geometry, causal claims from correlation, blank charts and broken core interactions. A high average cannot cancel these failures.
+作品与 Skill 的评分采用独立评审记录。先固定量表，复算数据并实测功能，再让未参与制作的评审看匿名成品，给出逐项得分和可定位的理由。以本量表报 9.5 分时，须达 95/100，且所需能力均有实证、没有硬失败。用户认可单独记录。
 
-Verify the requested capability: a picture in PowerPoint is not an editable native data chart. Record save/reopen results when editing is promised. Do not require unrelated formats. Review actual desktop and narrow-screen outputs, not just source text.
+权重按用户2026-11-12强调的“最主要是业务问题选图与审美”调整。技术检查仍是硬门槛，不靠增加测试数得到高分。
 
-Inspect meaningful variants: empty/all-zero/negative input, long labels, missing data, tiny nonzero values, small samples, extreme values and no-result filters. Keep independent review separate from self-checks. This repository makes no external certification or universal superiority claim.
+硬失败：错数、缺失当零、静默过滤、不可比期间比较、几何失真、相关写因果、图表空白、核心交互失效、未授权数据外发。总分不能抵消。
+
+本次请求明确需要的能力是硬合同。比如要求改数重算却只交SVG图片，不能靠其他分数抵消。2026-11-12用户将本专项PPTX要求调整为视觉优先，不要求数据全部可编辑；核验保真及所承诺的文字/对象编辑，不再把全部原生图表数据编辑作为本专项硬门槛。原故障仍保留，不能记作修复通过。未测格式标未测，不记满分；不把不需要的格式强加到单图任务。完整能力覆盖按 [能力实证矩阵](capability-evidence.md) 逐项积累。
+
+本专项新增“超越参考案例”需独立对照。事先固定业务题、画布尺寸、可读性和信息量，比较具体作品；综合分数超过95不自动证明胜过三个项目。某些题获胜而其它题未测时，只报告对应题目的判断，不宣称全能力领先。
+
+检查真正可能失败的变体：全零、负值、空数据、长中文、缺测、极端值、小样本、末端碰撞、筛选无结果。测试数值与行为，不只匹配字符串或文件存在。
+
+复杂技能修改后，独立审阅者只拿新任务、技能和最少输入，不给预期答案。文字审阅不能证明运行；复用证据须对应当前文件与环境。
 
 ## 自主组合与变形的前瞻验证
 

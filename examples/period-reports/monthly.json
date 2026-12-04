@@ -1,0 +1,55 @@
+{
+  "format": "report",
+  "layout": "monthly",
+  "reportStyle": "auto",
+  "evidenceSpread": true,
+  "palette": "burgundy",
+  "chapter": "纽约市公共交通｜票款月报",
+  "scope": "2025 年 10 月",
+  "title": "公交占票款净缺口的 76%",
+  "titlePhrases": ["票款净缺口"],
+  "lead": "10 月票款为 32,701.2 万美元，7 月年中预测为 33,604.9 万美元。",
+  "headerMetrics": [
+    {"value": "−903.7", "label": "万美元 · 当月较预测"}
+  ],
+  "heroChart": "forecast-gap",
+  "figures": [
+    {
+      "id": "forecast-gap",
+      "kind": "waterfall",
+      "title": "当月缺口从哪里来",
+      "unit": "万美元",
+      "wideWaterfall": true,
+      "attribution": true,
+      "sequence": true,
+      "holdAfter": "公交",
+      "domain": [-1000, 100],
+      "data": [
+        ["预测基准", 0, 0],
+        ["公交", 0, -686.8],
+        ["地铁", -686.8, -904.2],
+        ["无障碍接送", -904.2, -903.7],
+        ["当月净差额", 0, -903.7]
+      ]
+    },
+    {
+      "id": "monthly-actuals",
+      "kind": "line",
+      "title": "月度票款实绩",
+      "unit": "万美元",
+      "domain": [25000, 34000],
+      "labels": ["1 月", "2 月", "3 月", "4 月", "5 月", "6 月", "7 月", "8 月", "9 月", "10 月"],
+      "data": [28504.5, 27029.2, 31196.3, 30456.6, 31039.4, null, null, 29810.3, null, 32701.2],
+      "readDigits": 1,
+      "endLabels": true,
+      "note": "空位为本报告未纳入的月份。"
+    }
+  ],
+  "order": [
+    ["@", "10 月改变了累计方向", "1–9 月累计高于预测 162.3 万美元。计入 10 月后，1–10 月累计低于预测 741.4 万美元。"],
+    ["monthly-actuals", "feature"]
+  ],
+  "closing": "下月优先核对公交分线路的付费人次和实收票价，分开看两项对票款的影响。",
+  "provenance": "MTA 纽约市公共交通 · 2025 年 10 月财务与客流报告",
+  "source": "https://www.mta.info/document/192141"
+}

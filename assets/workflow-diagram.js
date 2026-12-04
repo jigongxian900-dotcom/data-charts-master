@@ -46,9 +46,15 @@ const summaries={
 };
 if(model.focus_node){
   const scoped=routeData.filter(p=>p.nodes.includes(model.focus_node));
+  const outcomes=new Map();
+  for(const {nodes,count,state} of scoped){
+    const label=(state==="open"?"未结停在":"结案于")+"「"+nodesById.get(nodes.at(-1)).label+"」";
+    outcomes.set(label,(outcomes.get(label)||0)+count);
+  }
   summaries.focus="实际经过「"+nodesById.get(model.focus_node).label+"」的申请有 "+quantity(coverage(scoped))+
     "，其中结案 "+quantity(coverage(scoped.filter(p=>p.state==="closed")))+"、未结 "+
-    quantity(coverage(scoped.filter(p=>p.state==="open")))+"。未结路径停在最后已知节点。";
+    quantity(coverage(scoped.filter(p=>p.state==="open")))+"。"+
+    [...outcomes].map(([label,count])=>label+" "+quantity(count)).join("；")+(outcomes.size?"。":"");
 }
 $("purpose").textContent=model.purpose;
 $("source").textContent=(model.period?model.period+"。":"")+model.source;
@@ -80,7 +86,7 @@ function position(lanes){
   }]));
   return {left,stepY,graphWidth,graphHeight,loc};
 }
-function connection(a,b,actualIndex,pairedReturn){
+function connection(a,b,actualIndex,pairedReturn,sharedBranch){
   const same=a.x===b.x,forward=b.x>a.x;
   if(same){
     const sign=b.y>a.y?1:-1;
@@ -108,6 +114,10 @@ function connection(a,b,actualIndex,pairedReturn){
     const anchor=forward?"end":"start";
     return {d:"M"+x0+" "+y0+" H"+mid+" V"+y1+" H"+x1,x:labelX,y:center-(forward?4:13),
       anchor,nx:labelX,ny:center+(forward?13:4),na:anchor};
+  }
+  if(sharedBranch){
+    return {d:"M"+x0+" "+y0+" H"+mid+" V"+y1+" H"+x1,x:x1-5,y:y1-8,
+      anchor:"end",nx:x1-5,ny:y1+15,na:"end"};
   }
   const offset=mid+delta;
   return {d:"M"+x0+" "+y0+" H"+mid+" V"+y1+" H"+x1,x:offset,y:center-(forward?7:27),
@@ -159,8 +169,17 @@ function draw(){
     markerWidth:8,markerHeight:8,orient:"auto",markerUnits:"userSpaceOnUse"});
   add(arrow,"path",{d:"M0 0 L10 5 L0 10 z",fill:colors.rule});
   const declared=new Set(model.edges.map(e=>linkKey(e.from,e.to)));
+  const branchKey=edge=>{
+    const from=loc.get(edge.from),to=loc.get(edge.to);
+    return to.x>from.x&&to.y!==from.y?edge.from+":"+Math.sign(to.y-from.y):null;
+  };
+  const branchCounts=new Map();
+  for(const edge of model.edges){
+    const key=branchKey(edge);
+    if(key)branchCounts.set(key,(branchCounts.get(key)||0)+1);
+  }
   paths=model.edges.map((e,i)=>({...e,i,geo:connection(loc.get(e.from),loc.get(e.to),i,
-    declared.has(linkKey(e.to,e.from)))}));
+    declared.has(linkKey(e.to,e.from)),branchCounts.get(branchKey(e))>1)}));
   for(const e of paths)add(svg,"path",{d:e.geo.d,fill:"none",stroke:colors.rule,"stroke-width":1.25,"marker-end":"url(#wf-arrow)"});
   renderEdges=new Map();
   for(const e of paths){
@@ -170,7 +189,7 @@ function draw(){
     const chipStyle={stroke:colors.paper,"stroke-width":5,"paint-order":"stroke",
       "font-family":"Microsoft YaHei, sans-serif","stroke-linejoin":"round"};
     const text=txt(svg,g.nx,g.ny,"",colors.accent,{"font-size":12,"font-weight":700,"text-anchor":g.na,...chipStyle});
-    if(e.label)txt(svg,g.x,g.y,e.label,colors.ink,{"font-size":12,"text-anchor":g.anchor,...chipStyle});
+    if(e.label)txt(svg,g.x,g.y,e.label,colors.ink,{"font-size":12,"text-anchor":g.anchor,"data-edge-label":id,...chipStyle});
     renderEdges.set(id,{trace,text,i:e.i});
   }
   for(const n of model.nodes)nodeShape(svg,n,loc.get(n.id),colors);

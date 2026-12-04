@@ -1,0 +1,270 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>雷克萨斯全球销量</title><style>[data-identity="jee"]{
+  --jee-title:"Source Han Serif SC","Noto Serif CJK SC",SimSun,serif;
+  --jee-text:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;
+  --jee-number:"Georgia","STIX Two Text",serif;
+  --jee-loss:var(--jee-loss-tone,#8e493a);
+  --jee-trace-width:2.65px;
+  color:var(--ink);
+}
+[data-identity="jee"] .jee-figure{min-width:0}
+[data-identity="jee"] .jee-figure .plate {width:100%;height:auto;display:block;margin:12px 0 0;max-height:none}
+[data-identity="jee"] .plate .jee-read{font:650 29px var(--jee-number);font-variant-numeric:lining-nums tabular-nums;fill:var(--ink)}
+[data-identity="jee"] .plate .jee-name{font:600 21px var(--jee-text);fill:var(--ink)}
+[data-identity="jee"] .plate .jee-axis{font:500 20px var(--jee-text);fill:var(--muted)}
+[data-identity="jee"] .plate .jee-read.focus{fill:var(--accent)}
+[data-identity="jee"] .plate .jee-read.down{fill:var(--accent2)}
+.jee-reference{fill:none;stroke:var(--grid);stroke-width:1.25}
+.jee-link{fill:none;stroke:var(--neutral);stroke-width:1.4;stroke-dasharray:2.5 4}
+.jee-fill{fill:var(--accent);fill-opacity:.87}
+.jee-fill.prior{fill:var(--neutral);fill-opacity:.36}
+.jee-fill.down{fill:var(--jee-loss);fill-opacity:.83}
+.jee-column-outline{fill:color-mix(in srgb,var(--neutral) 12%,transparent);stroke:var(--neutral);stroke-width:1.1}
+.jee-trace{fill:none;stroke:var(--accent);stroke-width:var(--jee-trace-width);stroke-linecap:round}
+.jee-span-trace{fill:none;stroke:var(--accent);stroke-width:5.5;stroke-linecap:round}
+.jee-span-trace.down{stroke:var(--jee-loss)}
+[data-identity="jee"] .plate .span-value{font-size:39px}
+[data-identity="jee"] .plate .span-difference{font-size:27px;font-style:italic}
+[data-identity="jee"] .plate .span-name{font-size:23px}
+[data-identity="jee"] .growth-compare .ed-bar{--jee-value-tone:var(--muted);--jee-bar-strength:36%}
+[data-identity="jee"] .growth-compare .ed-bar.key{--jee-value-tone:var(--accent);--jee-bar-strength:87%}
+[data-identity="jee"] .growth-compare .ed-bar.negative{--jee-value-tone:var(--jee-loss);--jee-bar-strength:83%}
+[data-identity="jee"] .growth-compare .ed-bar b{
+  color:var(--jee-value-tone);font-family:var(--jee-number);font-variant-numeric:tabular-nums;
+}
+[data-identity="jee"] .growth-compare .direct-bars .ed-bar .bar{
+  background:color-mix(in srgb,var(--jee-value-tone) var(--jee-bar-strength),transparent);
+}
+[data-identity="jee"] .growth-compare .direct-bars .bar:has(.rate-excess){
+  --jee-bar-strength:36%
+}
+[data-identity="jee"] .growth-compare .direct-bars .ed-bar b{left:calc(var(--endpoint) + 13px)}
+[data-identity="jee"] .growth-compare .direct-bars .ed-bar b.read-negative{left:calc(var(--endpoint) - 13px)}
+[data-identity="jee"] :is(.moving,.playing) .growth-compare .ed-bar .bar{
+  animation:jee-bar-length .54s cubic-bezier(.22,.65,.31,1) var(--delay) both
+}
+[data-identity="jee"] :is(.moving,.playing) .growth-compare .ed-bar b{
+  animation:jee-read-arrive .25s ease-out calc(var(--delay) + .40s) both
+}
+@keyframes jee-bar-length{from{scale:0 1}}
+@keyframes jee-read-arrive{from{opacity:0}}
+.moving .jee-span-trace,.playing .jee-span-trace{
+  stroke-dasharray:1;animation:jee-evidence-line .47s cubic-bezier(.22,.65,.31,1) var(--jee-span-delay) both
+}
+.jee-terminal.focus{fill:var(--paper);stroke:var(--accent);stroke-width:2.7}
+.jee-terminal.down{fill:var(--paper);stroke:var(--jee-loss);stroke-width:2.7}
+.jee-terminal.prior{fill:var(--paper);stroke:var(--neutral);stroke-width:2}
+.jee-ring-base,.jee-arc{fill:none;stroke:var(--grid);stroke-width:17}
+.jee-arc{stroke:var(--accent);stroke-dasharray:var(--jee-share) 1}
+[data-identity="jee"] .plate .jee-ring-number{font:650 54px var(--jee-number);fill:var(--accent)}
+.moving .jee-beat,.playing .jee-beat{
+  animation:jee-evidence .52s cubic-bezier(.21,.66,.28,1) calc(var(--jee-delay,0ms) + var(--jee-entry-delay,0ms)) both;
+}
+.moving .jee-trace,.playing .jee-trace{
+  stroke-dasharray:1;animation:jee-evidence-line var(--jee-travel-duration) cubic-bezier(.24,.5,.4,1) calc(var(--jee-travel-delay) + var(--jee-entry-delay,0ms)) both
+}
+.jee-measure-body{transform-box:fill-box;transform-origin:var(--jee-from) center}
+:is(.moving,.playing) .jee-measure-body{
+  animation:jee-bar-length .48s cubic-bezier(.22,.65,.31,1) calc(var(--jee-delay) + var(--jee-entry-delay,0ms)) both
+}
+.moving .jee-comparison-read,.playing .jee-comparison-read{
+  animation:jee-evidence .24s ease-out calc(var(--jee-delay) + .42s + var(--jee-entry-delay,0ms)) both
+}
+.moving .jee-arc,.playing .jee-arc{animation:jee-evidence-arc .85s cubic-bezier(.26,.66,.28,1) var(--jee-entry-delay,0ms) both}
+[data-identity="jee"] .plate .jee-read.down{fill:var(--jee-loss)}
+@keyframes jee-evidence{from{opacity:0;translate:0 4px}}
+@keyframes jee-evidence-line{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes jee-evidence-arc{from{stroke-dasharray:0 1}}
+
+[data-identity="jee"] .slide-head h2,
+[data-identity="jee"] .hero-copy h1,
+[data-identity="jee"][data-kind] main>header h1{
+  font-family:var(--jee-title);font-weight:650;letter-spacing:-.035em;color:var(--ink);
+}
+[data-identity="jee"] .slide-head h2 .title-quantity{white-space:nowrap}
+[data-identity="jee"] .slide-head h2 .title-word{white-space:nowrap}
+[data-identity="jee"] .deck-mast,
+[data-identity="jee"] .masthead{border:0;padding-top:0}
+[data-identity="jee"] .deck-mast>strong,
+[data-identity="jee"] .masthead .signature{
+  font-family:var(--jee-title);font-weight:750;font-size:27px;letter-spacing:.02em;color:var(--ink)
+}
+[data-identity="jee"] .masthead .signature{text-decoration:none}
+[data-identity="jee"] .slide-spread.cover:has(.slide-pictures) .slide-head h2{
+  font-family:var(--jee-title);font-size:var(--cover-title-size,calc(99px * var(--size)));line-height:1.12;max-width:none
+}
+[data-identity="jee"] .signature-result>strong,
+[data-identity="jee"] .summary .fact strong,
+[data-identity="jee"] .figure-key strong,
+[data-identity="jee"] .primary-number-read strong,
+[data-identity="jee"] .pair-read strong,
+[data-identity="jee"] .slide-head .emphasis{
+  font-family:var(--jee-number);font-weight:650;letter-spacing:-.055em;
+}
+[data-identity="jee"] .slide-head .emphasis small{
+  font-family:var(--jee-text);letter-spacing:0;margin-inline-start:.3em;
+}
+[data-identity="jee"] .signature-end{fill:var(--paper);stroke:var(--accent)}
+[data-identity="jee"] .signature-bar.loss{--signature-tone:var(--jee-loss)}
+[data-identity="jee"] .signature-amount{font-family:var(--jee-number);font-variant-numeric:tabular-nums;font-size:27px}
+[data-identity="jee"] .signature-amount.loss{fill:var(--jee-loss)}
+[data-identity="jee"] .signature-amount.gain{fill:var(--accent)}
+[data-identity="jee"] .kpi-trace{stroke-width:var(--jee-trace-width)}
+[data-identity="jee"] :is(.kpi-dot,.kpi-linked-point){fill:var(--paper);stroke:var(--accent);stroke-width:2.3px}
+[data-identity="jee"] .kpi-solid{fill:color-mix(in srgb,var(--accent) 24%,var(--paper));stroke:var(--accent);stroke-width:1.7px}
+[data-identity="jee"] .scene.dark-scene{--jee-loss:#efad9a}
+[data-identity="jee"] .slide-spread.split:has(.growth-compare) .slide-pictures{padding-top:0}
+[data-identity="jee"] .slide-spread.chart-first:has(.growth-compare) .slide-head h2{font-size:calc(58px * var(--size))}
+[data-identity="jee"] .split .growth-compare .direct-bars{gap:25px;margin-block:29px 12px}
+[data-identity="jee"] .split .growth-compare .ed-bar .track{height:28px}
+[data-identity="jee"] .split .growth-compare .ed-bar{font-size:calc(23px * var(--size))}
+[data-identity="jee"] .jee-figure[data-jee-arrival]{--jee-entry-delay:170ms}
+.jee-figure[data-jee-arrival] .jee-beat:has([data-jee-opening="true"]){animation:none!important}
+.jee-figure[data-jee-arrival] .jee-fill[data-jee-opening="true"]{fill:var(--accent);fill-opacity:.87}
+[data-identity="jee"] .jee-figure[data-jee-arrival] .jee-beat:has([data-jee-opening="true"]) .jee-read{fill:var(--accent)}
+[data-identity="jee"] .plate .growth-delta{font-size:41px}
+[data-identity="jee"] .plate .growth-label{font-size:24px}
+[data-identity="jee"] .plate .growth-raw{font-size:20px}
+[data-identity="jee"] .plate .growth-label.focus{fill:var(--accent)}
+.jee-growth-shape{transform-box:fill-box;transform-origin:center bottom}
+.jee-growth-measure.down .jee-growth-shape{transform-origin:center top}
+:is(.moving,.playing) .jee-growth-shape{
+  animation:jee-growth-length .57s cubic-bezier(.22,.65,.31,1) var(--read-at) both
+}
+:is(.moving,.playing) .jee-growth-measure .growth-delta{
+  animation:jee-read-arrive .24s ease-out calc(var(--read-at) + .43s) both
+}
+.jee-slope-ref{fill:none;stroke:var(--grid);stroke-width:1.2;stroke-dasharray:3 4}
+.jee-slope-line{fill:none;stroke:var(--accent);stroke-width:3.5;stroke-linecap:round}
+.jee-slope-line.down{stroke:var(--jee-loss)}
+:is(.moving,.playing) .jee-slope-line{
+  stroke-dasharray:1;animation:jee-evidence-line .65s cubic-bezier(.24,.65,.3,1) .16s both
+}
+:is(.moving,.playing) .jee-slope-end{animation:jee-read-arrive .23s ease-out .76s both}
+@keyframes jee-growth-length{from{scale:1 0}}
+[data-identity="jee"] .slide-spread.feature .slide-head{column-gap:70px}
+[data-identity="jee"] .feature .slide-pictures.duet:has(.jee-figure){
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start
+}
+[data-identity="jee"] .duet .jee-figure .plate .jee-read{font-size:39px}
+[data-identity="jee"] .duet .jee-figure .plate .jee-name{font-size:25px}
+[data-identity="jee"] .slide-pictures .jee-figure .plate{max-height:454px}
+[data-identity="jee"] .feature .slide-pictures>.ed-figure[data-geometry="waterfall"]:only-child .jee-figure .plate{max-height:462px}
+[data-identity="jee"] .slide-pictures>.ed-figure:has(.jee-figure) figcaption h2,
+[data-identity="jee"] .lead-plate>.ed-figure:has(.jee-figure) figcaption h2{
+  font:600 calc(24px * var(--size))/1.3 var(--jee-text);letter-spacing:0;
+}
+[data-identity="jee"] .slide-pictures>.ed-figure:has(.jee-figure){padding-top:14px}
+[data-identity="jee"] .editorial-slide-footer{border-top:0}
+[data-identity="jee"]:not(.deck) .edition{max-width:1180px}
+[data-identity="jee"][data-layout="story"] .hero{
+  display:block;margin:0;padding:0 0 44px;border-bottom:1px solid var(--grid)
+}
+[data-identity="jee"][data-layout="story"] .hero-copy{max-width:950px;margin:0;padding:40px 0 20px}
+[data-identity="jee"][data-layout="story"] .hero-copy h1{font-size:calc(clamp(38px,6.2vw,75px) * var(--size));line-height:1.12}
+[data-identity="jee"][data-layout="story"] .hero .lead{max-width:38em}
+[data-identity="jee"][data-layout="story"] .lead-plate .ed-figure{max-width:100%;border-top:1px solid var(--grid)}
+[data-identity="jee"][data-layout="story"] .hero .lead-plate .jee-figure .plate{max-height:none}
+[data-identity="jee"][data-kind] .handoff-point{
+  fill:var(--paper);stroke:var(--accent);stroke-width:2.7
+}
+[data-identity="jee"][data-kind] .lane-role{font-family:var(--jee-text);font-weight:700}
+[data-identity="jee"][data-kind] .lane-rail{stroke:var(--grid);stroke-width:1}
+[data-identity="jee"][data-kind] .handoff-target text{font-weight:750;fill:var(--accent)}
+[data-identity="jee"][data-kind] h1 :is(.title-word,.title-quantity){white-space:nowrap}
+[data-identity="jee"] .dated-flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:12px}
+[data-identity="jee"] .dated-flow li{position:relative;border-bottom:0;border-top:1px solid var(--grid);padding:13px 0 7px}
+[data-identity="jee"] .dated-flow li::before{
+  content:"";position:absolute;inset:0 auto auto 0;transform:translateY(-55%);width:8px;height:8px;
+  border:2px solid var(--accent);border-radius:50%;background:var(--paper)
+}
+[data-identity="jee"] .dated-flow li strong{display:block;font:650 25px var(--jee-number);margin-bottom:4px}
+[data-identity="jee"] .dated-flow li:last-child{border-color:var(--accent)}
+[data-identity="jee"] .dated-flow li:last-child strong{color:var(--accent)}
+[data-identity="jee"] .dated-flow li .flow-amount{white-space:nowrap}
+@media(prefers-reduced-motion:reduce){
+  :is(.moving,.playing) :is(.jee-growth-shape,.jee-growth-measure .growth-delta,.jee-slope-line,.jee-slope-end){animation:none!important}
+  [data-identity="jee"] :is(.moving,.playing) .growth-compare .ed-bar :is(.bar,b),.jee-measure-body{animation:none!important}
+  [data-identity="jee"] :is(.jee-beat,.jee-trace,.jee-arc,.jee-comparison-read,.jee-span-trace){animation:none!important;stroke-dashoffset:0}
+}
+@media print{
+  :is(.moving,.playing) :is(.jee-growth-shape,.jee-growth-measure .growth-delta,.jee-slope-line,.jee-slope-end){animation:none!important}
+  [data-identity="jee"] :is(.jee-beat,.jee-trace,.jee-arc,.jee-comparison-read,.jee-span-trace){animation:none!important;stroke-dashoffset:0}
+}
+
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;line-height:1.66;font-family:"Microsoft YaHei","PingFang SC",sans-serif}
+body[data-identity]{--paper:#f7f4ec;--ink:#1d2834;--muted:#4e5559;--surface:#eeebe2;--grid:#c4c1b9;--accent:#304d75;--accent2:#8e493a;--neutral:#777f83;--cat-0:#304d75;--cat-1:#8e493a;--cat-2:#586865;--cat-3:#777f83;--cat-4:#535c77;--cat-5:#8a704e;--rule:#d6cdc0;color:var(--ink);background:var(--paper)}
+body.lexus{--accent:#7d402d;--accent2:#325c60;--jee-loss-tone:#325c60;--neutral:#7b7973;--muted:#635d55;--ink:#262521}
+body.rail{--paper:#f3f5f3;--surface:#e8ece9;--ink:#142724;--muted:#485b56;--accent:#1b654e;--accent2:#7a4530;--neutral:#6b837a;--grid:#bccbc3;--rule:#c9d2cb}
+main{max-width:1120px;margin:auto;padding:0 58px}.mast{display:flex;align-items:center;justify-content:space-between;padding:22px 0 13px;border-bottom:1px solid var(--rule);font-size:13px;letter-spacing:.10em;color:var(--muted)}
+.mast strong{color:var(--ink);font-weight:750}.mast nav{display:flex;gap:22px;letter-spacing:0}a{color:inherit;text-underline-offset:4px}
+.hero{padding:43px 0 40px;border-bottom:1px solid var(--rule)}.eyebrow{font-size:13px;font-weight:750;letter-spacing:.13em;margin:0 0 13px;color:var(--accent)}
+h1,h2,p,figure{margin:0}h1{font-family:"Source Han Serif SC","Noto Serif CJK SC","SimSun",serif;font-size:clamp(36px,4.4vw,50px);line-height:1.20;letter-spacing:-.035em;font-weight:900}
+h2{font-size:29px;line-height:1.3;letter-spacing:-.035em}h3{font-size:16px;margin:0 0 12px}.lead{font-size:16px;line-height:1.8;color:var(--muted);margin:18px 0 0}.rail h1,.lexus h1{font-size:clamp(35px,4.0vw,45px)}
+.duo{display:grid;grid-template-columns:.9fr 1.1fr;gap:56px;align-items:center}.duo>*{min-width:0}.metric{margin:27px 0 0}
+.display,.measure b,.big,.time,.number{font-variant-numeric:lining-nums tabular-nums}.display,.big{font:700 clamp(54px,7vw,78px)/.97 Georgia,serif;letter-spacing:-.07em;color:var(--accent)}.display small{font:700 .40em/1 "Microsoft YaHei",sans-serif;letter-spacing:0;margin-left:5px}
+.metric p{font-size:14px;margin:8px 0 0}.fine{font-size:12px;color:var(--muted);line-height:1.65}.tone{color:var(--accent);font-weight:700}
+.herochart{padding:20px 0 0}.herofig-title{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-bottom:22px}.herofig-title strong{font-size:17px}.scale-bars{display:grid;gap:18px}.measure{display:grid;grid-template-columns:42px 1fr 95px;gap:12px;align-items:center}.measure b{text-align:right;font:700 25px/1 Georgia,serif}.measure>span:first-child{font-size:13px;font-weight:750;color:var(--muted)}
+.bar-track{position:relative;background:var(--surface);width:100%;height:23px}.bar-total{height:100%;display:flex;position:relative;background:#cdc6b9}.bar-seg{height:100%;display:block;background:var(--accent);opacity:.86}.bar-total::after{content:"";position:absolute;top:-2px;bottom:-2px;right:0;width:1px;background:var(--ink)}
+.measure.previous .bar-seg{opacity:.55}.scale-axis{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;margin:4px 107px 0 54px}.legend{display:flex;flex-wrap:wrap;gap:16px;font-size:12px;color:var(--muted);margin:17px 0 0}.legend i{display:inline-block;width:11px;height:9px;margin-right:5px;background:var(--accent)}.legend i.rest{background:#cdc6b9}
+.hero-note{border-top:1px solid var(--rule);margin:19px 0 0;padding:12px 0 0;font-size:14px}.section{padding:35px 0 38px;border-bottom:1px solid var(--rule)}.section-head{display:grid;grid-template-columns:1fr .85fr;gap:32px;align-items:end;margin-bottom:24px}.section-head p{font-size:14px;color:var(--muted)}
+.evidence{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:36px;align-items:center}.evidence article{border-left:1px solid var(--rule);padding:12px 0 12px 27px}.evidence article p{font-size:14px;margin-top:7px}.evidence .big{font-size:40px;color:var(--accent2);letter-spacing:-.06em}.evidence article small{font-size:15px;font-family:"Microsoft YaHei",sans-serif;letter-spacing:0}
+table{width:100%;border-collapse:collapse;font-size:13px}caption{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}th,td{padding:10px 9px;border-bottom:1px solid var(--rule);text-align:left}thead th{font-size:12px;color:var(--muted);font-weight:700;background:var(--surface)}.number{text-align:right;white-space:nowrap}tbody th{font-weight:650}.focus-row{color:var(--accent);background:color-mix(in srgb,var(--accent) 6%,transparent)}.down-row .delta{color:var(--accent2);font-weight:700}.total-row{background:var(--surface);font-weight:750}
+.details-note{margin-top:15px;font-size:13px;color:var(--muted)}.source{padding:25px 0 36px;color:var(--muted);font-size:13px}.source p{margin-bottom:8px}.source ul{padding-left:20px;margin:0}.source a{text-decoration-thickness:1px}
+.rail .hero{display:grid;grid-template-columns:.78fr 1.22fr;gap:54px;align-items:center}.rail .hero .lead{max-width:360px}.rail .metric{margin-top:22px}.rail .display{font-size:clamp(49px,7vw,76px)}.rail .display small{font-size:.29em}.rail .herochart{padding:5px 0 0}
+.timeline{display:grid;grid-template-columns:1fr 1fr;gap:34px}.time-panel{border-top:2px solid var(--accent);padding-top:12px}.time-panel.eve{border-color:var(--neutral)}.panel-title{display:flex;justify-content:space-between;gap:10px;align-items:baseline;font-size:14px}.panel-title .big{font-size:36px;letter-spacing:-.03em}.panel-title .big small{font:600 13px "Microsoft YaHei",sans-serif;margin-left:4px}.time-panel svg{width:100%;display:block;margin-top:10px}.time-panel svg text{font:11px "Microsoft YaHei",sans-serif;fill:var(--muted)}.time-panel svg .event-read{font-size:12px;font-weight:750;fill:var(--ink)}.timeline-caption{margin-top:13px;font-size:13px;color:var(--muted)}
+.rail td,.rail tbody th{padding-top:11px;padding-bottom:11px}.rail th:first-child{width:48px}.train-route{font-weight:700}.train-operator{font-size:12px;color:var(--muted);margin-top:1px}.table-key{font-size:21px;font-weight:700;font-family:Georgia,serif}.rail .section-head p{max-width:420px}
+@media(max-width:800px){main{padding:0 26px}.duo,.rail .hero{grid-template-columns:1fr;gap:20px}.section-head,.evidence{grid-template-columns:1fr;gap:16px}.evidence article{border-left:none;border-top:1px solid var(--rule);padding:18px 0}.hero{padding-top:32px}.herochart{max-width:620px}.timeline{gap:20px}}
+@media(max-width:540px){main{padding:0 16px}.mast{letter-spacing:0}.mast nav{gap:10px}.timeline{grid-template-columns:1fr}.measure{grid-template-columns:37px 1fr 80px;gap:8px}.measure b{font-size:21px}.scale-axis{margin-left:45px;margin-right:88px}th,td{padding:7px 4px}.rail table{font-size:11px}.rail th:first-child{width:auto}.train-operator{font-size:10px}.train-route{overflow-wrap:anywhere}.table-key{font-size:16px}.section{padding:28px 0}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.hero{padding-top:29px;padding-bottom:27px}.eyebrow{letter-spacing:.06em}.duo{gap:39px}
+.metric-pair{display:flex;gap:18px;align-items:baseline;margin-top:12px;font-size:13px;color:var(--muted)}
+.metric-pair span{display:grid;gap:3px}
+.metric-pair b{font:700 21px/1.05 "Segoe UI",sans-serif;color:var(--ink);font-variant-numeric:tabular-nums}
+.lexus .hero .metric p{font-weight:650;color:var(--ink)}
+.lexus .hero .herochart{padding-top:4px}.lexus .herochart svg{display:block;width:100%;height:auto}
+.lexus .evidence{align-items:start}.lexus .evidence > figure{padding-top:2px}
+.rail .hero{display:block}.rail-opening{display:grid;grid-template-columns:minmax(0,1.18fr) minmax(0,1fr);align-items:end;gap:25px}
+.rail .hero .lead{max-width:520px}.rail .hero .timeline{margin-top:23px}
+.rail .time-panel{padding-top:6px}.rail .time-panel svg{margin-top:0}
+.rail-initial{margin:0;border-block:1px solid var(--rule);display:grid;grid-template-columns:1fr 1fr 1.08fr}
+.rail-initial div{padding:11px 8px;min-width:0}.rail-initial div:first-child{padding-left:0}
+.rail-initial div+div{border-left:1px solid var(--rule);padding-left:12px}
+.rail-initial dt{font-size:12px;color:var(--muted)}.rail-initial dd{margin:4px 0 0;white-space:nowrap;font:700 33px/1 Georgia,serif;color:var(--ink)}.rail-initial dd small{font:700 13px/1 "Microsoft YaHei",sans-serif}
+.rail-initial div:last-child dd{color:var(--accent)}.rail .timeline-caption{margin-top:6px}
+.rail-hero-kpi{display:flex;align-items:baseline;gap:13px;margin:0 0 12px;padding:0;color:var(--muted)}
+.rail-hero-kpi strong{font:700 60px/1 Georgia,serif;letter-spacing:-.07em;white-space:nowrap;color:var(--accent)}
+.rail-hero-kpi strong small{font:700 22px/1 Georgia,serif;letter-spacing:-.035em;color:var(--ink)}
+.rail-hero-kpi span{font-size:13px}
+.load-reference{display:grid;grid-template-columns:160px minmax(0,1fr);align-items:center;gap:14px;border-top:1px solid var(--rule);margin-top:14px;padding:5px 0 0}
+.load-reference figcaption{font-size:13px;font-weight:730}.load-track{height:44px;position:relative;margin-inline:8px}
+.load-track::before{content:"";position:absolute;top:21px;left:0;right:0;border-top:1px solid var(--neutral)}
+.load-reference .load-marker{position:absolute;left:var(--position);transform:translateX(-50%);top:16px;height:10px;border-left:1px solid var(--neutral)}
+.load-reference .load-marker.peak{border-left-width:2px;border-left-color:var(--accent)}
+.load-reference .load-marker span{position:absolute;left:0;top:-15px;transform:translateX(-50%);font-size:11px;white-space:nowrap}
+.load-reference .load-marker:nth-child(even) span{top:11px}
+@media(max-width:800px){.rail-opening{grid-template-columns:1fr;gap:18px}.duo{gap:20px}}
+@media(max-width:540px){.rail-initial dd{font-size:28px}.rail-initial dd small{font-size:11px}.rail-initial div+div{padding-left:6px}.rail .hero .timeline{margin-top:17px}.load-reference{grid-template-columns:1fr;gap:3px}}
+</style></head><body class="lexus" data-identity="jee"><main><header class="mast"><strong>雷克萨斯全球销量</strong><nav aria-label="目录"><a href="#changes">两年销量</a><a href="#detail">明细</a><a href="#source">来源</a></nav></header>
+<section class="hero duo">
+  <div><p class="eyebrow">2025 年 · 全球销量</p><h1>雷克萨斯多卖的车，<br>九成来自北美</h1>
+  <p class="lead">北美卖了 408,070 辆，比上一年多卖 28,481 辆。欧洲少卖 1,885 辆，是八个地区中唯一销量下降的。</p>
+  <div class="metric"><div class="display">91.8%</div><p>全球销量净增中，北美贡献的比例</p><div class="metric-pair"><span><b>+28,481 辆</b>北美净增</span><span><b>+31,017 辆</b>全球净增</span></div></div></div>
+  <figure class="herochart"><figcaption class="herofig-title"><strong>北美推高全球销量</strong><span class="fine">2025 年比 2024 年 · 辆</span></figcaption><div class="jee-figure" data-jee-form="bar"><svg class="plate" viewBox="0 0 950 265" role="img" aria-label="各部分对全球销量净增的贡献（辆）"><text x="327.328" y="27" class="jee-axis" text-anchor="middle">0</text><path d="M327.328 34L327.328 251" class="jee-reference"/><text x="12" y="71" class="jee-name" text-anchor="start">北美</text><g class="jee-beat" style="--jee-delay:130ms"><rect x="327.328" y="52" width="429.67" height="22" class="jee-measure-body jee-fill focus" style="--jee-from:left"/><g class="jee-comparison-read"><text x="771.998" y="70" class="jee-read focus" text-anchor="start">+28,481</text></g></g><text x="12" y="140" class="jee-name" text-anchor="start">其余六个地区</text><g class="jee-beat" style="--jee-delay:455ms"><rect x="327.328" y="121" width="66.696" height="22" class="jee-measure-body jee-fill prior" style="--jee-from:left"/><g class="jee-comparison-read"><text x="409.024" y="139" class="jee-read prior" text-anchor="start">+4,421</text></g></g><text x="12" y="209" class="jee-name" text-anchor="start">欧洲</text><g class="jee-beat" style="--jee-delay:780ms"><rect x="298.89" y="190" width="28.438" height="22" class="jee-measure-body jee-fill down" style="--jee-from:right"/><g class="jee-comparison-read"><text x="283.89" y="208" class="jee-read down" text-anchor="end">−1,885</text></g></g></svg></div></figure>
+</section>
+<section class="section" id="changes">
+  <div class="section-head"><h2>北美卖了全球近一半的车</h2><p>全球销量从 851,214 辆增至 882,231 辆，增长 3.64%。北美以外，合计多卖 2,536 辆。</p></div>
+  <div class="evidence">
+  <figure class="herochart" aria-label="2024 年全球 851,214 辆，2025 年全球 882,231 辆。北美分别售出 379,589 和 408,070 辆。">
+  <figcaption class="herofig-title"><strong>两年卖了多少辆</strong><span class="fine">销量 · 辆</span></figcaption>
+  <div class="scale-bars"><div class="measure previous"><span>2024</span><div class="bar-track"><div class="bar-total" style="width:94.57933333333334%"><i class="bar-seg" style="width:44.59383891712307%"></i></div></div><b>851,214</b></div><div class="measure "><span>2025</span><div class="bar-track"><div class="bar-total" style="width:98.02566666666667%"><i class="bar-seg" style="width:46.25432568114247%"></i></div></div><b>882,231</b></div></div>
+  <div class="scale-axis"><span>0</span><span>45 万</span><span>90 万</span></div>
+  <div class="legend"><span><i></i>北美</span><span><i class="rest"></i>其余地区</span></div>
+  <p class="hero-note">北美 2025 年售出 <b class="tone">408,070 辆</b>，占全球 46.3%，同比增长 7.50%。</p></figure>
+  <article><h3>欧洲销量</h3><div class="big">−2.28%</div><p>82,571 辆 → 80,686 辆</p><p class="fine">欧洲少卖 1,885 辆，抵消了其余六个地区增量的四成多。</p></article></div>
+</section>
+<section class="section" id="detail">
+  <div class="section-head"><h2>各地区销量和同比</h2><p>按净增量排序。同比以该地区 2024 年销量为分母。</p></div>
+  <table><caption>雷克萨斯全球及各地区销量</caption><thead><tr><th scope="col">地区</th><th scope="col" class="number">2024 年 · 辆</th><th scope="col" class="number">2025 年 · 辆</th><th scope="col" class="number">增减 · 辆</th><th scope="col" class="number">同比</th></tr></thead><tbody><tr class="focus-row"><th scope="row">北美</th><td class="number">379,589</td><td class="number">408,070</td><td class="number delta">+28,481</td><td class="number">+7.50%</td></tr><tr class=""><th scope="row">日本</th><td class="number">86,070</td><td class="number">87,418</td><td class="number delta">+1,348</td><td class="number">+1.57%</td></tr><tr class=""><th scope="row">大洋洲</th><td class="number">15,269</td><td class="number">16,297</td><td class="number delta">+1,028</td><td class="number">+6.73%</td></tr><tr class=""><th scope="row">中东</th><td class="number">45,013</td><td class="number">45,645</td><td class="number delta">+632</td><td class="number">+1.40%</td></tr><tr class=""><th scope="row">亚洲</th><td class="number">237,335</td><td class="number">237,946</td><td class="number delta">+611</td><td class="number">+0.26%</td></tr><tr class=""><th scope="row">中南美</th><td class="number">4,117</td><td class="number">4,684</td><td class="number delta">+567</td><td class="number">+13.77%</td></tr><tr class=""><th scope="row">非洲</th><td class="number">1,250</td><td class="number">1,485</td><td class="number delta">+235</td><td class="number">+18.80%</td></tr><tr class="down-row"><th scope="row">欧洲</th><td class="number">82,571</td><td class="number">80,686</td><td class="number delta">−1,885</td><td class="number">−2.28%</td></tr><tr class="total-row"><th scope="row">全球</th><td class="number">851,214</td><td class="number">882,231</td><td class="number delta">+31,017</td><td class="number">+3.64%</td></tr></tbody></table>
+  <p class="details-note">日本与大洋洲在公告中单列。中国与东亚是亚洲分项，已计入亚洲总量。同比和贡献均由公告的精确销量计算。</p>
+  <details class="details-note"><summary>查看亚洲分项</summary><table><caption>亚洲明细</caption><thead><tr><th scope="col">亚洲分项</th><th scope="col" class="number">2024 年 · 辆</th><th scope="col" class="number">2025 年 · 辆</th><th scope="col" class="number">增减 · 辆</th><th scope="col" class="number">同比</th></tr></thead><tbody><tr class=""><th scope="row">中国</th><td class="number">181,906</td><td class="number">182,458</td><td class="number delta">+552</td><td class="number">+0.30%</td></tr><tr class=""><th scope="row">东亚</th><td class="number">42,872</td><td class="number">44,145</td><td class="number delta">+1,273</td><td class="number">+2.97%</td></tr></tbody></table></details>
+</section><footer id="source" class="source"><p><b>数据来源</b></p><ul><li><a href="https://global.toyota/en/newsroom/lexus/43928789.html">雷克萨斯 2025 年全球销量公告</a></li><li><a href="https://global.toyota/en/newsroom/lexus/42145653.html">雷克萨斯 2024 年全球销量公告</a></li></ul></footer></main><script type="application/json" id="source-data">{"topic":"雷克萨斯 2025 年日历年全球销量","unit":"辆","years":[2024,2025],"world":[851214,882231],"regions":[["北美",379589,408070],["中南美",4117,4684],["亚洲",237335,237946],["大洋洲",15269,16297],["日本",86070,87418],["欧洲",82571,80686],["中东",45013,45645],["非洲",1250,1485]],"asiaDetails":[["中国",181906,182458],["东亚",42872,44145]],"scope":"地区分项与全球总量对账。中国与东亚是官方表所列亚洲明细，避免再次计入全球。日本、大洋洲单列。绝对销量与同比用未四舍五入的台数计算。","sources":[["雷克萨斯 2025 年全球销量公告","https://global.toyota/en/newsroom/lexus/43928789.html"],["雷克萨斯 2024 年全球销量公告","https://global.toyota/en/newsroom/lexus/42145653.html"]]}</script></body></html>

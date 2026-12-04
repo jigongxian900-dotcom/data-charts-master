@@ -1,0 +1,25 @@
+{
+  "title": "一天，怎么分？",
+  "intro": "睡眠和休闲运动合计占去大半天。按累计小时展开，再看男女用时在哪些活动上拉开差距。",
+  "scope": "美国时间使用调查 · 2025 年全年平均",
+  "unit": "小时",
+  "source": "https://www.bls.gov/news.release/atus.t01.htm",
+  "sourceLabel": "美国劳工统计局 · ATUS 表 1",
+  "clock": true,
+  "groups": ["全体","男性","女性"],
+  "pair": [1,2],
+  "focusCount": 2,
+  "focusLabel": "睡眠与休闲运动合计",
+  "differenceTitle": "工作用时差近一小时",
+  "categories": [
+    {"id":"sleep","name":"睡眠","values":[9.03,8.93,9.13]},
+    {"id":"leisure","name":"休闲与运动","values":[5.16,5.58,4.76]},
+    {"id":"work","name":"工作及相关活动","values":[3.32,3.82,2.84]},
+    {"id":"household","name":"家庭事务","values":[1.99,1.58,2.38]},
+    {"id":"other","name":"其余活动","values":[4.50,4.09,4.89]}
+  ],
+  "notes": [
+    "美国 15 岁及以上平民人口，平均每天主要活动用时。分段按活动类别排布，刻度为累计小时。",
+    "各项包括相关出行。睡眠包含午睡。其余活动为 24 小时减去列出的四项，源表四舍五入至 0.01 小时。"
+  ]
+}

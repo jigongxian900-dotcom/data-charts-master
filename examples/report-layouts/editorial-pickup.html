@@ -1,0 +1,590 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>晚间自助柜试点复盘｜见数</title><style>:root{color-scheme:light;--paper:#fbf5e9;--outer:#e9e0d2;--ink:#2c2425;--muted:#64544d;--accent:#893f35;--rule:#b7a394;--fine:#dfcfc0;--wash:#f1e3d7;--serif:"Noto Serif SC","Noto Serif CJK SC","Songti SC",SimSun,serif;--ui:"Microsoft YaHei UI","PingFang SC",system-ui,sans-serif;--digits:Georgia,"Times New Roman",serif}
+*{box-sizing:border-box}body{margin:0;background:var(--outer);color:var(--ink);font:16px/1.55 var(--ui);font-variant-numeric:tabular-nums}button,a{font:inherit;color:inherit;text-underline-offset:4px}button{cursor:pointer}button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:4px}button:disabled{opacity:.47;cursor:default}p,h1,h2,figure{margin:0}h1,h2{font-family:var(--serif);font-weight:900;line-height:1.12;letter-spacing:-.055em}em{font-style:normal;color:var(--accent)}small{font-size:.8em}svg{width:100%;display:block;height:auto;overflow:visible}.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.toolbar,.controls{width:min(1310px,calc(100% - 42px));margin:auto;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:13px}.toolbar{min-height:51px}.toolbar-brand{font-weight:750}.toolbar-brand span{margin-left:8px;font-weight:400;color:var(--muted)}.tools,.present-controls,.chapter-nav{display:flex;align-items:center;gap:4px 13px;flex-wrap:wrap}.toolbar button,.controls button,.audit-tools button{border:0;background:none;padding:6px 5px;white-space:nowrap}.toolbar button[aria-pressed=true],.controls button[aria-current=page],.audit-tools button[aria-pressed=true]{font-weight:800;color:var(--accent);text-decoration:underline;text-underline-offset:5px}.controls{min-height:52px}.present-controls{gap:7px}.present-controls button:not(#replay){font-size:17px}.present-controls span{font:14px var(--digits);color:var(--muted)}.present-controls #replay{border-left:1px solid var(--rule);padding-left:10px;margin-left:4px}
+#viewport:focus{outline:none}#sizing{margin:auto}#pages{width:1200px;transform-origin:top left}body[data-mode=presentation] #pages{height:675px}body[data-mode=presentation] #viewport{overflow:hidden}.page{position:relative;width:100%;height:675px;background:var(--paper);padding:36px 52px 64px;display:flex;flex-direction:column;gap:22px}.page[hidden]{display:none}.mast,.folio{display:flex;justify-content:space-between;align-items:baseline;gap:12px;color:var(--muted);font-size:14px}.mast{border-bottom:1.5px solid var(--ink);padding-bottom:8px}.mast span:first-child{font-weight:750;color:var(--ink)}.folio{position:absolute;bottom:25px;left:52px;right:52px;border-top:1px solid var(--rule);padding-top:6px;font-size:12px}
+.cover-spread{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.1fr);align-items:center;gap:36px;flex:1;padding:12px 0 18px}.cover-copy h1{font-size:85px;line-height:1.07;letter-spacing:-.07em}.cover-copy h1 span{display:block}.lede{font-size:19px;color:var(--muted);max-width:26em;margin-top:18px}.cover-stat{border-top:1px solid var(--rule);padding-top:9px;margin-top:22px;display:flex;align-items:center;gap:14px;max-width:410px}.figure-number{font-family:var(--digits);font-weight:400;letter-spacing:-.05em;color:var(--accent);line-height:.95}.cover-stat .figure-number{font-size:62px}.cover-stat span{font-size:15px;font-weight:750;line-height:1.4}.cover-stat small{font-weight:400;color:var(--muted)}
+.ledger{align-self:center;min-width:0;border-block:1.5px solid var(--ink);padding:11px 0 10px}.ledger figcaption,.ledger-key{display:flex;justify-content:space-between;gap:10px;align-items:baseline;font-size:13px;color:var(--muted)}.ledger figcaption span:first-child{font-weight:750;color:var(--ink)}#network-tiles{display:grid;grid-template-columns:repeat(22,minmax(0,1fr));gap:5px 3px;margin:14px 0}.tile{aspect-ratio:1 / 1.6;border:1px solid #a68778;background:#f6ebdf;position:relative;overflow:hidden}.tile[data-picked]{background:#ebd1c4;border-color:#ac756a}.tile i{position:absolute;inset:0;background:var(--accent);border-top:4px solid #67302b}.tile[data-picked]::after{content:'';position:absolute;top:4px;left:16%;width:68%;height:1px;background:#edcfbe;opacity:.83}.ledger-key b{color:var(--accent);font:26px var(--digits);padding-right:3px}.ledger-key span:last-child b{color:var(--ink)}
+.evidence-head{display:flex;justify-content:space-between;align-items:flex-end;gap:25px}.evidence-head h2{font-size:62px}.evidence-head p{max-width:30em;font-size:15px;color:var(--muted);margin-bottom:4px;border-left:1px solid var(--rule);padding-left:13px}.branch .evidence-head p{max-width:24em}.comparisons{border-top:1px solid var(--rule);padding-top:10px}.branch-legend{display:flex;justify-content:flex-end;align-items:center;gap:16px;font-size:13px;color:var(--muted);padding-right:9px}.branch-legend span{display:flex;align-items:center;gap:5px}.legend-dot{width:9px;height:9px;display:inline-block;border:1px solid var(--accent);border-radius:50%}.legend-dot.solid{background:var(--accent)}.threshold-legend i{width:13px;border-top:1px dashed var(--accent)}
+.axis{font:15px var(--ui);fill:var(--muted)}.axis-note{font:16px var(--ui);fill:var(--accent)}.branch-name{font:750 22px var(--ui);fill:var(--ink)}.branch-value{font:22px var(--digits);fill:var(--ink)}.branch-change{font:750 16px var(--ui);fill:var(--muted)}.branch-change.key,.wait-hot{fill:var(--accent)}.grid{stroke:var(--fine);vector-effect:non-scaling-stroke}.target{stroke:var(--accent);stroke-width:1.5;stroke-dasharray:5 5;vector-effect:non-scaling-stroke}.draw{stroke:var(--accent);fill:none;stroke-width:2.5;vector-effect:non-scaling-stroke;stroke-linecap:round}
+.wait-spread{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,1fr);gap:34px;align-items:start;border-top:1px solid var(--rule);padding-top:18px}.wait-plot svg{margin-top:5px}.wait-aside{border-left:1px solid var(--rule);padding:11px 0 12px 18px}.wait-aside span{display:block;font-size:14px;color:var(--muted)}.wait-aside b{font-size:77px;display:block;margin:6px 0 12px}.wait-aside b small{font:16px var(--ui);letter-spacing:0}.wait-aside p{border-top:1px solid var(--rule);padding-top:10px;margin-top:13px;font-size:15px;line-height:1.55}
+.audit .evidence-head h2{font-size:57px}.audit .evidence-head h2 br{display:none}.audit-spread{display:grid;grid-template-columns:minmax(0,4.2fr) minmax(0,1fr);gap:19px;align-items:start}.audit-tools{display:flex;justify-content:space-between;align-items:center;gap:7px;padding:4px 0 5px;border-top:1px solid var(--rule);font-size:14px}.audit-tools button{padding:3px 5px}.audit-note{margin-top:27px;border-left:1px solid var(--rule);padding:10px 0 10px 14px;font-size:14px}.audit-note span{display:block;font:27px/1.1 var(--digits);color:var(--accent);letter-spacing:-.055em;margin:6px 0 12px}.audit-note p{color:var(--muted)}.token-text{font:750 14px var(--ui);fill:var(--paper);pointer-events:none}.token-text.is-unknown{fill:var(--ink)}.lane-label{font:750 17px var(--ui);fill:var(--ink)}#audit-chart[data-view=moving] .audit-lanes{opacity:.55}.audit-lanes{transition:opacity 220ms}
+.decision-spread{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.18fr);align-items:center;gap:32px;flex:1;padding-bottom:15px}.decision-spread h2{font-size:77px;line-height:1.12}.actions>div{border-top:1px solid var(--rule);padding:10px 0 10px 7px;display:grid;grid-template-columns:125px 1fr;gap:3px 13px;align-items:baseline}.actions b{font-size:14px}.actions strong{font-size:22px;color:var(--accent)}.actions p{grid-column:2;color:var(--muted);font-size:14px}
+dialog{border:1px solid var(--rule);background:var(--paper);color:var(--ink);width:min(670px,calc(100% - 24px));padding:16px 20px;max-height:84vh}dialog::backdrop{background:#241a17aa}.dialog-head{display:flex;justify-content:space-between;gap:15px;align-items:baseline;border-bottom:1px solid var(--rule);padding-bottom:9px}.dialog-head h2{font-size:28px}.dialog-head button,#index-links button{background:none;border:1px solid var(--rule);padding:5px 9px}.data-doc p{margin:12px 0}#index-links{display:grid;gap:0;margin-top:11px}#index-links button{border-width:0 0 1px;text-align:left;padding:10px 2px;font-size:17px}
+body[data-mode=report] .toolbar{position:sticky;top:0;z-index:5;background:var(--outer)}body[data-mode=report] #pages{width:min(1110px,calc(100% - 44px));margin:auto}body[data-mode=report] .page{width:100%;height:auto;min-height:0;padding:29px 43px 22px;gap:13px;scroll-margin-top:53px;margin-bottom:14px}body[data-mode=report] .page[hidden]{display:flex}body[data-mode=report] .cover-spread{padding:25px 0}body[data-mode=report] .cover-copy h1,body[data-mode=report] .decision-spread h2{font-size:clamp(40px,6.1vw,74px)}body[data-mode=report] .evidence-head h2{font-size:clamp(31px,4.1vw,52px)}body[data-mode=report] .folio{position:static;margin-top:8px}body[data-mode=report] .present-controls{display:none}
+@media(max-width:800px){body[data-mode=report] .page{padding:17px 20px}body[data-mode=report] .cover-spread,body[data-mode=report] .wait-spread,body[data-mode=report] .audit-spread,body[data-mode=report] .decision-spread{grid-template-columns:1fr;gap:13px}.evidence-head{align-items:flex-start;flex-direction:column;gap:7px}.evidence-head p{margin:0}.toolbar,.controls{width:calc(100% - 22px)}.toolbar-brand span{display:none}body[data-mode=report] #pages{width:calc(100% - 22px)}.cover-stat{margin-top:12px}.cover-stat .figure-number{font-size:44px}.branch-legend{justify-content:flex-start;gap:9px}.audit-note{margin:0}.actions>div{grid-template-columns:minmax(77px,.45fr) minmax(0,1fr);gap:5px}.actions strong{font-size:16px}.actions p{font-size:12px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:0s!important;transition-duration:0s!important}}
+.waiting .wait-spread{flex:1;border:0;align-items:center;grid-template-columns:minmax(0,1fr) minmax(0,2.52fr);gap:32px;padding:0 0 10px}
+.waiting .wait-aside{padding:0 15px 0 0;border:0;border-right:1px solid var(--rule)}
+.waiting .wait-aside h2{font-size:52px;line-height:1.18}.waiting .wait-aside p{border:0;padding:0;margin:9px 0 17px;color:var(--muted)}
+.waiting .wait-aside b{margin:6px 0 4px}.waiting .wait-plot svg{margin:0}
+.audit .evidence-head{align-items:center}.audit-spread{display:block}.audit-spread svg{max-height:308px}.audit .audit-note{margin:0;padding-block:2px}
+#audit-chart[data-view=moving] .lane-count{visibility:hidden}
+body[data-mode=report] .waiting .wait-spread{padding:10px 0}
+body[data-mode=report] #pages{background:var(--paper)}
+body[data-mode=report] .page{margin-bottom:0;padding-top:28px;padding-bottom:27px}
+body[data-mode=report] .page+.page{border-top:1px solid var(--fine)}
+body[data-mode=report] .folio span:last-child{display:none}
+@media(max-width:800px){body[data-mode=report] .waiting .wait-spread{grid-template-columns:1fr}body[data-mode=report] .waiting .wait-aside{border-right:0}body[data-mode=report] .waiting .wait-aside h2{font-size:36px}body[data-mode=report] .waiting .wait-aside h2 br{display:none}body[data-mode=report] .audit .evidence-head{align-items:flex-start}}
+@page{size:16in 9in;margin:0}
+@media print{body{background:var(--paper);print-color-adjust:exact;-webkit-print-color-adjust:exact}.toolbar,.controls,dialog,.audit-tools button{display:none!important}#viewport,#sizing,#pages{width:1536px!important;height:auto!important;overflow:visible!important;transform:none!important}.page,.page[hidden],body[data-mode=report] .page{display:flex!important;width:1200px;height:675px;zoom:1.28;margin:0;break-after:page;break-inside:avoid;padding:36px 52px 64px}.page:last-child{break-after:auto}.folio,body[data-mode=report] .folio{position:absolute;margin:0}body[data-mode=report] .folio span:last-child{display:inline}}
+@media print{body[data-mode=report] .page:last-child{break-after:auto}.sr-only{display:none!important}}
+</style></head>
+<body data-mode="report">
+<header class="toolbar" aria-label="阅读工具">
+<div class="toolbar-brand">市图书馆 <span>晚间自助柜试点复盘</span></div>
+<div class="tools"><button id="mode-presentation" type="button" aria-pressed="true">演示</button><button id="mode-report" type="button" aria-pressed="false">连续阅读</button><button id="open-index" type="button" aria-haspopup="dialog">总览</button><button id="open-data" type="button" aria-haspopup="dialog">资料</button></div>
+</header>
+<main id="viewport" tabindex="-1"><div id="sizing"><div id="pages">
+<section id="decision" class="page cover" aria-labelledby="decision-title">
+<div class="mast"><span>市图书馆 / 晚间自助柜试点</span><span>11 月 9–15 日</span></div>
+<div class="cover-spread">
+<div class="cover-copy"><h1 id="decision-title"><span>先补南桥，</span><span>再议扩点。</span></h1><p class="lede">试点周仅两馆达标。南桥优先改善周末等待，并补查缺失的终态日志。</p>
+<div class="cover-stat"><b class="figure-number" id="network-rate"></b><span>试点周四馆取书率<br><small id="network-count"></small></span></div></div>
+<figure class="ledger" aria-labelledby="ledger-title"><figcaption><span id="ledger-title">每枚借阅签代表 10 笔成熟预约</span><span>四馆合计</span></figcaption><div id="network-tiles" role="img"></div><div id="network-key" class="ledger-key"></div></figure>
+</div>
+<div class="folio"><span>预约满 72 小时后纳入统计 · 合成示例</span><span>01 / 05</span></div>
+</section>
+
+<section id="branches" class="page branch" aria-labelledby="branch-title">
+<div class="mast"><span>分馆取书率</span><span>已满 72 小时的预约</span></div>
+<div class="evidence-head"><h2 id="branch-title">南桥离目标还差 <em id="south-gap"></em> 笔</h2><p>上周四馆 <b id="baseline-rate"></b>，试点周 <b id="trial-rate"></b>。南桥取书率变化很小，河西仍未达标。</p></div>
+<figure class="comparisons" aria-label="四馆取书率与 85% 目标对照">
+<div class="branch-legend"><span><i class="legend-dot hollow"></i>11 月 2–8 日</span><span><i class="legend-dot solid"></i>11 月 9–15 日</span><span class="threshold-legend"><i></i>85% 目标</span></div>
+<svg id="branch-chart" viewBox="0 0 950 276" role="img"></svg>
+</figure>
+<div class="folio"><span>南桥先查超时与取书提醒 · 河西同步复核</span><span>02 / 05</span></div>
+</section>
+
+<section id="waiting" class="page waiting" aria-labelledby="wait-title">
+<div class="mast"><span>南桥 / 晚间等待</span><span>17:30–20:00</span></div>
+<div class="wait-spread">
+<div class="wait-aside"><h2 id="wait-title">周五起，<br>三晚超标</h2><p id="wait-dek"></p><span>周六 P90</span><b class="figure-number" id="peak"></b><span>现行基准 12 分钟</span></div>
+<figure class="wait-plot" aria-label="六晚晚间等待 P90，单位分钟"><svg id="waiting-chart" viewBox="0 0 820 270" role="img"></svg></figure>
+</div>
+<div class="folio"><span>周五至周日加派引导，分开取书与故障处理队列。</span><span>03 / 05</span></div>
+</section>
+
+<section id="audit" class="page audit" aria-labelledby="audit-title">
+<div class="mast"><span>南桥 / 预约抽查</span><span>定向抽查 24 笔 · 全周成熟预约 240 笔</span></div>
+<div class="evidence-head"><h2 id="audit-title">三笔终态待查</h2><aside class="audit-note"><b>补查 NQ 编号</b><span id="open-ids"></span><p>设备运维逐笔核对柜机与后台日志。</p></aside></div>
+<div class="audit-spread"><div>
+<div class="audit-tools"><span id="audit-phase">同一批预约</span><div role="group" aria-label="抽查记录视图"><button type="button" id="from-batches" aria-pressed="false">入柜批次</button><button type="button" id="into-status" aria-pressed="true">终态分布</button></div></div>
+<figure class="audit-plot" aria-label="按预约编号查看入柜至终态"><svg id="audit-chart" viewBox="0 0 980 269" role="img"></svg></figure>
+</div></div>
+<div class="folio"><span>横向位置固定为预约编号</span><span>04 / 05</span></div>
+</section>
+
+<section id="close" class="page close" aria-labelledby="close-title">
+<div class="mast"><span>例会决定</span><span>下两个完整七天窗口</span></div>
+<div class="decision-spread"><div><h2 id="close-title">两周达标，<br>再议扩点。</h2><p class="lede">先保留四馆试点。馆长在两周数据齐备后复核。</p></div>
+<div class="actions">
+<div><b>四馆运营主管</b><strong>各馆取书率 ≥85%</strong><p>复核南桥、河西的提醒与超时记录。预约满 72 小时后核数。</p></div>
+<div><b>南桥分馆主管</b><strong>每日晚间 P90 ≤12 分钟</strong><p>周五至周日增援，17:30–20:00 七晚齐报。</p></div>
+<div><b>设备运维</b><strong>查清 3 笔，新增无缺报</strong><p>每晚闭馆前核对日志回传。</p></div>
+</div></div>
+<div class="folio"><span>沿用试点周指标口径</span><span>05 / 05</span></div>
+</section>
+</div></div></main>
+<footer class="controls"><div class="chapter-nav" aria-label="章节"></div><div class="present-controls"><button id="prev" type="button" aria-label="上一页">←</button><span id="page-count" aria-hidden="true"></span><button id="next" type="button" aria-label="下一页">→</button><button id="replay" type="button">重播</button></div></footer>
+<output id="status" class="sr-only" aria-live="polite"></output>
+<dialog id="index-dialog" aria-labelledby="index-title"><div class="dialog-head"><h2 id="index-title">五页总览</h2><button class="close-dialog" type="button" autofocus>关闭</button></div><div id="index-links"></div></dialog>
+<dialog id="data-dialog" aria-labelledby="data-title"><div class="dialog-head"><h2 id="data-title">数据与口径</h2><button class="close-dialog" type="button" autofocus>关闭</button></div><div class="data-doc"><p>两期均为完整七天，分母为已满 72 小时的预约。试点指标为期内实际完成取书笔数除以该分母。</p><p>南桥晚间 P90 取自 17:30–20:00 的现场完整记录。周三设备断联。24 笔定向抽查按编号对应入柜批次与终态日志。</p><a id="download" download="pickup-source.json">下载本页数据 JSON</a></div></dialog>
+<script type="application/json" id="source">{
+  "source": "市图书馆晚间自助柜试点（合成业务题）",
+  "period": {
+    "baseline": "11 月 2–8 日",
+    "trial": "11 月 9–15 日",
+    "maturity_hours": 72,
+    "downloaded": "2026-11-19"
+  },
+  "target": {
+    "pickup_rate": 0.85,
+    "wait_p90_min": 12
+  },
+  "branches": [
+    {
+      "id": "central",
+      "name": "中城",
+      "baseline": {
+        "eligible": 240,
+        "picked": 204
+      },
+      "trial": {
+        "eligible": 260,
+        "picked": 224
+      }
+    },
+    {
+      "id": "west",
+      "name": "河西",
+      "baseline": {
+        "eligible": 180,
+        "picked": 142
+      },
+      "trial": {
+        "eligible": 200,
+        "picked": 164
+      }
+    },
+    {
+      "id": "south",
+      "name": "南桥",
+      "baseline": {
+        "eligible": 220,
+        "picked": 171
+      },
+      "trial": {
+        "eligible": 240,
+        "picked": 187
+      }
+    },
+    {
+      "id": "north",
+      "name": "北苑",
+      "baseline": {
+        "eligible": 160,
+        "picked": 128
+      },
+      "trial": {
+        "eligible": 180,
+        "picked": 155
+      }
+    }
+  ],
+  "evening_wait": [
+    {
+      "day": "周一",
+      "date": "11/9",
+      "p90_min": 9,
+      "n": 16
+    },
+    {
+      "day": "周二",
+      "date": "11/10",
+      "p90_min": 12,
+      "n": 14
+    },
+    {
+      "day": "周三",
+      "date": "11/11",
+      "p90_min": null,
+      "n": null
+    },
+    {
+      "day": "周四",
+      "date": "11/12",
+      "p90_min": 11,
+      "n": 12
+    },
+    {
+      "day": "周五",
+      "date": "11/13",
+      "p90_min": 17,
+      "n": 21
+    },
+    {
+      "day": "周六",
+      "date": "11/14",
+      "p90_min": 24,
+      "n": 28
+    },
+    {
+      "day": "周日",
+      "date": "11/15",
+      "p90_min": 13,
+      "n": 18
+    }
+  ],
+  "audit": [
+    {
+      "id": "NQ-01",
+      "slot": "18 点前",
+      "state": "有效期内取书"
+    },
+    {
+      "id": "NQ-02",
+      "slot": "18 点前",
+      "state": "有效期内取书"
+    },
+    {
+      "id": "NQ-03",
+      "slot": "18 点前",
+      "state": "有效期内取书"
+    },
+    {
+      "id": "NQ-04",
+      "slot": "18 点前",
+      "state": "已超时未取"
+    },
+    {
+      "id": "NQ-05",
+      "slot": "18 点前",
+      "state": "有效期内取书"
+    },
+    {
+      "id": "NQ-06",
+      "slot": "18 点前",
+      "state": "日志缺失"
+    },
+    {
+      "id": "NQ-07",
+      "slot": "18 点前",
+      "state": "有效期内取书"
+    },
+    {
+      "id": "NQ-08",
+      "slot": "18 点前",
+      "state": "有效期内取书"
+    },
+    {
+      "id": "NQ-09",
+      "slot": "18:00–19:00",
+      "state": "已超时未取"
+    },
+    {
+      "id": "NQ-10",
+      "slot": "18:00–19:00",
+      "state": "有效期内取书"
+    },
+    {
+      "id": "NQ-11",
+      "slot": "18:00–19:00",
+      "state": "日志缺失"
+    },
+    {
+      "id": "NQ-12",
+      "slot": "18:00–19:00",
+      "state": "有效期内取书"
+    },
+    {
+      "id": "NQ-13",
+      "slot": "18:00–19:00",
+      "state": "有效期内取书"
+    },
+    {
+      "id": "NQ-14",
+      "slot": "18:00–19:00",
+      "state": "已超时未取"
+    },
+    {
+      "id": "NQ-15",
+      "slot": "18:00–19:00",
+      "state": "有效期内取书"
+    },
+    {
+      "id": "NQ-16",
+      "slot": "18:00–19:00",
+      "state": "有效期内取书"
+    },
+    {
+      "id": "NQ-17",
+      "slot": "18:00–19:00",
+      "state": "有效期内取书"
+    },
+    {
+      "id": "NQ-18",
+      "slot": "19 点后",
+      "state": "日志缺失"
+    },
+    {
+      "id": "NQ-19",
+      "slot": "19 点后",
+      "state": "已超时未取"
+    },
+    {
+      "id": "NQ-20",
+      "slot": "19 点后",
+      "state": "有效期内取书"
+    },
+    {
+      "id": "NQ-21",
+      "slot": "19 点后",
+      "state": "有效期内取书"
+    },
+    {
+      "id": "NQ-22",
+      "slot": "19 点后",
+      "state": "有效期内取书"
+    },
+    {
+      "id": "NQ-23",
+      "slot": "19 点后",
+      "state": "已超时未取"
+    },
+    {
+      "id": "NQ-24",
+      "slot": "19 点后",
+      "state": "有效期内取书"
+    }
+  ]
+}
+</script>
+<script>(function(){
+const data=JSON.parse(document.querySelector('#source').textContent);
+const by=id=>document.getElementById(id);
+const ns='http://www.w3.org/2000/svg',reduced=matchMedia('(prefers-reduced-motion: reduce)');
+const fmt=new Intl.NumberFormat('zh-CN');
+const rate=(n,d)=>100*n/d;
+const pct=n=>n.toFixed(1)+'%';
+const count=n=>fmt.format(n);
+function set(id,text){by(id).textContent=text;}
+function elt(parent,tag,className,text){
+  const n=document.createElement(tag);if(className)n.className=className;if(text!==undefined)n.textContent=text;parent.append(n);return n;
+}
+function svg(parent,tag,attrs,text){
+  const n=document.createElementNS(ns,tag);
+  for(const [k,v] of Object.entries(attrs))n.setAttribute(k,v);
+  if(text!==undefined)n.textContent=text;parent.append(n);return n;
+}
+function axis(root,x,y,text,anchor='start',className='axis'){return svg(root,'text',{x,y,'text-anchor':anchor,class:className},text);}
+function line(root,x1,y1,x2,y2,className){return svg(root,'line',{x1,y1,x2,y2,class:className});}
+const totals=Object.fromEntries(['baseline','trial'].map(period=>[period,data.branches.reduce((acc,b)=>({
+  numerator:acc.numerator+b[period].picked,denominator:acc.denominator+b[period].eligible
+}),{numerator:0,denominator:0})]));
+const network=totals.trial;
+const east=data.branches.find(b=>b.id==='south');
+const target=100*data.target.pickup_rate;
+const gate=data.target.wait_p90_min;
+const records=data.evening_wait.filter(row=>row.p90_min!==null);
+const hot=records.filter(row=>row.p90_min>gate);
+const peak=records.reduce((a,b)=>a.p90_min>b.p90_min?a:b);
+set('network-rate',pct(rate(network.numerator,network.denominator)));
+set('network-count',count(network.numerator)+' / '+count(network.denominator)+' 笔');
+set('baseline-rate',pct(rate(totals.baseline.numerator,totals.baseline.denominator)));
+set('trial-rate',pct(rate(network.numerator,network.denominator)));
+set('south-gap',Math.ceil(data.target.pickup_rate*east.trial.eligible)-east.trial.picked);
+set('wait-dek','已上报 '+records.length+' 晚，'+hot.length+' 晚超标。周三设备断联。');
+set('open-ids',data.audit.filter(a=>a.state==='日志缺失').map(a=>a.id.slice(-2)).join(' / '));
+set('peak',peak.p90_min);
+elt(by('peak'),'small','',' 分钟');
+const tiles=by('network-tiles'),key=by('network-key'),marks=[];
+tiles.setAttribute('aria-label','每枚借阅签代表 10 笔成熟预约。'+network.numerator+' 笔在期限内取书，'+(network.denominator-network.numerator)+' 笔未在期限内取书。');
+for(let i=0;i<network.denominator/10;i++){
+  const tile=elt(tiles,'span','tile');tile.setAttribute('aria-hidden','true');
+  if(i<network.numerator/10){tile.dataset.picked='';marks.push(elt(tile,'i',''));}
+}
+for(const [value,label] of [[network.numerator,'期内取书'],[network.denominator-network.numerator,'未在期内取书']]){
+  const item=elt(key,'span','');
+  elt(item,'b','',count(value));item.append(' 笔 '+label);
+}
+
+const branch=by('branch-chart'),branchInk=[];
+const at=x=>176+(x-75)*36.1;
+branch.setAttribute('aria-label',data.branches.map(b=>b.name+' '+pct(rate(b.baseline.picked,b.baseline.eligible))+' 至 '+pct(rate(b.trial.picked,b.trial.eligible))).join('，'));
+for(const tick of [75,80,85,90]){
+  line(branch,at(tick),27,at(tick),231,tick===85?'target':'grid');
+  axis(branch,at(tick),253,tick+'%','middle');
+}
+axis(branch,147,20,'前一周','end','axis');axis(branch,804,20,'试点周','end','axis');axis(branch,945,20,'目标差额','end');
+for(const [i,b] of data.branches.entries()){
+  const y=55+i*54,a=rate(b.baseline.picked,b.baseline.eligible),z=rate(b.trial.picked,b.trial.eligible);
+  const special=b.id==='south',short=target-z;
+  if(special)svg(branch,'rect',{x:0,y:y-23,width:951,height:45,fill:'var(--wash)',opacity:.75});
+  if(special)line(branch,at(85),y-23,at(85),y+23,'target');
+  line(branch,0,y+26,950,y+26,'grid');
+  axis(branch,4,y+7,b.name,'start','branch-name');
+  axis(branch,147,y+6,pct(a),'end','branch-value');
+  axis(branch,804,y+6,pct(z),'end','branch-value');
+  const diff=short>0?'差 '+short.toFixed(1)+' 个百分点':'达标';
+  axis(branch,945,y+5,diff,'end','branch-change'+(special?' key':''));
+  svg(branch,'line',{x1:at(a),x2:at(z),y1:y-5,y2:y+5,stroke:'#baa59c','stroke-width':2});
+  branchInk.push(svg(branch,'path',{d:'M '+at(a)+' '+(y-5)+' L '+at(z)+' '+(y+5),class:'draw',pathLength:1}));
+  svg(branch,'circle',{cx:at(a),cy:y-5,r:5,fill:'var(--paper)',stroke:'#725850','stroke-width':1.6});
+  svg(branch,'circle',{cx:at(z),cy:y+5,r:5.2,fill:special?'var(--accent)':'var(--ink)'});
+}
+const waiting=by('waiting-chart'),waitInk=[];
+waiting.setAttribute('aria-label',data.evening_wait.map(r=>r.day+' '+(r.p90_min===null?'断联':r.p90_min+' 分钟')).join('，'));
+const yOf=n=>207-n*6.5;
+for(const tick of [0,6,12,18,24]){
+  line(waiting,tick===gate?39:35,yOf(tick),tick===gate?793:39,yOf(tick),tick===gate?'target':'grid');axis(waiting,32,yOf(tick)+4,tick,'end');
+}
+for(const [i,r] of data.evening_wait.entries()){
+  const x=91+i*105;
+  axis(waiting,x,234,r.day,'middle');
+  if(r.p90_min===null){axis(waiting,x,258,'断联','middle');continue;}
+  const y=yOf(r.p90_min),high=r.p90_min>gate;
+  svg(waiting,'line',{x1:x,x2:x,y1:yOf(0),y2:y,stroke:high?'#c09a8c':'#b9aaa0','stroke-width':2.2});
+  waitInk.push(svg(waiting,'path',{d:'M '+x+' '+yOf(0)+' V '+y,class:'draw',pathLength:1,stroke:high?'#893f35':'#746257'}));
+  svg(waiting,'circle',{cx:x,cy:y,r:high?6.4:4.8,fill:high?'var(--accent)':'var(--ink)'});
+  const closeToGate=r.p90_min<gate&&gate-r.p90_min<=3;
+  axis(waiting,closeToGate?x+11:x,closeToGate?y+6:y-13,r.p90_min,closeToGate?'start':'middle','branch-value'+(high?' wait-hot':''));
+  axis(waiting,x,258,r.n+' 条','middle');
+}
+
+const audit=by('audit-chart'),ordered=data.audit;
+const outcomes=['有效期内取书','已超时未取','日志缺失'],slots=[...new Set(ordered.map(q=>q.slot))];
+const inks=['#814136','#795a50','#eadbc9'];
+const labels=['期内取书','已超时','终态待查'];
+const groupLabels={batch:slots,terminal:labels};
+const auditLayers={};
+const keys=ordered.map(q=>outcomes.indexOf(q.state));
+const auditAria=ordered.map(q=>q.id+' '+q.slot+' '+q.state).join('，');
+audit.setAttribute('aria-label',auditAria);
+function auditRow(i){return 86+i*68;}
+function drawLanes(mode){
+  const g=svg(audit,'g',{class:'audit-lanes','data-lanes':mode,'aria-hidden':'true'});
+  const names=groupLabels[mode];
+  for(const [i,label] of names.entries()){
+    const y=auditRow(i);
+    const n=ordered.filter(q=>mode==='batch'?q.slot===slots[i]:q.state===outcomes[i]).length;
+    line(g,8,y+28,975,y+28,'grid');
+    axis(g,8,y+5,label,'start','lane-label');axis(g,172,y+5,n+' 笔','end','axis lane-count');
+  }
+  auditLayers[mode]=g;
+}
+drawLanes('batch');drawLanes('terminal');
+const tokens=ordered.map((q,i)=>{
+  const x=199+i*32.7;
+  const group=svg(audit,'g',{'data-id':q.id});
+  svg(group,'rect',{x,y:-15,width:27,height:30,rx:1.5,fill:inks[keys[i]],stroke:keys[i]===2?'#997a64':'none','stroke-dasharray':keys[i]===2?'2 2':'none'});
+  axis(group,x+13.5,5,q.id.slice(-2),'middle','token-text'+(keys[i]===2?' is-unknown':''));
+  svg(group,'title',{},q.id+' · '+q.slot+' · '+q.state);
+  return group;
+});
+let auditMode='terminal',auditTimer=0,auditNext=0,auditChoice=null;
+function settleAudit(mode){
+  audit.dataset.view=mode;
+  auditLayers.batch.setAttribute('visibility',mode==='batch'?'visible':'hidden');
+  auditLayers.terminal.setAttribute('visibility',mode==='terminal'?'visible':'hidden');
+  set('audit-phase',mode==='batch'?'按入柜批次':'按终态分布');
+}
+function setAudit(mode,animate){
+  clearTimeout(auditTimer);
+  auditMode=mode;
+  by('from-batches').setAttribute('aria-pressed',mode==='batch');
+  by('into-status').setAttribute('aria-pressed',mode==='terminal');
+  const moving=animate&&!reduced.matches;
+  if(moving){
+    audit.dataset.view='moving';
+    auditLayers.batch.setAttribute('visibility',mode==='batch'?'visible':'hidden');
+    auditLayers.terminal.setAttribute('visibility',mode==='terminal'?'visible':'hidden');
+    set('audit-phase',mode==='terminal'?'入柜批次 → 终态':'终态 → 入柜批次');
+  }else settleAudit(mode);
+  for(const [i,node] of tokens.entries()){
+    const row=mode==='batch'?slots.indexOf(ordered[i].slot):keys[i];
+    node.style.transition=moving?'transform 880ms cubic-bezier(.22,.74,.2,1) '+(slots.indexOf(ordered[i].slot)*80)+'ms':'none';
+    node.style.transform='translateY('+auditRow(row)+'px)';
+  }
+  if(moving)auditTimer=setTimeout(()=>settleAudit(mode),1060);
+}
+function chooseAudit(view){
+  auditChoice=view;clearTimeout(auditNext);setAudit(view,true);
+}
+by('from-batches').addEventListener('click',()=>chooseAudit('batch'));
+by('into-status').addEventListener('click',()=>chooseAudit('terminal'));
+setAudit('terminal',false);
+by('download').href=URL.createObjectURL(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}));
+
+const sections=[...document.querySelectorAll('.page')];
+const names=['扩点判断','分馆差距','晚间等待','抽查追踪','两周复核'];
+const heading=i=>sections[i].querySelector('h1,h2').textContent;
+const buttons=[],index=by('index-links'),cnav=document.querySelector('.chapter-nav');
+let current=0,mode='report',active=[],openedBy,lastPrint;
+function endMotion(){
+  for(const a of active)a.cancel();
+  active=[];clearTimeout(auditNext);
+}
+function motion(el,frames,duration,delay=0){
+  if(!reduced.matches)active.push(el.animate(frames,{duration,delay,fill:'backwards',easing:'cubic-bezier(.22,.68,.18,1)'}));
+}
+function begin(index){
+  endMotion();
+  if(index===3&&auditChoice){setAudit(auditChoice,false);return;}
+  if(reduced.matches){if(index===3)setAudit('terminal',false);return;}
+  if(index===0){
+    for(const [i,ink] of marks.entries())motion(ink,[{clipPath:'inset(100% 0 0 0)'},{clipPath:'inset(0)'}],390,50+Math.floor(i/22)*205+(i%22)*21);
+  }
+  if(index===1){
+    branchInk.forEach((m,i)=>motion(m,[{strokeDasharray:1,strokeDashoffset:1},{strokeDasharray:1,strokeDashoffset:0}],640,75+i*120));
+  }
+  if(index===2){
+    waitInk.forEach((m,i)=>motion(m,[{strokeDasharray:1,strokeDashoffset:1},{strokeDasharray:1,strokeDashoffset:0}],590,80+i*107));
+  }
+  if(index===3){
+    setAudit('batch',false);
+    auditNext=setTimeout(()=>setAudit('terminal',true),710);
+  }
+}
+function resize(){
+  const book=by('pages'),outer=by('sizing');
+  if(mode==='report'){
+    book.style.transform='';outer.style.width='';outer.style.height='';return;
+  }
+  const scale=Math.max(.1,Math.min((innerWidth-26)/1200,(innerHeight-108)/675,1.3));
+  book.style.transform='scale('+scale+')';outer.style.width=1200*scale+'px';outer.style.height=675*scale+'px';
+}
+function navState(){
+  by('prev').disabled=current===0;by('next').disabled=current===sections.length-1;
+  by('replay').disabled=current===4;
+  set('page-count',(current+1)+' / '+sections.length);
+  set('status',names[current]+'，第 '+(current+1)+' 页');
+  buttons.forEach((b,i)=>{if(i===current)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');});
+}
+function go(i,play=true){
+  if(i<0||i>=sections.length)return;
+  current=i;
+  navState();
+  if(mode==='report'){
+    sections[i].scrollIntoView({block:'start',behavior:reduced.matches?'instant':'smooth'});return;
+  }
+  sections.forEach((page,j)=>page.hidden=i!==j);
+  if(play)begin(i);
+}
+function switchMode(next){
+  if(next===mode&&document.body.dataset.ready)return;
+  if(next==='presentation'&&mode==='report'&&document.body.dataset.ready){
+    const readingLine=Math.min(innerHeight*.34,250);
+    const atEnd=innerHeight+window.scrollY>=document.documentElement.scrollHeight-6;
+    const readingPage=sections.findIndex(section=>{
+      const box=section.getBoundingClientRect();
+      return box.top<=readingLine&&box.bottom>=readingLine;
+    });
+    if(atEnd)current=sections.length-1;
+    else if(readingPage>=0)current=readingPage;
+  }
+  document.body.dataset.ready='true';
+  mode=next;document.body.dataset.mode=mode;
+  endMotion();setAudit(auditChoice??'terminal',false);
+  by('mode-report').setAttribute('aria-pressed',mode==='report');
+  by('mode-presentation').setAttribute('aria-pressed',mode==='presentation');
+  resize();
+  if(mode==='report'){
+    sections.forEach(page=>page.hidden=false);
+    if(current)sections[current].scrollIntoView({block:'start',behavior:'instant'});else scrollTo(0,0);
+  }else{scrollTo(0,0);go(current);}
+}
+for(const [i,name] of names.entries()){
+  const b=elt(cnav,'button','',name);b.type='button';buttons.push(b);
+  b.addEventListener('click',()=>go(i));
+  const jump=elt(index,'button','',String(i+1).padStart(2,'0')+'　'+heading(i));
+  jump.type='button';jump.addEventListener('click',()=>{by('index-dialog').close();go(i);});
+}
+by('prev').addEventListener('click',()=>go(current-1));
+by('next').addEventListener('click',()=>go(current+1));
+by('replay').addEventListener('click',()=>{if(current===3)auditChoice=null;begin(current);});
+by('mode-report').addEventListener('click',()=>switchMode('report'));
+by('mode-presentation').addEventListener('click',()=>switchMode('presentation'));
+function showPanel(id,button){openedBy=button;by(id).showModal();}
+by('open-index').addEventListener('click',e=>showPanel('index-dialog',e.currentTarget));
+by('open-data').addEventListener('click',e=>showPanel('data-dialog',e.currentTarget));
+for(const top of document.querySelectorAll('dialog')){
+  top.querySelector('button.close-dialog').addEventListener('click',()=>top.close());
+  top.addEventListener('close',()=>openedBy?.focus());
+}
+addEventListener('resize',resize);
+reduced.addEventListener('change',()=>{endMotion();setAudit(auditMode,false);});
+addEventListener('keydown',e=>{
+  if(document.querySelector('dialog[open]')||e.target.matches('input,select,textarea')||e.altKey||e.metaKey||e.ctrlKey)return;
+  if(e.key.toLowerCase()==='o'){e.preventDefault();showPanel('index-dialog',by('open-index'));return;}
+  if(mode!=='presentation')return;
+  const destination={ArrowRight:current+1,PageDown:current+1,ArrowLeft:current-1,PageUp:current-1,Home:0,End:sections.length-1}[e.key];
+  if(destination!==undefined){e.preventDefault();go(destination);}
+});
+addEventListener('beforeprint',()=>{lastPrint=auditMode;endMotion();setAudit('terminal',false);});
+addEventListener('afterprint',()=>setAudit(lastPrint||'terminal',false));
+switchMode(location.hash==='#report'||innerWidth<680?'report':'presentation');navState();
+})();
+</script>
+</body></html>

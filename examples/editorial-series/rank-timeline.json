@@ -1,0 +1,26 @@
+{
+  "title": "谷歌云在2023年超过两项广告业务",
+  "chapter": "Alphabet · 收入排名",
+  "scope": "2022–2024 财年｜三项业务对照",
+  "format": "report",
+  "layout": "brief",
+  "palette": "ink-research",
+  "lead": "在这三项业务中，谷歌云的收入由2022年的第三升至2023年的第一，2024年仍居首位。",
+  "heroChart": "rank",
+  "figures": [{
+    "id": "rank",
+    "kind": "rankTimeline",
+    "title": "三项业务的年度收入",
+    "valueMode": "value",
+    "rankUnit": "亿美元",
+    "labels": ["2022", "2023", "2024"],
+    "data": [
+      ["谷歌云",262.80,330.88,432.29],
+      ["YouTube 广告",292.43,315.10,361.47],
+      ["谷歌广告网络",327.80,313.12,303.59]
+    ]
+  }],
+  "order": [],
+  "provenance": "Alphabet 2024 年报 · 财务报表附注 2 · 收入。原表单位为百万美元。",
+  "source": "https://abc.xyz/assets/99/21/46cafdba41089a12a2d86ea47d44/goog026-annualreport2024-web.pdf"
+}

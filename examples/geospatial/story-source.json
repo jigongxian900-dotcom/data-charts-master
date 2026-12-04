@@ -1,0 +1,28 @@
+{
+  "title": "覆盖与调拨",
+  "source": "区域运营合成样例",
+  "anchors": {"IDN":[106.9,-6.2],"VNM":[105.8,21],"MYS":[101.7,3.14],"PHL":[120.98,14.6],"BGD":[90.4,23.8]},
+  "periods": [
+    {"period":"11 月第 2 周","rows":[
+      {"region_id":"IDN","inspected":116,"planned":200,"volume":180},
+      {"region_id":"VNM","inspected":91,"planned":100,"volume":80},
+      {"region_id":"MYS","inspected":39,"planned":50,"volume":40},
+      {"region_id":"PHL","inspected":0,"planned":24,"volume":0},
+      {"region_id":"BGD","inspected":null,"planned":null,"volume":null}
+    ],"links":[{"from":"IDN","to":"MYS","value":44},{"from":"VNM","to":"MYS","value":23},{"from":"MYS","to":"BGD","value":11}]},
+    {"period":"11 月第 3 周","rows":[
+      {"region_id":"IDN","inspected":171,"planned":200,"volume":195},
+      {"region_id":"VNM","inspected":88,"planned":100,"volume":102},
+      {"region_id":"MYS","inspected":41,"planned":50,"volume":69},
+      {"region_id":"PHL","inspected":14,"planned":24,"volume":34},
+      {"region_id":"BGD","inspected":23,"planned":41,"volume":29}
+    ],"links":[{"from":"IDN","to":"MYS","value":52},{"from":"VNM","to":"PHL","value":32},{"from":"MYS","to":"BGD","value":21},{"from":"MYS","to":"IDN","value":12}]},
+    {"period":"11 月第 4 周","rows":[
+      {"region_id":"IDN","inspected":185,"planned":200,"volume":206},
+      {"region_id":"VNM","inspected":96,"planned":100,"volume":117},
+      {"region_id":"MYS","inspected":43,"planned":50,"volume":76},
+      {"region_id":"PHL","inspected":20,"planned":24,"volume":43},
+      {"region_id":"BGD","inspected":27,"planned":41,"volume":34}
+    ],"links":[{"from":"IDN","to":"MYS","value":56},{"from":"VNM","to":"PHL","value":47},{"from":"MYS","to":"BGD","value":20}]}
+  ]
+}

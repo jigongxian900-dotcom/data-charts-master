@@ -1,0 +1,48 @@
+{
+  "format": "article",
+  "layout": "story",
+  "visualIdentity": "jee",
+  "palette": "copper-retail",
+  "title": "百米终点，\n金银之间相隔 0.15 秒",
+  "chapter": "巴黎 2024 · 女子 100 米决赛",
+  "lead": "阿尔弗雷德以 10.72 秒拿下金牌。理查德森晚 0.15 秒到达，杰斐逊再晚 0.05 秒。",
+  "heroChart": "finish",
+  "source": "https://worldathletics.org/results/olympic-games/2024/the-xxxiii-the-olympic-games-7153115/women/100-metres/final/result",
+  "provenance": "World Athletics · 巴黎奥运会女子 100 米决赛成绩。2024 年 8 月 3 日。",
+  "figures": [
+    {
+      "id": "finish",
+      "kind": "referenceSpan",
+      "title": "奖牌得主的完赛时间",
+      "unit": "秒",
+      "differenceUnit": "秒",
+      "digits": 2,
+      "reference": {
+        "label": "冠军 · 阿尔弗雷德",
+        "value": 10.72
+      },
+      "data": [
+        [
+          "亚军 · 理查德森",
+          10.87
+        ],
+        [
+          "季军 · 杰斐逊",
+          10.92
+        ]
+      ],
+      "domain": [
+        10.7,
+        10.94
+      ],
+      "note": "以冠军的完赛时间为参照。横轴展示前三名的终点时间窗口。"
+    }
+  ],
+  "order": [
+    [
+      "@",
+      "0.15 秒和 0.05 秒",
+      "冠军与亚军之间的时间差，是亚军与季军之间的三倍。三人的终点读数都来自同一场决赛。"
+    ]
+  ]
+}

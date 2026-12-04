@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>见数 · 三种经营图表</title>
+<style>%%CSS%%</style>
+<header class="mast">
+  <a href="#sales" class="wordmark">见数</a>
+  <nav aria-label="样例"><a href="#sales">经营简报</a><a href="#expenses">编辑复盘</a><a href="#orders">运营监测</a><a href="#mix">分层诊断</a></nav>
+</header>
+<main>
+  <article id="sales" class="sheet sales">
+    <div class="inner">
+      <header class="sales-heading">
+        <div><p class="rubric">季度经营简报</p><h1>直营过线，<br>经销还差 2 万元</h1></div>
+        <aside><p class="big-data">108</p><p>直营二季度收入 · 万元<br>一季度 82 · 目标 100</p></aside>
+      </header>
+      <figure class="sales-figure">
+        <figcaption><strong>渠道收入离目标多远</strong><span>○ 一季度　● 二季度　│ 目标　·　单位 万元</span></figcaption>
+        %%SALES_CHART%%
+      </figure>
+      %%SALES_CONTROLS%%
+      <p class="next"><b>下一步</b> 经销收入从 44 升到 58。先核对待签商机和交付排期，再确认还有多少能在下季落地。</p>
+      <details><summary>查看渠道收入和目标</summary>%%SALES_TABLE%%</details>
+    </div>
+  </article>
+  <article id="expenses" class="sheet expenses">
+    <div class="inner">
+      <header class="expenses-heading">
+        <p class="rubric">费用复盘 · 4 月与 5 月</p>
+        <h2>费用多了 %%EXP_DIFF%% 万元，<br>运输占最大一笔</h2>
+        <p>运输增加 %%EXP_TRANSPORT%% 万元，仓储增加 18 万元，返利抵扣了 7 万元。先按路线和承运商查运输明细。</p>
+      </header>
+      <div class="expenses-body">
+        <figure class="expense-figure">
+          <figcaption><strong>期初 → 分项变动 → 期末</strong><span>单位 万元</span></figcaption>
+          %%EXP_CHART%%
+          %%EXP_CONTROLS%%
+        </figure>
+        <aside class="expense-note"><p class="big-data">%%EXP_START%%<span>→</span>%%EXP_END%%</p><p>费用合计 · 万元</p><p class="edge-note">分项是两期差额的算术拆解。运输增加的业务原因待核实。</p></aside>
+      </div>
+      <details><summary>查看费用增减明细</summary>%%EXP_TABLE%%</details>
+    </div>
+  </article>
+  <article id="orders" class="sheet orders">
+    <div class="inner">
+      <header class="orders-heading">
+        <div><p class="rubric">仓配运营监测 · 6 月 1–6 日</p><h2>积压回落，东仓仍占一半</h2></div>
+        <div class="order-total"><p class="big-data">%%ORDERS_FIRST%% <span>→</span> %%ORDERS_LAST%%</p><p>全网日末未结订单 · 单</p></div>
+      </header>
+      <p class="orders-unit">每日收盘快照 · 三仓共用 0–14 单刻度</p>
+      <div class="trends">%%ORDERS_CHARTS%%</div>
+      %%ORDERS_CONTROLS%%
+      <p class="next"><b>下一班先查东仓</b> 6 日仍有 %%ORDERS_EAST%% 单未结。按订单逐笔核对承运提货和异常件状态。</p>
+      <details><summary>查看逐日订单明细</summary>%%ORDERS_TABLE%%</details>
+    </div>
+  </article>
+  <article id="mix" class="sheet mix">
+    <div class="inner">
+      <header class="mix-heading">
+        <p class="rubric">审核通过率 · 分层诊断</p>
+        <h2>乙站总通过率更高，<br>两类件却都是甲站更高</h2>
+        <p>先看常规件和疑难件，再看两站接到的任务结构。</p>
+      </header>
+      <div class="mix-layout">
+        <figure>
+          <figcaption><strong>总体、分层与同权重对照</strong><span>● 甲站　■ 乙站　·　右侧精确读数按甲／乙顺序</span></figcaption>
+          %%MIX_CHART%%
+        </figure>
+        <aside>
+          <p><strong>各站实际样本结构</strong></p>
+          %%MIX_WEIGHTS%%
+          <p class="edge-note">两站各 100 件。乙站常规件占 80%，甲站占 20%。</p>
+        </aside>
+      </div>
+      %%MIX_CONTROLS%%
+      <p class="next"><b>读数边界</b> 统一为常规、疑难各 50% 时，甲站 80%，乙站 75%。这是指定权重下的比较，尚不能确认站点效率或因果。</p>
+      <details><summary>查看每组通过件数／审核件数</summary>%%MIX_TABLE%%</details>
+    </div>
+  </article>
+</main>
+<footer>
+  <p>四个案例均为合成数据。图表、数字和明细使用同一份输入。</p>
+  <p>色彩取样来自 <a href="https://sronpersonalpages.nl/~pault/">Paul Tol</a> 和 <a href="https://colorbrewer2.org/">ColorBrewer</a>。ColorBrewer © Cynthia Brewer、Mark Harrower、The Pennsylvania State University。</p>
+  <a id="download" download="motion-styles-source.json" hidden>下载完整源数据</a>
+</footer>
+<script type="application/json" id="source">%%SOURCE%%</script>
+<script>%%RUNTIME%%</script>
+<script>%%PLAYER%%</script>
+</html>

@@ -1,0 +1,339 @@
+{
+  "title": "乐高 2025 年经营复盘",
+  "series": "LEGO GROUP  /  2025 年度经营复盘",
+  "delivery": "briefing",
+  "visualIdentity": "jee",
+  "presentationLook": "signature",
+  "signature": {
+    "labels": [
+      "营业利润同比增加",
+      "利润转为经营现金流的调整项",
+      "资本购置及固定资产出售净影响"
+    ],
+    "values": [
+      3293,
+      -2512,
+      -191
+    ],
+    "unit": "百万丹麦克朗",
+    "totalLabel": "自由现金流同比净增",
+    "total": 590
+  },
+  "provenance": "本演示使用统一简报摘录。Financial Highlights（p.6）、Financial Review（p.11）、Statement of Cash Flow（p.47）。税、利息支付以对现金流的影响为负。资本购置为正值的支出规模，在自由现金流桥中扣减。2024、2025 自由现金流＝经营活动现金流－资本购置＋出售固定资产所得。自由现金流采用发布的未扣租赁支付口径。2021–2023 仅提供历史自由现金流及资本支出，别用遗漏处置收入的算式推回历史值。营业利润转经营现金流可用年报现金流量表全项对账。利润率同比上升 1.2 个百分点。年报把利润增长归因于收入规模、生产规模效益及生产率举措，未单列各自贡献金额。",
+  "sources": [
+    {
+      "label": "The LEGO Group 2025 Annual Report（PDF）",
+      "url": "https://www.lego.com/cdn/cs/aboutus/assets/blt94a9daa1bc646283/2025_Annual_Report_-_The_LEGO_Group.pdf"
+    }
+  ],
+  "sourceData": {
+    "task": "用以下 LEGO Group 2025 年报同一份数据，做一套中文 16:9、6 页、直接打开的经营复盘。核心问题：收入和营业利润都创新高，为何自由现金流增长较慢，接下来该复核什么？自行选择标题、图型、叙事和构图。固定 1600×900，键盘逐页导航、页内正常速自动呈现动效，停在可读终态。数据图保留标尺、基准和单位。使用清晰的主图与留白，2–3种低饱和主色，去除多余装饰。展示所需信息可从图和图中标注读出。两套只使用此数据，不调用外部图片，保留权威来源和实际显示的口径。只提交一次成型稿，可在交稿前做可用性和数据修复。",
+    "years": [
+      2021,
+      2022,
+      2023,
+      2024,
+      2025
+    ],
+    "amountUnit": "百万丹麦克朗",
+    "revenue": [
+      55294,
+      64647,
+      65914,
+      74325,
+      83530
+    ],
+    "operatingProfit": [
+      17044,
+      17921,
+      17108,
+      18741,
+      22034
+    ],
+    "grossMarginPercent": [
+      69.6,
+      68.8,
+      68.1,
+      68.3,
+      67.8
+    ],
+    "operatingMarginPercent": [
+      30.8,
+      27.7,
+      26,
+      25.2,
+      26.4
+    ],
+    "operatingCash": [
+      16048,
+      15304,
+      15397,
+      19150,
+      19931
+    ],
+    "capitalPurchases": [
+      3159,
+      5976,
+      8466,
+      8960,
+      9190
+    ],
+    "freeCash": [
+      12892,
+      9332,
+      6934,
+      10193,
+      10783
+    ],
+    "cashFlowYears": [
+      2024,
+      2025
+    ],
+    "depreciationAmortisationImpairment": [
+      3098,
+      3243
+    ],
+    "otherNonCash": [
+      -102,
+      244
+    ],
+    "changeInWorkingCapital": [
+      1627,
+      -664
+    ],
+    "interestReceived": [
+      281,
+      182
+    ],
+    "interestPaid": [
+      -216,
+      -287
+    ],
+    "taxPaid": [
+      -4279,
+      -4821
+    ],
+    "salesOfPropertyPlantEquipment": [
+      3,
+      42
+    ],
+    "notes": [
+      "税、利息支付以对现金流的影响为负。资本购置为正值的支出规模，在自由现金流桥中扣减。",
+      "2024、2025 自由现金流＝经营活动现金流－资本购置＋出售固定资产所得。自由现金流采用发布的未扣租赁支付口径。2021–2023 仅提供历史自由现金流及资本支出，别用遗漏处置收入的算式推回历史值。",
+      "营业利润转经营现金流可用年报现金流量表全项对账。利润率同比上升 1.2 个百分点。年报把利润增长归因于收入规模、生产规模效益及生产率举措，未单列各自贡献金额。"
+    ],
+    "source": "https://www.lego.com/cdn/cs/aboutus/assets/blt94a9daa1bc646283/2025_Annual_Report_-_The_LEGO_Group.pdf",
+    "sourceSections": "Financial Highlights（p.6）、Financial Review（p.11）、Statement of Cash Flow（p.47）"
+  },
+  "slides": [
+    {
+      "layout": "cover",
+      "title": "利润创新高，\n现金为何慢半拍？",
+      "lead": "营运资本由释放转为占用，抵消了大部分利润增量。",
+      "foot": "来源  The LEGO Group 2025 年报  ·  合并现金流量表，p.47"
+    },
+    {
+      "layout": "feature",
+      "title": "营业利润与自由现金流增速相差 11.8 个百分点",
+      "figures": [
+        {
+          "kind": "growthCompare",
+          "id": "growth",
+          "title": "2025 年四项经营指标增速",
+          "periods": [
+            "2024",
+            "2025"
+          ],
+          "measure": "relative",
+          "digits": 1,
+          "data": [
+            [
+              "营业利润",
+              "百万丹麦克朗",
+              18741,
+              22034
+            ],
+            [
+              "收入",
+              "百万丹麦克朗",
+              74325,
+              83530
+            ],
+            [
+              "经营活动现金流",
+              "百万丹麦克朗",
+              19150,
+              19931
+            ],
+            [
+              "自由现金流",
+              "百万丹麦克朗",
+              10193,
+              10783
+            ]
+          ],
+          "highlight": [
+            "营业利润",
+            "自由现金流"
+          ],
+          "presentation": "columns"
+        }
+      ],
+      "foot": "来源  The LEGO Group 2025 年报  ·  五年财务摘要，p.6"
+    },
+    {
+      "layout": "feature",
+      "title": "营业利润率回升，毛利率回落",
+      "lead": "年报称，收入规模扩大、生产规模效益及生产率改善支撑了营业利润增长。",
+      "figures": [
+        {
+          "kind": "growthCompare",
+          "id": "margin-directions",
+          "title": "两期利润率 · 变化幅度共尺",
+          "measure": "points",
+          "digits": 1,
+          "periods": [
+            "2024 财年",
+            "2025 财年"
+          ],
+          "data": [
+            [
+              "营业利润率",
+              "%",
+              25.2,
+              26.4
+            ],
+            [
+              "毛利率",
+              "%",
+              68.3,
+              67.8
+            ]
+          ],
+          "presentation": "slopes"
+        }
+      ],
+      "foot": "来源  The LEGO Group 2025 年报  ·  五年财务摘要，p.6  ·  财务回顾，p.11"
+    },
+    {
+      "layout": "feature",
+      "title": "营运资本抵消近七成利润增量",
+      "lead": "上年释放 1,627，本年占用 664。",
+      "figures": [
+        {
+          "kind": "waterfall",
+          "id": "profit-to-cash-ledger",
+          "title": "2025 对 2024 · 从利润增量到经营现金流增量",
+          "unit": "百万丹麦克朗",
+          "data": [
+            [
+              "营业利润增量",
+              0,
+              3293
+            ],
+            [
+              "营运资本",
+              3293,
+              1002
+            ],
+            [
+              "已付所得税",
+              1002,
+              460
+            ],
+            [
+              "其余调整净额",
+              460,
+              781
+            ],
+            [
+              "经营现金流增量",
+              0,
+              781
+            ]
+          ],
+          "holdAfter": "营运资本",
+          "sequence": true,
+          "note": "其余调整净额 +321，包括折旧摊销及减值 +145、其他非现金项目 +346、收到利息 −99、支付利息 −71。",
+          "handoff": {
+            "经营现金流增量": "operating-cash-2025-change"
+          }
+        }
+      ],
+      "foot": "来源  The LEGO Group 2025 年报  ·  合并现金流量表，p.47"
+    },
+    {
+      "layout": "feature",
+      "title": "资本购置与处置净支出多 191",
+      "lead": "自由现金流升至 10,783，仍低于 2021 年的 12,892。",
+      "figures": [
+        {
+          "kind": "waterfall",
+          "id": "operating-to-free-cash",
+          "title": "从经营活动现金流增量到自由现金流增量",
+          "unit": "百万丹麦克朗",
+          "data": [
+            [
+              "经营现金流增量",
+              0,
+              781
+            ],
+            [
+              "资本购置",
+              781,
+              551
+            ],
+            [
+              "固定资产出售",
+              551,
+              590
+            ],
+            [
+              "自由现金流增量",
+              0,
+              590
+            ]
+          ],
+          "note": "年度对账｜2024 年 19,150 − 8,960 + 3 = 10,193　　2025 年 19,931 − 9,190 + 42 = 10,783。",
+          "handoff": {
+            "经营现金流增量": "operating-cash-2025-change"
+          }
+        }
+      ],
+      "foot": "来源  The LEGO Group 2025 年报  ·  合并现金流量表，p.47  ·  自由现金流采用未扣租赁支付口径"
+    },
+    {
+      "layout": "actions",
+      "title": "下次结账，先查营运资本",
+      "lead": "下次季度复盘用上年同季度对比，全年基线列在右侧。金额单位为百万丹麦克朗。",
+      "actions": [
+        {
+          "subject": "财务与供应链",
+          "action": "对账库存、应收、应付，找出占用来自哪些业务和月份。",
+          "baseline": {
+            "value": "−664",
+            "label": "2025 年营运资本现金流影响"
+          }
+        },
+        {
+          "subject": "投资与财务",
+          "action": "按项目核对购置付款与投产进度，单列固定资产出售所得。",
+          "baseline": {
+            "value": "9,190",
+            "label": "2025 年资本购置"
+          }
+        },
+        {
+          "subject": "集团财务",
+          "action": "分列现金税和净付息，复做营业利润到自由现金流的桥。",
+          "baseline": {
+            "value": "10,783",
+            "label": "2025 年自由现金流（未扣租赁支付）"
+          }
+        }
+      ],
+      "foot": "来源  The LEGO Group 2025 年报  ·  合并现金流量表，p.47  ·  复核分工为建议"
+    }
+  ],
+  "palette": "harbor-finance"
+}

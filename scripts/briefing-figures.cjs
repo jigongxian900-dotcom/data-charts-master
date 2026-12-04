@@ -1,7 +1,7 @@
 'use strict';
 
 const assert = require('node:assert/strict');
-const { h, n, svg, tx, dot, line, area, polar, seriesPath } = require('./editorial-charts.cjs');
+const { h, n, svg, tx, dot, line, area, polar, seriesPath, indexedValues } = require('./editorial-charts.cjs');
 
 const signed = value => (value > 0 ? '+' : value < 0 ? '−' : '') + n(Math.abs(value));
 const read = (value, digits) => value.toLocaleString('zh-CN', {
@@ -196,9 +196,8 @@ function projectedPair(f) {
   const span=maximum-minimum||Math.max(Math.abs(maximum)*.08,1);
   const step=10**Math.floor(Math.log10(span/4));
   const tickStep=[1,2,2.5,5,10].map(factor=>step*factor).find(size=>size>=span/5)||step*10;
-  const [lo,hi]=domain??[
-    Math.floor((minimum-span*.08)/tickStep)*tickStep, Math.ceil((maximum+span*.08)/tickStep)*tickStep
-  ];
+  const paddedMin=Math.floor((minimum-span*.08)/tickStep)*tickStep;
+  const [lo,hi]=domain??[minimum>=0?Math.max(0,paddedMin):paddedMin,Math.ceil((maximum+span*.08)/tickStep)*tickStep];
   assert.ok(Number.isFinite(lo)&&Number.isFinite(hi)&&lo<hi&&lo<=minimum&&hi>=maximum,
     'The shared scale must contain both observations');
   const left=274,right=928,end=1210,deltaZero=1048;
@@ -219,6 +218,7 @@ function projectedPair(f) {
     const yy=70+rowHeight*(i+.56);
     const start=before===null?null:x(before),finish=after===null?null:x(after);
     const complete=start!==null&&finish!==null;
+    const unreported=i=>f.missingReasons?.[label]?.[i]??'缺报';
     const rawGap=complete?after-before:null;
     const rounded=rawGap===null?null:Number(rawGap.toFixed(digits));
     const tone=rawGap<0?'loss':rawGap>0?'gain':'steady';
@@ -234,13 +234,57 @@ function projectedPair(f) {
     const tip=deltaZero+(rawGap??0)/Math.max(Number.EPSILON,maximumGap)*51;
     const deltaMark=complete?line(deltaZero,yy-10,deltaZero,yy+10,'projected-axis')+
       (rawGap===0?'':line(deltaZero,yy,tip,yy,'projected-link projected-gap '+tone)):
-      tx(deltaZero,yy+7,'缺报','projected-tick','middle');
-    const name='<foreignObject x="15" y="'+(yy-28)+'" width="239" height="56"><div xmlns="http://www.w3.org/1999/xhtml" class="projected-name">'+h(label)+'</div></foreignObject>';
+      tx(deltaZero,yy+7,before===null?unreported(0):unreported(1),'projected-tick','middle');
+    const focus=f.highlight?.includes(label)?' style="color:var(--accent);font-weight:800"':'';
+    const name='<foreignObject x="15" y="'+(yy-28)+'" width="239" height="56"><div xmlns="http://www.w3.org/1999/xhtml" class="projected-name"'+focus+'>'+h(label)+'</div></foreignObject>';
     return '<g data-pair-row="'+h(label)+'" data-pair-state="'+(complete?(start===finish?'equal':'paired'):'missing')+'">'+
-      '<title>'+h(label+' '+labels[0]+' '+(before===null?'缺报':withUnit(before))+'，'+labels[1]+' '+(after===null?'缺报':withUnit(after)))+'</title>'+
+      '<title>'+h(label+' '+labels[0]+' '+(before===null?unreported(0):withUnit(before))+'，'+labels[1]+' '+(after===null?unreported(1):withUnit(after)))+'</title>'+
       name+connector+beforeMark+opacity(readTime,afterMark+deltaMark+tx(end,yy+10,gap,'projected-delta '+tone,'end'))+'</g>';
   }).join('');
   return legend+svg(f,1230,height,axis+tx(end,37,gapLabel,'projected-tick','end')+labelsAndMarks);
+}
+
+function indexedCompare(figure) {
+  const {labels,series,unit,digits=1,valueDigits=2}=figure;
+  const relative=indexedValues(figure);
+  assert.ok(labels.length===2&&relative.every(([,values])=>Number.isFinite(values[1])),
+    'The lead comparison needs two observed periods. Use the standard indexed trend with missing observations.');
+  assert.ok(Number.isInteger(digits)&&digits>=0&&digits<=4,'Choose a precision of 0 to 4 decimals');
+  assert.ok(Number.isInteger(valueDigits)&&valueDigits>=0&&valueDigits<=4,'Choose a precision for the original values');
+
+  const entries=series.map(([label,[before,after]],index)=>{
+    const rate=relative[index][1][1]-100;
+    const rounded=Number(rate.toFixed(digits));
+    return {label,before,after,rate,reading:(rounded>0?'+':rounded<0?'−':'')+read(Math.abs(rounded),digits)+'%',
+      tone:index?' indexed-secondary':' indexed-primary'};
+  });
+  const rates=entries.map(entry=>entry.rate);
+  const min=Math.min(0,...rates), max=Math.max(0,...rates);
+  const padding=Math.max((max-min)*.13,.5);
+  const y=rate=>381-(rate-min+padding)/(max-min+2*padding)*332;
+  const left=105,right=882,readLeft=1032,base=y(0);
+  const sorted=[...entries].sort((a,b)=>b.rate-a.rate);
+  const top=Math.max(99,Math.min(237,y(sorted[0].rate)));
+  const readPositions=[top,Math.min(389,Math.max(top+145,y(sorted[1].rate)))];
+  const coincident=rates[0]===rates[1];
+  const traces=entries.slice(0,coincident?1:2).map(entry=>
+    '<path class="indexed-trace'+entry.tone+'" pathLength="1" d="M'+left+' '+base+'L'+right+' '+y(entry.rate)+'"/>').join('');
+  const values=sorted.map((entry,i)=>{
+    const py=y(entry.rate), labelY=readPositions[i];
+    return '<g class="indexed-terminal'+entry.tone+'" data-relative-value="'+entry.rate+'">'+
+      '<path class="indexed-leader" d="M'+right+' '+py+'H'+(right+38)+'L'+(readLeft-18)+' '+(labelY+14)+'"/>'+
+      dot(right,py,i&&coincident?5:9,'indexed-point')+
+      tx(readLeft,labelY-35,entry.label,'indexed-series')+
+      tx(readLeft,labelY+42,entry.reading,'indexed-read')+
+      tx(readLeft,labelY+78,read(entry.before,valueDigits)+' → '+read(entry.after,valueDigits)+' '+unit,'indexed-original')+'</g>';
+  }).join('');
+  const basis=tx(left,base-30,'100','indexed-base','middle')+dot(left,base,6,'indexed-origin')+
+    tx(left,445,labels[0],'indexed-period','middle')+tx(right,445,labels[1],'indexed-period','middle')+
+    tx(left,480,'各自的基期 = 100','indexed-caption','middle')+
+    (coincident?tx(right,480,'两组变化率相同','indexed-caption','middle'):'');
+  const accessible=entries.map(entry=>entry.label+' '+entry.reading+'，'+read(entry.before,valueDigits)+' 至 '+read(entry.after,valueDigits)+' '+unit).join('。');
+  return svg({title:labels.join(' 至 ')+'，各自基期为 100。'+accessible},1410,492,
+    line(left,base,right,base,'indexed-reference')+traces+basis+values);
 }
 
 const proofDrawers = { trend:timeline, columns:smallColumns, share, target, paired };
@@ -295,6 +339,7 @@ function evidencePair(items, treatment) {
   const raw = value => value.toLocaleString('zh-CN', {maximumSignificantDigits: 15});
   const rows = items.map(item => {
     assert.ok(item && text(item.label) && text(item.unit), 'Name each observation and its unit');
+    assert.ok(item.tone===undefined||['primary','secondary'].includes(item.tone),'Use a shared comparison color role');
     assert.ok(item.digits === undefined || (Number.isInteger(item.digits) && item.digits >= 0 && item.digits <= 12),
       'Choose a precision from 0 to 12 decimal places');
     if (ratio) {
@@ -317,11 +362,11 @@ function evidencePair(items, treatment) {
     const shape=rows.map((item,index)=>{
       const y=66+117*index;
       const tip=x(item.value);
-      return tx(8,y+7,item.label,'exhibit-period')+
+      return '<g'+(item.tone==='secondary'?' class="pair-secondary"':'')+'>'+tx(8,y+7,item.label,'exhibit-period')+
         line(x(0),y,x(100),y,'exhibit-scale')+
         opacity(index*280+180,line(x(0),y,tip,y,index?'exhibit-span latest':'exhibit-span')+
         dot(tip,y,7,index?'exhibit-dot latest':'exhibit-dot')+
-        tx(Math.min(tip,680),y-18,item.shown+'%','exhibit-exact','middle'));
+        tx(Math.min(tip,680),y-18,item.shown+'%','exhibit-exact','middle'))+'</g>';
     }).join('');
     const picture=svg({title:before.label+' '+before.shown+'%，'+after.label+' '+after.shown+'%'},760,252,
       shape+tx(x(0),238,'0%','exhibit-end','middle')+tx(x(100),238,'100%','exhibit-end','middle'));
@@ -342,7 +387,7 @@ function evidencePair(items, treatment) {
     const fact = (label, value) => '<div><dt>'+h(label)+'</dt><dd>'+h(raw(value))+' '+h(item.unit)+'</dd></div>';
     const details = ratio ? '<dl class="pair-basis">'+fact(item.totalLabel, item.total)+fact(item.partLabel, item.part)+'</dl>'
       : item.context ? '<p class="pair-context">'+h(item.context)+'</p>' : '';
-    return '<section class="pair-item'+(!ratio&&item.signed&&item.value<0?' pair-loss':'')+'"><h3>'+h(item.label)+'</h3>'+
+    return '<section class="pair-item'+(!ratio&&item.signed&&item.value<0?' pair-loss':'')+(item.tone==='secondary'?' pair-secondary':'')+'"><h3>'+h(item.label)+'</h3>'+
       '<p class="pair-read"><strong>'+h(item.shown)+'</strong><small>'+h(ratio ? '%' : item.unit)+'</small></p>'+
       '<div class="pair-track" aria-hidden="true" style="--origin:'+zero+'%"><i style="left:'+
       Math.min(zero, at)+'%;width:'+Math.abs(at-zero)+'%;transform-origin:'+(at<zero?'right':'left')+'"></i></div>'+
@@ -428,11 +473,14 @@ function actions(list, metric, review, baselines, layout='auto') {
     '</ol>'+(evidence?'<aside class="action-evidence">'+evidence+'</aside>':'')+'</div>';
 }
 
-function referenceTable(table) {
+function referenceTable(table, className='briefing-table') {
   assert.ok(Array.isArray(table.headers) && table.headers.length > 1);
-  return '<table class="briefing-table"><thead><tr>'+table.headers.map(t=>'<th scope="col">'+h(t)+'</th>').join('')+
+  const focus=table.focusColumn;
+  assert.ok(focus===undefined||(Number.isInteger(focus)&&focus>0&&focus<table.headers.length),'Focus a named value column');
+  const shade=index=>index===focus?' class="read-column"':'';
+  return '<table class="'+className+'"><thead><tr>'+table.headers.map((t,index)=>'<th scope="col"'+shade(index)+'>'+h(t)+'</th>').join('')+
     '</tr></thead><tbody>'+table.rows.map(([label,...cells])=>'<tr><th scope="row">'+h(label)+'</th>'+
-    cells.map(cell=>'<td>'+h(cell)+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
+    cells.map((cell,index)=>'<td'+shade(index+1)+'>'+h(cell)+'</td>').join('')+'</tr>').join('')+'</tbody></table>';
 }
 
 // A common zero is the target. Coordinates represent the signed gaps, not regional contribution.
@@ -503,14 +551,14 @@ function shareBalance(figure) {
     '</div>';
 }
 
-function openingFacts(input) {
+function twoPeriodComparisons(input) {
   const {periods, rows}=input||{};
   const named=value=>typeof value==='string'&&value.trim();
   assert.ok(Array.isArray(periods)&&periods.length===2&&periods.every(named)&&periods[0]!==periods[1],
     'An opening comparison needs two distinct periods');
   assert.ok(Array.isArray(rows)&&rows.length===2&&new Set(rows.map(row=>row.label)).size===2,
     'Use two named opening comparisons');
-  const figures=rows.map(({label,before,after,unit,change,digits=1,originalDigits=2})=>{
+  return rows.map(({label,before,after,unit,change,digits=1,originalDigits=2,context})=>{
     assert.ok(named(label)&&named(unit)&&[before,after].every(Number.isFinite)&&
       ['amount','relative','points'].includes(change)&&[digits,originalDigits].every(v=>Number.isInteger(v)&&v>=0&&v<=6),
     'Each comparison needs two reported values, a unit, and its change measure');
@@ -523,12 +571,46 @@ function openingFacts(input) {
     const threshold=10**(-digits);
     const amount=delta!==0&&Math.abs(delta)<threshold/2?
       (delta>0?'↑':'↓')+' <'+read(threshold,digits):sign+read(Math.abs(delta),digits);
-    const end=value=>h(read(value,originalDigits))+(unit==='%'?'%':' '+h(unit));
-    return '<div class="opening-fact"><dt>'+h(label)+'</dt><dd><strong>'+h(amount)+'</strong><span>'+h(resultUnit)+
-      '</span></dd><dd class="opening-periods"><span>'+h(periods[0])+' '+end(before)+'</span><span aria-hidden="true"> → </span><span>'+
-      h(periods[1])+' '+end(after)+'</span></dd></div>';
+    const end=value=>read(value,originalDigits)+(unit==='%'?'%':' '+unit);
+    return {label,periods,before,after,delta,amount,resultUnit,earlier:end(before),later:end(after),context};
   });
+}
+
+function comparisonTrace(row, compact=false, index=0) {
+  const reach=compact?24:56;
+  const difference=row.after-row.before;
+  const span=Math.max(Math.abs(row.before),Math.abs(row.after),Math.abs(difference),1e-12);
+  const displacement=difference/span*reach;
+  const begin=(compact?20:68)+displacement/2,end=begin-displacement;
+  const right=compact?300:484;
+  const delay=compact?index*240:index*590;
+  const first=dot(14,begin,6,'comparison-before');
+  const trail='<path class="comparison-trail" pathLength="1" d="M14 '+begin+' L'+right+' '+end+'"/>';
+  const finish=dot(right,end,6,'comparison-after');
+  const labels=compact?'':tx(14,begin-17,row.earlier,'comparison-end-value')+
+    tx(right,end-17,row.later,'comparison-end-value comparison-later','end');
+  return svg({title:row.label+'，'+row.periods[0]+' '+row.earlier+'，'+row.periods[1]+' '+row.later},
+    compact?314:498,compact?40:132,
+    '<g class="comparison-trace" data-change="'+(difference<0?'lower':difference>0?'higher':'same')+'" style="--comparison-delay:'+delay+'ms">'+
+    first+trail+finish+labels+
+    (compact?'':tx(14,120,row.periods[0],'comparison-period')+tx(right,120,row.periods[1],'comparison-period','end'))+'</g>');
+}
+
+function openingFacts(input) {
+  const figures=twoPeriodComparisons(input).map((row,index)=>'<div class="opening-fact change-reading" style="--comparison-delay:'+
+    index*240+'ms"><dt>'+h(row.label)+
+    '</dt><dd class="change-delta"><strong>'+h(row.amount)+'</strong><span>'+h(row.resultUnit)+'</span></dd>'+
+    '<dd class="opening-trace" aria-hidden="true">'+comparisonTrace(row,true,index)+'</dd>'+
+    '<dd class="opening-periods"><span>'+h(row.periods[0])+' '+h(row.earlier)+'</span><span>'+h(row.periods[1])+' '+h(row.later)+'</span></dd></div>');
   return '<dl class="opening-facts">'+figures.join('')+'</dl>';
+}
+
+function parallelChanges(input) {
+  const panels=twoPeriodComparisons(input).map((row,index)=>'<section class="parallel-change change-reading" style="--comparison-delay:'+
+    index*590+'ms"><header><h3>'+h(row.label)+'</h3><p class="change-delta"><strong>'+h(row.amount)+'</strong><span>'+
+    h(row.resultUnit)+'</span></p></header>'+comparisonTrace(row,false,index)+
+    (row.context?'<p class="comparison-context">'+h(row.context)+'</p>':'')+'</section>');
+  return '<div class="parallel-changes">'+panels.join('')+'</div>';
 }
 
 function profitAttribution(input) {
@@ -552,11 +634,11 @@ function profitAttribution(input) {
   assert.ok(Number.isFinite(net)&&Number.isFinite(running)&&Math.abs(running-finish)<=tolerance,
     'Profit bridge drivers must reconcile to the two period totals');
   steps.at(-1)[2]=finish;
-  const value=net===0?'0':(net>0?'+':'−')+read(Math.abs(net),2);
+  const value=net===0?'0':(net>0?'+':'−')+read(Math.abs(net));
   const readout='<div class="profit-bridge-net" data-change="'+(net<0?'loss':net>0?'gain':'steady')+'"><span>'+h(measureLabel)+'同比变动</span><strong>'+h(value)+
     '</strong><small>'+h(unit)+'</small></div>';
   return {readout,figure:{kind:'waterfall',title:caption,unit,note,data:[[before[0],0,start],...steps,[after[0],0,finish]],
     wideWaterfall:true,sequence:true,attribution:true}};
 }
 
-module.exports = { read, overview, metricFigure, primaryNumber, evidencePair, periodContributions, actions, referenceTable, targetGap, flowCompare, shareBalance, profitAttribution, projectedPair, openingFacts };
+module.exports = { read, overview, metricFigure, primaryNumber, evidencePair, periodContributions, actions, referenceTable, targetGap, flowCompare, shareBalance, profitAttribution, projectedPair, indexedCompare, openingFacts, parallelChanges };

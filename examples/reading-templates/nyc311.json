@@ -1,0 +1,62 @@
+{
+  "question": "handoff",
+  "topic": "纽约市 311 · 市政服务",
+  "title": "一条 311 请求由谁接手？",
+  "lead": "居民向 311 提交请求，311 按事项转交主管部门。提供联系方式的居民可收到处理进度。",
+  "source": "https://portal.311.nyc.gov/article/?kanumber=KA-02498",
+  "provenance": "NYC311 服务说明 · 从受理到状态更新",
+  "actors": [
+    [
+      "resident",
+      "居民"
+    ],
+    [
+      "entry",
+      "纽约市 311"
+    ],
+    [
+      "agency",
+      "主管部门"
+    ]
+  ],
+  "steps": [
+    [
+      "submit",
+      "resident",
+      0,
+      "提交服务请求"
+    ],
+    [
+      "forward",
+      "entry",
+      1,
+      "转交请求"
+    ],
+    [
+      "act",
+      "agency",
+      2,
+      "处理并更新状态"
+    ],
+    [
+      "read",
+      "resident",
+      3,
+      "查看状态"
+    ]
+  ],
+  "links": [
+    [
+      "submit",
+      "forward"
+    ],
+    [
+      "forward",
+      "act"
+    ],
+    [
+      "act",
+      "read"
+    ]
+  ]
+}

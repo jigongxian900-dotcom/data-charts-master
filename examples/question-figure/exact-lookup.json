@@ -1,0 +1,57 @@
+{
+  "format": "report",
+  "title": "商品类别净销售额逐项对账",
+  "lead": "逐行核对两年金额及变动。单位为亿美元。",
+  "chapter": "沃尔玛美国分部",
+  "provenance": "沃尔玛 2025 财年年报 · 商品类别净销售额",
+  "source": "https://www.sec.gov/Archives/edgar/data/104169/000010416925000021/R37.htm",
+  "palette": "burgundy",
+  "comparisonTables": {
+    "categorySales": {
+      "title": "美国分部商品类别净销售额",
+      "labels": [
+        "2024 财年",
+        "2025 财年"
+      ],
+      "unit": "亿美元",
+      "partition": true,
+      "whole": [
+        4418.17,
+        4624.15
+      ],
+      "data": [
+        [
+          "食品杂货",
+          2642.1,
+          2760.03
+        ],
+        [
+          "综合商品",
+          1139.85,
+          1139.21
+        ],
+        [
+          "健康与保健",
+          548.98,
+          620.92
+        ],
+        [
+          "其他",
+          87.24,
+          103.99
+        ]
+      ],
+      "note": "财年截至各年 1 月 31 日。"
+    }
+  },
+  "heroChart": "category-check",
+  "figures": [
+    {
+      "id": "category-check",
+      "kind": "fromQuestion",
+      "table": "categorySales",
+      "intent": "lookup",
+      "title": "沃尔玛美国分部 · 两期净销售额"
+    }
+  ]
+}

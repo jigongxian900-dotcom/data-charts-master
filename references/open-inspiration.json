@@ -1,0 +1,159 @@
+{
+  "projects": {
+    "vega-lite": {
+      "name": "Vega-Lite",
+      "site": "https://vega.github.io/vega-lite/examples/",
+      "license": "BSD-3-Clause",
+      "license_url": "https://raw.githubusercontent.com/vega/vega-lite/main/LICENSE"
+    },
+    "observable-plot": {
+      "name": "Observable Plot",
+      "site": "https://observablehq.com/plot/gallery",
+      "license": "ISC",
+      "license_url": "https://raw.githubusercontent.com/observablehq/plot/main/LICENSE"
+    },
+    "d3-scale": {
+      "name": "D3 Scale",
+      "site": "https://d3js.org/d3-scale/band",
+      "license": "ISC",
+      "license_url": "https://raw.githubusercontent.com/d3/d3-scale/main/LICENSE"
+    },
+    "d3-sankey": {
+      "name": "D3 Sankey",
+      "site": "https://github.com/d3/d3-sankey",
+      "license": "BSD-3-Clause",
+      "license_url": "https://raw.githubusercontent.com/d3/d3-sankey/master/LICENSE"
+    },
+    "echarts": {
+      "name": "Apache ECharts",
+      "site": "https://echarts.apache.org/examples/en/index.html",
+      "license": "Apache-2.0",
+      "license_url": "https://raw.githubusercontent.com/apache/echarts/master/LICENSE"
+    },
+    "scrollama": {
+      "name": "Scrollama",
+      "site": "https://russellsamora.github.io/scrollama/",
+      "license": "MIT",
+      "license_url": "https://raw.githubusercontent.com/russellsamora/scrollama/master/LICENSE"
+    }
+  },
+  "patterns": [
+    {
+      "id": "direct-labels",
+      "project": "vega-lite",
+      "title": "条形和数字共用坐标",
+      "keywords": ["两期对比", "两期比较", "数字贴在图上", "数字晚到", "标签晚到", "贴条尾", "端点直标", "正负条形", "同期变化", "直接读数", "direct labels", "endpoint labels", "paired comparison"],
+      "source_url": "https://raw.githubusercontent.com/vega/vega-lite/main/examples/specs/layer_bar_labels.vl.json",
+      "format": "json",
+      "read": "查看 layer 中条形和文字的编码。两层使用同一数值坐标和类别。",
+      "when": "比较同口径、同单位的量或增速，类别较少，可以在端点留出读数空间。",
+      "avoid": "端点标注重叠时改用对齐的读数列。口径不同且需要逐项解释时给各项单独留拍。",
+      "apply": "在条尾留一列空间。条形和读数同拍出现，读者按同一把尺比较。",
+      "local": ["references/chart-choice.md", "references/motion-catalog.md", "assets/comparison-editions-motion.js"]
+    },
+    {
+      "id": "overview-detail",
+      "project": "vega-lite",
+      "title": "保留全程，选择一段读细节",
+      "keywords": ["全局和细节", "查看一段", "刷选", "范围筛选", "缩放时间", "总览下钻", "时间窗口", "overview detail", "brush", "time window"],
+      "source_url": "https://raw.githubusercontent.com/vega/vega-lite/main/examples/specs/interactive_overview_detail.vl.json",
+      "format": "json",
+      "read": "查看两幅纵向排列的图如何共享数据，区间选择如何约束细图的横轴。",
+      "when": "同一批时间序列有足够多的点，读者需要定位一段并保留前后参照。",
+      "avoid": "短序列可直接标日期。报告中的局部查看应保留整页推论适用范围，看板若筛选口径则同步更新指标。",
+      "apply": "用全程图标清当前范围，细图按同一日期和单位读数。保留复位并提供键盘可达的区间入口。",
+      "local": ["references/html-motion-playbook.md", "references/business-question-selection.md"]
+    },
+    {
+      "id": "uncertainty-band",
+      "project": "vega-lite",
+      "title": "趋势和误差带同时读",
+      "keywords": ["置信区间", "误差带", "不确定性", "预测区间", "估计范围", "confidence interval", "uncertainty", "error band"],
+      "source_url": "https://raw.githubusercontent.com/vega/vega-lite/main/examples/specs/layer_line_errorband_ci.vl.json",
+      "format": "json",
+      "read": "查看区间和中心线如何共用时间坐标。示例从原始样本计算区间，已有区间时应直接使用来源给出的上下界。",
+      "when": "有同一时点的中心估计、区间和区间定义，读者需要判断变化是否超过估计误差。",
+      "avoid": "只有中心值时保留折线和已知读数。展示范围前核对它是置信区间、预测区间还是取值范围。",
+      "apply": "让中心线承担第一眼读数，用浅色区间和关键处的直标交代范围与置信水平。",
+      "local": ["references/chart-choice.md", "references/art-direction.md"]
+    },
+    {
+      "id": "shared-scale-facets",
+      "project": "observable-plot",
+      "title": "拥挤趋势拆成共尺小图",
+      "keywords": ["类别太多", "趋势挤", "走势叠", "多趋势对比", "共尺", "共用量尺", "多序列", "小多图", "分面", "small multiples", "facets", "shared scale"],
+      "source_url": "https://raw.githubusercontent.com/observablehq/plot/main/docs/features/facets.md",
+      "format": "markdown",
+      "read": "查看首个 Trellis 示例和连续时间数据的分面方式，区分重复的参照和各组自己的读数。",
+      "when": "同单位、同时间范围的序列叠放过密，同时关心数值高低与变化方向。",
+      "avoid": "单位或数级不同，应先定比较是绝对量还是明确起点的指数，注明每幅尺子的含义。",
+      "apply": "对齐日期、纵轴范围和刻度，按业务关系排序。每行留末值或异常点，控制视线来回距离。",
+      "local": ["references/business-question-selection.md", "references/editorial-composition.md"]
+    },
+    {
+      "id": "focus-detail",
+      "project": "observable-plot",
+      "title": "用指向的位置查看对应原值",
+      "keywords": ["指向读数", "查看某一天", "数据提示", "原值回查", "异常点详情", "悬停明细", "tooltip", "pointer", "drilldown"],
+      "source_url": "https://raw.githubusercontent.com/observablehq/plot/main/docs/marks/tip.md",
+      "format": "markdown",
+      "read": "查看 tip 与 pointerX 的搭配和通道的格式设置。实际定位来自数据坐标。",
+      "when": "主图已经给出结论，部分读者要查某个日期或单条记录的精确数值。",
+      "avoid": "主结论、分母和单位应在触发前就能读到。键盘与触屏同步支持聚焦查询。",
+      "apply": "共享同一日期索引，聚焦时更新详情并高亮对应位置。用按钮或键盘保持同一查询能力。",
+      "local": ["references/html-motion-playbook.md", "references/reading-modes.md"]
+    },
+    {
+      "id": "band-spacing",
+      "project": "d3-scale",
+      "title": "按类别数量留出柱间距",
+      "keywords": ["条形太窄", "条形太薄", "柱形太密", "柱间距", "条间距", "标签碰撞", "bar spacing", "band scale", "padding"],
+      "source_url": "https://raw.githubusercontent.com/d3/d3-scale/main/src/band.js",
+      "format": "javascript",
+      "read": "查看 paddingInner、paddingOuter 和 bandwidth 如何共同决定类别间距及条厚。",
+      "when": "同类比较有多条柱，数量变化后还要保住条厚、组间距和读数空间。",
+      "avoid": "标签和柱厚无法同时读清时裁到有判断价值的一组，余项放附页或下钻。",
+      "apply": "先量标签宽度，再分配等距槽位。数值端点由统一比例计算，组间空隙表达分组。",
+      "local": ["references/chart-choice.md", "references/art-direction.md"]
+    },
+    {
+      "id": "observed-flows",
+      "project": "d3-sankey",
+      "title": "已观测的路径用流宽编码",
+      "keywords": ["多段路径", "路径流向", "怎么画路径", "只有节点", "路径断了", "分流", "流量守恒", "桑基", "sankey", "alluvial", "flows"],
+      "source_url": "https://raw.githubusercontent.com/d3/d3-sankey/master/src/sankey.js",
+      "format": "javascript",
+      "read": "查看连边如何关联到节点，节点值、带宽和层级如何计算。核对示例库对有向无环网络的要求。",
+      "when": "每一跳均有来源、去向和同单位数量，可以说明各段覆盖范围、补入和流失。",
+      "avoid": "只有各节点总数时用分阶段比较。真实流程有循环时改用阶段拆分、路径明细或可回路的图解。",
+      "apply": "保留可追查的边 ID，按已核对边生成宽度。让读者聚焦一条路径并读出每跳数量。",
+      "local": ["references/chart-choice.md", "references/production-routes.md"]
+    },
+    {
+      "id": "shape-continuity",
+      "project": "echarts",
+      "title": "同一条数据在图形切换中接续",
+      "keywords": ["跨页接续", "形变", "同一实体", "图形切换", "聚合拆分", "连续动效", "morph", "universal transition", "identity"],
+      "source_url": "https://raw.githubusercontent.com/apache/echarts/master/src/animation/universalTransition.ts",
+      "format": "typescript",
+      "read": "查看过渡怎样按数据项标识和分组匹配，包括分组拆开与合并。",
+      "when": "两帧能按稳定 ID 对应到同一项，或者确实存在可复算的拆分、合并关系。",
+      "avoid": "对象、时间范围或分母改了时先讲新参照。仅同名无法证明同一数据。",
+      "apply": "保留可验证的身份和原值。只有接得上的标记移动，其余按新读数进入。",
+      "local": ["references/motion-catalog.md", "assets/comparison-continuity.js"]
+    },
+    {
+      "id": "scroll-evidence",
+      "project": "scrollama",
+      "title": "按滚动阅读顺序呈现证据",
+      "keywords": ["滚动叙事", "滚动动效", "阅读步骤", "滚动触发", "长报告联动", "scrollytelling", "scroll progress", "step enter"],
+      "source_url": "https://raw.githubusercontent.com/russellsamora/scrollama/master/README.md",
+      "format": "markdown",
+      "read": "查看 onStepEnter、onStepExit 和 onStepProgress 的触发条件。参照官方示例的滚动步骤。",
+      "when": "自读报告须依次解释基准、变化和影响，读者需要按自己的速度来回阅读。",
+      "avoid": "需要读者同时比较时保留完整图并排。演示翻页仍由讲者控制。",
+      "apply": "按章节只改变需要解释的视觉状态。跳读、回滚与减少动态时都能找到完整证据。",
+      "local": ["references/html-motion-playbook.md", "references/motion-catalog.md"]
+    }
+  ]
+}

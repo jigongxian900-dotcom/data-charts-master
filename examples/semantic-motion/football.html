@@ -1,0 +1,350 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>切尔西的夺冠之路</title><style>*{box-sizing:border-box}
+:root{color-scheme:light;font-family:Inter,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;color:var(--ink);background:var(--paper);font-synthesis:none}
+body{margin:0}
+.wrap{width:min(100% - 64px,1024px);margin:0 auto}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(43px,5.8vw,67px);line-height:1.08;letter-spacing:-.052em}
+h2{font-size:clamp(22px,2.6vw,30px);line-height:1.24;letter-spacing:-.025em}
+h3{font-size:17px}
+a{color:inherit;text-underline-offset:4px}
+button,select{font:inherit;cursor:pointer}
+button:focus-visible,select:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+button:disabled{opacity:.5;cursor:default}
+svg{width:100%;display:block;font-family:inherit}
+[hidden]{display:none!important}
+.mast{display:flex;justify-content:space-between;align-items:center;font-size:13px;letter-spacing:.035em;padding:16px 0;font-weight:700;border-bottom:1px solid var(--rule)}
+.mast a{text-decoration:none}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:14px}
+.section-head p{margin-top:6px;color:var(--muted);font-size:14px}
+.table-scroll{overflow:auto;margin-top:15px}
+table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:11px 10px;border-bottom:1px solid var(--rule)}
+th{font-size:12px}
+footer{margin-top:30px;border-top:1px solid var(--rule);padding:15px 0 34px;color:var(--muted);font-size:13px;line-height:1.8}
+.js-control{display:none!important}
+.has-js .js-control{display:revert!important}
+@media(max-width:650px){.wrap{width:calc(100% - 32px)}.section-head{align-items:start;flex-wrap:wrap}th,td{padding:9px 8px}}
+@media print{.wrap{width:100%;max-width:none}.js-control,.mast a{display:none!important}section{break-inside:avoid}body{background:white!important}}
+:root{--paper:#eceee4;--ink:#132923;--muted:#51655a;--rule:#cbd2c4;--accent:#0069de;--che:#175cbd;--psg:#ac3730;--other:#206b4e}
+.hero{background:#112a24;color:#f0f2e7;--rule:#355147;border-bottom:1px solid #7a956c}
+.hero .mast{color:#d8e2c8}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;align-items:center;gap:50px;padding:22px 0 25px}
+.hero h1{font-family:"Microsoft YaHei","PingFang SC",sans-serif;font-size:clamp(43px,5.8vw,67px);font-weight:900}
+.hero p{font-size:15px;line-height:1.65;margin-top:9px;color:#d0dece}
+.final-lock{padding:12px 0 9px 24px;border-left:1px solid #496558;white-space:nowrap}
+.final-date,.stats-note{font:600 12px/1.4 "Segoe UI","Microsoft YaHei",sans-serif;letter-spacing:.1em;color:#bfccb1}
+.final-pair{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px;padding:3px 0 8px}
+.final-pair>span{font-size:22px;font-weight:700}
+.final-pair>span:last-child{text-align:right}
+.final-pair>b{font:720 clamp(58px,8.4vw,96px)/.94 "Segoe UI",sans-serif;letter-spacing:-.085em;color:#d5e9a8;padding-right:5px}
+.final-stats{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #496558;padding-top:9px;gap:9px}
+.final-totals{display:grid;gap:2px}
+.final-totals:last-child{text-align:right}
+.final-totals>b{font-size:12px;color:#b9d6ff}
+.final-totals.psg>b{color:#ffc7b9}
+.final-totals>span{font:700 25px/1 "Segoe UI",sans-serif}
+.final-totals small{font:500 13px "Microsoft YaHei",sans-serif}
+.final-totals i{font:500 17px "Segoe UI",sans-serif;color:#85a093;margin:0 7px}
+.stats-note{font-size:11px;margin-top:7px;letter-spacing:0}
+.bracket-section{padding-top:20px}
+.control-set{flex-shrink:0}
+.control-set label{font-size:13px;color:var(--muted);margin-right:4px}
+.control-set select,.control-set button{height:37px;padding:0 10px;border:1px solid #abbbad;border-radius:4px;color:var(--ink);background:#f7f8f0;font-size:13px;font-weight:700}
+.control-set button{margin-left:6px;background:#18372e;color:#fff;border-color:#18372e;min-width:108px}
+.bracket-scroll{margin-top:15px;background:#e6eade;border:1px solid #c5d0c1;border-radius:7px;overflow:auto}
+.bracket-wrap{padding:10px 6px 2px}
+.base-edge{fill:none;stroke:#8da495;stroke-width:1.65;stroke-linejoin:round}
+.route-edge{fill:none;stroke:var(--other);stroke-width:3.05;opacity:0;stroke-linejoin:round;stroke-linecap:round;pointer-events:none}
+.route-edge.route-che{stroke:var(--che);opacity:1}
+.route-edge.route-psg{stroke:var(--psg);opacity:1}
+.has-js .route-edge{opacity:0}
+.has-js .route-edge.selected{opacity:1}
+.match{cursor:pointer;outline:0!important}
+.match-card{fill:#f8f9f2;stroke:#b8c7bb;stroke-width:1}
+.match:is(:hover,:focus-visible,.picked) .match-card{stroke:#254639;stroke-width:2}
+.final-match .match-card{fill:#244237;stroke:#244237}
+.final-match:is(:hover,:focus-visible,.picked) .match-card{stroke:#315e4b}
+.team-row{fill:#31473e}
+.team-row.losing{fill:#607165}
+.team-name{font-size:13.5px;font-weight:680}
+.goals{font:700 15px "Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+.team-marker{fill:transparent}
+.team-che{fill:var(--che)}.team-psg{fill:var(--psg)}
+.team-che .team-marker{fill:var(--che)}.team-psg .team-marker{fill:var(--psg)}
+.has-js .team-row:not(.selected){fill:#42564a}
+.has-js .team-row:not(.selected) .team-marker{fill:transparent}
+.has-js .team-row.selected:not(.team-che,.team-psg){fill:var(--other)}
+.has-js .team-row.selected:not(.team-che,.team-psg) .team-marker{fill:var(--other)}
+.final-match .team-row,.has-js .final-match .team-row:not(.selected){fill:#e8f1df}
+.final-match .team-che{fill:#bbd9ff}.final-match .team-psg{fill:#ffd2c8}
+.final-match .team-che .team-marker{fill:#8dbdff}.final-match .team-psg .team-marker{fill:#ffa998}
+.match.reached .match-card{stroke:var(--other);stroke-width:2.5}
+.match.reached[data-winner="CHE"] .match-card{stroke:var(--che)}
+.match.reached[data-winner="PSG"] .match-card{stroke:var(--psg)}
+.match.final-match.reached .match-card{stroke:#a6c56e}
+.round-label{font-size:12px;fill:#465b50;font-weight:750;letter-spacing:.08em}
+.extra-time{font-size:9px;fill:#526c55}
+.bracket-foot{min-height:42px;align-items:center;display:flex;justify-content:space-between;gap:12px;color:#405247;font-size:12px}
+.legend{display:flex;gap:16px;flex-wrap:wrap;white-space:nowrap}
+.legend span:before{display:inline-block;content:"";width:16px;height:3px;margin:0 5px 3px 0;border-radius:2px;background:currentColor}
+.che-key{color:var(--che)}.psg-key{color:var(--psg)}.other-key{color:var(--other)}
+#play-status{font-weight:700;text-align:right}
+.route-tip{stroke:#f6f3e8;stroke-width:1.4;fill:#267056;pointer-events:none}
+.route-tip.che{fill:#1664ae}.route-tip.psg{fill:#a94b37}
+.route-section,.log-section{padding-top:20px;border-top:1px solid var(--rule);margin-top:15px}
+.route-details{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:28px;margin-top:15px}
+.route-sheet h3{color:var(--other);margin-bottom:4px}
+.route-sheet>p{color:var(--muted);font-size:13px;margin:4px 0}
+.route-sheet.che h3{color:var(--che)}.route-sheet.psg h3{color:var(--psg)}
+.route-sheet>div{padding:10px 0;display:grid;grid-template-columns:85px 62px 1fr;border-bottom:1px solid var(--rule);align-items:center;font-size:14px}
+.route-sheet>div>span:first-child{color:var(--muted)}
+.route-sheet strong,.number{font-size:17px;font-weight:800}
+.scorebook{margin:20px 0 0}
+.ledger-round{display:grid;grid-template-columns:124px minmax(0,1fr);border-top:1px solid #9eb1a0;padding:13px 0 15px;gap:18px}
+.ledger-round h3{font-size:20px;line-height:1.15;padding-top:13px}
+.ledger-round h3 small{display:block;margin-top:5px;color:var(--muted);font-size:12px;font-weight:550}
+.ledger-round ol{list-style:none;margin:0;padding:0}
+.ledger-match{display:grid;grid-template-columns:76px minmax(0,1fr) 102px minmax(0,1fr);align-items:center;row-gap:4px;padding:14px 12px 14px 0;border-bottom:1px solid var(--rule);line-height:1.2}
+.ledger-match:last-child{border-bottom:0}
+.ledger-match time,.ledger-match time small{font:550 12px/1.2 "Segoe UI","Microsoft YaHei",sans-serif;color:var(--muted);font-variant-numeric:tabular-nums}
+.ledger-match time small{display:block;margin-top:3px;font-size:11px}
+.score-side{display:flex;justify-content:space-between;align-items:center;gap:12px;color:#41574c;font-size:15px;overflow-wrap:anywhere}
+.score-side:nth-child(4){flex-direction:row-reverse;text-align:right}
+.score-side.winner{color:#153a2d;font-weight:760}
+.goal-pips{display:flex;gap:4px;min-height:6px;flex-shrink:0}
+.goal-pips i{width:13px;height:6px;background:#a6b5a7}
+.winner .goal-pips i{background:#36765a}
+.ledger-score{font:740 28px/.98 "Segoe UI",sans-serif;text-align:center;color:#183b2e;white-space:nowrap;font-variant-numeric:tabular-nums;letter-spacing:-.045em}
+.ledger-round:last-child .ledger-match{background:#dce7d5}
+@media(max-width:650px){.ledger-round{grid-template-columns:1fr;gap:4px;padding-top:9px}.ledger-round h3{padding-top:0}.ledger-round h3 small{display:inline;margin-left:8px}.ledger-match{grid-template-columns:36px minmax(0,1fr) 52px minmax(0,1fr);gap:3px;padding-right:0}.score-side{display:grid;gap:6px;font-size:13px;justify-content:start}.score-side:nth-child(2){justify-content:end;justify-items:end;text-align:right}.score-side:nth-child(4){text-align:left}.ledger-score{font-size:23px}.goal-pips i{width:6px}}
+@media(max-width:900px){.bracket-wrap{min-width:880px}.hero-grid{gap:23px}.final-lock{padding-left:14px}}
+@media(max-width:650px){.hero-grid{display:block;padding:16px 0}.hero h1 br{display:none}.final-lock{margin-top:16px;border-left:0;border-top:1px solid #496558;padding:9px 0}.final-pair>b{font-size:58px}.bracket-foot{display:block}.legend{padding:8px 0}.control-set select,.control-set button{height:35px}#play-status{display:block;text-align:left;margin:4px 0 12px}}
+</style></head><body><header class="hero"><div class="wrap">
+  <div class="mast"><span>2025 国际足联俱乐部世界杯</span><a href="#match-log">全部 15 场 ↓</a></div>
+  <div class="hero-grid">
+    <div><h1>切尔西的<br>夺冠之路</h1><p>巴黎前三轮一球未失，决赛丢了三球。</p></div>
+    <div class="final-lock"><span class="final-date">决赛 · 2025/07/13</span>
+      <div class="final-pair"><span>切尔西</span><b>3–0</b><span>巴黎</span></div>
+      <div class="final-stats"><div class="final-totals che"><b>切尔西</b><span>11<small> 进球</small><i>/</i>2<small> 失球</small></span></div><div class="final-totals psg"><b>巴黎圣日耳曼</b><span>10<small> 进球</small><i>/</i>3<small> 失球</small></span></div></div><div class="stats-note">淘汰赛四场累计 · 含决赛</div>
+    </div>
+  </div>
+</div></header>
+<main class="wrap">
+  <section class="bracket-section">
+    <div class="section-head"><h2>淘汰赛对阵</h2>
+      <div class="control-set js-control"><label for="team-select">球队</label><select id="team-select"><option value="BOTH">两支决赛队</option><option value="PAL">帕尔梅拉斯</option><option value="BOT">博塔弗戈</option><option value="BEN">本菲卡</option><option value="CHE">切尔西</option><option value="PSG">巴黎圣日耳曼</option><option value="MIA">迈阿密国际</option><option value="FLA">弗拉门戈</option><option value="BAY">拜仁慕尼黑</option><option value="INT">国际米兰</option><option value="FLU">弗鲁米嫩塞</option><option value="MCI">曼城</option><option value="HIL">利雅得新月</option><option value="RMA">皇家马德里</option><option value="JUV">尤文图斯</option><option value="BVB">多特蒙德</option><option value="MON">蒙特雷</option></select><button id="replay" type="button">▶ 播放晋级</button></div>
+    </div>
+    <div class="bracket-foot"><div class="legend"><span class="che-key">切尔西</span><span class="psg-key">巴黎圣日耳曼</span><span class="other-key">其他所选球队</span></div><span id="play-status" aria-live="polite">7 月 13 日 · 决赛 · 切尔西 3–0 巴黎圣日耳曼</span></div>
+    <div class="bracket-scroll"><div class="bracket-wrap"><svg viewBox="0 0 1014 365" class="bracket" aria-label="淘汰赛对阵图，从两侧沿晋级连线读至中央决赛"><text x="72" y="16" class="round-label" text-anchor="middle">十六强</text><text x="217" y="16" class="round-label" text-anchor="middle">八强</text><text x="362" y="16" class="round-label" text-anchor="middle">半决赛</text><text x="507" y="16" class="round-label" text-anchor="middle">决赛</text><text x="652" y="16" class="round-label" text-anchor="middle">半决赛</text><text x="797" y="16" class="round-label" text-anchor="middle">八强</text><text x="942" y="16" class="round-label" text-anchor="middle">十六强</text><path d="M138 61.5L144.5 61.5L144.5 102L151 102" class="base-edge"/><path d="M138 61.5L144.5 61.5L144.5 102L151 102" pathLength="1" class="route-edge " data-edge="49" data-winner="PAL" data-round="16"/><path d="M138 142.5L144.5 142.5L144.5 102L151 102" class="base-edge"/><path d="M138 142.5L144.5 142.5L144.5 102L151 102" pathLength="1" class="route-edge route-che" data-edge="50" data-winner="CHE" data-round="16"/><path d="M876 61.5L869.5 61.5L869.5 102L863 102" class="base-edge"/><path d="M876 61.5L869.5 61.5L869.5 102L863 102" pathLength="1" class="route-edge route-psg" data-edge="51" data-winner="PSG" data-round="16"/><path d="M876 142.5L869.5 142.5L869.5 102L863 102" class="base-edge"/><path d="M876 142.5L869.5 142.5L869.5 102L863 102" pathLength="1" class="route-edge " data-edge="52" data-winner="BAY" data-round="16"/><path d="M138 242.5L144.5 242.5L144.5 283L151 283" class="base-edge"/><path d="M138 242.5L144.5 242.5L144.5 283L151 283" pathLength="1" class="route-edge " data-edge="53" data-winner="FLU" data-round="16"/><path d="M138 323.5L144.5 323.5L144.5 283L151 283" class="base-edge"/><path d="M138 323.5L144.5 323.5L144.5 283L151 283" pathLength="1" class="route-edge " data-edge="54" data-winner="HIL" data-round="16"/><path d="M876 242.5L869.5 242.5L869.5 283L863 283" class="base-edge"/><path d="M876 242.5L869.5 242.5L869.5 283L863 283" pathLength="1" class="route-edge " data-edge="55" data-winner="RMA" data-round="16"/><path d="M876 323.5L869.5 323.5L869.5 283L863 283" class="base-edge"/><path d="M876 323.5L869.5 323.5L869.5 283L863 283" pathLength="1" class="route-edge " data-edge="56" data-winner="BVB" data-round="16"/><path d="M283 283L289.5 283L289.5 192.5L296 192.5" class="base-edge"/><path d="M283 283L289.5 283L289.5 192.5L296 192.5" pathLength="1" class="route-edge " data-edge="57" data-winner="FLU" data-round="8"/><path d="M283 102L289.5 102L289.5 192.5L296 192.5" class="base-edge"/><path d="M283 102L289.5 102L289.5 192.5L296 192.5" pathLength="1" class="route-edge route-che" data-edge="58" data-winner="CHE" data-round="8"/><path d="M731 102L724.5 102L724.5 192.5L718 192.5" class="base-edge"/><path d="M731 102L724.5 102L724.5 192.5L718 192.5" pathLength="1" class="route-edge route-psg" data-edge="59" data-winner="PSG" data-round="8"/><path d="M731 283L724.5 283L724.5 192.5L718 192.5" class="base-edge"/><path d="M731 283L724.5 283L724.5 192.5L718 192.5" pathLength="1" class="route-edge " data-edge="60" data-winner="RMA" data-round="8"/><path d="M428 192.5L434.5 192.5L434.5 192.5L441 192.5" class="base-edge"/><path d="M428 192.5L434.5 192.5L434.5 192.5L441 192.5" pathLength="1" class="route-edge route-che" data-edge="61" data-winner="CHE" data-round="4"/><path d="M586 192.5L579.5 192.5L579.5 192.5L573 192.5" class="base-edge"/><path d="M586 192.5L579.5 192.5L579.5 192.5L573 192.5" pathLength="1" class="route-edge route-psg" data-edge="62" data-winner="PSG" data-round="4"/><g class="match " data-match="49" data-winner="PAL" tabindex="0" role="button" aria-label="十六强 · 帕尔梅拉斯 1–0 博塔弗戈 · 加时" aria-pressed="false"><title>十六强 · 帕尔梅拉斯 1–0 博塔弗戈 · 加时</title><rect x="6" y="31" width="132" height="61" class="match-card" rx="5"/><g class="team-row winning" data-team="PAL"><rect x="10" y="38" width="3" height="21" class="team-marker" rx="1.5"/><text x="18" y="54" class="team-name" text-anchor="start">帕尔梅拉斯</text><text x="126" y="54" class="goals" text-anchor="end">1</text></g><g class="team-row losing" data-team="BOT"><rect x="10" y="62" width="3" height="21" class="team-marker" rx="1.5"/><text x="18" y="78" class="team-name" text-anchor="start">博塔弗戈</text><text x="126" y="78" class="goals" text-anchor="end">0</text></g><text x="126" y="88" class="extra-time" text-anchor="end">加时</text></g><g class="match " data-match="50" data-winner="CHE" tabindex="0" role="button" aria-label="十六强 · 本菲卡 1–4 切尔西 · 加时" aria-pressed="false"><title>十六强 · 本菲卡 1–4 切尔西 · 加时</title><rect x="6" y="112" width="132" height="61" class="match-card" rx="5"/><g class="team-row losing" data-team="BEN"><rect x="10" y="119" width="3" height="21" class="team-marker" rx="1.5"/><text x="18" y="135" class="team-name" text-anchor="start">本菲卡</text><text x="126" y="135" class="goals" text-anchor="end">1</text></g><g class="team-row winning team-che" data-team="CHE"><rect x="10" y="143" width="3" height="21" class="team-marker" rx="1.5"/><text x="18" y="159" class="team-name" text-anchor="start">切尔西</text><text x="126" y="159" class="goals" text-anchor="end">4</text></g><text x="126" y="169" class="extra-time" text-anchor="end">加时</text></g><g class="match " data-match="51" data-winner="PSG" tabindex="0" role="button" aria-label="十六强 · 巴黎圣日耳曼 4–0 迈阿密国际" aria-pressed="false"><title>十六强 · 巴黎圣日耳曼 4–0 迈阿密国际</title><rect x="876" y="31" width="132" height="61" class="match-card" rx="5"/><g class="team-row winning team-psg" data-team="PSG"><rect x="880" y="38" width="3" height="21" class="team-marker" rx="1.5"/><text x="888" y="54" class="team-name" text-anchor="start">巴黎圣日耳曼</text><text x="996" y="54" class="goals" text-anchor="end">4</text></g><g class="team-row losing" data-team="MIA"><rect x="880" y="62" width="3" height="21" class="team-marker" rx="1.5"/><text x="888" y="78" class="team-name" text-anchor="start">迈阿密国际</text><text x="996" y="78" class="goals" text-anchor="end">0</text></g></g><g class="match " data-match="52" data-winner="BAY" tabindex="0" role="button" aria-label="十六强 · 弗拉门戈 2–4 拜仁慕尼黑" aria-pressed="false"><title>十六强 · 弗拉门戈 2–4 拜仁慕尼黑</title><rect x="876" y="112" width="132" height="61" class="match-card" rx="5"/><g class="team-row losing" data-team="FLA"><rect x="880" y="119" width="3" height="21" class="team-marker" rx="1.5"/><text x="888" y="135" class="team-name" text-anchor="start">弗拉门戈</text><text x="996" y="135" class="goals" text-anchor="end">2</text></g><g class="team-row winning" data-team="BAY"><rect x="880" y="143" width="3" height="21" class="team-marker" rx="1.5"/><text x="888" y="159" class="team-name" text-anchor="start">拜仁慕尼黑</text><text x="996" y="159" class="goals" text-anchor="end">4</text></g></g><g class="match " data-match="53" data-winner="FLU" tabindex="0" role="button" aria-label="十六强 · 国际米兰 0–2 弗鲁米嫩塞" aria-pressed="false"><title>十六强 · 国际米兰 0–2 弗鲁米嫩塞</title><rect x="6" y="212" width="132" height="61" class="match-card" rx="5"/><g class="team-row losing" data-team="INT"><rect x="10" y="219" width="3" height="21" class="team-marker" rx="1.5"/><text x="18" y="235" class="team-name" text-anchor="start">国际米兰</text><text x="126" y="235" class="goals" text-anchor="end">0</text></g><g class="team-row winning" data-team="FLU"><rect x="10" y="243" width="3" height="21" class="team-marker" rx="1.5"/><text x="18" y="259" class="team-name" text-anchor="start">弗鲁米嫩塞</text><text x="126" y="259" class="goals" text-anchor="end">2</text></g></g><g class="match " data-match="54" data-winner="HIL" tabindex="0" role="button" aria-label="十六强 · 曼城 3–4 利雅得新月 · 加时" aria-pressed="false"><title>十六强 · 曼城 3–4 利雅得新月 · 加时</title><rect x="6" y="293" width="132" height="61" class="match-card" rx="5"/><g class="team-row losing" data-team="MCI"><rect x="10" y="300" width="3" height="21" class="team-marker" rx="1.5"/><text x="18" y="316" class="team-name" text-anchor="start">曼城</text><text x="126" y="316" class="goals" text-anchor="end">3</text></g><g class="team-row winning" data-team="HIL"><rect x="10" y="324" width="3" height="21" class="team-marker" rx="1.5"/><text x="18" y="340" class="team-name" text-anchor="start">利雅得新月</text><text x="126" y="340" class="goals" text-anchor="end">4</text></g><text x="126" y="350" class="extra-time" text-anchor="end">加时</text></g><g class="match " data-match="55" data-winner="RMA" tabindex="0" role="button" aria-label="十六强 · 皇家马德里 1–0 尤文图斯" aria-pressed="false"><title>十六强 · 皇家马德里 1–0 尤文图斯</title><rect x="876" y="212" width="132" height="61" class="match-card" rx="5"/><g class="team-row winning" data-team="RMA"><rect x="880" y="219" width="3" height="21" class="team-marker" rx="1.5"/><text x="888" y="235" class="team-name" text-anchor="start">皇家马德里</text><text x="996" y="235" class="goals" text-anchor="end">1</text></g><g class="team-row losing" data-team="JUV"><rect x="880" y="243" width="3" height="21" class="team-marker" rx="1.5"/><text x="888" y="259" class="team-name" text-anchor="start">尤文图斯</text><text x="996" y="259" class="goals" text-anchor="end">0</text></g></g><g class="match " data-match="56" data-winner="BVB" tabindex="0" role="button" aria-label="十六强 · 多特蒙德 2–1 蒙特雷" aria-pressed="false"><title>十六强 · 多特蒙德 2–1 蒙特雷</title><rect x="876" y="293" width="132" height="61" class="match-card" rx="5"/><g class="team-row winning" data-team="BVB"><rect x="880" y="300" width="3" height="21" class="team-marker" rx="1.5"/><text x="888" y="316" class="team-name" text-anchor="start">多特蒙德</text><text x="996" y="316" class="goals" text-anchor="end">2</text></g><g class="team-row losing" data-team="MON"><rect x="880" y="324" width="3" height="21" class="team-marker" rx="1.5"/><text x="888" y="340" class="team-name" text-anchor="start">蒙特雷</text><text x="996" y="340" class="goals" text-anchor="end">1</text></g></g><g class="match " data-match="57" data-winner="FLU" tabindex="0" role="button" aria-label="八强 · 弗鲁米嫩塞 2–1 利雅得新月" aria-pressed="false"><title>八强 · 弗鲁米嫩塞 2–1 利雅得新月</title><rect x="151" y="252.5" width="132" height="61" class="match-card" rx="5"/><g class="team-row winning" data-team="FLU"><rect x="155" y="259.5" width="3" height="21" class="team-marker" rx="1.5"/><text x="163" y="275.5" class="team-name" text-anchor="start">弗鲁米嫩塞</text><text x="271" y="275.5" class="goals" text-anchor="end">2</text></g><g class="team-row losing" data-team="HIL"><rect x="155" y="283.5" width="3" height="21" class="team-marker" rx="1.5"/><text x="163" y="299.5" class="team-name" text-anchor="start">利雅得新月</text><text x="271" y="299.5" class="goals" text-anchor="end">1</text></g></g><g class="match " data-match="58" data-winner="CHE" tabindex="0" role="button" aria-label="八强 · 帕尔梅拉斯 1–2 切尔西" aria-pressed="false"><title>八强 · 帕尔梅拉斯 1–2 切尔西</title><rect x="151" y="71.5" width="132" height="61" class="match-card" rx="5"/><g class="team-row losing" data-team="PAL"><rect x="155" y="78.5" width="3" height="21" class="team-marker" rx="1.5"/><text x="163" y="94.5" class="team-name" text-anchor="start">帕尔梅拉斯</text><text x="271" y="94.5" class="goals" text-anchor="end">1</text></g><g class="team-row winning team-che" data-team="CHE"><rect x="155" y="102.5" width="3" height="21" class="team-marker" rx="1.5"/><text x="163" y="118.5" class="team-name" text-anchor="start">切尔西</text><text x="271" y="118.5" class="goals" text-anchor="end">2</text></g></g><g class="match " data-match="59" data-winner="PSG" tabindex="0" role="button" aria-label="八强 · 巴黎圣日耳曼 2–0 拜仁慕尼黑" aria-pressed="false"><title>八强 · 巴黎圣日耳曼 2–0 拜仁慕尼黑</title><rect x="731" y="71.5" width="132" height="61" class="match-card" rx="5"/><g class="team-row winning team-psg" data-team="PSG"><rect x="735" y="78.5" width="3" height="21" class="team-marker" rx="1.5"/><text x="743" y="94.5" class="team-name" text-anchor="start">巴黎圣日耳曼</text><text x="851" y="94.5" class="goals" text-anchor="end">2</text></g><g class="team-row losing" data-team="BAY"><rect x="735" y="102.5" width="3" height="21" class="team-marker" rx="1.5"/><text x="743" y="118.5" class="team-name" text-anchor="start">拜仁慕尼黑</text><text x="851" y="118.5" class="goals" text-anchor="end">0</text></g></g><g class="match " data-match="60" data-winner="RMA" tabindex="0" role="button" aria-label="八强 · 皇家马德里 3–2 多特蒙德" aria-pressed="false"><title>八强 · 皇家马德里 3–2 多特蒙德</title><rect x="731" y="252.5" width="132" height="61" class="match-card" rx="5"/><g class="team-row winning" data-team="RMA"><rect x="735" y="259.5" width="3" height="21" class="team-marker" rx="1.5"/><text x="743" y="275.5" class="team-name" text-anchor="start">皇家马德里</text><text x="851" y="275.5" class="goals" text-anchor="end">3</text></g><g class="team-row losing" data-team="BVB"><rect x="735" y="283.5" width="3" height="21" class="team-marker" rx="1.5"/><text x="743" y="299.5" class="team-name" text-anchor="start">多特蒙德</text><text x="851" y="299.5" class="goals" text-anchor="end">2</text></g></g><g class="match " data-match="61" data-winner="CHE" tabindex="0" role="button" aria-label="半决赛 · 弗鲁米嫩塞 0–2 切尔西" aria-pressed="false"><title>半决赛 · 弗鲁米嫩塞 0–2 切尔西</title><rect x="296" y="162" width="132" height="61" class="match-card" rx="5"/><g class="team-row losing" data-team="FLU"><rect x="300" y="169" width="3" height="21" class="team-marker" rx="1.5"/><text x="308" y="185" class="team-name" text-anchor="start">弗鲁米嫩塞</text><text x="416" y="185" class="goals" text-anchor="end">0</text></g><g class="team-row winning team-che" data-team="CHE"><rect x="300" y="193" width="3" height="21" class="team-marker" rx="1.5"/><text x="308" y="209" class="team-name" text-anchor="start">切尔西</text><text x="416" y="209" class="goals" text-anchor="end">2</text></g></g><g class="match " data-match="62" data-winner="PSG" tabindex="0" role="button" aria-label="半决赛 · 巴黎圣日耳曼 4–0 皇家马德里" aria-pressed="false"><title>半决赛 · 巴黎圣日耳曼 4–0 皇家马德里</title><rect x="586" y="162" width="132" height="61" class="match-card" rx="5"/><g class="team-row winning team-psg" data-team="PSG"><rect x="590" y="169" width="3" height="21" class="team-marker" rx="1.5"/><text x="598" y="185" class="team-name" text-anchor="start">巴黎圣日耳曼</text><text x="706" y="185" class="goals" text-anchor="end">4</text></g><g class="team-row losing" data-team="RMA"><rect x="590" y="193" width="3" height="21" class="team-marker" rx="1.5"/><text x="598" y="209" class="team-name" text-anchor="start">皇家马德里</text><text x="706" y="209" class="goals" text-anchor="end">0</text></g></g><g class="match final-match picked" data-match="63" data-winner="CHE" tabindex="0" role="button" aria-label="决赛 · 切尔西 3–0 巴黎圣日耳曼" aria-pressed="true"><title>决赛 · 切尔西 3–0 巴黎圣日耳曼</title><rect x="441" y="162" width="132" height="61" class="match-card" rx="5"/><g class="team-row winning team-che" data-team="CHE"><rect x="445" y="169" width="3" height="21" class="team-marker" rx="1.5"/><text x="453" y="185" class="team-name" text-anchor="start">切尔西</text><text x="561" y="185" class="goals" text-anchor="end">3</text></g><g class="team-row losing team-psg" data-team="PSG"><rect x="445" y="193" width="3" height="21" class="team-marker" rx="1.5"/><text x="453" y="209" class="team-name" text-anchor="start">巴黎圣日耳曼</text><text x="561" y="209" class="goals" text-anchor="end">0</text></g></g></svg></div></div>
+  </section>
+  <section class="route-section"><div class="section-head"><div><h2 id="route-heading">两队的淘汰赛比分</h2><p>每组比分左边是本队。</p></div></div><div id="route-details" class="route-details"><article class="route-sheet che"><h3>切尔西</h3><p>决赛前 · 8 进球 / 2 失球</p><div><span>十六强</span><strong>4–1</strong><span>本菲卡 · 加时</span></div><div><span>八强</span><strong>2–1</strong><span>帕尔梅拉斯</span></div><div><span>半决赛</span><strong>2–0</strong><span>弗鲁米嫩塞</span></div><div><span>决赛</span><strong>3–0</strong><span>巴黎圣日耳曼</span></div></article><article class="route-sheet psg"><h3>巴黎圣日耳曼</h3><p>决赛前 · 10 进球 / 0 失球</p><div><span>十六强</span><strong>4–0</strong><span>迈阿密国际</span></div><div><span>八强</span><strong>2–0</strong><span>拜仁慕尼黑</span></div><div><span>半决赛</span><strong>4–0</strong><span>皇家马德里</span></div><div><span>决赛</span><strong>0–3</strong><span>切尔西</span></div></article></div></section>
+  <section class="log-section" id="match-log"><div class="section-head"><div><h2>全部 15 场比分</h2><p>每格 1 球。粗体为获胜队。</p></div></div><div class="scorebook"><section class="ledger-round"><h3>十六强<small>8 场</small></h3><ol><li class="ledger-match" data-ledger-match="49"><time datetime="2025-06-28">06/28 <small>加时</small></time><span class="score-side winner"><span>帕尔梅拉斯</span><span class="goal-pips" aria-hidden="true"><i></i></span></span><strong class="ledger-score">1–0</strong><span class="score-side "><span>博塔弗戈</span><span class="goal-pips" aria-hidden="true"></span></span></li><li class="ledger-match" data-ledger-match="50"><time datetime="2025-06-28">06/28 <small>加时</small></time><span class="score-side "><span>本菲卡</span><span class="goal-pips" aria-hidden="true"><i></i></span></span><strong class="ledger-score">1–4</strong><span class="score-side winner"><span>切尔西</span><span class="goal-pips" aria-hidden="true"><i></i><i></i><i></i><i></i></span></span></li><li class="ledger-match" data-ledger-match="51"><time datetime="2025-06-29">06/29</time><span class="score-side winner"><span>巴黎圣日耳曼</span><span class="goal-pips" aria-hidden="true"><i></i><i></i><i></i><i></i></span></span><strong class="ledger-score">4–0</strong><span class="score-side "><span>迈阿密国际</span><span class="goal-pips" aria-hidden="true"></span></span></li><li class="ledger-match" data-ledger-match="52"><time datetime="2025-06-29">06/29</time><span class="score-side "><span>弗拉门戈</span><span class="goal-pips" aria-hidden="true"><i></i><i></i></span></span><strong class="ledger-score">2–4</strong><span class="score-side winner"><span>拜仁慕尼黑</span><span class="goal-pips" aria-hidden="true"><i></i><i></i><i></i><i></i></span></span></li><li class="ledger-match" data-ledger-match="53"><time datetime="2025-06-30">06/30</time><span class="score-side "><span>国际米兰</span><span class="goal-pips" aria-hidden="true"></span></span><strong class="ledger-score">0–2</strong><span class="score-side winner"><span>弗鲁米嫩塞</span><span class="goal-pips" aria-hidden="true"><i></i><i></i></span></span></li><li class="ledger-match" data-ledger-match="54"><time datetime="2025-06-30">06/30 <small>加时</small></time><span class="score-side "><span>曼城</span><span class="goal-pips" aria-hidden="true"><i></i><i></i><i></i></span></span><strong class="ledger-score">3–4</strong><span class="score-side winner"><span>利雅得新月</span><span class="goal-pips" aria-hidden="true"><i></i><i></i><i></i><i></i></span></span></li><li class="ledger-match" data-ledger-match="55"><time datetime="2025-07-01">07/01</time><span class="score-side winner"><span>皇家马德里</span><span class="goal-pips" aria-hidden="true"><i></i></span></span><strong class="ledger-score">1–0</strong><span class="score-side "><span>尤文图斯</span><span class="goal-pips" aria-hidden="true"></span></span></li><li class="ledger-match" data-ledger-match="56"><time datetime="2025-07-01">07/01</time><span class="score-side winner"><span>多特蒙德</span><span class="goal-pips" aria-hidden="true"><i></i><i></i></span></span><strong class="ledger-score">2–1</strong><span class="score-side "><span>蒙特雷</span><span class="goal-pips" aria-hidden="true"><i></i></span></span></li></ol></section><section class="ledger-round"><h3>八强<small>4 场</small></h3><ol><li class="ledger-match" data-ledger-match="57"><time datetime="2025-07-04">07/04</time><span class="score-side winner"><span>弗鲁米嫩塞</span><span class="goal-pips" aria-hidden="true"><i></i><i></i></span></span><strong class="ledger-score">2–1</strong><span class="score-side "><span>利雅得新月</span><span class="goal-pips" aria-hidden="true"><i></i></span></span></li><li class="ledger-match" data-ledger-match="58"><time datetime="2025-07-04">07/04</time><span class="score-side "><span>帕尔梅拉斯</span><span class="goal-pips" aria-hidden="true"><i></i></span></span><strong class="ledger-score">1–2</strong><span class="score-side winner"><span>切尔西</span><span class="goal-pips" aria-hidden="true"><i></i><i></i></span></span></li><li class="ledger-match" data-ledger-match="59"><time datetime="2025-07-05">07/05</time><span class="score-side winner"><span>巴黎圣日耳曼</span><span class="goal-pips" aria-hidden="true"><i></i><i></i></span></span><strong class="ledger-score">2–0</strong><span class="score-side "><span>拜仁慕尼黑</span><span class="goal-pips" aria-hidden="true"></span></span></li><li class="ledger-match" data-ledger-match="60"><time datetime="2025-07-05">07/05</time><span class="score-side winner"><span>皇家马德里</span><span class="goal-pips" aria-hidden="true"><i></i><i></i><i></i></span></span><strong class="ledger-score">3–2</strong><span class="score-side "><span>多特蒙德</span><span class="goal-pips" aria-hidden="true"><i></i><i></i></span></span></li></ol></section><section class="ledger-round"><h3>半决赛<small>2 场</small></h3><ol><li class="ledger-match" data-ledger-match="61"><time datetime="2025-07-08">07/08</time><span class="score-side "><span>弗鲁米嫩塞</span><span class="goal-pips" aria-hidden="true"></span></span><strong class="ledger-score">0–2</strong><span class="score-side winner"><span>切尔西</span><span class="goal-pips" aria-hidden="true"><i></i><i></i></span></span></li><li class="ledger-match" data-ledger-match="62"><time datetime="2025-07-09">07/09</time><span class="score-side winner"><span>巴黎圣日耳曼</span><span class="goal-pips" aria-hidden="true"><i></i><i></i><i></i><i></i></span></span><strong class="ledger-score">4–0</strong><span class="score-side "><span>皇家马德里</span><span class="goal-pips" aria-hidden="true"></span></span></li></ol></section><section class="ledger-round"><h3>决赛<small>1 场</small></h3><ol><li class="ledger-match" data-ledger-match="63"><time datetime="2025-07-13">07/13</time><span class="score-side winner"><span>切尔西</span><span class="goal-pips" aria-hidden="true"><i></i><i></i><i></i></span></span><strong class="ledger-score">3–0</strong><span class="score-side "><span>巴黎圣日耳曼</span><span class="goal-pips" aria-hidden="true"></span></span></li></ol></section></div></section>
+  <footer><p>淘汰赛全部 15 场，2025 年 6 月 28 日–7 月 13 日（当地日期），比分为比赛最终比分，含加时。</p><a href="https://www.fifa.com/en/tournaments/mens/club-world-cup/usa-2025/articles/knockout-stage-bracket-play-offs-match-schedule">来源 · FIFA 官方赛程与淘汰赛对阵</a></footer>
+</main>
+<script id="source-data" type="application/json">{"competition":"2025 国际足联俱乐部世界杯","scope":"淘汰赛全部 15 场，2025 年 6 月 28 日–7 月 13 日（当地日期），比分为比赛最终比分，含加时。","prompt":"切尔西和巴黎如何走到决赛？从两个决赛队切入，允许读者追完整淘汰路线和比分，说明两队淘汰赛进失球，并让其余球队可查。","source":"https://www.fifa.com/en/tournaments/mens/club-world-cup/usa-2025/articles/knockout-stage-bracket-play-offs-match-schedule","teams":{"PAL":"帕尔梅拉斯","BOT":"博塔弗戈","BEN":"本菲卡","CHE":"切尔西","PSG":"巴黎圣日耳曼","MIA":"迈阿密国际","FLA":"弗拉门戈","BAY":"拜仁慕尼黑","INT":"国际米兰","FLU":"弗鲁米嫩塞","MCI":"曼城","HIL":"利雅得新月","RMA":"皇家马德里","JUV":"尤文图斯","BVB":"多特蒙德","MON":"蒙特雷"},"columns":["id","round","date","home","away","homeGoals","awayGoals","extraTime","winnerNextMatch"],"matches":[[49,16,"2025-06-28","PAL","BOT",1,0,true,58],[50,16,"2025-06-28","BEN","CHE",1,4,true,58],[51,16,"2025-06-29","PSG","MIA",4,0,false,59],[52,16,"2025-06-29","FLA","BAY",2,4,false,59],[53,16,"2025-06-30","INT","FLU",0,2,false,57],[54,16,"2025-06-30","MCI","HIL",3,4,true,57],[55,16,"2025-07-01","RMA","JUV",1,0,false,60],[56,16,"2025-07-01","BVB","MON",2,1,false,60],[57,8,"2025-07-04","FLU","HIL",2,1,false,61],[58,8,"2025-07-04","PAL","CHE",1,2,false,61],[59,8,"2025-07-05","PSG","BAY",2,0,false,62],[60,8,"2025-07-05","RMA","BVB",3,2,false,62],[61,4,"2025-07-08","FLU","CHE",0,2,false,63],[62,4,"2025-07-09","PSG","RMA",4,0,false,63],[63,2,"2025-07-13","CHE","PSG",3,0,false,null]]}</script><script>(function(root){
+"use strict";
+
+function create({request, cancel} = {}) {
+  const requestFrame = request ?? (callback => root.requestAnimationFrame(callback));
+  const cancelFrame = cancel ?? (id => root.cancelAnimationFrame(id));
+  let generation = 0;
+  let pending = null;
+  let running = false;
+
+  function stop() {
+    generation++;
+    if (pending !== null) cancelFrame(pending);
+    pending = null;
+    running = false;
+  }
+
+  function start(beats, paint, done = () => {}) {
+    const ends = [];
+    let total = 0;
+    for (const beat of beats) {
+      if (![beat.move, beat.hold].every(time => Number.isFinite(time) && time >= 0) ||
+          beat.move + beat.hold === 0) throw new RangeError("Each beat needs a duration.");
+      total += beat.move + beat.hold;
+      ends.push(total);
+    }
+    if (!ends.length) throw new RangeError("At least one beat is required.");
+    stop();
+    running = true;
+    const id = generation;
+    let origin;
+    function frame(time) {
+      if (id !== generation) return;
+      pending = null;
+      origin ??= time;
+      const elapsed = Math.max(0, time - origin);
+      const index = ends.findIndex(end => elapsed < end);
+      if (index === -1) {
+        running = false;
+        done();
+        return;
+      }
+      const offset = elapsed - (ends[index - 1] || 0);
+      const move = beats[index].move;
+      const progress = move ? Math.min(1, offset / move) : 1;
+      paint({index, progress, arrived: progress === 1});
+      if (id === generation) pending = requestFrame(frame);
+    }
+    pending = requestFrame(frame);
+  }
+
+  return {start, stop, isRunning: () => running};
+}
+
+const api = {create};
+if (typeof module === "object" && module.exports) module.exports = api;
+else root.EvidenceTimeline = api;
+})(globalThis);
+
+(()=>{
+  'use strict';
+  const $=(s)=>document.querySelector(s), all=(s)=>[...document.querySelectorAll(s)];
+  const data=JSON.parse($('#source-data').textContent);
+  const matches=data.matches.map(row=>Object.fromEntries(data.columns.map((c,i)=>[c,row[i]])));
+  const teams=data.teams;
+  const byId=Object.fromEntries(matches.map(m=>[m.id,m]));
+  const rounds={16:'十六强',8:'八强',4:'半决赛',2:'决赛'};
+  const status=$('#play-status'), select=$('#team-select'), button=$('#replay'), details=$('#route-details');
+  const initialDetails=details.innerHTML;
+  const edges=all('[data-edge]'), nodes=all('[data-match]'), markers=all('.team-row');
+  const motion=matchMedia('(prefers-reduced-motion: reduce)');
+  const clock=EvidenceTimeline.create();
+  const finalists=['CHE','PSG'];
+  const bracket=$('.bracket');
+  const space='http://www.w3.org/2000/svg';
+  const movingTip=new Map(edges.map(edge=>{
+    const mark=document.createElementNS(space,'circle');
+    const color=edge.classList.contains('route-che')?'che':edge.classList.contains('route-psg')?'psg':'other';
+    mark.setAttribute('r','3.5');
+    mark.setAttribute('class','route-tip '+color);
+    mark.setAttribute('aria-hidden','true');
+    mark.style.display='none';
+    bracket.append(mark);
+    return [edge,{mark,length:edge.getTotalLength()}];
+  }));
+  let userTouched=false, selectedMatch=63;
+  let activeTeams=finalists;
+  const day=(m)=>Number(m.date.slice(5,7))+' 月 '+Number(m.date.slice(8,10))+' 日';
+  const containsTeam=(m,t)=>m.home===t||m.away===t;
+  const score=(m)=>teams[m.home]+' '+m.homeGoals+'–'+m.awayGoals+' '+teams[m.away];
+  function matchStatus(m){
+    return day(m)+' · '+rounds[m.round]+' · '+score(m)+(m.extraTime?'（加时）':'');
+  }
+  function updateSelection(){
+    for(const marker of markers) marker.classList.toggle('selected',activeTeams.includes(marker.dataset.team));
+    for(const edge of edges) edge.classList.toggle('selected',activeTeams.includes(edge.dataset.winner));
+  }
+  function pick(id){
+    selectedMatch=id;
+    for(const node of nodes){
+      const selected=+node.dataset.match===id;
+      node.classList.toggle('picked',selected);
+      node.setAttribute('aria-pressed',String(selected));
+    }
+    const match=byId[id];
+    status.textContent=matchStatus(match);
+  }
+  function cleanup(){
+    clock.stop();
+    for(const edge of edges){
+      edge.style.removeProperty('stroke-dasharray');
+      edge.style.removeProperty('stroke-dashoffset');
+      movingTip.get(edge).mark.style.display='none';
+    }
+    for(const node of nodes) node.classList.remove('reached');
+    button.textContent='▶ 播放晋级';
+    status.textContent=matchStatus(byId[selectedMatch]);
+  }
+  function routeDetails(){
+    if(select.value==='BOTH'){
+      $('#route-heading').textContent='两队的淘汰赛比分';
+      details.innerHTML=initialDetails;
+      return;
+    }
+    const t=activeTeams[0], games=matches.filter(m=>containsTeam(m,t));
+    const [g,a]=games.reduce(([g,a],m)=>m.home===t?[g+m.homeGoals,a+m.awayGoals]:[g+m.awayGoals,a+m.homeGoals],[0,0]);
+    $('#route-heading').textContent=teams[t]+'的淘汰赛';
+    const sheet=document.createElement('article');
+    sheet.className='route-sheet '+t.toLowerCase();
+    const heading=document.createElement('h3');
+    heading.textContent=games.length+' 场 · '+g+' 进球 / '+a+' 失球';
+    sheet.append(heading);
+    games.forEach(m=>{
+      const home=m.home===t;
+      const row=document.createElement('div');
+      for(const [tag,text] of [['span',rounds[m.round]],['strong',home?m.homeGoals+'–'+m.awayGoals:m.awayGoals+'–'+m.homeGoals],['span',teams[home?m.away:m.home]+(m.extraTime?' · 加时':'')]]){
+        const el=document.createElement(tag);
+        el.textContent=text;
+        row.append(el);
+      }
+      sheet.append(row);
+    });
+    details.replaceChildren(sheet);
+  }
+  function play(){
+    cleanup();
+    const stages=[16,8,4,2].map(round=>matches.filter(m=>m.round===round&&activeTeams.some(t=>containsTeam(m,t)))).filter(group=>group.length);
+    if(motion.matches){
+      pick(stages.at(-1)[0].id);
+      return;
+    }
+    button.textContent='■ 停止播放';
+    const chosen=edges.filter(e=>e.classList.contains('selected'));
+    for(const edge of chosen) edge.style.strokeDasharray='1';
+    const beats=stages.map((_,i)=>({move:i?530:130,hold:i===stages.length-1?1000:720}));
+    let previous='';
+    clock.start(beats,({index,progress,arrived})=>{
+      const current=stages[index], round=current[0].round;
+      for(const edge of chosen){
+        const stageIndex=stages.findIndex(group=>group.some(m=>m.id===+edge.dataset.edge));
+        const amount=stageIndex<index-1?1:stageIndex===index-1?progress:0;
+        edge.style.strokeDashoffset=String(1-amount);
+        const {mark,length}=movingTip.get(edge);
+        const tracing=stageIndex===index-1&&progress>0&&progress<1;
+        mark.style.display=tracing?'':'none';
+        if(tracing){
+          const point=edge.getPointAtLength(length*amount);
+          mark.setAttribute('cx',point.x);
+          mark.setAttribute('cy',point.y);
+        }
+      }
+      const reached=arrived?current.map(m=>m.id):index>0?stages[index-1].map(m=>m.id):[];
+      for(const node of nodes) node.classList.toggle('reached',reached.includes(+node.dataset.match));
+      const next=arrived?rounds[round]+' · '+current.map(score).join(' / '):index===0?'定位十六强对阵':'沿晋级连线读向'+rounds[round];
+      if(next!==previous){status.textContent=next;previous=next;}
+    },()=>{cleanup();pick(stages.at(-1)[0].id);});
+  }
+  document.documentElement.classList.add('has-js');
+  updateSelection();
+  select.addEventListener('change',()=>{
+    userTouched=true;cleanup();
+    activeTeams=select.value==='BOTH'?finalists:[select.value];
+    updateSelection();
+    routeDetails();
+    const last=matches.filter(m=>activeTeams.some(t=>containsTeam(m,t))).at(-1);
+    pick(last.id);
+  });
+  for(const node of nodes){
+    const activate=()=>{userTouched=true;cleanup();pick(+node.dataset.match);};
+    node.addEventListener('click',activate);
+    node.addEventListener('keydown',event=>{
+      if(event.key==='Enter'||event.key===' '){event.preventDefault();activate();}
+    });
+  }
+  button.addEventListener('click',()=>{userTouched=true;if(clock.isRunning())cleanup();else play();});
+  motion.addEventListener('change',cleanup);
+  addEventListener('beforeprint',cleanup);
+  if('IntersectionObserver' in window&&!motion.matches){
+    const observer=new IntersectionObserver(entries=>{
+      if(!entries.some(e=>e.intersectionRatio>=.6))return;
+      observer.disconnect();
+      setTimeout(()=>{if(!userTouched&&!motion.matches)play();},220);
+    },{threshold:.6});
+    observer.observe($('.bracket-scroll'));
+  }
+})();
+</script></body></html>

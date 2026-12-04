@@ -1,0 +1,25 @@
+{
+  "format": "report",
+  "single": true,
+  "palette": "ink-research",
+  "chapter": "美国录制音乐市场",
+  "scope": "实体唱片 · 2023—2024",
+  "title": "美国 CD 年收入增加了 400 万美元",
+  "lead": "按亿美元保留一位小数，两年均为 5.4 亿美元。RIAA 原表显示，2024 年 CD 估算零售收入同比增长 0.7%。",
+  "heroChart": "cd-revenue",
+  "figures": [{
+    "id": "cd-revenue",
+    "kind": "precisionCompare",
+    "title": "CD 估算零售收入",
+    "sourceUnit": "百万美元",
+    "sourceDigits": 1,
+    "displayUnit": "亿美元",
+    "displayPower": 2,
+    "displayDigits": 1,
+    "rounding": "halfAwayFromZero",
+    "data": [["2023", "537.1"], ["2024", "541.1"]]
+  }],
+  "order": [],
+  "provenance": "RIAA《2024 年度收入报告》第 3 页，CD 项，按估算零售价值计，已扣除退货。",
+  "source": "https://www.riaa.com/wp-content/uploads/2025/03/RIAA-2024Year-End-Revenue-Report.pdf#page=3"
+}

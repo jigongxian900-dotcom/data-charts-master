@@ -1,0 +1,39 @@
+{
+  "sales": {
+    "periods": ["第一季度", "第二季度"],
+    "unit": "万元",
+    "rows": [
+      {"name": "直营", "before": 82, "after": 108, "target": 100},
+      {"name": "门店", "before": 92, "after": 88, "target": 80},
+      {"name": "经销", "before": 44, "after": 58, "target": 60},
+      {"name": "企业采购", "before": 47, "after": 52, "target": 45}
+    ]
+  },
+  "expenses": {
+    "periods": ["4 月", "5 月"],
+    "unit": "万元",
+    "start": 120,
+    "changes": [
+      {"name": "运输", "value": 24},
+      {"name": "仓储", "value": 18},
+      {"name": "返利抵扣", "value": -7},
+      {"name": "其他", "value": 3}
+    ]
+  },
+  "mix": {
+    "groups": ["常规件", "疑难件"],
+    "rows": [
+      {"name": "甲站", "passed": [18, 56], "sample": [20, 80]},
+      {"name": "乙站", "passed": [68, 13], "sample": [80, 20]}
+    ]
+  },
+  "orders": {
+    "days": ["6 月 1 日", "6 月 2 日", "6 月 3 日", "6 月 4 日", "6 月 5 日", "6 月 6 日"],
+    "unit": "单",
+    "lanes": [
+      {"name": "北仓", "values": [12, 11, 9, 10, 7, 6]},
+      {"name": "南仓", "values": [10, 8, 9, 6, 4, 2]},
+      {"name": "东仓", "values": [9, 8, 6, 10, 7, 9]}
+    ]
+  }
+}

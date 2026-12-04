@@ -1,0 +1,674 @@
+<!doctype html><html lang="zh-CN" data-theme="linen"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>纽约出港 · 一页简报 · Jee Charts</title><style>@charset "utf-8";
+:root{
+  --paper:#111c25;--surface:#172630;--ink:#f8f0dc;--muted:#b6bac2;--rule:#3f5360;
+  --land:#213440;--land-stroke:#48606b;--accent:#ff9b69;--accent-dark:#ffbb8a;
+  --mark:#a8c6c9;--window:#203945;--opposite:#142029;
+  --title:"Noto Serif SC","Songti SC",SimSun,serif;
+  --body:"Noto Sans SC","Microsoft YaHei",sans-serif;
+  --numeric:"Bahnschrift","Arial",sans-serif;
+}
+[data-theme=blue]{--paper:#edf4f5;--surface:#e2ecef;--ink:#113042;--muted:#496271;--rule:#a3b8bf;--land:#d2e4e9;--land-stroke:#8aa6b2;--accent:#95452c;--accent-dark:#692d19;--mark:#305f72;--window:#dde9ec;--opposite:#f8f4e9}
+[data-theme=maroon]{--paper:#24181c;--surface:#35252b;--ink:#fcf0e9;--muted:#dcc5c8;--rule:#75575f;--land:#402e36;--land-stroke:#82626c;--accent:#ffb480;--accent-dark:#ffd8b0;--mark:#cea6b2;--window:#4a333c;--opposite:#221719}
+[data-theme=linen]{--paper:#f4eddd;--surface:#ece3d1;--ink:#292d2e;--muted:#575747;--rule:#b8ab92;--land:#e7ddc6;--land-stroke:#aea184;--accent:#982f26;--accent-dark:#77271b;--mark:#4d6670;--window:#ead9bc;--opposite:#fff3df}
+*{box-sizing:border-box}
+html{background:var(--paper);color:var(--ink);scroll-behavior:smooth}
+body{margin:0;font:400 16px/1.65 var(--body);background:var(--paper);color:var(--ink)}
+button,select{font:inherit}
+button,a,select,summary{touch-action:manipulation}
+:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+a{color:inherit;text-underline-offset:.25em}
+button{border:1px solid var(--rule);background:transparent;color:var(--ink);padding:6px 11px;cursor:pointer}
+button:hover,button[aria-pressed=true]{border-color:var(--accent);color:var(--accent)}
+h1,h2,h3,p,figure{margin:0}
+.shell{width:min(1456px,calc(100% - 108px));margin:auto}
+.mast{min-height:75px;display:flex;align-items:center;justify-content:space-between;gap:16px;border-bottom:1px solid var(--rule)}
+.mast .brand{font:700 28px/1 var(--numeric);letter-spacing:-.055em;text-decoration:none}
+.mast nav{display:flex;justify-content:flex-end;gap:23px;font-size:.87rem;color:var(--muted)}
+.intro{min-height:min(720px,calc(100vh - 105px));display:grid;grid-template-columns:.77fr 1.23fr;gap:0;align-items:center;padding:30px 0 43px}
+.intro .overline,.section-label{font-size:13px;color:var(--accent);letter-spacing:.10em;font-weight:640}
+.intro h1{font:620 clamp(49px,6.35vw,111px)/1.05 var(--title);letter-spacing:-.065em;margin:24px -60px 31px 0;position:relative;z-index:1}
+.intro h1 span{display:block;white-space:nowrap}
+.deck-head .overline{color:var(--accent)}
+.intro .lead{font-size:clamp(15px,1.45vw,22px);max-width:430px;color:var(--muted);margin-top:12px;line-height:1.73}
+.read-first{display:flex;gap:17px;align-items:baseline;flex-wrap:wrap;margin-top:43px}
+.read-first strong{font:650 clamp(33px,3.1vw,60px)/.9 var(--numeric);letter-spacing:-.07em}
+.read-first .focus{color:var(--accent)}
+.read-first .arrow{color:var(--muted);font-size:18px}
+.intro .range{font-size:.84rem;letter-spacing:.025em;color:var(--muted);margin-top:10px}
+[data-format=rank] .intro{grid-template-columns:.63fr 1.37fr;gap:38px}
+[data-format=rank] .intro h1{font-family:var(--body);font-size:clamp(43px,4.42vw,70px);letter-spacing:-.071em;margin-right:0}
+[data-format=rank] .read-first{border-top:2px solid var(--rule);padding-top:23px;max-width:354px}
+[data-format=matrix] .intro{grid-template-columns:1.05fr 1.11fr;gap:34px}
+[data-format=matrix] .intro h1{font-size:clamp(44px,6.3vw,105px);font-weight:570;border-bottom:1px solid var(--rule);padding-bottom:30px;margin-right:0}
+[data-format=matrix] .front-chart{border:1px solid var(--rule);padding:12px 19px 0}
+.front-chart{min-width:0;position:relative;z-index:2}
+.front-chart figcaption{display:flex;justify-content:space-between;gap:12px;padding:14px 0 0;border-top:1px solid var(--rule);min-height:64px;font-size:14px;color:var(--muted)}
+.front-chart #route-detail{color:var(--ink);flex-shrink:1}
+.controls{position:sticky;top:0;z-index:5;background:var(--paper);border-block:1px solid var(--rule)}
+.controls .shell{min-height:62px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-block:9px}
+.controls .pack{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.controls .tag{font-size:12px;color:var(--muted);margin-right:5px}
+.controls button{font-size:13px}
+.swatch{display:inline-flex;align-items:center;gap:5px}
+.swatch i{width:10px;height:10px;background:var(--sample);display:inline-block}
+.story-section{padding:76px 0 62px;border-bottom:1px solid var(--rule);scroll-margin-top:70px}
+.story-section.split{display:grid;grid-template-columns:.68fr 1.32fr;gap:34px;align-items:center}
+.story-section h2{font:650 clamp(40px,4.2vw,67px)/1.15 var(--title);letter-spacing:-.06em;margin:15px 0 16px}
+.story-section p{color:var(--muted);max-width:49ch}
+.section-stat{display:block;margin-top:40px;font:620 clamp(53px,6.5vw,104px)/1 var(--numeric);letter-spacing:-.09em;color:var(--accent)}
+.section-sub{display:block;margin-top:12px;color:var(--muted);font-size:.91rem}
+.peak-board{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:32px}
+.peak-board div{border-top:1px solid var(--rule);padding:13px 4px 16px}
+.peak-board span{display:block;font-size:13px;color:var(--muted)}
+.peak-board b{display:block;font:600 36px/1.25 var(--numeric);letter-spacing:-.045em}
+.story-section .flow-sheet{max-width:min(100%,1060px);margin:15px auto 0}
+.flow-rows{display:grid;grid-template-columns:repeat(4,1fr);gap:15px;margin-top:5px}
+.flow-rows div{border-top:1px solid var(--rule);padding-top:10px}
+.flow-rows b{display:block;font:620 33px/1.32 var(--numeric)}
+.flow-rows span{color:var(--muted);font-size:14px}
+.source-note{color:var(--muted);padding-block:30px 40px;font-size:14px;max-width:105ch}
+.source-note a{margin-right:14px}
+.atlas-foot{border-top:1px solid var(--rule)}
+.atlas-foot .shell{padding:20px 0 25px;display:flex;justify-content:space-between;color:var(--muted);font-size:13px}
+.viz{display:block;width:100%;height:auto;overflow:visible;font-family:var(--body)}
+.viz text{fill:var(--ink);font-variant-numeric:tabular-nums}
+.viz .micro{font-size:17px;fill:var(--muted);font-weight:620;letter-spacing:.025em}
+.viz .geo{font-size:15px;font-family:var(--numeric);font-weight:690;paint-order:stroke;stroke:var(--paper);stroke-width:4;stroke-linejoin:round}
+.viz .origin{font-size:22px;fill:var(--accent-dark)}
+.viz .lab{font-size:25px;font-weight:700}
+.viz .val{font:630 19px var(--numeric)}
+.viz .ink{fill:var(--mark)}
+.viz .accent{fill:var(--accent)}
+.viz .soft-mark{fill:var(--mark);fill-opacity:.48}
+.viz .land{fill:var(--land);stroke:var(--land-stroke);stroke-width:1}
+.viz .route-end{fill:var(--mark)}
+.viz .origin-halo{fill:var(--accent);fill-opacity:.20;stroke:var(--accent);stroke-width:1.2}
+.viz .airline{fill:none;stroke:var(--mark);stroke-opacity:.23}
+.viz .route-strong .airline{stroke:var(--accent);stroke-opacity:.62}
+.viz .route-item[data-active] .airline,.viz .route-item:focus .airline,.viz .route-item:hover .airline{stroke:var(--accent);stroke-opacity:1}
+.viz .route-item[data-active] .route-end{fill:var(--accent)}
+.viz .route-item,.viz .rank-item{cursor:pointer;outline:none}
+.viz .hit{fill:none;stroke:transparent;stroke-width:16}
+.viz .row-hit{fill:transparent}
+.viz .rank-item:hover .row-hit,.viz .rank-item:focus .row-hit,.viz .rank-item[data-active] .row-hit{fill:var(--window)}
+.viz .hair{stroke:var(--rule);stroke-width:1}
+.viz .curve{fill:none;stroke:var(--accent);stroke-width:4;stroke-linecap:round;stroke-linejoin:round}
+.viz .window{fill:var(--window)}
+.viz .clock-ring{stroke:var(--rule);stroke-width:2;fill:transparent}
+.viz .beam{stroke:var(--mark);stroke-width:6;stroke-linecap:round}
+.viz .beam.warm{stroke:var(--accent);stroke-width:8}
+.viz .circle-title{font:630 61px var(--numeric)}
+.viz .field-val{font:650 14px var(--numeric);fill:var(--paper)}
+.viz .flow-0{fill:var(--mark);opacity:.52}
+.viz .flow-1{fill:var(--mark);opacity:.87}
+.viz .flow-2{fill:var(--accent);opacity:.39}
+.viz .flow-3{fill:var(--accent);opacity:.87}
+.animated .viz .trace,.scene.moving .viz .trace{stroke-dasharray:1;stroke-dashoffset:1;animation:ink-on 1.08s cubic-bezier(.35,.05,.25,1) var(--t,0ms) both}
+.animated .viz .enter,.scene.moving .viz .enter{animation:mark-on .48s ease-out var(--t,0ms) both}
+.animated .viz .bar-in,.scene.moving .viz .bar-in{animation:bar-on .65s cubic-bezier(.19,.74,.24,1) var(--t,0ms) both}
+.animated .viz .column-in,.scene.moving .viz .column-in{animation:col-on .66s cubic-bezier(.19,.74,.24,1) var(--t,0ms) both;transform-box:fill-box}
+.animated .viz .flow-in,.scene.moving .viz .flow-in{animation:flow-on .94s cubic-bezier(.2,.62,.27,1) var(--t,0ms) both}
+@keyframes ink-on{to{stroke-dashoffset:0}}
+@keyframes mark-on{from{opacity:0}to{opacity:1}}
+@keyframes bar-on{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+@keyframes col-on{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0)}}
+@keyframes flow-on{from{clip-path:inset(0 99.9% 0 0)}to{clip-path:inset(0)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.viz *{animation:none!important;transition:none!important}}
+@media(max-width:960px){.shell{width:calc(100% - 48px)}.intro{grid-template-columns:.87fr 1.13fr}.intro h1{margin-right:-30px}.controls .shell{justify-content:flex-start}.story-section.split{grid-template-columns:1fr 1.33fr}}
+@media(max-width:720px){.shell{width:calc(100% - 27px)}.intro,.story-section.split,[data-format] .intro{grid-template-columns:1fr}.intro{padding-top:36px}.intro h1{margin-right:0}.front-chart{margin-top:24px}.story-section{padding-block:35px}.flow-rows{grid-template-columns:1fr 1fr}.controls{position:relative}.mast nav{gap:11px}.source-note{max-width:100%}}
+@page{size:A4 portrait;margin:13mm}.brief-sheet{width:min(1040px,calc(100% - 72px));margin:44px auto 64px;border-top:8px solid var(--ink);padding-top:28px}
+.brief-sheet h1{font:640 clamp(36px,5.2vw,79px)/1.1 var(--title);letter-spacing:-.067em;margin:18px 0 35px}
+.brief-band{display:grid;grid-template-columns:1fr 1fr;border-block:1px solid var(--rule);gap:24px;padding:17px 0 21px}
+.brief-band>div{display:flex;align-items:center;gap:22px}
+.brief-band b{font:640 clamp(37px,6vw,89px)/1 var(--numeric);letter-spacing:-.08em}
+.brief-band>div+div b{color:var(--accent)}
+.brief-band span,.brief-sheet figcaption{color:var(--muted);font-size:14px}
+.brief-sheet figure{margin:28px auto 25px;max-width:890px}
+.brief-sheet figcaption{text-align:right}
+.brief-foot{display:grid;grid-template-columns:1fr 1fr;gap:32px;border-block:1px solid var(--rule);padding-block:18px 22px}
+.brief-foot h2{font:680 clamp(22px,2.1vw,31px)/1.15 var(--title);margin-bottom:12px}
+.brief-foot p{color:var(--muted)}
+.brief-sheet .source-note{font-size:13px}
+.deck{overflow:hidden}
+:root{--sheet:#f0eadc;--sheet-ink:#182932;--sheet-muted:#53616a;--sheet-rule:#b8b0a1;--sheet-mark:#385d67;--sheet-accent:#a33d2b;--sheet-window:#e3dac9}
+[data-theme=blue]{--sheet:#f3f6f5;--sheet-ink:#123343;--sheet-muted:#4a6170;--sheet-rule:#a8bdc0;--sheet-mark:#305f72;--sheet-accent:#934329;--sheet-window:#deeaec}
+[data-theme=maroon]{--sheet:#f2e7e4;--sheet-ink:#3e242d;--sheet-muted:#714e58;--sheet-rule:#b9a2a7;--sheet-mark:#835767;--sheet-accent:#8d3b30;--sheet-window:#e6d4d5}
+[data-theme=linen]{--sheet:#e7ddc9;--sheet-ink:#292d2e;--sheet-muted:#555247;--sheet-rule:#ad9c82;--sheet-mark:#4d6670;--sheet-accent:#982f26;--sheet-window:#dfcfb1}
+.deck .scene{font-family:var(--body);background:var(--paper);color:var(--ink)}
+.deck .scene[data-tone=sheet]{
+  --paper:var(--sheet);--ink:var(--sheet-ink);--muted:var(--sheet-muted);--rule:var(--sheet-rule);
+  --mark:var(--sheet-mark);--accent:var(--sheet-accent);--window:var(--sheet-window);
+}
+.deck-head{position:absolute;z-index:1;top:82px;left:84px;right:84px;pointer-events:none}
+.deck-head .overline{font-size:21px;letter-spacing:.095em;font-weight:650}
+.deck-head h2{font:640 79px/1.1 var(--title);letter-spacing:-.06em;margin:27px 0 21px}
+.deck-description{font-size:26px;color:var(--muted);line-height:1.55;max-width:850px}
+.scene.side .deck-head,.scene.cover .deck-head,.scene.number .deck-head{top:235px;right:auto;width:588px}
+.scene.side .deck-head h2,.scene.number .deck-head h2{font-size:68px}
+.scene.cover .deck-head h2{font-size:103px;margin-bottom:30px}
+.scene.side .deck-description,.scene.cover .deck-description,.scene.number .deck-description{max-width:480px}
+.deck-chart{position:absolute}
+.side .deck-chart,.cover .deck-chart{left:635px;right:56px;top:128px;bottom:107px;display:grid;place-items:center}
+.scene[data-layout="11"] .deck-chart{left:594px;right:64px;top:109px}
+.deck-scope{position:absolute;left:84px;top:596px;display:flex;gap:12px}
+.deck-scope button{font-size:20px;padding:7px 16px}
+.wide .deck-chart{left:278px;right:170px;top:269px;bottom:105px;display:grid;place-items:center}
+.wide .deck-chart .viz{width:auto;max-width:100%;height:100%;max-height:510px}
+.poster .deck-head,.clock-poster .deck-head{top:67px}
+.poster .deck-head h2,.clock-poster .deck-head h2{font-size:70px;margin:15px 0 10px}
+.poster .deck-chart,.clock-poster .deck-chart{left:80px;right:80px;top:265px;bottom:98px}
+.poster .deck-chart .viz,.clock-poster .deck-chart .viz{position:absolute;inset:0;width:100%;height:100%}
+.clock-poster .deck-head{text-align:center}
+.clock-poster .deck-description{margin:0 auto}
+.clock-poster .deck-chart{top:245px}
+.focus-flow .deck-chart{top:267px}
+.focus-flow .deck-head h2{font-size:77px}
+.deck footer{position:absolute;left:84px;right:84px;bottom:33px;display:flex;justify-content:space-between;padding-top:13px;border-top:1px solid var(--rule);color:var(--muted);font-size:16px}
+.deck-row{position:absolute;left:87px;right:86px;top:488px;display:flex;gap:31px}
+.deck-row>div{flex:1 1 0;min-width:0;padding-top:22px;border-top:1px solid var(--rule)}
+.deck-row strong{display:block;margin:25px 0 19px;font:620 117px/.94 var(--numeric);letter-spacing:-.07em}
+.deck-row>div.dominant strong{color:var(--accent)}
+.deck-row span{font-size:25px;color:var(--muted)}
+.deck-number{position:absolute;top:294px;right:86px;width:806px;text-align:right}
+.deck-number strong{color:var(--accent);font:630 235px/.95 var(--numeric);letter-spacing:-.075em}
+.deck-number span{display:block;margin-top:20px;color:var(--muted);font-size:28px}
+.focus-stat{position:absolute;z-index:1;left:84px;top:550px}
+.focus-stat strong{display:block;font:620 118px/.90 var(--numeric);letter-spacing:-.078em;color:var(--accent)}
+.focus-stat span{display:block;margin-top:17px;color:var(--muted);font-size:23px;line-height:1.35}
+.scene.left-stat .deck-head{top:165px;max-width:520px}
+.scene.left-stat .deck-head h2{font-size:59px}
+.scene.left-stat .deck-description{font-size:24px}
+.scene.cover .deck-head{top:151px}
+.scene.cover .focus-stat{top:617px}
+.scene.cover .focus-stat strong{font-size:111px}
+.scene.scope-stat .focus-stat{top:496px}
+.scene.scope-stat .deck-scope{top:674px}
+.scene.top-stat .deck-head{top:70px;right:615px;text-align:left}
+.scene.top-stat .deck-head h2{font-size:61px;margin-top:18px}
+.scene.top-stat .deck-description{font-size:23px;max-width:810px;margin-left:0}
+.scene.top-stat .focus-stat{top:87px;right:84px;left:auto;text-align:right;max-width:510px}
+.scene.top-stat .focus-stat strong{font-size:108px}
+.scene.top-stat .focus-stat span{font-size:21px}
+.scene.top-stat .deck-row{top:459px}
+.scene.top-stat .deck-row strong{font-size:78px;color:var(--ink)}
+.scene.top-stat .deck-row span{font-size:23px}
+.scene.top-stat .deck-chart{top:278px}
+.scene.margin-stat .deck-chart{left:435px}
+.scene.margin-stat .focus-stat{top:419px}
+.scene.margin-stat .focus-stat strong{font-size:172px}
+.viz .clock-focus{fill:var(--accent);font-size:58px;letter-spacing:-.045em}
+.viz .coverage-number{font:620 31px var(--numeric)}
+.viz .coverage-label{font:620 22px var(--body)}
+.viz .coverage-focus{font:660 60px var(--numeric);letter-spacing:-.064em;fill:var(--accent)}
+.scene.closing .deck-number strong{font-size:252px}
+.deck .moving .focus-stat{animation:mark-on .40s ease .32s both}
+.deck .moving .deck-row>div,.deck .moving .deck-number{animation:mark-on .54s ease .18s both}
+.deck .moving .deck-row>div:nth-child(2){animation-delay:.45s}
+.deck .moving .deck-row>div:nth-child(3){animation-delay:.75s}
+.deck .tray{background:var(--paper);color:var(--ink)}
+.deck .tray header{border-color:var(--rule)}
+.deck .gallery button{border-color:var(--rule)}
+.deck .gallery button:hover,.deck .gallery button[aria-current=true]{background:var(--surface)}
+.deck .tray a{color:var(--ink)}
+.viz .day-label,.viz .flow-endpoint{font:650 26px var(--body)}
+.viz .day-value{font:630 61px/.95 var(--numeric);letter-spacing:-.055em}
+.viz .evening-value{fill:var(--accent)}
+.viz .gap-rule{stroke:var(--accent);stroke-width:2.5}
+.viz .clock-value{font:650 18px var(--body);fill:var(--ink)}
+.focus-flow{--recovery:#acd7cf;--new-late:var(--accent)}
+.focus-flow .context-band{fill:var(--mark);opacity:.21}
+.focus-flow .neutral-terminal{fill:var(--mark);opacity:.6}
+.focus-flow .recovery{color:var(--recovery)}
+.focus-flow .new-late{color:var(--new-late)}
+.focus-flow .key-band .band,.focus-flow .flow-pin{fill:currentColor}
+.focus-flow .flow-leader{stroke:currentColor;stroke-width:1.2;opacity:.74}
+.focus-flow .flow-value{font:630 57px/.92 var(--numeric);letter-spacing:-.065em;fill:currentColor}
+.focus-flow .new-late .flow-value{font-size:74px}
+.focus-flow .recovery .flow-value{font-size:47px}
+.viz .gap-value{fill:var(--accent);font-size:71px}
+.focus-flow .flow-copy{font:550 21px var(--body);fill:var(--ink)}
+[data-theme=blue] .focus-flow,[data-theme=linen] .focus-flow{--recovery:#286e63}
+.moving .key-band{transform-box:fill-box;animation:bar-on .68s cubic-bezier(.2,.62,.27,1) var(--path-start) both}
+.moving .key-readout{animation:mark-on .24s ease-out var(--readout-start) both}
+.moving .day-span{transform-box:fill-box;animation:bar-on .76s cubic-bezier(.2,.62,.27,1) var(--beat) both}
+.moving .day-readout{animation:mark-on .24s ease var(--beat) both}
+.moving .gap-reveal{animation:mark-on .35s ease 1.06s both}
+@media(max-width:690px){.brief-sheet{width:calc(100% - 27px);margin-top:25px}.brief-band{gap:10px}.brief-band>div{flex-direction:column;align-items:flex-start}.brief-foot{grid-template-columns:1fr;gap:16px}}
+@media print{
+  body:not(.deck) .mast{display:none}
+  body:not(.deck) .brief-sheet{width:100%;margin:0;padding-top:16pt;border-top-width:4pt}
+  .brief-sheet h1{font-size:31pt;margin-block:12pt 17pt}
+  .brief-band{padding-block:9pt 12pt}
+  .brief-band b{font-size:40pt}
+  .brief-sheet figure{margin-block:16pt 14pt}
+  .brief-foot{gap:18pt;padding-block:10pt}
+  .brief-foot h2{font-size:17pt}
+  .brief-foot p{font-size:10pt}
+  .brief-sheet .source-note{font-size:8.5pt;padding-block:9pt}
+  .brief-sheet a{text-decoration:none}
+  .brief-sheet *{print-color-adjust:exact}
+}
+</style></head><body class=""><header class="mast shell"><a class="brand" href="index.html">Jee Charts</a><nav aria-label="作品形式"><a href="index.html">交互图鉴</a><a href="brief.html">一页简报</a><a href="presentation.html">动态演示 ↗</a></nav></header><main class="brief-sheet"><p class="section-label">纽约出港 · 2013 经营简报</p><h1>晚班延误率，<br>比早班高 24.1 个百分点。</h1><div class="brief-band"><div><b>10.0%</b><span>05–09 时<br>9,688 / 96,787 班</span></div><div><b>34.1%</b><span>17–21 时<br>31,389 / 92,130 班</span></div></div><figure><div data-chart="time" data-scroll-motion></div><figcaption>计划起飞时刻 · 纽约当地时间</figcaption></figure><div class="brief-foot"><section><h2>先复核晚班</h2><p>晚班观察窗记录了 31,389 班起飞延误。以机场、时段和目的地分层对照，先核查 EWR 晚班，再看延误率和受影响班次数是否同时偏高。</p></section><section><h2>到达结果要跟踪</h2><p>14,543 班起飞延误后到达时追回至 15 分钟以内。另有 22,223 班起飞未延误、到达时延误。</p></section></div><div class="source-note"><p>范围是 nycflights13 收录的 2013 年 EWR、JFK、LGA 出港计划记录。以计划起飞的当地小时分组，实际较计划晚 15 分钟及以上记为延误。缺起飞延误的记录单列，流向只使用起飞和到达延误均有记录的航班。航线弧为连接示意，合并观察时从 JFK 位置示意纽约出发。机场坐标来自 OurAirports，底图来自 Natural Earth。报告描述历史样本。</p><p><a href="https://nycflights13.tidyverse.org/reference/flights.html">航班字段</a><a href="https://www.transtats.bts.gov/ONTIME/">美国交通统计局</a><a href="https://ourairports.com/about.html">机场坐标</a><a href="https://www.naturalearthdata.com/about/terms-of-use/">底图许可</a><a href="flight-data.json" download>汇总源数据</a></p></div></main><script id="flight-data" type="application/json">{"year":2013,"origins":["EWR","JFK","LGA"],"stats":{"ALL":[336776,328521,72914,327346,80100,327346],"EWR":[120835,117596,29775,117127,30847,117127],"JFK":[111279,109416,23347,109079,25849,109079],"LGA":[104662,101509,19792,101140,23404,101140]},"hours":{"ALL":[[0,0,0],[1,0,0],[0,0,0],[0,0,0],[0,0,0],[1953,1944,123],[25951,25526,1999],[22821,22532,1936],[27242,26800,3131],[20312,19985,2499],[16708,16418,2362],[16033,15737,2555],[18181,17793,3333],[19956,19527,4355],[21706,21140,5065],[23888,23218,6559],[23002,22162,6493],[24426,23766,7431],[21783,21157,6731],[21441,20580,7322],[16739,16103,5922],[10933,10524,3983],[2639,2561,836],[1061,1048,279]],"EWR":[[0,0,0],[1,0,0],[0,0,0],[0,0,0],[0,0,0],[895,892,64],[11133,10959,1091],[8658,8540,991],[9295,9114,1277],[6084,5993,835],[6680,6571,1062],[4981,4903,823],[7148,6964,1559],[9120,8886,2202],[7034,6818,2045],[8793,8520,2761],[7723,7327,2431],[8700,8402,3103],[7067,6873,2495],[5976,5748,2483],[7028,6777,2777],[4427,4225,1740],[69,61,27],[23,23,9]],"JFK":[[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[750,746,41],[6260,6199,455],[7026,6973,525],[10780,10644,1138],[6468,6414,839],[4660,4634,605],[2997,2950,434],[5031,4987,779],[4251,4219,820],[7836,7698,1622],[8161,7983,2166],[8644,8459,2264],[8722,8561,2276],[7909,7735,2230],[8713,8387,2772],[6223,6081,2046],[3461,3413,1332],[2349,2308,733],[1038,1025,270]],"LGA":[[0,0,0],[0,0,0],[0,0,0],[0,0,0],[0,0,0],[308,306,18],[8558,8368,453],[7137,7019,420],[7167,7042,716],[7760,7578,825],[5368,5213,695],[8055,7884,1298],[6002,5842,995],[6585,6422,1333],[6836,6624,1398],[6934,6715,1632],[6635,6376,1798],[7004,6803,2052],[6807,6549,2006],[6752,6445,2067],[3488,3245,1099],[3045,2886,911],[221,192,76],[0,0,0]]},"calendar":{"ALL":[[27004,26483,5091],[24951,23690,4961],[28834,27973,6416],[28330,27662,6405],[28796,28233,6645],[28243,27234,8016],[29425,28485,8639],[29327,28841,6592],[27574,27122,3908],[28889,28653,4426],[27268,27035,4068],[28135,27110,7747]],"EWR":[[9893,9655,2408],[9107,8608,2060],[10420,10053,2870],[10531,10271,2774],[10592,10343,2898],[10175,9798,3119],[10475,10196,3176],[10359,10182,2452],[9550,9407,1394],[10104,10012,1802],[9707,9626,1570],[9922,9445,3252]],"JFK":[[9161,9061,1539],[8421,8028,1738],[9697,9512,1947],[9218,9034,1913],[9397,9289,2054],[9472,9229,2676],[10023,9812,3194],[9983,9890,2344],[8908,8816,1288],[9143,9108,1194],[8710,8674,1129],[9146,8963,2331]],"LGA":[[7950,7767,1144],[7423,7054,1163],[8717,8408,1599],[8581,8357,1718],[8807,8601,1693],[8596,8207,2221],[8927,8477,2269],[8985,8769,1796],[9116,8899,1226],[9642,9533,1430],[8851,8735,1369],[9067,8702,2164]]},"routes":{"ALL":[["ORD",17283,16642,3807],["ATL",17215,16898,3445],["LAX",16174,16076,2894],["BOS",15508,15049,2769],["MCO",14082,13982,2880],["CLT",14064,13698,2446],["SFO",13331,13230,2798],["FLL",12055,11934,2698],["MIA",11728,11633,1994],["DCA",9705,9157,1910],["DTW",9384,9060,1897],["DFW",8738,8463,1437],["RDU",8163,7796,1802],["TPA",7466,7407,1558],["DEN",7266,7201,1826],["IAH",7198,7103,1367],["MSP",7185,6958,1503],["PBI",6554,6495,1518],["BNA",6333,6104,1596],["LAS",5997,5962,1051],["SJU",5819,5791,1172],["IAD",5700,5391,1408],["BUF",4681,4576,1058],["PHX",4656,4611,911],["CLE",4573,4408,1028],["STL",4339,4168,1117],["MDW",4113,4044,1127],["CVG",3941,3740,1083],["SEA",3923,3904,753],["MSY",3799,3724,897],["RSW",3537,3509,655],["CMH",3524,3338,838],["CHS",2884,2775,701],["PIT",2875,2759,642],["MKE",2802,2718,798],["SAN",2737,2724,572],["JAX",2720,2634,734],["BTV",2589,2513,644],["SLC",2467,2458,460],["RIC",2454,2349,805],["AUS",2439,2418,556],["ROC",2416,2362,620],["PWM",2352,2295,660],["HOU",2115,2090,507],["IND",2077,1991,476],["MCI",2008,1896,611],["MEM",1789,1694,454],["BWI",1781,1696,425],["SYR",1761,1711,447],["PHL",1632,1549,333],["GSO",1606,1500,477],["ORF",1536,1440,427],["DAY",1525,1402,413],["PDX",1354,1348,370],["SRQ",1211,1203,200],["SDF",1157,1117,309],["XNA",1036,1011,165],["MHT",1009,932,326],["BQN",896,891,217],["CAK",864,843,244],["GSP",849,794,275],["OMA",849,822,257],["SNA",825,819,136],["SAV",804,753,213],["GRR",765,735,229],["HNL",707,705,102],["SAT",686,678,207],["LGB",668,664,155],["TYS",631,579,225],["MSN",572,562,190],["DSM",569,528,198],["STT",522,518,56],["BDL",443,412,125],["ALB",439,419,154],["PVD",376,358,131],["BGR",375,360,114],["BUR",371,370,87],["PSE",365,361,79],["OKC",346,327,148],["SJC",329,328,69],["TUL",315,299,135],["OAK",312,311,80],["BHM",297,272,108],["SMF",284,282,94],["AVL",275,263,54],["ACK",265,265,48],["ABQ",254,254,75],["MVY",221,213,39],["EGE",213,208,56],["CRW",138,137,49],["CAE",116,107,53],["ILM",110,108,37],["TVC",101,96,32],["MYR",59,58,17],["CHO",52,46,15],["BZN",36,35,7],["JAC",25,22,11],["PSP",19,18,0],["EYW",17,17,3],["HDN",15,14,5],["MTJ",15,14,4],["SBN",10,10,5],["ANC",8,8,1],["LEX",1,1,0],["LGA",1,0,0]],"EWR":[["ORD",6100,5851,1439],["BOS",5327,5251,1179],["SFO",5127,5092,1293],["CLT",5026,4902,897],["ATL",5022,4891,1124],["MCO",4941,4901,1013],["LAX",4912,4880,1046],["IAH",3973,3932,833],["FLL",3793,3757,884],["DTW",3178,3022,809],["DFW",3148,3040,596],["DEN",2859,2831,811],["PHX",2723,2688,554],["CVG",2673,2527,685],["MIA",2633,2613,552],["STL",2516,2391,770],["MSP",2377,2264,551],["PBI",2351,2336,562],["BNA",2336,2250,607],["TPA",2334,2321,519],["MDW",2043,2000,511],["LAS",2010,1995,386],["SEA",1831,1824,403],["CLE",1754,1732,368],["DCA",1719,1579,555],["RIC",1667,1616,600],["RDU",1482,1420,369],["RSW",1437,1426,212],["CHS",1424,1354,404],["MCI",1356,1282,438],["IND",1301,1245,299],["JAX",1242,1194,403],["IAD",1236,1205,350],["MSY",1155,1128,333],["DAY",1134,1058,364],["SAN",1134,1130,267],["GSO",1120,1049,345],["MKE",1094,1065,366],["SJU",1067,1064,178],["HOU",976,955,278],["BUF",973,937,240],["AUS",968,959,213],["BTV",931,887,282],["MEM",926,853,279],["SDF",894,862,273],["MHT",867,824,286],["SNA",825,819,136],["PWM",770,736,267],["OMA",754,730,223],["GSP",745,696,251],["SAV",736,685,204],["CMH",724,688,182],["GRR",719,694,226],["ORF",584,546,176],["PDX",571,567,172],["PIT",559,533,103],["BWI",545,525,149],["ROC",513,490,190],["BDL",443,412,125],["ALB",439,419,154],["DSM",411,393,153],["PVD",376,358,131],["HNL",365,363,78],["MSN",354,350,114],["SLC",354,352,82],["OKC",346,327,148],["SAT",330,325,93],["TYS",323,314,145],["TUL",315,299,135],["BQN",297,296,120],["XNA",291,286,49],["AVL",265,253,53],["STT",189,188,25],["SYR",157,146,31],["EGE",110,107,19],["CAE",104,95,46],["MYR",56,55,17],["PHL",49,48,15],["BZN",36,35,7],["TVC",24,23,8],["JAC",23,20,11],["HDN",15,14,5],["MTJ",15,14,4],["ANC",8,8,1],["SBN",4,4,1],["LGA",1,0,0]],"JFK":[["LAX",11262,11196,1848],["SFO",8204,8138,1505],["BOS",5898,5786,1207],["MCO",5464,5434,1147],["SJU",4752,4727,994],["FLL",4254,4219,947],["LAS",3987,3967,665],["BUF",3582,3515,791],["MIA",3314,3295,574],["DCA",3270,3091,668],["RDU",3100,2991,723],["TPA",2987,2956,631],["CLT",2870,2827,459],["IAD",2661,2524,635],["ORD",2326,2243,693],["SLC",2113,2106,378],["SEA",2092,2080,350],["PHX",1933,1923,357],["ATL",1930,1925,360],["PBI",1739,1725,449],["ROC",1679,1656,382],["MSY",1633,1596,390],["SAN",1603,1594,305],["AUS",1471,1459,343],["BTV",1364,1349,291],["RSW",1339,1329,285],["SYR",1311,1294,334],["PWM",1304,1286,316],["JAX",1299,1265,300],["PIT",1249,1210,266],["BWI",1221,1156,275],["DTW",1166,1118,296],["MSP",1095,1059,326],["CVG",997,953,346],["PHL",976,902,243],["CHS",960,944,156],["PDX",783,781,198],["ORF",746,699,196],["CMH",742,707,241],["DFW",732,708,185],["BNA",730,696,212],["HOU",714,711,142],["CLE",707,669,178],["DEN",703,699,219],["IND",689,664,170],["LGB",668,664,155],["BQN",599,595,97],["SRQ",474,472,64],["BUR",371,370,87],["PSE",365,361,79],["SAT",356,353,114],["HNL",342,342,24],["STT",333,330,31],["SJC",329,328,69],["OAK",312,311,80],["SMF",284,282,94],["MCI",276,256,89],["IAH",274,272,59],["ACK",265,265,48],["ABQ",254,254,75],["RIC",249,237,64],["MVY",221,213,39],["MKE",183,172,50],["EGE",103,101,37],["SDF",46,43,15],["PSP",19,18,0],["JAC",2,2,0],["BHM",1,1,0],["MEM",1,1,0],["STL",1,1,1]],"LGA":[["ATL",10263,10082,1961],["ORD",8857,8548,1675],["CLT",6168,5969,1090],["MIA",5781,5725,868],["DTW",5040,4920,792],["DFW",4858,4715,656],["DCA",4716,4487,687],["BOS",4283,4012,383],["FLL",4008,3958,867],["MSP",3713,3635,626],["DEN",3704,3671,796],["MCO",3677,3647,720],["RDU",3581,3385,710],["BNA",3267,3158,777],["IAH",2951,2899,475],["PBI",2464,2434,507],["TPA",2145,2130,408],["CLE",2112,2007,482],["MDW",2070,2044,616],["CMH",2058,1943,415],["STL",1822,1776,346],["IAD",1803,1662,423],["MKE",1525,1481,382],["PIT",1067,1016,273],["MSY",1011,1000,174],["CAK",864,843,244],["MEM",862,840,175],["RSW",761,754,158],["XNA",745,725,116],["SRQ",737,731,136],["PHL",607,599,75],["RIC",538,496,141],["CHS",500,477,141],["GSO",486,451,132],["HOU",425,424,87],["DAY",391,344,49],["MCI",376,358,84],["BGR",375,360,114],["TYS",308,265,80],["BHM",296,271,108],["BTV",294,277,71],["SYR",293,271,82],["PWM",278,273,77],["CVG",271,260,52],["ROC",224,216,48],["MSN",218,212,76],["SDF",217,212,21],["ORF",206,195,55],["JAX",179,175,31],["DSM",158,135,45],["MHT",142,108,40],["CRW",138,137,49],["BUF",126,124,27],["ILM",110,108,37],["GSP",104,98,24],["OMA",95,92,34],["IND",87,82,7],["TVC",77,73,24],["SAV",68,68,9],["CHO",52,46,15],["GRR",46,41,3],["EYW",17,17,3],["BWI",15,15,1],["CAE",12,12,7],["AVL",10,10,1],["SBN",6,6,4],["MYR",3,3,0],["LEX",1,1,0]]},"flows":{"ALL":[232703,22223,14543,57877],"EWR":[80520,7060,5760,23787],"JFK":[78143,7727,5087,18122],"LGA":[74040,7436,3696,15968]},"timed":{"ALL":[[96787,9688],[92130,31389]],"EWR":[[35498,4258],[32025,12598]],"JFK":[[30976,2998],[34177,10656]],"LGA":[[30313,2432],[25928,8135]]},"histogram":{"ALL":[3,447,183125,72032,23501,13428,8926,10998,6173,5943,3945],"EWR":[0,99,59201,28521,9426,5526,3676,4555,2641,2409,1542],"JFK":[1,69,61076,24923,7735,4241,2830,3505,1933,1931,1172],"LGA":[2,279,62848,18588,6340,3661,2420,2938,1599,1603,1231]},"edges":[-30,-15,0,15,30,45,60,90,120,180],"airports":{"BZN":["Bozeman Yellowstone International Airport",-111.1537,45.7789],"PWM":["Portland International Jetport",-70.3093,43.6462],"ALB":["Albany International Airport",-73.8017,42.7483],"LEX":["Blue Grass Airport",-84.6067,38.0351],"BWI":["Baltimore/Washington International Thurgood Marshall Airport",-76.6683,39.1754],"BGR":["Bangor International Airport",-68.8267,44.8064],"CLE":["Cleveland Hopkins International Airport",-81.8498,41.4117],"TUL":["Tulsa International Airport",-95.8862,36.1971],"OMA":["Eppley Airfield",-95.8941,41.3032],"BQN":["Rafael Hernández International Airport",-67.1294,18.4949],"MKE":["General Mitchell International Airport",-87.8966,42.9472],"RDU":["Raleigh-Durham International Airport",-78.7873,35.8787],"MIA":["Miami International Airport",-80.2898,25.796],"CLT":["Charlotte Douglas International Airport",-80.9431,35.214],"MCI":["Kansas City International Airport",-94.7139,39.3017],"ILM":["Wilmington International Airport",-77.9051,34.2723],"EYW":["Key West International Airport",-81.7596,24.5561],"PHX":["Phoenix Sky Harbor International Airport",-112.0059,33.4353],"BTV":["Patrick Leahy Burlington International Airport",-73.1533,44.4719],"MHT":["Manchester-Boston Regional Airport",-71.4357,42.9326],"MCO":["Orlando International Airport",-81.309,28.4294],"GRR":["Gerald R. Ford International Airport",-85.5228,42.8808],"MSP":["Minneapolis–Saint Paul International Airport / Wold–Chamberlain Field",-93.2217,44.8801],"SRQ":["Sarasota Bradenton International Airport",-82.5544,27.3946],"SMF":["Sacramento International Airport",-121.591,38.6954],"DSM":["Des Moines International Airport",-93.6567,41.534],"BDL":["Bradley International Airport",-72.688,41.9386],"SAT":["San Antonio International Airport",-98.4698,29.5337],"ORF":["Norfolk International Airport",-76.201,36.8953],"ABQ":["Albuquerque International Sunport",-106.6089,35.04],"DAY":["James M. Cox Dayton International Airport",-84.2194,39.9024],"STT":["Cyril E. King Airport",-64.9773,18.3371],"MDW":["Chicago Midway International Airport",-87.7524,41.786],"GSP":["Greenville-Spartanburg International Airport",-82.2189,34.8957],"EGE":["Eagle County Regional Airport",-106.918,39.6426],"SNA":["John Wayne Orange County International Airport",-117.8693,33.6751],"SDF":["Louisville Muhammad Ali International Airport",-85.7351,38.1706],"JAC":["Jackson Hole Airport",-110.738,43.6073],"MTJ":["Montrose Regional Airport",-107.894,38.5098],"MEM":["Frederick W. Smith International Airport",-89.9763,35.0438],"BUF":["Buffalo Niagara International Airport",-78.7322,42.9405],"BUR":["Hollywood Burbank/Bob Hope Airport",-118.3581,34.2028],"CHO":["Charlottesville Albemarle Airport",-78.4529,38.1386],"IAD":["Washington Dulles International Airport",-77.4558,38.9445],"OKC":["OKC Will Rogers World Airport",-97.5982,35.3934],"BNA":["Nashville International Airport",-86.6782,36.1245],"IAH":["George Bush Intercontinental Airport",-95.3414,29.9844],"PIT":["Pittsburgh International Airport",-80.2329,40.4915],"CMH":["John Glenn Columbus International Airport",-82.8919,39.998],"SAN":["San Diego International Airport",-117.19,32.7336],"SJU":["Luis Munoz Marin International Airport",-66.0018,18.4394],"ROC":["Frederick Douglass Greater Rochester International Airport",-77.6724,43.1189],"PSP":["Palm Springs International Airport",-116.507,33.8297],"MSN":["Dane County Regional Truax Field",-89.3375,43.1399],"PVD":["Rhode Island T. F. Green International Airport",-71.4257,41.725],"SAV":["Savannah Hilton Head International Airport",-81.2,32.1266],"HOU":["William P. Hobby Airport",-95.2768,29.6453],"OAK":["Oakland San Francisco Bay Airport",-122.2212,37.7201],"GSO":["Piedmont Triad International Airport",-79.9373,36.0994],"ATL":["Hartsfield Jackson Atlanta International Airport",-84.4281,33.6367],"DFW":["Dallas Fort Worth International Airport",-97.038,32.8968],"SYR":["Syracuse Hancock International Airport",-76.1063,43.1112],"DEN":["Denver International Airport",-104.6738,39.86],"ACK":["Nantucket Memorial Airport",-70.0602,41.2531],"BOS":["Boston Logan International Airport",-71.0079,42.362],"AUS":["Austin Bergstrom International Airport",-97.662,30.1975],"BHM":["Birmingham-Shuttlesworth International Airport",-86.7507,33.5629],"PDX":["Portland International Airport",-122.598,45.5887],"PSE":["Mercedita International Airport",-66.563,18.0083],"SBN":["South Bend International Airport",-86.3169,41.7083],"HDN":["Yampa Valley Airport",-107.218,40.4812],"SFO":["San Francisco International Airport",-122.3748,37.6198],"MYR":["Myrtle Beach International Airport",-78.9283,33.6797],"PHL":["Philadelphia International Airport",-75.2411,39.8719],"STL":["St. Louis Lambert International Airport",-90.37,38.7487],"RIC":["Richmond International Airport",-77.3197,37.5052],"TYS":["McGhee Tyson Airport",-83.994,35.811],"ANC":["Ted Stevens Anchorage International Airport",-149.9926,61.179],"CAK":["Akron Canton Regional Airport",-81.4422,40.9161],"ORD":["Chicago O'Hare International Airport",-87.9048,41.9786],"CHS":["Charleston International Airport",-80.0382,32.8962],"XNA":["Northwest Arkansas National Airport",-94.3068,36.2819],"LGB":["Long Beach International Airport",-118.1499,33.8165],"HNL":["Daniel K. Inouye International Airport",-157.9257,21.3184],"EWR":["Newark Liberty International Airport",-74.1705,40.6894],"SEA":["Seattle–Tacoma International Airport",-122.3103,47.4479],"TPA":["Tampa International Airport",-82.5332,27.9755],"FLL":["Fort Lauderdale Hollywood International Airport",-80.1527,26.0726],"CAE":["Columbia Metropolitan Airport",-81.123,33.9382],"MSY":["Louis Armstrong New Orleans International Airport",-90.2647,29.9934],"DCA":["Ronald Reagan Washington National Airport",-77.0377,38.8521],"CVG":["Cincinnati Northern Kentucky International Airport",-84.6678,39.0488],"SJC":["Mineta San Jose International Airport",-121.9292,37.3625],"JFK":["John F. Kennedy International Airport",-73.7793,40.6394],"CRW":["Yeager Airport",-81.5932,38.3731],"PBI":["Palm Beach (PBI in 2013)",-80.0956,26.6832],"JAX":["Jacksonville International Airport",-81.6878,30.4925],"IND":["Indianapolis International Airport",-86.2944,39.7173],"RSW":["Southwest Florida International Airport",-81.7528,26.5347],"DTW":["Detroit Metropolitan Wayne County Airport",-83.3538,42.2138],"TVC":["Cherry Capital Airport",-85.5822,44.7414],"MVY":["Martha's Vineyard Airport",-70.6143,41.3931],"LGA":["LaGuardia Airport",-73.8726,40.7772],"SLC":["Salt Lake City International Airport",-111.9799,40.7889],"LAX":["Los Angeles International Airport",-118.408,33.9425],"AVL":["Asheville Regional Airport",-82.5419,35.4355],"LAS":["Harry Reid International Airport",-115.1518,36.0834]},"outlines":[[[-122.84,49],[-120,49],[-117.031,49],[-116.048,49],[-113,49],[-110.05,49],[-107.05,49],[-104.048,49.0],[-100.65,49],[-97.229,49.001],[-95.159,49],[-95.156,49.384],[-94.818,49.389],[-94.64,48.84],[-94.329,48.671],[-93.631,48.609],[-92.61,48.45],[-91.64,48.14],[-90.83,48.27],[-89.6,48.01],[-89.273,48.02],[-88.378,48.303],[-87.44,47.94],[-86.462,47.553],[-85.652,47.22],[-84.876,46.9],[-84.779,46.637],[-84.544,46.539],[-84.605,46.44],[-84.337,46.409],[-84.142,46.512],[-84.092,46.275],[-83.891,46.117],[-83.616,46.117],[-83.47,45.995],[-83.593,45.817],[-82.551,45.348],[-82.338,44.44],[-82.138,43.571],[-82.43,42.98],[-82.9,42.43],[-83.12,42.08],[-83.142,41.976],[-83.03,41.833],[-82.69,41.675],[-82.439,41.675],[-81.278,42.209],[-80.247,42.366],[-78.939,42.864],[-78.92,42.965],[-79.01,43.27],[-79.172,43.466],[-78.72,43.625],[-77.738,43.629],[-76.82,43.629],[-76.5,44.018],[-76.375,44.096],[-75.318,44.816],[-74.867,45.0],[-73.348,45.007],[-71.505,45.008],[-71.405,45.255],[-71.085,45.305],[-70.66,45.46],[-70.305,45.915],[-70.0,46.693],[-69.237,47.448],[-68.905,47.185],[-68.234,47.355],[-67.79,47.066],[-67.791,45.703],[-67.137,45.138],[-66.965,44.81],[-68.033,44.325],[-69.06,43.98],[-70.116,43.684],[-70.645,43.09],[-70.815,42.865],[-70.825,42.335],[-70.495,41.805],[-70.08,41.78],[-70.185,42.145],[-69.885,41.923],[-69.965,41.637],[-70.64,41.475],[-71.12,41.494],[-71.86,41.32],[-72.295,41.27],[-72.876,41.221],[-73.71,40.931],[-72.241,41.119],[-71.945,40.93],[-73.345,40.63],[-73.982,40.628],[-73.952,40.751],[-74.257,40.474],[-73.962,40.428],[-74.178,39.709],[-74.906,38.94],[-74.98,39.196],[-75.2,39.248],[-75.528,39.498],[-75.32,38.96],[-75.072,38.782],[-75.057,38.404],[-75.377,38.016],[-75.94,37.217],[-76.031,37.257],[-75.722,37.937],[-76.233,38.319],[-76.35,39.15],[-76.543,38.718],[-76.329,38.083],[-76.99,38.24],[-76.302,37.918],[-76.259,36.966],[-75.972,36.897],[-75.868,36.551],[-75.727,35.551],[-76.363,34.809],[-77.398,34.512],[-78.055,33.925],[-78.554,33.861],[-79.061,33.494],[-79.204,33.158],[-80.301,32.509],[-80.865,32.033],[-81.336,31.44],[-81.49,30.73],[-81.314,30.036],[-80.98,29.18],[-80.536,28.472],[-80.53,28.04],[-80.057,26.88],[-80.088,26.206],[-80.132,25.817],[-80.381,25.206],[-80.68,25.08],[-81.172,25.201],[-81.33,25.64],[-81.71,25.87],[-82.24,26.73],[-82.705,27.495],[-82.855,27.886],[-82.65,28.55],[-82.93,29.1],[-83.71,29.937],[-84.1,30.09],[-85.109,29.636],[-85.288,29.686],[-85.773,30.153],[-86.4,30.4],[-87.53,30.274],[-88.418,30.385],[-89.18,30.316],[-89.594,30.16],[-89.414,29.894],[-89.43,29.489],[-89.218,29.291],[-89.408,29.16],[-89.779,29.307],[-90.155,29.117],[-90.88,29.149],[-91.627,29.677],[-92.499,29.552],[-93.226,29.784],[-93.848,29.714],[-94.69,29.48],[-95.6,28.739],[-96.594,28.307],[-97.14,27.83],[-97.37,27.38],[-97.38,26.69],[-97.33,26.21],[-97.14,25.87],[-97.53,25.84],[-98.24,26.06],[-99.02,26.37],[-99.3,26.84],[-99.52,27.54],[-100.11,28.11],[-100.456,28.696],[-100.958,29.381],[-101.662,29.779],[-102.48,29.76],[-103.11,28.97],[-103.94,29.27],[-104.457,29.572],[-104.706,30.122],[-105.037,30.644],[-105.632,31.084],[-106.143,31.4],[-106.508,31.755],[-108.24,31.755],[-108.242,31.342],[-109.035,31.342],[-111.024,31.335],[-113.305,32.039],[-114.815,32.525],[-114.721,32.721],[-115.991,32.612],[-117.128,32.535],[-117.296,33.046],[-117.944,33.621],[-118.411,33.741],[-118.52,34.028],[-119.081,34.078],[-119.439,34.348],[-120.368,34.447],[-120.623,34.609],[-120.744,35.157],[-121.715,36.162],[-122.547,37.552],[-122.512,37.783],[-122.953,38.114],[-123.727,38.952],[-123.865,39.767],[-124.398,40.313],[-124.179,41.142],[-124.214,42.0],[-124.533,42.766],[-124.142,43.708],[-124.021,44.616],[-123.899,45.523],[-124.08,46.865],[-124.396,47.72],[-124.687,48.184],[-124.566,48.38],[-123.12,48.04],[-122.587,47.096],[-122.34,47.36],[-122.5,48.18],[-122.84,49]]],"missingDestinations":[],"offMap":{"SJU":5819,"HNL":707,"STT":522,"ANC":8},"sha256":{"flights.csv":"b791a2590c9167aa0bd3cb45af3f64101180878cf088c183eae4011e3a654f42","ourairports.csv":"85b63e21319fcd648d4741872205bbb1c89000d39bb1ded2cf41d8d11c7fe518","countries.json":"6866c877d39cba9c357620878839b336d569f8c662d3cfab4cb1dbe2d39c977f"}}</script><script>(() => {
+  'use strict';
+  const data = JSON.parse(document.querySelector('#flight-data').textContent);
+  const number = new Intl.NumberFormat('zh-CN');
+  const nf = n => number.format(n);
+  const rate = (n,d) => d ? n/d : 0;
+  const pc = (n,d) => (100*rate(n,d)).toFixed(1)+'%';
+  const title = x => String(x).replace(/[&<>"]/g,c=>({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;' }[c]));
+  const label=(x,y,s,cls='lab',anchor='start')=>`<text x="${x}" y="${y}" class="${cls}" text-anchor="${anchor}">${title(s)}</text>`;
+  const line=(a,b,c,d,cls='hair')=>`<line x1="${a}" y1="${b}" x2="${c}" y2="${d}" class="${cls}"/>`;
+  const rect=(x,y,w,h,cls='ink')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" class="${cls}"/>`;
+  const dot=(x,y,r,cls='ink')=>`<circle cx="${x}" cy="${y}" r="${r}" class="${cls}"/>`;
+  const stagger=(body,i=0,cls='enter')=>`<g class="${cls}" style="--t:${(i*42)}ms">${body}</g>`;
+  const svg=(id,w,h,name,body)=>`<svg class="viz" viewBox="0 0 ${w} ${h}" role="${id==='map'||id==='rank'?'group':'img'}" aria-label="${title(name)}">${body}</svg>`;
+  const validScopes=['ALL',...data.origins];
+
+  function map(scope){
+    const rows=data.routes[scope].filter(([code])=>{
+      const loc=data.airports[code];
+      return loc&&loc[1]>=-125&&loc[1]<=-66&&loc[2]>=24&&loc[2]<=50;
+    }).slice(0,26);
+    const proj=pt=>[36+(pt[0]+126)*14.5,76+(50-pt[1])*14.4];
+    const lineData=data.outlines.map(poly=>{
+      return poly.map((xy,i)=>{const [x,y]=proj(xy);return (i?'L':'M')+x.toFixed(2)+' '+y.toFixed(2)}).join('')+'Z';
+    }).join('');
+    const ny = proj(data.airports[scope==='ALL'?'JFK':scope].slice(1));
+    const [ox,oy]=ny;
+    const names={ORD:[-8,-10,'end'],ATL:[-7,24,'end'],BOS:[16,8,'start'],
+      LAX:[-11,25,'start'],SFO:[-12,-13,'start'],MCO:[-10,5,'end'],
+      MIA:[9,19,'start'],CLT:[17,5,'start'],SEA:[-10,-11,'start'],DEN:[-9,22,'end']};
+    const tracks=rows.map(([code,total,known,late],i)=>{
+      const [x,y]=proj(data.airports[code].slice(1)), rank=i<5;
+      const d=`M${ox} ${oy} Q${(x+ox)/2} ${Math.min(y,oy)-Math.min(85,Math.abs(x-ox)*.18)} ${x} ${y}`;
+      const width=Math.sqrt(total/rows[0][1])*4.6;
+      return `<g role="button" tabindex="0" class="route-item ${rank?'route-strong':''}" data-route="${code}" aria-label="${code}，${nf(total)}班，有起飞记录延误率 ${pc(late,known)}"><title>${code} · ${nf(total)} 班 · ${pc(late,known)}</title><path class="airline trace" pathLength="1" style="--t:${i*36}ms" d="${d}" stroke-width="${width}"/><path d="${d}" class="hit"/> ${stagger(dot(x,y,rank?6:3.5,'route-end'),i+10)}${rank||['SFO','MIA','SEA','DEN'].includes(code)?(names[code]?stagger(label(x+names[code][0],y+names[code][1],code,'geo',names[code][2]),i+13):''):''}</g>`;
+    }).join('');
+    return svg('map',950,520,'美国本土目的地航线，按计划班次选择前二十六条。连线示意出发与抵达地点。',
+      `<svg x="0" y="63" width="950" height="450" viewBox="0 63 950 450" overflow="hidden"><path class="land" d="${lineData}"/>${tracks}</svg>`+
+      dot(ox,oy,15,'origin-halo')+dot(ox,oy,6,'accent')+label(ox+4,oy-36,scope==='ALL'?'NYC':scope,'geo origin','middle')+
+      label(38,40,'CONTIGUOUS U.S.','micro')+label(912,493,'线宽 · 按班次平方根','micro','end'));
+  }
+
+  function rank(scope, mode='volume'){
+    const rows=data.routes[scope].filter(r=>r[2]>=500).sort((a,b)=>mode==='risk'?b[3]/b[2]-a[3]/a[2]:b[1]-a[1]).slice(0,9);
+    const get=row=>mode==='risk'?rate(row[3],row[2]):row[1];
+    const max=mode==='risk'?.7:Math.max(...rows.map(get))*1.05;
+    const x=140,w=690;
+    return svg('rank',950,520,mode==='risk'?'起飞延误率最高的目的地':'计划班次最多的目的地',
+      label(42,48,mode==='risk'?'起飞延误率 · 有记录 ≥ 500 班':'计划班次 · 从 0 班起','micro')+
+      rows.map((row,i)=>{
+        const y=91+i*46, width=w*get(row)/max;
+        return `<g role="button" tabindex="0" data-route="${row[0]}" class="rank-item" aria-label="${row[0]} ${nf(row[1])} 班">`+
+          rect(30,y-17,890,40,'row-hit')+label(44,y+11,row[0],'lab')+line(x,y+2,x+w,y+2)+
+          stagger(rect(x,y-6,width,16,i===0?'accent':'ink'),i*2,'bar-in')+
+          label(x+width+12,y+10,mode==='risk'?pc(row[3],row[2]):nf(row[1]),'val')+'</g>';
+      }).join(''));
+  }
+
+  function matrix(scope){
+    const rows=data.routes[scope].slice(0,24);
+    const maximum=rows[0][1];
+    return svg('rank',950,520,'二十四个主要目的地，圆面积对应计划班次。',
+      label(40,45,'圆面积 → 航班量','micro')+
+      rows.map((row,i)=>{
+        const x=95+i%6*151, y=112+Math.floor(i/6)*109, radius=Math.sqrt(row[1]/maximum)*32;
+        return `<g role="button" tabindex="0" data-route="${row[0]}" class="rank-item" aria-label="${row[0]} ${nf(row[1])} 班">`+
+          rect(x-52,y-41,104,92,'row-hit')+stagger(dot(x,y,radius,i<4?'accent':'soft-mark'),i)+
+          label(x,y+52,row[0],'geo','middle')+'</g>';
+      }).join(''));
+  }
+
+  function time(scope,focusPeak=false){
+    const row=data.hours[scope],x=i=>59+(i-5)*43.7,y=v=>330-v*590;
+    const has=i=>i>=5&&i<=22&&row[i][1]>=500;
+    const dataHours=Array.from({length:18},(_,i)=>i+5);
+    const peak=dataHours.filter(has).reduce((best,i)=>rate(row[i][2],row[i][1])>rate(row[best][2],row[best][1])?i:best,5);
+    let track='',started=false;
+    for(const hour of dataHours){
+      if(!has(hour)){started=false;continue}
+      track+=(started?' L':' M')+x(hour)+' '+y(rate(row[hour][2],row[hour][1]));
+      started=true;
+    }
+    return svg('time',900,408,'按计划起飞小时统计延误率，保留至少五百班有记录的小时。',
+      rect(x(17)-15,61,x(21)-x(17)+30,270,'window')+
+      label(x(17),50,'17–21 时段','micro')+line(x(5),330,x(22),330)+
+      [0,.2,.4].map(v=>label(45,y(v)+6,Math.round(v*100)+'%','micro','end')+line(47,y(v),53,y(v))).join('')+
+      `<path d="${track}" class="curve trace" pathLength="1" style="--t:200ms"/>`+
+      dataHours.map((hour,i)=>{
+        const loc=x(hour);
+        const [all,known,late]=row[hour];
+        const labelled=hour===8||hour===(focusPeak?peak:19);
+        return label(loc,365,String(hour).padStart(2,'0'),'micro','middle')+(has(hour)?
+          stagger(dot(loc,y(rate(late,known)),labelled?6:4,hour>=17?'accent':'ink')+
+            (labelled?label(loc,y(rate(late,known))-16,pc(late,known),'val','middle'):''),8+i):'');
+      }).join('')+label(810,394,'纽约当地时间','micro','end'));
+  }
+
+  function histogram(scope){
+    const values=data.histogram[scope], max=Math.max(...values), x=i=>61+i*77;
+    const ranges=['<−30','−30','−15','0','15','30','45','60','90','120','180+'];
+    return svg('distribution',900,400,'实际起飞与计划起飞相差的分钟数分布。区间宽度不同，柱长比班次。',
+      line(40,316,884,316)+values.map((v,i)=>{
+        const h=240*v/max;
+        return stagger(rect(x(i),316-h,51,h,i>=4?'accent':'ink'),i,'column-in')+
+          label(x(i)+25,351,ranges[i],'micro','middle')+
+          (i===2||i===3||i>=4&&i<=6?stagger(label(x(i)+25,300-h,nf(v),'val','middle'),i+7):'');
+      }).join('')+label(884,389,'分钟 · 标签为区间下界，第一档除外','micro','end'));
+  }
+
+  function flow(scope){
+    const v=data.flows[scope], size=v.reduce((a,b)=>a+b,0);
+    const unit=278/size, left=[0,0], right=[0,0];
+    const yA=i=>92+i*unit*(v[0]+v[1])+i*35;
+    const yB=i=>92+i*unit*(v[0]+v[2])+i*35;
+    const paths = v.map((n,i)=>{
+      const a=Math.floor(i/2), b=i%2, h=n*unit, x=222, end=678, y=yA(a)+left[a], z=yB(b)+right[b];
+      left[a]+=h;right[b]+=h;
+      const d=`M${x} ${y} C387 ${y} 513 ${z} ${end} ${z} L${end} ${z+h} C513 ${z+h} 387 ${y+h} ${x} ${y+h}Z`;
+      return stagger(`<path d="${d}" class="flow-${i}"><title>${nf(n)} 班</title></path>`,i*5,'flow-in');
+    }).join('');
+    return svg('flow',900,455,'起飞与到达四种组合：'+v.join('、')+'班。仅含两端均有记录。',
+      label(40,52,'起飞','lab')+label(862,52,'到达','lab','end')+paths+
+      [0,1].map(i=>{
+        const av=v[2*i]+v[2*i+1],bv=v[i]+v[i+2];
+        return rect(206,yA(i),16,av*unit,i?'accent':'ink')+rect(678,yB(i),16,bv*unit,i?'accent':'ink')+
+          label(40,yA(i)+20,i?'延误 ≥15 分':'未延误','micro')+label(40,yA(i)+52,nf(av),'lab')+
+          label(862,yB(i)+20,i?'延误 ≥15 分':'未延误','micro','end')+label(862,yB(i)+52,nf(bv),'lab','end');
+      }).join(''));
+  }
+
+  function flowSpotlight(scope){
+    const counts=data.flows[scope], total=counts.reduce((a,b)=>a+b,0);
+    const first=413,end=987, startY=116, gap=100, unit=217/total;
+    const inputs=[counts[0]+counts[1],counts[2]+counts[3]];
+    const outputs=[counts[0]+counts[2],counts[1]+counts[3]];
+    const nodeY=(i,groups)=>i?startY+groups[0]*unit+gap:startY;
+    const usedLeft=[0,0],usedRight=[0,0];
+    const paths=counts.map((count,i)=>{
+      const a=Math.floor(i/2),b=i%2,h=count*unit;
+      const y=nodeY(a,inputs)+usedLeft[a], z=nodeY(b,outputs)+usedRight[b];
+      usedLeft[a]+=h;
+      usedRight[b]+=h;
+      const step=(x1,y1,x2,y2)=>`C${x1} ${y1} ${x2} ${y2} `;
+      const d=`M${first} ${y} ${step(610,y,790,z)}${end} ${z} L${end} ${z+h} ${step(790,z+h,610,y+h)}${first} ${y+h}Z`;
+      const tone=i===2?'recovery':i===1?'new-late':'context-band';
+      const path=`<path d="${d}" class="band ${tone}"><title>${nf(count)} 班</title></path>`;
+      if(i===0||i===3) return {path,callout:''};
+      const recovered=i===2, textX=recovered?331:1069, anchor=recovered?'end':'start';
+      const endpointX=recovered?first:end, endpointY=(recovered?y:z)+h/2;
+      const css=recovered?'recovery':'new-late';
+      const key=recovered?'recovered':'new-late';
+      const wait=recovered?'870ms':'2210ms';
+      return {
+        path:`<g class="key-band ${css}" data-flow-band="${key}" style="--path-start:${recovered?'170ms':'1510ms'}">${path}</g>`,
+        callout:`<g class="key-readout ${css}" data-flow-readout="${key}" style="--readout-start:${wait}">`+
+          line(textX,endpointY,endpointX,endpointY,'flow-leader')+dot(endpointX,endpointY,4,'flow-pin')+
+          label(textX,endpointY-25,nf(count),'flow-value',anchor)+
+          label(textX,endpointY+33,recovered?'班 · 到达时追回':'班 · 到达时新延误','flow-copy',anchor)+'</g>'
+      };
+    });
+    const edges=label(first,42,'起飞','flow-endpoint','middle')+label(end,42,'到达','flow-endpoint','middle')+
+      [0,1].map(i=>rect(first-10,nodeY(i,inputs),10,inputs[i]*unit,'neutral-terminal')+
+        rect(end,nodeY(i,outputs),10,outputs[i]*unit,'neutral-terminal')).join('')+
+      label(first-14,88,'未延误 '+nf(inputs[0]),'micro','end')+
+      label(end+14,88,'未延误 '+nf(outputs[0]),'micro')+
+      label(first-14,460,'延误 '+nf(inputs[1]),'micro','end')+
+      label(end+14,460,'延误 '+nf(outputs[1]),'micro');
+    return svg('flow-spotlight',1400,490,'在 '+nf(total)+' 班起飞到达均有记录的航班中，'+
+      nf(counts[2])+' 班起飞延误到达未延误，'+nf(counts[1])+' 班起飞未延误到达延误。',
+      edges+[paths[0],paths[3],paths[2],paths[1]].map(x=>x.path).join('')+paths.map(x=>x.callout).join(''));
+  }
+
+  function months(scope){
+    const values=data.calendar[scope], max=Math.max(...values.map(v=>v[0]));
+    return svg('months',900,395,'每月计划班次与已确认起飞延误班次。',
+      line(42,324,879,324)+values.map(([all,,late],i)=>{
+        const x=52+i*70, h=239*all/max, a=239*late/max;
+        return stagger(rect(x,324-h,44,h,'soft-mark')+rect(x,324-a,44,a,'accent'),i,'column-in')+
+          label(x+22,356,i+1+'月','micro','middle');
+      }).join('')+label(55,48,'总班次','micro')+dot(131,42,4,'soft-mark')+
+      label(156,48,'已确认延误','micro')+dot(260,42,4,'accent'));
+  }
+  function clock(scope,editorial=false){
+    const hours=data.hours[scope], cx=454,cy=280,base=98;
+    const point=(hour,radius)=>{
+      const theta=hour*Math.PI/12-Math.PI/2;
+      return [cx+Math.cos(theta)*radius,cy+Math.sin(theta)*radius];
+    };
+    const labels=[0,3,6,9,12,15,18,21].map(hour=>label(...point(hour,239),String(hour).padStart(2,'0'),'micro','middle')).join('');
+    const marks=hours.map(([,known,late],hour)=>{
+      const okay=known>=500,hot=hour>=17&&hour<=21;
+      const x1=point(hour,base),x2=point(hour,base+(okay?rate(late,known)*272:0));
+      const example=(hour===8||(hour===19&&!editorial)) && okay;
+      const readout=example?label(x2[0]+(hour===8?41:-24),x2[1]+8,String(hour).padStart(2,'0')+' 时 · '+pc(late,known),'clock-value',hour===8?'start':'end'):'';
+      return okay?`<line x1="${x1[0]}" y1="${x1[1]}" x2="${x2[0]}" y2="${x2[1]}" pathLength="1" class="beam trace ${hot?'warm':''}" style="--t:${hour*33}ms"/>`+
+        stagger(dot(...x2,hot?5:4,hot?'accent':'ink')+readout,26+Math.ceil(hour*33/42)):
+        label(...point(hour,base+12),'·','micro','middle');
+    }).join('');
+    return svg('clock',900,540,'24小时起飞延误率钟图。从内环起算，射线长度对应起飞延误率。',
+      dot(cx,cy,base,'clock-ring')+labels+marks+
+      (editorial?stagger(label(cx,cy+7,pc(hours[19][2],hours[19][1]),'circle-title clock-focus','middle')+
+        label(cx,cy+42,'19 时 · NYC','micro','middle'),41):
+        label(cx,cy-8,scope==='ALL'?'NYC':scope,'circle-title','middle')+label(cx,cy+31,'时刻风险','micro','middle'))+
+      label(850,486,'长短 · 延误率','micro','end')+
+      label(850,515,'点 · 有记录不足 500 班','micro','end'));
+  }
+  function scatter(scope){
+    const rows=data.routes[scope].filter(r=>r[2]>=500), max=Math.max(...rows.map(r=>r[1]));
+    const x=n=>71+n/max*744,y=r=>335-r*555;
+    const tracked=rows.slice().sort((a,b)=>b[3]-a[3]).slice(0,3).map(r=>r[0]);
+    const high=rows.slice().sort((a,b)=>b[3]/b[2]-a[3]/a[2])[0][0];
+    return svg('scatter',900,420,'横轴计划班次，纵轴起飞延误率，至少五百班有记录。',
+      line(71,335,841,335)+line(71,53,71,335)+
+      [0,.2,.4].map(r=>label(63,y(r)+6,Math.round(r*100)+'%','micro','end')+line(68,y(r),79,y(r))).join('')+
+      label(820,389,'计划班次 →','micro','end')+label(73,34,'起飞延误率','micro')+
+      rows.map((r,i)=>{
+        const hot=tracked.includes(r[0])||high===r[0],X=x(r[1]),Y=y(rate(r[3],r[2]));
+        return stagger(`<g><title>${r[0]} · ${nf(r[1])} 班 · ${pc(r[3],r[2])} · ${nf(r[3])} 班延误</title>`+
+          dot(X,Y,hot?7:4.5,hot?'accent':'soft-mark')+(hot?label(X-10,Y+(tracked.indexOf(r[0])===0?-8:18),r[0],'geo','end'):'')+'</g>',Math.min(22,i));
+      }).join(''));
+  }
+  function hourField(){
+    const x=j=>205+j*132;
+    const endpoints=data.origins.map((o,i)=>{
+      const y=134+i*93;
+      return label(36,y+11,o,'lab')+Array.from({length:5},(_,j)=>{
+        const [,total,late]=data.hours[o][17+j];
+        const p=rate(late,total), tone=o==='EWR'?'accent':'ink';
+        const radius=Math.sqrt(p/.5)*35;
+        return stagger(dot(x(j),y,radius,tone)+label(x(j),y+6,pc(late,total),'field-val','middle'),i*6+j*2);
+      }).join('');
+    }).join('');
+    return svg('hour-field',900,435,'三个机场从17时到21时的起飞延误率。',
+      Array.from({length:5},(_,j)=>label(x(j),60,17+j+' 时','micro','middle')).join('')+
+      endpoints+label(738,397,'圆面积 · 有记录航班起飞延误率','micro','end'));
+  }
+
+  function dayPart(scope){
+    const [morning,evening]=data.timed[scope];
+    const start=246, width=1004, x=v=>start+width*v/.5;
+    const scale=Array.from({length:6},(_,i)=>{
+      const X=x(i/10);
+      return line(X,415,X,426)+label(X,453,i*10+'%','micro','middle');
+    }).join('');
+    const rows=[morning,evening].map(([known,delayed],i)=>{
+      const y=139+i*158, end=x(rate(delayed,known));
+      return label(69,y-11,i?'17–21 时':'05–09 时','day-label')+
+        label(69,y+23,nf(delayed)+' / '+nf(known)+' 班','micro')+
+        line(start,y,1250,y,'hair')+
+        '<g class="day-span" style="--beat:'+(i?'950ms':'150ms')+'">'+rect(start,y-10,end-start,20,i?'accent':'ink')+'</g>'+
+        '<g class="day-readout" style="--beat:'+(i?'1740ms':'930ms')+'">'+
+        dot(end,y,9,i?'accent':'ink')+label(end+20,y+16,pc(delayed,known),i?'day-value evening-value':'day-value')+'</g>';
+    }).join('');
+    return svg('day-part',1400,490,'早班 '+pc(morning[1],morning[0])+'，晚班 '+pc(evening[1],evening[0]),
+      rows+scale+line(start,415,1250,415));
+  }
+
+  function arrivalGap(scope){
+    const c=data.flows[scope], gap=c[1]-c[2], rows=[c[2],c[1]];
+    const start=350, width=823, limit=Math.max(...rows)*1.16, x=v=>start+v/limit*width;
+    return svg('arrival-gap',1400,495,'到达新延误比追回多 '+nf(gap)+' 班。',
+      rows.map((value,i)=>{
+        const y=135+i*131, end=x(value);
+        return label(80,y+6,i?'新延误':'追回','day-label')+
+          line(start,y,1174,y)+stagger(rect(start,y-10,end-start,20,i?'accent':'ink'),i*9,'bar-in')+
+          label(end+29,y+16,nf(value),'day-value');
+      }).join('')+
+      '<g class="gap-reveal">' + line(x(rows[0]),343,x(rows[0]),376)+line(x(rows[0]),376,x(rows[1]),376,'gap-rule')+
+      line(x(rows[1]),343,x(rows[1]),376)+label((x(rows[1])+x(rows[0]))/2,443,'+'+nf(gap),'day-value gap-value','middle')+
+      label((x(rows[1])+x(rows[0]))/2,478,'班 · 到达净增','micro','middle')+'</g>');
+  }
+  function sampleCoverage(scope){
+    const [all,dep,,, ,matched]=data.stats[scope];
+    const stages=[[all,'计划记录'],[dep,'有起飞延误记录'],[matched,'起飞与到达均有延误记录']];
+    const start=366,maxWidth=750;
+    return svg('coverage',1400,480,'样本逐级对齐，计划 '+nf(all)+'，有起飞延误记录 '+nf(dep)+'，起飞和到达都有 '+nf(matched)+'。',
+      stages.map(([value,name],i)=>{
+        const y=94+i*128, width=maxWidth*value/all, main=i===2;
+        return label(30,y+8,name,'coverage-label')+line(start,y,start+maxWidth,y)+
+          stagger(rect(start,y-(main?13:7),width,main?26:14,main?'accent':'ink'),i*12,'bar-in')+
+          stagger(label(start+maxWidth+19,y+11,nf(value),main?'coverage-focus':'coverage-number'),19+i*12);
+      }).join('')+
+      label(start,447,'0 班','micro')+label(start+maxWidth,447,'共同上限：计划记录总数','micro','end'));
+  }
+  const clockEditorial=scope=>clock(scope,true);
+  const timeEditorial=scope=>time(scope,true);
+  window.FlightAtlas={data,nf,pc,rate,validScopes,map,rank,matrix,time,timeEditorial,histogram,flow,flowSpotlight,months,clock,clockEditorial,scatter,hourField,dayPart,arrivalGap,sampleCoverage};
+})();
+</script><script>(() => {
+  const atlas=window.FlightAtlas, data=atlas.data;
+  const root=document.documentElement;
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  const all=(selector,parent=document)=>Array.from(parent.querySelectorAll(selector));
+  const modes={map:(s)=>atlas.map(s),rank:(s)=>atlas.rank(s),matrix:(s)=>atlas.matrix(s),risk:(s)=>atlas.rank(s,'risk')};
+  const themeNames={night:'夜航',blue:'海图',maroon:'酒红',linen:'暖纸'};
+  let scope='ALL',type='map',route='';
+  function animate(element){
+    element.classList.remove('animated');
+    if(reduced.matches) return;
+    void element.offsetWidth;
+    element.classList.add('animated');
+  }
+  function observedAnimation(){
+    if(!('IntersectionObserver' in window)) return;
+    const observer=new IntersectionObserver(entries=>{
+      for(const entry of entries){
+        if(entry.isIntersecting){animate(entry.target);observer.unobserve(entry.target)}
+      }
+    },{threshold:.25});
+    all('[data-scroll-motion]').forEach(element=>observer.observe(element));
+  }
+  function setTheme(value){
+    if(!Object.hasOwn(themeNames,value)) return;
+    root.dataset.theme=value;
+    for(const el of all('[data-palette]'))el.setAttribute('aria-pressed',String(el.dataset.palette===value));
+    for(const el of all('[data-cycle-theme]'))el.textContent='配色 · '+themeNames[value];
+    const stage=document.querySelector('.stage > .scene:not([hidden])');
+    if(stage)stage.closest('.viewport').style.setProperty('--stage-surround',getComputedStyle(stage).backgroundColor);
+  }
+  function markRoute(value=''){
+    route=value;
+    const details=document.querySelector('#route-detail');
+    if(!details) return;
+    const row=data.routes[scope].find(item=>item[0]===route);
+    details.textContent=row
+      ? route+' · '+atlas.nf(row[1])+' 班 · 起飞延误率 '+atlas.pc(row[3],row[2])+'（有记录 '+atlas.nf(row[2])+' 班）'
+      : '选一条航线，查看该目的地的读数。';
+    all('[data-route]').forEach(element=>{
+      element.toggleAttribute('data-active',element.dataset.route===route);
+      element.setAttribute('aria-pressed',String(element.dataset.route===route));
+    });
+  }
+  function readouts(){
+    const [early,late]=data.timed[scope];
+    const values={
+      early:atlas.pc(early[1],early[0]), late:atlas.pc(late[1],late[0]),
+      gap:((late[1]/late[0]-early[1]/early[0])*100).toFixed(1),
+      n:atlas.nf(data.stats[scope][0]), departure:atlas.pc(data.stats[scope][2],data.stats[scope][1]),
+      paired:atlas.nf(data.stats[scope][5]),recover:atlas.nf(data.flows[scope][2]),newlate:atlas.nf(data.flows[scope][1]),
+      f0:atlas.nf(data.flows[scope][0]),f1:atlas.nf(data.flows[scope][1]),f2:atlas.nf(data.flows[scope][2]),f3:atlas.nf(data.flows[scope][3])
+    };
+    for(const node of all('[data-value]'))if(Object.hasOwn(values,node.dataset.value))node.textContent=values[node.dataset.value];
+  }
+  function displayMain(filtered){
+    const host=document.querySelector('#front-viz');
+    if(!host)return;
+    root.dataset.format=type;
+    host.innerHTML=modes[type](scope);
+    const caption=document.querySelector('#style-caption');
+    caption.textContent={map:'按计划班次选美国本土前 26 个目的地。弧线为示意路线。',
+      rank:'前 9 个主要目的地 · 共零基线',
+      matrix:'前 24 个目的地 · 圆面积对应计划班次'}[type];
+    const candidate=all('[data-route]',host).find(el=>el.dataset.route===route);
+    const fallback=host.querySelector('[data-route]');
+    markRoute(candidate?route:fallback?.dataset.route);
+    if(filtered)animate(host);
+  }
+  function renderScoped(filtered=false){
+    displayMain(filtered);
+    for(const element of all('[data-chart]')){
+      const key=element.dataset.chart;
+      element.innerHTML=modes[key]?modes[key](scope):atlas[key](scope);
+      if(filtered&&element.getBoundingClientRect().top<innerHeight)animate(element);
+    }
+    readouts();
+  }
+  function composeSlides(){
+    for(const host of all('.stage [data-deck-chart]')){
+      const [kind, origin='ALL']=host.dataset.deckChart.split(':');
+      host.innerHTML=modes[kind]?modes[kind](origin):atlas[kind](origin);
+      for(const target of all('[data-route]',host)){
+        target.removeAttribute('tabindex');
+        target.removeAttribute('role');
+      }
+    }
+  }
+  document.addEventListener('click',event=>{
+    const el=event.target.closest('[data-route],button');
+    if(!el)return;
+    if(el.dataset.route&&el.closest('#front-viz'))markRoute(el.dataset.route);
+    if(el.dataset.scope&&atlas.validScopes.includes(el.dataset.scope)){
+      scope=el.dataset.scope;
+      all('[data-scope]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.scope===scope)));
+      renderScoped(true);
+    }
+    if(el.dataset.format&&['map','rank','matrix'].includes(el.dataset.format)){
+      type=el.dataset.format;
+      all('[data-format]').forEach(button=>button.setAttribute('aria-pressed',String(button.dataset.format===type)));
+      displayMain(true);
+    }
+    if(el.dataset.palette)setTheme(el.dataset.palette);
+    if(el.dataset.deckScope&&data.origins.includes(el.dataset.deckScope)){
+      const scene=el.closest('.scene');
+      const selected=el.dataset.deckScope;
+      const host=scene.querySelector('.deck-chart');
+      host.innerHTML=atlas.clock(selected);
+      const [known,delayed]=data.timed[selected][1];
+      scene.querySelector('[data-deck-hour-note]').textContent=selected+' 晚班共 '+atlas.nf(delayed)+' 班起飞延误。';
+      scene.querySelector('[data-focal]').textContent=atlas.pc(delayed,known);
+      scene.querySelector('[data-focal-caption]').textContent=selected+' · 晚班起飞延误率';
+      all('[data-deck-scope]',scene).forEach(button=>button.setAttribute('aria-pressed',String(button===el)));
+      animate(host);
+    }
+    if(el.hasAttribute('data-cycle-theme')){
+      const themes=Object.keys(themeNames),index=themes.indexOf(root.dataset.theme);
+      setTheme(themes[(index+1)%themes.length]);
+    }
+    if(el.hasAttribute('data-replay-atlas')){
+      animate(document.querySelector('#front-viz'));
+      const visible=all('[data-scroll-motion]').filter(node=>{const box=node.getBoundingClientRect();return box.bottom>0&&box.top<innerHeight});
+      visible.forEach(animate);
+    }
+  });
+  document.addEventListener('keydown',event=>{
+    if(!['Enter',' '].includes(event.key))return;
+    const el=event.target.closest('#front-viz [data-route]');
+    if(el){event.preventDefault();markRoute(el.dataset.route)}
+  });
+  renderScoped();
+  composeSlides();
+  setTheme(root.dataset.theme);
+  observedAnimation();
+})();
+</script></body></html>

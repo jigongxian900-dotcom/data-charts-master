@@ -1,0 +1,112 @@
+{
+  "readingTask": "compare",
+  "reportStyle": "signal",
+  "palette": "print-red",
+  "chapter": "任天堂 · 全球出货",
+  "title": "Switch 2 占硬件出货超八成，旧机仍占软件近四分之三",
+  "lead": "截至 2026 年 3 月的财年，Switch 2 占两代硬件出货的 83.94%，占两代软件出货的 26.24%。",
+  "heroChart": "share",
+  "figures": [
+    {
+      "id": "share",
+      "kind": "periodShares",
+      "title": "同一代主机在两种出货里的份额",
+      "labels": [
+        "硬件出货",
+        "软件出货"
+      ],
+      "units": [
+        "万台",
+        "万份"
+      ],
+      "focus": "Nintendo Switch 2",
+      "totals": [
+        2366,
+        18562
+      ],
+      "referenceTotals": {
+        "label": "上一财年合计",
+        "values": [
+          1080,
+          15541
+        ]
+      },
+      "data": [
+        [
+          "Nintendo Switch",
+          380,
+          13691
+        ],
+        [
+          "Nintendo Switch 2",
+          1986,
+          4871
+        ]
+      ],
+      "readingFocus": "exact",
+      "form": "auto"
+    },
+    {
+      "id": "generations",
+      "kind": "views",
+      "title": "两代平台各出货多少",
+      "control": "出货类型",
+      "views": [
+        [
+          "硬件",
+          {
+            "kind": "years",
+            "unit": "万台",
+            "data": [
+              [
+                "Nintendo Switch",
+                380
+              ],
+              [
+                "Nintendo Switch 2",
+                1986
+              ]
+            ]
+          }
+        ],
+        [
+          "软件",
+          {
+            "kind": "years",
+            "unit": "万份",
+            "data": [
+              [
+                "Nintendo Switch",
+                13691
+              ],
+              [
+                "Nintendo Switch 2",
+                4871
+              ]
+            ]
+          }
+        ]
+      ]
+    }
+  ],
+  "provenance": "截至 2026 年 3 月的财年 · 厂商出货",
+  "source": "https://www.nintendo.co.jp/ir/pdf/2026/260508_4e.pdf",
+  "order": [
+    [
+      "@",
+      "硬件和软件合计都比上年多",
+      "两代硬件出货由 1,080 万台增至 2,366 万台。软件由 15,541 万份增至 18,562 万份。Switch 2 在上一财年尚未上市。"
+    ],
+    [
+      "generations",
+      "feature"
+    ],
+    [
+      "@aside",
+      "软件统计范围",
+      "含实体版软件、实体版的数字下载及捆绑，不含纯下载发行和附加内容。Switch 2 Edition 的实体版计入 Switch 2，数字版计入初代 Switch。"
+    ]
+  ],
+  "format": "report",
+  "evidenceSpread": true
+}

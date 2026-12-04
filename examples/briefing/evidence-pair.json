@@ -1,0 +1,23 @@
+{
+  "title": "MIT 延期申请者的录取去向",
+  "series": "MIT · 2029 届本科招生",
+  "topic": "research",
+  "delivery": "briefing",
+  "source": "https://mitadmissions.org/apply/process/stats/",
+  "provenance": "MIT 招生办公室，Admissions statistics for the Class of 2029。",
+  "slides": [
+    {
+      "layout": "number",
+      "title": "提前申请延期后，谁进入了常规审理？",
+      "heroNumber": {"label":"从提前阶段转入常规审理", "value":7486, "unit":"人", "context":"与 17,229 位常规新申请者一起接受审理。"}
+    },
+    {
+      "layout": "evidencePair",
+      "title": "有 175 位延期申请者获录取",
+      "evidence": [
+        {"label":"延期后的录取率", "part":175, "total":7486, "partLabel":"其中获录取", "totalLabel":"延期申请者", "unit":"人", "digits":2},
+        {"label":"常规录取中来自延期的比例", "part":175, "total":603, "partLabel":"其中来自延期", "totalLabel":"常规录取者", "unit":"人", "digits":0}
+      ]
+    }
+  ]
+}

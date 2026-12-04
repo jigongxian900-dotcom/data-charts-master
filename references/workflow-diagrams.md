@@ -1,9 +1,11 @@
 # 见数流程图入口
 
+把会改变去向或能否办成的条件写在对应边或终点。进入条件和办结期限不同时，两处分别落字。例如“发布后 30 天内可申请”写在分支上，“首次发布后 45 天内须发布草稿”放在办结节点。全图说明可交代来源。检验时让读者只沿这一条路线，读出何时可进入、到哪里、何时办完。
+
 [交互样例](../examples/workflow/index.html) 使用 [费用申请源模型](../examples/workflow/source.json)。此入口随见数一起使用，按同一份模型生成决策图、责任泳道图以及可核查的实际路径。
 
 ```powershell
-uv run --no-project python scripts/workflow_diagram.py spec.json --out workflow.html
+uv run --no-project python shared/skills/jee-charts-master/scripts/workflow_diagram.py spec.json --out workflow.html
 ```
 
 成品可离线打开。可在当前结构和风格下导出独立 SVG。导出使用最后选定的稳定状态。图形与标签分别为 SVG 几何和文本。HTML 的可操作图层留在 HTML，PPTX 按所承诺的编辑层另行验证。
@@ -19,7 +21,29 @@ uv run --no-project python scripts/workflow_diagram.py spec.json --out workflow.
 | 多少人或货真实走哪条路 | 在规则图上叠加完整已知路径，或按需要另设数量流图。以稳定 ID 或分组路径证明连线。 |
 | 组件之间依赖什么 | 结构图用接口、方向和边界表达。避免用先后位置暗示时间。 |
 
-原生构建器针对前两种结构和已知实际路径。状态、时序、架构等按本节推导后在见数内用独立 SVG 或 HTML 编排，使用实物验证几何、标签和动效。
+原生构建器针对前两种结构和已知实际路径。状态、时序、架构等可用下列独立说明图入口，用实物验证几何、标签和动效。
+
+## 独立说明图
+
+需要从角色、动作和顺序直接起稿时，先看[责任泳道与消息时序](reading-templates.md)。命中有界数据合同可直接生成带静态图形的完整 HTML。更复杂的决策、返回与系统边界使用下方通用入口。
+
+`node scripts/build_editorial_diagram.cjs model.json diagram.html --static`
+
+正式交付用 `--static` 将浏览器验过的完整 SVG 放在 HTML 内，脚本停用时标题、节点和连线仍可读。制作时使用本地 Playwright 浏览器，可通过 `JEE_BROWSER_PATH` 指定可执行文件。HTML 带自己的几何和动效，读者打开即可。日常编排和兼容现有调用可用不带该选项的构建。
+
+从[图形与动效图谱](diagram-atlas.md)选关系，在 `assets/diagram-atlas-data.js` 查同类模型。提供 `title`（图义）、`claim`（读图结论）、`input`（一句必要范围）、`kind`、`model`、`palette` 和 `source`。可选 `duration`，取 1.1–3.1 秒。固定 840 × 398 图绘区随显示宽度缩放，标签多时先改分组或节点位置，缩小字号要核对最终阅读尺寸。图进入视野时自动展开，终态保持。需要重看时聚焦图面按回车。[盘点流程实样](../examples/editorial-diagram/index.html) · [可重建模型](../examples/editorial-diagram/source.json)
+
+| 关系 | 可直接复用的模型 |
+| --- | --- |
+| 条件、状态、组织、依赖 | `graph`。节点、连接、标签与可选泳道；双终点、分区和返回路径明确 |
+| 消息、阶段、定量日期 | `sequence`、`board`、`rail`、`gantt`。说明哪个轴计时、哪个只表示顺序 |
+| 项目归属、交集、嵌套范围 | `membership`、`sets`、`nested`。标签与成员同组，面积只在有定量契约时编码 |
+| 循环、定性因果、路线和检查点 | `loop`、`fishbone`、`orbit`、`route`、`checkpoints`。沿因果或阶段推进，保留符号及关键节点 |
+| 实体、类、记录关系 | `schema` 展示四列相邻对象及基数或继承。其他关系拓扑另行编排，实看边的两个端点 |
+
+说明图同屏保留共同关系。读者需要模拟某条分支或查真实记录时，使用前述规则与路径入口，将筛选、读数和动作绑定到当前对象。
+
+条件图有明确讲述顺序时，可用 `model.beats` 给边编号的分拍，例如 `[[0],[1,2],[3]]`。相同一拍的两条分支并行展开，下一拍从已出现的节点继续。边编号是 `model.edges` 中的位置，每条边只出现一次。有回路时可以用 `model.startNodes` 声明最先可读的节点。在浏览器检查关键分支同拍、最后一步停稳、关闭 JavaScript 的静态终态以及减少动态。
 
 ## 模型字段
 
@@ -28,6 +52,8 @@ uv run --no-project python scripts/workflow_diagram.py spec.json --out workflow.
 - 每个 `edge` 指向已声明节点。判断节点至少有两个不同条件，每个普通动作只有一个下一步。回返可以出现，追加原因。规则图先验证路径可达，再检查箭头与重叠。
 - 可选 `observations` 为互不重叠的路径组，声明 `period`、`unit` 和各组 `nodes`、`count`、`state`。每组从入口开始，逐边真实可连接。未结路径到最后已知节点为止。先证实记录互斥与覆盖范围。重复经过一条边时，边上计经过该边的记录数，每笔仅计一次。
 - 可选 `focus_node` 定义需要追查的对象，从经该节点的实际记录重算本次读数。总线和其他节点保持位置。数字读作经过某边的申请数，线宽用于区分规则与当前聚焦。
+
+读者问异常怎么处理时，将选定条件、当前动作和相关节点放在同一视区。规则判断写下一步，实际路径按最后已知节点显示去向。聚焦后可直接读出结案终点和未结停留点。两种办理方式只有在步骤、责任或限制确实不同时才分成两条可核查路线。
 
 ## 场景与动效
 

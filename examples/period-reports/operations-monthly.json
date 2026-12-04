@@ -1,0 +1,76 @@
+{
+  "format": "report",
+  "layout": "monthly",
+  "reportStyle": "auto",
+  "kpiPlacement": "lead",
+  "evidenceSpread": true,
+  "palette": "burgundy",
+  "chapter": "蔚来公司交付月报",
+  "scope": "2026 年 11 月",
+  "title": "11 月交付只比上月多 77 辆",
+  "lead": "萤火虫多交 2,692 辆，抵消了蔚来和乐道合计 2,615 辆的减量。",
+  "evidenceKpis": [
+    {
+      "kind": "trend",
+      "label": "集团本月交付",
+      "emphasis": true,
+      "unit": "辆",
+      "context": "10 月 34,246 辆 · 环比 +0.2%",
+      "data": [["7 月",35934],["8 月",35836],["9 月",37408],["10 月",34246],["11 月",34323]]
+    },
+    {
+      "kind": "value",
+      "label": "单月同比",
+      "value": -5.4,
+      "unit": "%",
+      "context": "上年同月交付 36,275 辆"
+    },
+    {
+      "kind": "value",
+      "label": "1–11 月累计交付",
+      "value": 368870,
+      "unit": "辆",
+      "context": "同比 +32.7%"
+    }
+  ],
+  "heroChart": "delivery-bridge",
+  "comparisonTables": {
+    "november-deliveries": {
+      "title": "11 月各品牌交付",
+      "unit": "辆",
+      "labels": ["2025 年 11 月", "2026 年 11 月"],
+      "partition": true,
+      "whole": [36275,34323],
+      "digits": 0,
+      "data": [["蔚来",18393,16148],["乐道",11794,7745],["萤火虫",6088,10430]]
+    }
+  },
+  "figures": [
+    {
+      "id": "delivery-bridge",
+      "kind": "waterfall",
+      "title": "77 辆净增额从哪里来",
+      "unit": "辆 · 较 10 月",
+      "wideWaterfall": true,
+      "attribution": true,
+      "sequence": true,
+      "holdAfter": "萤火虫",
+      "digits": 0,
+      "data": [["10 月基准",0,0],["蔚来",0,-1977],["乐道",-1977,-2615],["萤火虫",-2615,77],["净增量",0,77]]
+    },
+    {
+      "id": "brand-yoy",
+      "kind": "fromQuestion",
+      "table": "november-deliveries",
+      "intent": "movement",
+      "title": "三品牌与上年同月的交付对照"
+    }
+  ],
+  "order": [
+    ["@", "同比少交 1,952 辆，乐道降得最多", "乐道从上年同月的 11,794 辆降至 7,745 辆。萤火虫增量减轻了集团同比降幅。"],
+    ["brand-yoy", "feature"]
+  ],
+  "closing": "下月分别复核乐道同比缺口和萤火虫交付量，再看两项变化对集团 12 月交付的影响。",
+  "provenance": "蔚来公司交付公告 · 集团与三品牌交付量",
+  "source": "https://ir.nio.com/news-releases/news-release-details/nio-inc-provides-november-2026-delivery-update/"
+}

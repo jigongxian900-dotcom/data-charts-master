@@ -11,7 +11,7 @@
   animation-delay:calc(var(--sum-delay) + .24s)
 }
 /* In a diagnostic view the whole scale is available before a selective highlight. */
-[data-motion-profile="inspect"] .moving :is(.slide-pictures> :not([data-geometry="waterfall"]),.evidence-pair,.exhibit-pair,.signature-recall) *{
+[data-motion-profile="inspect"] .moving :is(.slide-pictures> :not([data-geometry="waterfall"],[data-geometry="parallelChanges"]),.evidence-pair,.exhibit-pair,.signature-recall) *{
   animation:none!important
 }
 [data-motion-profile="inspect"] .moving :not([data-geometry="waterfall"]) > :is(.draw,.kpi-trace,.kpi-ring-fill){stroke-dashoffset:0}

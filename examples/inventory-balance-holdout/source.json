@@ -1,0 +1,6 @@
+{"unit":"件","synthetic":true,"days":[1,2,3,4,5,6,7],"skus":[
+{"id":"A","name":"基础封装材料","initial":50,"demand":[8,10,8,12,8,10,8],"arrivals":[0,0,0,0,30,0,0]},
+{"id":"B","name":"无菌小规格包装","initial":30,"demand":[10,10,12,8,10,10,8],"arrivals":[0,0,0,0,40,0,0]},
+{"id":"C","name":"大型设备防护衬垫","initial":20,"demand":[2,3,3,2,3,2,3],"arrivals":[0,0,0,0,0,0,0]},
+{"id":"D","name":"低温运输密封组件","initial":25,"demand":[5,4,null,6,4,5,4],"arrivals":[0,0,0,20,0,0,0]},
+{"id":"E","name":"标准纸箱组","initial":40,"demand":[7,7,7,7,7,7,7],"arrivals":[0,0,10,0,0,0,0]}]}

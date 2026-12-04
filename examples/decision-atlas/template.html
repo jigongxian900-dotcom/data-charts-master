@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>见数 · 复杂图表与选型图谱</title>
+<style>%%STYLES%%</style>
+<header class="mast">
+  <strong>见数</strong>
+  <nav aria-label="图谱索引"><a href="#capacity">服务负荷</a><a href="#cohort">批次留存</a><a href="#routes">工单路径</a><a href="#research">试点效果</a></nav>
+  <div class="toolbar" data-action hidden><label for="theme">配色</label><select id="theme">%%OPTIONS%%</select><a id="download" download="见数复杂图表数据.json">下载数据</a></div>
+</header>
+<main>
+  <header class="intro">
+    <h1>复杂选图图谱</h1>
+    <p class="lead">四种容易误判的经营问题。换周次、重排批次、追踪工单，或者移动实用门槛。</p>
+    <noscript><p>静态读数和明细可在各案例下展开。图面与联动需要 JavaScript。</p></noscript>
+  </header>
+  <article id="capacity">
+    <header><p class="context">服务负荷 · 连线散点与时间轴</p><h2>第 4 周首次观测到超线</h2><p>负荷 95%，P90 等待 38 分钟。第 3 周等待时长未上报，真实的首次超线时间尚不能确定。</p></header>
+    <div class="controls" data-action hidden><label for="week">核查周次</label><select id="week"></select><output id="week-status"></output></div>
+    <div class="split capacity-view"><figure><figcaption>同周负荷与等待</figcaption><div id="scatter"></div></figure><figure><figcaption>按周核对两个量</figcaption><div id="timelines"></div></figure></div>
+    <p class="method">缺报周的等待线断开。时间轨道等距，负荷和等待使用各自清楚标出的刻度。轨迹的共同移动只用于监测。</p>
+    <details><summary>查看 7 周原始读数</summary>%%CAPACITY_TABLE%%</details>
+  </article>
+  <article id="cohort">
+    <header><p class="context">增长留存 · 三角矩阵与共同批次</p><h2>比较 M1 到 M2，<br>先把批次固定下来</h2><p>截至 6 月末，只有 3 月和 4 月批次已经成熟到 M2。全量 M1 会额外混入 5 月。</p></header>
+    <div class="controls" data-action hidden><label for="age">比较至</label><select id="age"><option value="1">M1</option><option value="2" selected>M2</option><option value="3">M3</option></select><label for="cohort-axis">横轴</label><select id="cohort-axis"><option value="age">加入后月龄</option><option value="calendar">日历月</option></select></div>
+    <div class="split">
+      <figure><figcaption id="cohort-caption">加入后各月的原始回访率</figcaption><div id="matrix"></div></figure>
+      <aside class="readout"><p class="context">固定共同批次</p><p class="large" id="ret-rate">70.0% → 57.7%</p><p id="ret-detail" role="status">3 月、4 月 · 182 → 150 人，同分母 260 人</p><div id="ret-alt"></div></aside>
+    </div>
+    <p class="method">人数按同批次有效回访计。加入人数是固定分母。按日历月重排时仍用框标出同一批次、同一月龄的观察。</p>
+    <details><summary>查看原始批次人数</summary>%%COHORT_TABLE%%</details>
+  </article>
+  <article id="routes">
+    <header><p class="context">工单履约 · 可追溯三阶段路径</p><h2>42 件补件后办完，<br>其中 38 件走过人工核验</h2><p>另外 56 件直接完成，2 件仍待结束。选择一条路径，核对它经过哪些节点、期末状态和真实件数。</p></header>
+    <div class="controls" data-action hidden><label for="route">追踪路径</label><select id="route"><option value="">全部路径</option></select><button type="button" id="route-clear">恢复全部</button><output id="route-status"></output></div>
+    <figure><figcaption>100 件工单的实际路径 · 带宽代表件数</figcaption><div id="flow"></div></figure>
+    <p class="method">同一件工单在入口、核验、期末各出现一次。期末仍待结束保留在分母；路径只描述经过的步骤。</p>
+    <details><summary>查看六组路径和件数</summary>%%ROUTE_TABLE%%</details>
+  </article>
+  <article id="research">
+    <header><p class="context">节电试点 · 效果估计与推广门槛</p><h2>点估计为正，<br>区间下限达到推广门槛了吗？</h2><p>比较新工艺相对基线的节电率差。0 代表无差值，默认 3 个百分点是示例最低实用门槛。</p></header>
+    <div class="controls" data-action hidden><label for="threshold">最低实用差</label><input id="threshold" type="range" min="1" max="6" step="0.5" value="3"><output id="threshold-status"></output></div>
+    <figure><figcaption>点估计与 95% 置信区间 · 节电率差（百分点）</figcaption><div id="forest"></div></figure>
+    <p class="method">图中区间来自合成研究摘要。门槛仅用于判读，拖动不会重估差值、区间和样本数。跨 0 不代表相等。</p>
+    <details><summary>查看四种材料的研究摘要</summary>%%RESEARCH_TABLE%%</details>
+  </article>
+</main>
+<footer>四组均为合成输入。图表、摘要与明细均由这些输入制作。</footer>
+<script type="application/json" id="source">%%SOURCE%%</script>
+<script type="application/json" id="themes">%%THEMES%%</script>
+<script>%%RUNTIME%%</script>
+</html>

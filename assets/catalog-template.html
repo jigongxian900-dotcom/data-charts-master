@@ -1,0 +1,531 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>图表目录 · Jee Charts</title>
+<style>{{VISUAL_CSS}}</style>
+<style>
+  :root{--paper:#F7F8FA;--surface:#FDFEFF;--ink:#30262d;--muted:#66595d;--grid:#ded6d4;--accent:#a51d36;--accent2:#405872;--neutral:#b2a6a8;--tint:color-mix(in srgb,var(--accent) 8%,var(--surface));--text-serif:"Noto Serif CJK SC","Songti SC","SimSun",serif;--text-sans:"Microsoft YaHei","PingFang SC",system-ui,sans-serif}
+  *{box-sizing:border-box}
+  html{scroll-padding-top:24px}
+  body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.6 var(--text-sans)}
+  a{color:var(--accent);text-underline-offset:.24em;text-decoration-thickness:1px}
+  a:hover{text-decoration-thickness:2px}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+  [hidden]{display:none!important}
+  .shell{width:min(1280px,calc(100% - 96px));margin-inline:auto}
+  .masthead{display:flex;justify-content:space-between;gap:16px;align-items:center;padding:13px 0;border-bottom:1px solid var(--ink)}
+  .brand{display:inline-flex;align-items:center;gap:9px;white-space:nowrap}
+  .brand strong{font:700 23px/1 var(--text-serif)}
+  .brand span{font:600 13px/1.1 Georgia,serif;color:var(--muted)}
+  .masthead nav{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px}
+  .masthead nav a,.index a{color:var(--ink);text-decoration:none}
+  .masthead nav a:hover,.index a:hover{color:var(--accent);text-decoration:underline}
+  .intro{display:grid;grid-template-columns:1fr minmax(305px,.52fr);align-items:end;gap:28px;padding:25px 0 19px}
+  h1,h2{font-family:var(--text-serif);line-height:1.14;margin:0}
+  h1{font-size:clamp(42px,5.1vw,72px);letter-spacing:-.055em}
+  h2{font-size:clamp(25px,3vw,37px)}
+  h3{font-size:18px;line-height:1.35;margin:0}
+  .intro p{margin:7px 0 0;color:var(--muted)}
+  .search label{font-size:13px;font-weight:700}
+  .search-row{display:flex;margin-top:3px}
+  input,button{font:inherit}
+  #query{width:100%;min-width:0;padding:7px 10px;background:var(--surface);color:var(--ink);border:1px solid var(--neutral);border-radius:0}
+  button{border:1px solid var(--neutral);background:var(--surface);color:var(--ink);cursor:pointer;padding:5px 9px;white-space:nowrap;border-radius:0}
+  button:hover{color:var(--accent)}
+  .search button{background:var(--tint);border-left:0}
+  #result{font-size:12px;margin:4px 0 0;min-height:1.5em;font-variant-numeric:tabular-nums}
+  .live{border-top:1px solid var(--ink);border-bottom:1px solid var(--grid)}
+  .live-controls{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 18px;padding:9px 16px;border-bottom:1px solid var(--grid)}
+  .control,.choice{display:flex;flex-wrap:wrap;align-items:center;gap:5px 8px}
+  .control{font-size:13px}
+  .control-label{font-weight:700}
+  #auto-style{border:0;background:none;padding:0;color:var(--accent);text-decoration:underline}
+  .choice button{padding:3px 9px;border-color:transparent;background:transparent}
+  .choice button[aria-pressed=true]{border-color:var(--accent);color:var(--accent);background:var(--tint)}
+  button[data-theme-option]{display:grid;place-items:center;width:29px;height:28px;padding:3px}
+  button[data-priority-theme]{display:flex;gap:6px;width:auto;padding-inline:5px}
+  button[data-theme-option] i{display:block;width:19px;height:15px;border:1px solid var(--neutral);background:linear-gradient(112deg,var(--sample-paper) 53%,var(--sample-accent) 54%)}
+  #theme-name{min-width:74px;color:var(--muted);font-size:14px}
+  #other-themes{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--neutral);padding:3px 4px;max-width:145px}
+  .stage{display:grid;grid-template-columns:minmax(255px,.41fr) minmax(0,1fr);min-height:330px}
+  .stage-copy{padding:16px 18px 17px 0;display:flex;flex-direction:column;justify-content:space-between}
+  .stage-topic{margin:0 0 12px;color:var(--muted);font-size:12px}
+  .stage-copy h2{font-size:clamp(25px,2.45vw,36px)}
+  .readout{margin:10px 0 0;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .readout strong{font:600 clamp(48px,6vw,83px)/.98 Georgia,serif;letter-spacing:-.055em}
+  .readout span{font-size:18px;color:var(--muted);margin-left:6px}
+  .stage-note{margin:9px 0 0;color:var(--muted);font-size:14px}
+  .stage-picture{margin:0;min-width:0;padding:13px 0 7px 17px;display:flex;flex-direction:column;justify-content:space-between;gap:8px}
+  #live-graphic{display:grid;place-items:center;min-width:0;flex:1}
+  #live-graphic svg{display:block;width:100%;height:auto;max-height:304px;overflow:visible}
+  .picture-footer{display:flex;align-items:center;justify-content:space-between;gap:8px 15px;flex-wrap:wrap;color:var(--muted);font-size:12px}
+  .picture-footer button{background:transparent;border-color:var(--grid)}
+  [data-style=scan] .stage-copy h2{font-family:var(--text-sans);font-weight:800;letter-spacing:-.04em}
+  [data-style=scan] .readout strong{font-family:var(--text-sans);font-weight:800}
+  [data-style=check] .stage-copy h2{font-family:var(--text-sans);font-size:clamp(23px,2.1vw,31px)}
+  [data-style=check] .readout strong{font-family:"IBM Plex Mono","Cascadia Mono",Consolas,monospace;font-weight:600}
+  .formats{padding:14px 0 17px;border-bottom:1px solid var(--grid)}
+  .formats h2{font:700 13px/1.3 var(--text-sans);margin-bottom:8px}
+  .formats .cards{gap:9px 15px}
+  .formats article{min-width:0}
+  .formats article a{display:grid;grid-template-columns:1fr auto;column-gap:8px;align-items:center;padding:8px 0;border-top:1px solid var(--ink);color:var(--ink);text-decoration:none}
+  .formats article a:hover{border-top-color:var(--accent);color:var(--accent)}
+  .formats article h3{font:700 20px/1.3 var(--text-serif)}
+  .formats article p{margin:2px 0 0;font-size:12px;color:var(--muted)}
+  .formats article a span{color:var(--accent);grid-column:2;grid-row:1/3;font-size:17px}
+  .index{display:flex;flex-wrap:wrap;gap:3px 17px;padding:10px 0 11px;border-bottom:1px solid var(--grid);font-size:13px}
+  .inventory,.style-shelf{padding:26px 0;border-bottom:1px solid var(--grid)}
+  .inventory header,.style-shelf header{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 20px;margin-bottom:14px}
+  .inventory header p,.style-shelf header p{margin:0;color:var(--muted)}
+  .inventory-filters{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin:0 0 16px}
+  .inventory-filters button{padding:5px 11px;font:inherit;color:var(--muted);background:transparent;border:1px solid var(--grid);cursor:pointer}
+  .inventory-filters button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+  .inventory-filters output{font-size:14px;color:var(--muted);margin-left:7px}
+  .inventory-shelf{border-top:1px solid var(--ink);border-bottom:0;padding:0;margin:0;font-size:15px}
+  .inventory-shelf summary{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:12px 0;font-size:19px}
+  .inventory-shelf summary strong::before{content:"+";display:inline-block;width:1.35em;color:var(--accent)}
+  .inventory-shelf[open] summary strong::before{content:"−"}
+  .inventory-shelf summary span,.inventory-shelf>p{font-size:15px;color:var(--muted);font-weight:400}
+  .inventory-shelf>p{margin:0 0 15px}
+  .inventory-topic{margin-bottom:18px}
+  .inventory-topic h3{font-size:16px;margin:0 0 8px}
+  .inventory-topic ul,.style-shelf ul{list-style:none;margin:0;padding:0}
+  .inventory-topic ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:24px}
+  .inventory-topic li,.style-shelf li{padding:9px 0 11px;border-top:1px solid var(--grid)}
+  .inventory-name,.style-shelf li>a{color:var(--ink);font-weight:700}
+  .inventory-topic li p,.style-shelf li p{margin:3px 0 0;color:var(--muted)}
+  .business-links{display:flex;flex-wrap:wrap;gap:3px 12px;margin-top:7px}
+  .palette-shelf{padding:27px 0 22px;border-bottom:1px solid var(--grid)}
+  .palette-shelf h2{margin:0 0 15px}
+  .palette-shelf p{margin:10px 0 0;color:var(--muted)}
+  .palette-cards{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px;margin-top:14px}
+  .palette-card{display:grid;grid-template-rows:2.6em auto auto auto;align-content:start;gap:7px;background:var(--chip-paper);color:var(--chip-ink);border:1px solid var(--chip-grid);text-align:left;padding:12px 12px 10px;cursor:pointer;min-width:0}
+  .palette-card[aria-pressed="true"]{outline:2px solid var(--accent);outline-offset:2px}
+  .palette-label{font-size:14px;font-weight:700;line-height:1.3}
+  .palette-reading{display:flex;gap:4px;align-items:baseline;color:var(--chip-accent)}
+  .palette-reading strong{font:700 36px/.92 Georgia,var(--text-serif);font-variant-numeric:tabular-nums}
+  .palette-reading small{color:var(--chip-ink);font-size:12px}
+  .palette-plot{display:block;width:100%;height:auto;color:var(--chip-accent)}
+  .palette-plot .reference{stroke:var(--chip-accent2);stroke-dasharray:3 4}
+  .palette-plot .actual{fill:none;stroke:currentColor;stroke-width:2}
+  .palette-plot .peak{fill:var(--chip-mark);stroke:currentColor;stroke-width:1.4}
+  .palette-sample{display:grid;grid-template-columns:2fr 1fr .55fr;height:19px}
+  .palette-sample i:nth-child(1){background:var(--chip-mark)}
+  .palette-sample i:nth-child(2){background:var(--chip-accent2)}
+  .palette-sample i:nth-child(3){background:var(--chip-grid)}
+  .style-shot{display:block;margin:0 0 13px;border:1px solid var(--grid);background:var(--paper);overflow:hidden;aspect-ratio:16/8}
+  .style-shot img{height:100%;width:100%;display:block;object-fit:cover;object-position:center top}
+  @media(max-width:970px){.palette-cards{grid-template-columns:repeat(4,minmax(0,1fr))}}
+  @media(max-width:530px){.palette-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  .inventory-variants{display:flex;gap:5px 12px;flex-wrap:wrap;margin-top:3px}
+  .style-choices{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:24px}
+  .style-choices article{min-width:0;grid-column:span 2}
+  .style-choices article:nth-child(n+4){grid-column:span 3}
+  .style-choices article:nth-child(n+4) .style-shot{aspect-ratio:16/6}
+  .style-choices h3{padding-block:8px;border-top:1px solid var(--ink)}
+  .group,.feature{padding:21px 0 28px;border-bottom:1px solid var(--grid)}
+  .group header{display:flex;align-items:baseline;gap:12px 22px;flex-wrap:wrap;margin-bottom:14px}
+  .group header p{margin:0;color:var(--muted)}
+  .spotlight{display:flex;justify-content:space-between;align-items:baseline;gap:6px 20px;flex-wrap:wrap;margin:0 0 14px;padding:7px 10px;border-block:1px solid var(--grid);background:var(--tint);font-size:13px}
+  .spotlight h3{font-size:15px}
+  .spotlight-links{display:flex;gap:6px 15px;flex-wrap:wrap}
+  .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:21px 18px;align-items:start}
+  .chart{min-width:0;border:1px solid var(--grid);background:var(--surface)}
+  .preview{display:block;aspect-ratio:1.72;overflow:hidden;background:var(--paper);border-bottom:1px solid var(--grid)}
+  .preview img{display:block;width:100%;height:100%;object-fit:contain}
+  .chart-text{padding:13px 15px 14px}
+  .chart-text p{margin:4px 0 11px;color:var(--muted);font-size:14px}
+  details{border-top:1px solid var(--grid);border-bottom:1px solid var(--grid);padding:7px 0;margin-bottom:9px;font-size:14px}
+  summary{cursor:pointer;font-weight:700}
+  dl{margin:9px 0;display:grid;grid-template-columns:auto 1fr;gap:5px 10px}
+  dt{color:var(--muted);white-space:nowrap}
+  dd{margin:0}
+  .sample{font-size:14px}
+  .card-links{display:flex;gap:5px 16px;flex-wrap:wrap}
+  .feature .cards{margin-top:16px}
+  .feature article{border-top:1px solid var(--accent);padding:11px 8px 8px 0}
+  .feature article p{margin:5px 0 7px;color:var(--muted);font-size:14px}
+  .feature article strong{color:var(--ink)}
+  .case-image{display:block;aspect-ratio:2.56;margin-bottom:11px;background:var(--surface)}
+  .case-image img{display:block;width:100%;height:100%;object-fit:contain}
+  footer{display:flex;gap:10px 28px;flex-wrap:wrap;padding:20px 0 30px;color:var(--muted);font-size:14px}
+  @media(max-width:900px){.shell{width:calc(100% - 42px)}.group .cards,.feature .cards{grid-template-columns:repeat(2,minmax(0,1fr))}.stage{grid-template-columns:minmax(212px,.46fr) minmax(0,1fr)}}
+  @media(max-width:650px){.shell{width:calc(100% - 32px)}.intro,.stage,.cards,.group .cards,.feature .cards{grid-template-columns:1fr}.intro{gap:15px}.masthead{align-items:flex-start;flex-direction:column;gap:8px}.masthead nav{gap:8px 13px}.stage{min-height:0}.stage-copy{border-right:0;border-bottom:1px solid var(--grid);padding:14px 14px 10px}.stage-picture{padding:10px}.stage-topic{margin-top:8px}.formats p{font-size:13px}}
+</style>
+<style>
+  @media(max-width:850px){.inventory-topic ul,.style-choices{grid-template-columns:repeat(2,minmax(0,1fr))}.style-choices article,.style-choices article:nth-child(n+4){grid-column:auto}.style-choices article:last-child{grid-column:1/-1}}
+  @media(max-width:530px){.inventory-topic ul,.style-choices{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="masthead">
+    <div class="brand"><strong>见数</strong><span>Jee Charts</span></div>
+    <nav aria-label="相关目录"><a href="#business-tasks">按业务选图</a><a href="#inventory">图表索引</a><a href="#palette-shelf">七套配色</a><a href="#style-shelf">风格实物</a><a href="#library">图例</a><a href="#figure-forms">图形表现</a><a href="#combinations">复杂图型</a><a href="#map-catalog">地图</a><a href="#dashboard-mode">数据看板</a><a href="#formats">动态报告</a><a href="examples/presentation-editorial/index.html">动态演示</a><a href="examples/motion-gallery/index.html">动效图集</a><a href="examples/diagram-atlas/index.html">流程与结构图谱</a></nav>
+  </header>
+  <main>
+    <header class="intro">
+      <div><h1>图表目录</h1><p>按问题选图，试读法和配色，再打开完整样例。<a id="question-figure" href="examples/question-figure/index.html">同一份数据，换个问法 ↗</a></p></div>
+      <form class="search" hidden role="search">
+        <label for="query">搜索图名或业务问题</label>
+        <div class="search-row"><input id="query" type="search" placeholder="例如 KPI、目标、留存"><button type="reset">清除</button></div>
+        <p id="result" role="status"></p>
+      </form>
+    </header>
+    <section class="live" id="live-preview" aria-label="图表实物预览" hidden>
+      <div class="live-controls">
+        <div class="control"><span class="control-label" id="style-label">图表读法</span><div class="choice" id="styles" role="group" aria-labelledby="style-label"></div><button type="button" id="auto-style" hidden>恢复自动</button><a href="#style-shelf">查看整页风格</a></div>
+        <div class="control"><span class="control-label" id="theme-label">配色</span><div class="choice" id="themes" role="group" aria-labelledby="theme-label"></div><select id="other-themes" aria-label="更多配色"><option value="">更多配色</option></select><span id="theme-name"></span></div>
+      </div>
+      <div class="stage">
+        <div class="stage-copy">
+          <div>
+            <div class="choice" id="topics" role="group" aria-label="预览主题">
+              <button type="button" data-topic="trend" aria-pressed="true">峰值趋势</button>
+              <button type="button" data-topic="sites" aria-pressed="false">核对实测与配额</button>
+              <button type="button" data-topic="targets" aria-pressed="false">看目标达成</button>
+            </div>
+            <p class="stage-topic">园区充电周报 · <span id="period-label"></span></p>
+            <h2 id="preview-title"></h2>
+            <p class="readout"><strong id="preview-reading"></strong><span id="preview-unit"></span></p>
+            <p class="stage-note" id="preview-note"></p>
+          </div>
+        </div>
+        <figure class="stage-picture">
+          <div id="live-graphic" aria-labelledby="preview-title"></div>
+          <figcaption class="picture-footer"><span>五个充电场站 · 见数合成样例</span><button type="button" id="play-preview">重播图表</button></figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="inventory" id="business-tasks">
+      <header><h2>按业务问题选图</h2></header>
+      <div class="inventory-topic"><ul>{{BUSINESS_TASKS}}</ul></div>
+    </section>
+    <section class="inventory" id="inventory">
+      <header><h2>图表索引</h2><p>按 AntV 九类数据关系查找。{{INVENTORY_COUNT}} 种图表均有实物。</p></header>
+      <div class="inventory-filters" role="group" aria-label="按制作形式筛选">
+        <button type="button" data-inventory-kind="" aria-pressed="true">全部</button>
+        <button type="button" data-inventory-kind="basics" aria-pressed="false">基础图</button>
+        <button type="button" data-inventory-kind="kpis" aria-pressed="false">KPI 卡片</button>
+        <button type="button" data-inventory-kind="minis" aria-pressed="false">迷你图</button>
+        <button type="button" data-inventory-kind="complex" aria-pressed="false">复杂图</button>
+        <button type="button" data-inventory-kind="composites" aria-pressed="false">组合图</button>
+        <output id="inventory-count" aria-live="polite"></output>
+      </div>
+      {{INVENTORY}}
+    </section>
+    <section class="palette-shelf" id="palette-shelf">
+      <h2>七套设计师配色</h2>
+      <p>同一张充电峰值图试色，虚线标上限。</p>
+      <div class="palette-cards" role="group" aria-label="切换图表配色">{{PALETTE_SHELF}}</div>
+      <p><a href="#live-preview">用选中的配色看完整图</a></p>
+    </section>
+    <section class="style-shelf" id="style-shelf">
+      <header><h2>整页风格实物</h2><p>打开成品看构图、字级和证据出现的顺序。</p></header>
+      <div class="style-choices">{{STYLE_SHELF}}</div>
+    </section>
+    <section class="formats" id="formats">
+      <h2>动态报告</h2>
+      <div class="cards">
+        <article><a href="examples/report-layouts/brief.html" data-report><h3>一页简报</h3><p>同一屏读完结论、证据和行动。</p><span aria-hidden="true">↗</span></a></article>
+        <article><a href="examples/report-layouts/report.html" data-report><h3>连续报告</h3><p>按章推进，读到有证据的地方再展开。</p><span aria-hidden="true">↗</span></a></article>
+        <article><a href="examples/report-layouts/slides.html" data-report><h3>16:9 演示</h3><p>一幕一个判断，支持键盘翻页。</p><span aria-hidden="true">↗</span></a></article>
+      </div>
+    </section>
+    <section class="formats" id="dashboard-mode">
+      <h2>数据看板</h2>
+      <div class="cards">
+        <article><a href="examples/retail-kpi/index.html"><h3>经营复盘</h3><p>换期看 KPI、趋势、市场差异和增量来源。</p><span aria-hidden="true">↗</span></a></article>
+        <article><a href="examples/kpi-operations/index.html"><h3>指标监测</h3><p>以实际值、目标或上限决定首屏阅读重点。</p><span aria-hidden="true">↗</span></a></article>
+        <article><a href="examples/linked-route-motion/reviewed.html"><h3>问题诊断</h3><p>固定异常线路，查看逐日证据，再恢复全景。</p><span aria-hidden="true">↗</span></a></article>
+      </div>
+    </section>
+    <nav class="index" id="library" aria-label="按业务问题浏览">
+      <a href="#figure-forms">图形表现</a>
+      {{NAV}}
+    </nav>
+    <section class="group" id="figure-forms">
+      <header><h2>图形表现</h2><p>同时比较数据是否好读、图形是否好看，以及它和整页构图如何配合。</p></header>
+      <article class="spotlight"><h3>图形实物与选图条件</h3><div class="spotlight-links"><a href="examples/figure-forms/index.html">打开动态样例</a><a href="examples/editorial-series/milestone-rail.html">等距年份轴</a><a href="examples/editorial-series/event-clock.html">逐条时钟</a><a href="references/figure-forms.md">查数据条件与制作方法</a></div></article>
+      <article class="spotlight"><h3>同一组数，两种读法</h3><p>双柱连边读份额差，比例带读各自原量。拆开头部看组成，沿着台阶看逐项累积。</p><div class="spotlight-links"><a href="examples/expressive-forms/index.html">同屏看四种图形</a><a href="references/expressive-forms.md">用数据组合新图形</a></div></article>
+      <article class="spotlight"><h3>主图与补充小图</h3><p>用事件带、逐个计数、基期对照、占比和小趋势给关键数字补上下文。</p><div class="spotlight-links"><a href="examples/report-kpis/index.html">打开完整报告</a><a href="examples/report-kpis/market.html">迷你柱、目标刻度与柱线组合</a><a href="references/kpi-trend-composition.md#主图与补充小图">按问题选择小图</a></div></article>
+      <article class="spotlight"><h3>一组数据，多种读法</h3><p>把同一组期间与分类数据组合成趋势、排序、构成、贡献和分布。</p><div class="spotlight-links"><a href="examples/chart-combinations/index.html">探索 221 种真数组合</a><a href="references/chart-combinations.md">生成同题候选</a></div></article>
+      <div class="cards">{{FIGURE_FORMS}}</div>
+    </section>
+    {{CHARTS}}
+    <section class="feature" id="combinations">
+      <h2>图型补充与复杂组合</h2>
+      <p><a href="examples/specialty-figures/index.html">打开复杂图与组合图实例</a></p>
+      <div class="cards">{{CASES}}</div>
+    </section>
+    <section class="feature" id="map-catalog">
+      <h2>地图</h2>
+      <div class="cards">{{MAPS}}</div>
+    </section>
+  </main>
+  <footer><span>样例中的数据及口径随原图提供。</span><a href="references/chart-catalog.md">选图与制作说明</a><a href="references/presentation-and-report.md">报告与演示排版</a><a href="references/color-system.md">见数配色</a></footer>
+</div>
+<script id="visual-palette-data" type="application/json">{{VISUAL_PALETTES}}</script>
+<script id="visual-period-data" type="application/json">{{VISUAL_PERIOD}}</script>
+<script>{{VISUAL_JS}}</script>
+<script>
+  "use strict";
+  const preview = document.getElementById("live-preview");
+  const graphic = document.getElementById("live-graphic");
+  const formats = document.getElementById("formats");
+  const palettes = JSON.parse(document.getElementById("visual-palette-data").textContent);
+  const period = JSON.parse(document.getElementById("visual-period-data").textContent);
+  const visual = window.JeeVisual;
+  const taskByTopic = {trend:"process", sites:"lookup", targets:"result"};
+  const requestedTopic = new URLSearchParams(location.search).get("topic");
+  let topic = Object.hasOwn(taskByTopic, requestedTopic) ? requestedTopic : "trend";
+  const state = visual.defaults(palettes, taskByTopic[topic]);
+  const styleGroup = document.getElementById("styles");
+  const autoStyle = document.getElementById("auto-style");
+  const themeGroup = document.getElementById("themes");
+  const otherThemes = document.getElementById("other-themes");
+  const visiblePalettes = {{VISIBLE_PALETTES}};
+  const topicGroup = document.getElementById("topics");
+  const reportLinks = [...formats.querySelectorAll("[data-report]")].map(link => [link, link.getAttribute("href")]);
+  const locale = new Intl.NumberFormat("zh-CN", {maximumFractionDigits: 1});
+  const signed = value => (value >= 0 ? "+" : "−") + locale.format(Math.abs(value));
+  const maxPeak = Math.max(...period.dailyPeak);
+  const peakGap = maxPeak - period.limit;
+  const leadingSite = [...period.sites].sort((a,b) => (b.actual-b.allocation)-(a.actual-a.allocation))[0];
+  const siteGap = leadingSite.actual - leadingSite.allocation;
+  const offPeak = 100 * period.energy.offPeak / period.energy.total;
+  const goalGap = period.offPeakGoal - offPeak;
+  const readings = {
+    trend: ["周峰值" + (peakGap > 0 ? "高于" : peakGap < 0 ? "低于" : "达到") + "总上限", locale.format(maxPeak), "kW",
+      "总上限 " + locale.format(period.limit) + " kW" + (peakGap ? "，差值 " + signed(peakGap) + " kW。" : "。")],
+    sites: [leadingSite.name + (siteGap > 0 ? "超配额最多" : "最接近配额"), siteGap ? signed(siteGap) : "0", "kW",
+      period.snapshot + " 实际 " + leadingSite.actual + " kW，配额 " + leadingSite.allocation + " kW。"],
+    targets: ["非峰充电占比" + (goalGap > 0 ? "低于" : goalGap < 0 ? "高于" : "达到") + "目标", locale.format(offPeak), "%",
+      "目标 " + locale.format(period.offPeakGoal) + "%，相差 " + locale.format(Math.abs(goalGap)) + " 个百分点。"]
+  };
+  let played = false;
+  const observer = "IntersectionObserver" in window ? new IntersectionObserver(([entry]) => {
+    if (entry.intersectionRatio >= .42 && !played) playPreview();
+  }, {threshold: .42}) : null;
+
+  function playPreview() {
+    played = true;
+    observer?.disconnect();
+    visual.play(graphic);
+  }
+
+  function syncReadingControls() {
+    styleGroup.querySelectorAll("button").forEach(button => button.setAttribute("aria-pressed", button.dataset.styleOption === state.style));
+    autoStyle.hidden = state.styleOverride === null;
+    reportLinks.forEach(([link, href]) => link.setAttribute("href", visual.link(href, state)));
+  }
+  function setPreview(animate = true) {
+    visual.settle(graphic);
+    visual.apply(palettes, state);
+    const theme = palettes.find(item => item.id === state.theme);
+    const [title, value, unit, note] = readings[topic];
+    document.getElementById("preview-title").textContent = title;
+    document.getElementById("preview-reading").textContent = value;
+    document.getElementById("preview-unit").textContent = unit;
+    document.getElementById("preview-note").textContent = note;
+    document.getElementById("theme-name").textContent = theme.name.split("·")[0].trim();
+    graphic.innerHTML = visual.picture(topic, period, state.style, {compact:true});
+    syncReadingControls();
+    themeGroup.querySelectorAll("button").forEach(button => button.setAttribute("aria-pressed", button.dataset.themeOption === state.theme));
+    document.querySelectorAll("[data-palette-card]").forEach(button => button.setAttribute("aria-pressed", button.dataset.paletteCard === state.theme));
+    otherThemes.value = palettes.indexOf(theme) >= visiblePalettes ? state.theme : "";
+    topicGroup.querySelectorAll("button").forEach(button => button.setAttribute("aria-pressed", button.dataset.topic === topic));
+    if (animate && !preview.hidden) playPreview();
+  }
+  function rememberPreview() {
+    const url = new URL(visual.link(location.href, state));
+    if (topic === "trend") url.searchParams.delete("topic");
+    else url.searchParams.set("topic", topic);
+    history.replaceState(null, "", url);
+  }
+  function chooseReading(style) {
+    const previous = state.style;
+    state.styleOverride = style;
+    if (previous === state.style) syncReadingControls();
+    else setPreview();
+    rememberPreview();
+  }
+
+  for (const [key, name] of Object.entries(visual.styles)) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.dataset.styleOption = key;
+    button.textContent = name;
+    styleGroup.append(button);
+  }
+  for (const [index, theme] of palettes.entries()) {
+    if (index >= visiblePalettes) {
+      otherThemes.add(new Option(theme.name, theme.id));
+      continue;
+    }
+    const button = document.createElement("button");
+    const swatch = document.createElement("i");
+    button.type = "button";
+    button.dataset.themeOption = theme.id;
+    button.title = theme.name;
+    button.setAttribute("aria-label", theme.name);
+    swatch.setAttribute("aria-hidden", "true");
+    swatch.style.setProperty("--sample-paper", theme.paper);
+    swatch.style.setProperty("--sample-accent", theme.accentMark ?? theme.accent);
+    button.append(swatch);
+    if (index < 2) {
+      button.dataset.priorityTheme = "";
+      button.append(theme.name);
+    }
+    themeGroup.append(button);
+  }
+  styleGroup.addEventListener("click", event => {
+    const button = event.target.closest("[data-style-option]");
+    if (button && state.styleOverride !== button.dataset.styleOption) chooseReading(button.dataset.styleOption);
+  });
+  autoStyle.addEventListener("click", () => {
+    chooseReading(null);
+    styleGroup.querySelector('[aria-pressed="true"]').focus({preventScroll:true});
+  });
+  function setTheme(id) {
+    if (id && state.theme !== id) {
+      state.theme = id;
+      setPreview(false);
+      rememberPreview();
+    }
+  }
+  themeGroup.addEventListener("click", event => {
+    setTheme(event.target.closest("[data-theme-option]")?.dataset.themeOption);
+  });
+  document.getElementById("palette-shelf").addEventListener("click", event => {
+    setTheme(event.target.closest("[data-palette-card]")?.dataset.paletteCard);
+  });
+  otherThemes.addEventListener("change", () => setTheme(otherThemes.value || palettes[0].id));
+  topicGroup.addEventListener("click", event => {
+    const button = event.target.closest("[data-topic]");
+    if (button && topic !== button.dataset.topic) {
+      topic = button.dataset.topic;
+      state.task = taskByTopic[topic];
+      setPreview();
+      rememberPreview();
+    }
+  });
+  document.getElementById("play-preview").addEventListener("click", playPreview);
+  document.getElementById("period-label").textContent = period.label;
+  preview.hidden = false;
+  setPreview(false);
+  if (observer) observer.observe(graphic);
+  else playPreview();
+
+  const form = document.querySelector(".search");
+  const input = document.querySelector("#query");
+  const result = document.querySelector("#result");
+  const spotlight = document.querySelector(".spotlight");
+  const inventory = document.getElementById("inventory");
+  const inventoryFilters = [...inventory.querySelectorAll("button[data-inventory-kind]")];
+  const inventoryCountLabel = document.getElementById("inventory-count");
+  let selectedKind = "";
+  const shelves = [...inventory.querySelectorAll(".inventory-shelf")].map(shelf=>({
+    shelf,
+    topics:[...shelf.querySelectorAll(".inventory-topic")].map(topic=>({
+      topic,
+      items:[...topic.querySelectorAll("[data-inventory-item]")].map(item=>({
+        item,names:item.dataset.names.toLowerCase().split("|"),words:(item.dataset.names+" "+item.textContent).toLowerCase()
+      }))
+    }))
+  }));
+  const features = [["combinations","个组合入口"],["map-catalog","个地图图例"]]
+    .map(([id,label])=>{
+      const section=document.getElementById(id);
+      return {section,label,cases:[...section.querySelectorAll("article")].map(card=>({
+        card,words:(card.textContent+" "+card.dataset.aliases).toLowerCase()
+      }))};
+    });
+  const groups = [...document.querySelectorAll(".group")].map(group => ({
+    group,
+    link: document.querySelector('.index a[href="#' + group.id + '"]'),
+    cards: [...group.querySelectorAll(".chart")].map(card => {
+      const names = [card.querySelector("h3").textContent, ...card.dataset.aliases.split("|")]
+        .filter(Boolean).map(name => name.toLowerCase());
+      return {card, names, words: [card.id, ...names, group.querySelector("header").textContent, card.textContent].join(" ").toLowerCase()};
+    })
+  }));
+  function search() {
+    const query = input.value.trim().toLowerCase();
+    const terms = query.split(/\s+/).filter(Boolean);
+    const matchesKind = item => !selectedKind || item.dataset.kind === selectedKind;
+    const exactInventory = Boolean(query) && shelves.some(({topics})=>
+      topics.some(({items})=>items.some(({item,names})=>matchesKind(item)&&names.includes(query))));
+    let inventoryCount=0;
+    for(const {shelf,topics} of shelves){
+      let found=0;
+      for(const {topic,items} of topics){
+        let count=0;
+        for(const {item,names,words} of items){
+          item.hidden=!matchesKind(item)||!(exactInventory ? names.includes(query) : terms.every(word=>words.includes(word)));
+          if (!item.hidden) count++;
+        }
+        topic.hidden=count===0;
+        found+=count;
+      }
+      shelf.hidden=found===0;
+      if (query || selectedKind) shelf.open=found>0;
+      else if (shelf.dataset.filtered) shelf.open=false;
+      shelf.dataset.filtered=query||selectedKind?"true":"";
+      shelf.querySelector("[data-category-count]").textContent=found+" 种";
+      inventoryCount+=found;
+    }
+    inventoryCountLabel.textContent=inventoryCount+" 种";
+    document.getElementById("business-tasks").hidden=Boolean(query);
+    inventory.hidden=Boolean(query)&&inventoryCount===0&&!selectedKind;
+    const useInventory=Boolean(query)&&inventoryCount>0;
+    const exact = groups.some(({cards}) => cards.some(({names}) => names.includes(query)));
+    let count = 0;
+    for (const {group, link, cards} of groups) {
+      let matches = 0;
+      for (const {card, names, words} of cards) {
+        const visible = exact ? names.includes(query) : terms.every(word => words.includes(word));
+        card.hidden = !visible;
+        if (visible) matches++;
+      }
+      group.hidden = link.hidden = useInventory || matches === 0;
+      count += matches;
+    }
+    const totals=useInventory?[inventoryCount+" 种图表"]:count?[count+" 个经营图例"]:[];
+    for(const {section,label,cases} of features){
+      let matches=0;
+      for(const {card,words} of cases){
+        card.hidden=!terms.every(word=>words.includes(word));
+        if(!card.hidden)matches++;
+      }
+      section.hidden=useInventory||matches===0;
+      if(matches&&!useInventory)totals.push(matches+" "+label);
+    }
+    spotlight.hidden = terms.length > 0;
+    preview.hidden = terms.length > 0;
+    if (terms.length) visual.settle(graphic);
+    result.textContent = totals.length ? totals.join(" · ") :
+      "没有匹配的图表。可试图名、字段或图表用途。";
+  }
+  form.hidden = false;
+  form.addEventListener("submit", event => event.preventDefault());
+  form.addEventListener("reset", event => {event.preventDefault(); input.value = ""; search(); input.focus();});
+  input.addEventListener("input", search);
+  function setInventoryKind(kind) {
+    selectedKind=kind;
+    inventoryFilters.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.inventoryKind===kind)));
+    search();
+  }
+  inventoryFilters.forEach(button => button.addEventListener("click", () => setInventoryKind(button.dataset.inventoryKind)));
+  document.querySelector('a[href="#business-tasks"]').addEventListener('click', () => {
+    if (input.value) {
+      input.value = "";
+      search();
+    }
+  });
+  search();
+</script>
+</body>
+</html>

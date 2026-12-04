@@ -1,0 +1,19 @@
+{
+  "title":"运输试运行：配对目的地耗时",
+  "synthetic":true,
+  "unit":"小时",
+  "rows":[
+    {"destination":"松岭山区联合收货点","old":8,"new":9},
+    {"destination":"滨河工业园东区","old":10,"new":11},
+    {"destination":"北部跨区药品转运站","old":12,"new":13},
+    {"destination":"远郊冷链集散中心","old":14,"new":15},
+    {"destination":"南部社区联合配送点","old":16,"new":17},
+    {"destination":"机场跨境样品接驳处","old":18,"new":19},
+    {"destination":"城西精密设备售后站","old":20,"new":21},
+    {"destination":"东部保税物流仓","old":22,"new":23},
+    {"destination":"港口夜间集中卸货点","old":24,"new":25},
+    {"destination":"海岛特殊天气转运点","old":90,"new":35},
+    {"destination":"新开山地末端配送点","old":15,"new":null}
+  ],
+  "limitations":["每目的地仅一对观测","目的地匹配但未随机控制","无订单量权重","null未知非0","未提供观测日期与慢单阈值"]
+}

@@ -1,0 +1,549 @@
+{
+  "sourceSha256": "3131de07371ac469c4cd650557a4b3317957e2ad1d802b402e797d93a72afa41",
+  "domain": [
+    -18.32,
+    50.32
+  ],
+  "model": [
+    {
+      "id": "A",
+      "name": "基础封装材料",
+      "initial": 50,
+      "demand": [
+        8,
+        10,
+        8,
+        12,
+        8,
+        10,
+        8
+      ],
+      "arrivals": [
+        0,
+        0,
+        0,
+        0,
+        30,
+        0,
+        0
+      ],
+      "rows": [
+        {
+          "day": 1,
+          "arrival": 0,
+          "demand": 8,
+          "cumArrival": 0,
+          "knownDemand": 8,
+          "missingD": [],
+          "missingA": [],
+          "balance": 42,
+          "upper": null
+        },
+        {
+          "day": 2,
+          "arrival": 0,
+          "demand": 10,
+          "cumArrival": 0,
+          "knownDemand": 18,
+          "missingD": [],
+          "missingA": [],
+          "balance": 32,
+          "upper": null
+        },
+        {
+          "day": 3,
+          "arrival": 0,
+          "demand": 8,
+          "cumArrival": 0,
+          "knownDemand": 26,
+          "missingD": [],
+          "missingA": [],
+          "balance": 24,
+          "upper": null
+        },
+        {
+          "day": 4,
+          "arrival": 0,
+          "demand": 12,
+          "cumArrival": 0,
+          "knownDemand": 38,
+          "missingD": [],
+          "missingA": [],
+          "balance": 12,
+          "upper": null
+        },
+        {
+          "day": 5,
+          "arrival": 30,
+          "demand": 8,
+          "cumArrival": 30,
+          "knownDemand": 46,
+          "missingD": [],
+          "missingA": [],
+          "balance": 34,
+          "upper": null
+        },
+        {
+          "day": 6,
+          "arrival": 0,
+          "demand": 10,
+          "cumArrival": 30,
+          "knownDemand": 56,
+          "missingD": [],
+          "missingA": [],
+          "balance": 24,
+          "upper": null
+        },
+        {
+          "day": 7,
+          "arrival": 0,
+          "demand": 8,
+          "cumArrival": 30,
+          "knownDemand": 64,
+          "missingD": [],
+          "missingA": [],
+          "balance": 16,
+          "upper": null
+        }
+      ],
+      "first": null,
+      "min": 12,
+      "end": 16,
+      "unknown": false
+    },
+    {
+      "id": "B",
+      "name": "无菌小规格包装",
+      "initial": 30,
+      "demand": [
+        10,
+        10,
+        12,
+        8,
+        10,
+        10,
+        8
+      ],
+      "arrivals": [
+        0,
+        0,
+        0,
+        0,
+        40,
+        0,
+        0
+      ],
+      "rows": [
+        {
+          "day": 1,
+          "arrival": 0,
+          "demand": 10,
+          "cumArrival": 0,
+          "knownDemand": 10,
+          "missingD": [],
+          "missingA": [],
+          "balance": 20,
+          "upper": null
+        },
+        {
+          "day": 2,
+          "arrival": 0,
+          "demand": 10,
+          "cumArrival": 0,
+          "knownDemand": 20,
+          "missingD": [],
+          "missingA": [],
+          "balance": 10,
+          "upper": null
+        },
+        {
+          "day": 3,
+          "arrival": 0,
+          "demand": 12,
+          "cumArrival": 0,
+          "knownDemand": 32,
+          "missingD": [],
+          "missingA": [],
+          "balance": -2,
+          "upper": null
+        },
+        {
+          "day": 4,
+          "arrival": 0,
+          "demand": 8,
+          "cumArrival": 0,
+          "knownDemand": 40,
+          "missingD": [],
+          "missingA": [],
+          "balance": -10,
+          "upper": null
+        },
+        {
+          "day": 5,
+          "arrival": 40,
+          "demand": 10,
+          "cumArrival": 40,
+          "knownDemand": 50,
+          "missingD": [],
+          "missingA": [],
+          "balance": 20,
+          "upper": null
+        },
+        {
+          "day": 6,
+          "arrival": 0,
+          "demand": 10,
+          "cumArrival": 40,
+          "knownDemand": 60,
+          "missingD": [],
+          "missingA": [],
+          "balance": 10,
+          "upper": null
+        },
+        {
+          "day": 7,
+          "arrival": 0,
+          "demand": 8,
+          "cumArrival": 40,
+          "knownDemand": 68,
+          "missingD": [],
+          "missingA": [],
+          "balance": 2,
+          "upper": null
+        }
+      ],
+      "first": 3,
+      "min": -10,
+      "end": 2,
+      "unknown": false
+    },
+    {
+      "id": "C",
+      "name": "大型设备防护衬垫",
+      "initial": 20,
+      "demand": [
+        2,
+        3,
+        3,
+        2,
+        3,
+        2,
+        3
+      ],
+      "arrivals": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "rows": [
+        {
+          "day": 1,
+          "arrival": 0,
+          "demand": 2,
+          "cumArrival": 0,
+          "knownDemand": 2,
+          "missingD": [],
+          "missingA": [],
+          "balance": 18,
+          "upper": null
+        },
+        {
+          "day": 2,
+          "arrival": 0,
+          "demand": 3,
+          "cumArrival": 0,
+          "knownDemand": 5,
+          "missingD": [],
+          "missingA": [],
+          "balance": 15,
+          "upper": null
+        },
+        {
+          "day": 3,
+          "arrival": 0,
+          "demand": 3,
+          "cumArrival": 0,
+          "knownDemand": 8,
+          "missingD": [],
+          "missingA": [],
+          "balance": 12,
+          "upper": null
+        },
+        {
+          "day": 4,
+          "arrival": 0,
+          "demand": 2,
+          "cumArrival": 0,
+          "knownDemand": 10,
+          "missingD": [],
+          "missingA": [],
+          "balance": 10,
+          "upper": null
+        },
+        {
+          "day": 5,
+          "arrival": 0,
+          "demand": 3,
+          "cumArrival": 0,
+          "knownDemand": 13,
+          "missingD": [],
+          "missingA": [],
+          "balance": 7,
+          "upper": null
+        },
+        {
+          "day": 6,
+          "arrival": 0,
+          "demand": 2,
+          "cumArrival": 0,
+          "knownDemand": 15,
+          "missingD": [],
+          "missingA": [],
+          "balance": 5,
+          "upper": null
+        },
+        {
+          "day": 7,
+          "arrival": 0,
+          "demand": 3,
+          "cumArrival": 0,
+          "knownDemand": 18,
+          "missingD": [],
+          "missingA": [],
+          "balance": 2,
+          "upper": null
+        }
+      ],
+      "first": null,
+      "min": 2,
+      "end": 2,
+      "unknown": false
+    },
+    {
+      "id": "D",
+      "name": "低温运输密封组件",
+      "initial": 25,
+      "demand": [
+        5,
+        4,
+        null,
+        6,
+        4,
+        5,
+        4
+      ],
+      "arrivals": [
+        0,
+        0,
+        0,
+        20,
+        0,
+        0,
+        0
+      ],
+      "rows": [
+        {
+          "day": 1,
+          "arrival": 0,
+          "demand": 5,
+          "cumArrival": 0,
+          "knownDemand": 5,
+          "missingD": [],
+          "missingA": [],
+          "balance": 20,
+          "upper": null
+        },
+        {
+          "day": 2,
+          "arrival": 0,
+          "demand": 4,
+          "cumArrival": 0,
+          "knownDemand": 9,
+          "missingD": [],
+          "missingA": [],
+          "balance": 16,
+          "upper": null
+        },
+        {
+          "day": 3,
+          "arrival": 0,
+          "demand": null,
+          "cumArrival": 0,
+          "knownDemand": 9,
+          "missingD": [
+            3
+          ],
+          "missingA": [],
+          "balance": null,
+          "upper": 16
+        },
+        {
+          "day": 4,
+          "arrival": 20,
+          "demand": 6,
+          "cumArrival": 20,
+          "knownDemand": 15,
+          "missingD": [
+            3
+          ],
+          "missingA": [],
+          "balance": null,
+          "upper": 30
+        },
+        {
+          "day": 5,
+          "arrival": 0,
+          "demand": 4,
+          "cumArrival": 20,
+          "knownDemand": 19,
+          "missingD": [
+            3
+          ],
+          "missingA": [],
+          "balance": null,
+          "upper": 26
+        },
+        {
+          "day": 6,
+          "arrival": 0,
+          "demand": 5,
+          "cumArrival": 20,
+          "knownDemand": 24,
+          "missingD": [
+            3
+          ],
+          "missingA": [],
+          "balance": null,
+          "upper": 21
+        },
+        {
+          "day": 7,
+          "arrival": 0,
+          "demand": 4,
+          "cumArrival": 20,
+          "knownDemand": 28,
+          "missingD": [
+            3
+          ],
+          "missingA": [],
+          "balance": null,
+          "upper": 17
+        }
+      ],
+      "first": null,
+      "min": 16,
+      "end": null,
+      "unknown": true
+    },
+    {
+      "id": "E",
+      "name": "标准纸箱组",
+      "initial": 40,
+      "demand": [
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7
+      ],
+      "arrivals": [
+        0,
+        0,
+        10,
+        0,
+        0,
+        0,
+        0
+      ],
+      "rows": [
+        {
+          "day": 1,
+          "arrival": 0,
+          "demand": 7,
+          "cumArrival": 0,
+          "knownDemand": 7,
+          "missingD": [],
+          "missingA": [],
+          "balance": 33,
+          "upper": null
+        },
+        {
+          "day": 2,
+          "arrival": 0,
+          "demand": 7,
+          "cumArrival": 0,
+          "knownDemand": 14,
+          "missingD": [],
+          "missingA": [],
+          "balance": 26,
+          "upper": null
+        },
+        {
+          "day": 3,
+          "arrival": 10,
+          "demand": 7,
+          "cumArrival": 10,
+          "knownDemand": 21,
+          "missingD": [],
+          "missingA": [],
+          "balance": 29,
+          "upper": null
+        },
+        {
+          "day": 4,
+          "arrival": 0,
+          "demand": 7,
+          "cumArrival": 10,
+          "knownDemand": 28,
+          "missingD": [],
+          "missingA": [],
+          "balance": 22,
+          "upper": null
+        },
+        {
+          "day": 5,
+          "arrival": 0,
+          "demand": 7,
+          "cumArrival": 10,
+          "knownDemand": 35,
+          "missingD": [],
+          "missingA": [],
+          "balance": 15,
+          "upper": null
+        },
+        {
+          "day": 6,
+          "arrival": 0,
+          "demand": 7,
+          "cumArrival": 10,
+          "knownDemand": 42,
+          "missingD": [],
+          "missingA": [],
+          "balance": 8,
+          "upper": null
+        },
+        {
+          "day": 7,
+          "arrival": 0,
+          "demand": 7,
+          "cumArrival": 10,
+          "knownDemand": 49,
+          "missingD": [],
+          "missingA": [],
+          "balance": 1,
+          "upper": null
+        }
+      ],
+      "first": null,
+      "min": 1,
+      "end": 1,
+      "unknown": false
+    }
+  ]
+}

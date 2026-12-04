@@ -32,7 +32,7 @@ git clone https://github.com/jigongxian900-dotcom/data-charts-master.git .claude
 
 工具没有技能发现功能时，可直接说：“读取 `安装路径/SKILL.md`，按其中方法完成这次图表任务。”此方式依赖 Agent 能读取本地文件。
 
-**用户范围安装**：Codex 支持 `~/.agents/skills/jee-charts/`；Claude Code 支持 `~/.claude/skills/jee-charts/`。`~` 指当前用户主目录，PowerShell 中可用 `$env:USERPROFILE` 定位。项目范围和用户范围选其一，避免同名技能重复发现。
+需要跨项目使用时，可放入 Agent 的用户级技能目录。按下方各工具的文档确认位置。项目范围和用户范围选其一，避免同名技能重复发现。
 
 安装路径依据：[OpenAI 本地技能目录](https://learn.chatgpt.com/docs/build-skills?kbid=111697)、[Claude Code 技能目录](https://code.claude.com/docs/en/skills#choose-where-skills-load)。文件放置核验不等于所有客户端的自动发现都已实测。
 

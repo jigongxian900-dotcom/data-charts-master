@@ -1,0 +1,604 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>美债走出倒挂</title><style>*{box-sizing:border-box}
+:root{color-scheme:light;font-family:Inter,"Segoe UI","Microsoft YaHei","PingFang SC",sans-serif;color:var(--ink);background:var(--paper);font-synthesis:none}
+body{margin:0}
+.wrap{width:min(100% - 64px,1024px);margin:0 auto}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(43px,5.8vw,67px);line-height:1.08;letter-spacing:-.052em}
+h2{font-size:clamp(22px,2.6vw,30px);line-height:1.24;letter-spacing:-.025em}
+h3{font-size:17px}
+a{color:inherit;text-underline-offset:4px}
+button,select{font:inherit;cursor:pointer}
+button:focus-visible,select:focus-visible,a:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+button:disabled{opacity:.5;cursor:default}
+svg{width:100%;display:block;font-family:inherit}
+[hidden]{display:none!important}
+.mast{display:flex;justify-content:space-between;align-items:center;font-size:13px;letter-spacing:.035em;padding:16px 0;font-weight:700;border-bottom:1px solid var(--rule)}
+.mast a{text-decoration:none}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:14px}
+.section-head p{margin-top:6px;color:var(--muted);font-size:14px}
+.table-scroll{overflow:auto;margin-top:15px}
+table{width:100%;border-collapse:collapse;white-space:nowrap;font-size:14px;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:11px 10px;border-bottom:1px solid var(--rule)}
+th{font-size:12px}
+footer{margin-top:30px;border-top:1px solid var(--rule);padding:15px 0 34px;color:var(--muted);font-size:13px;line-height:1.8}
+.js-control{display:none!important}
+.has-js .js-control{display:revert!important}
+@media(max-width:650px){.wrap{width:calc(100% - 32px)}.section-head{align-items:start;flex-wrap:wrap}th,td{padding:9px 8px}}
+@media print{.wrap{width:100%;max-width:none}.js-control,.mast a{display:none!important}section{break-inside:avoid}body{background:white!important}}
+:root{--paper:#f3f0e8;--ink:#152d40;--muted:#50616b;--rule:#c9cfca;--accent:#1d668a;--blue:#195b80;--amber:#9b582d}
+.wrap{width:min(100% - 72px,1016px)}
+.mast{color:#2d4c5e;text-transform:uppercase}
+.intro{padding:25px 0 24px}
+.time-frame{font:700 14px "Segoe UI","Microsoft YaHei",sans-serif;letter-spacing:.07em;color:var(--blue);margin-bottom:10px}
+h1{font-family:"Songti SC","SimSun",serif;font-weight:800;font-size:clamp(40px,5.65vw,66px);letter-spacing:-.05em}
+.intro p:last-child{margin-top:12px;font-size:17px;line-height:1.6;max-width:705px;color:#344e5e}
+.intro b{font-family:"Segoe UI",sans-serif;color:var(--blue);white-space:nowrap}
+.curve-section{border-top:2px solid #17394d;padding-top:12px}
+#play-snapshots{border:1px solid #607c89;border-radius:3px;background:transparent;color:#254b60;padding:8px 11px;font-size:13px;font-weight:700;min-width:104px}
+.curve-layout{display:grid;grid-template-columns:minmax(0,1fr) 216px;gap:26px;margin-top:17px}
+.curve-main{min-width:0}
+.curve-sidebar h3{font-size:15px;line-height:1.3;padding:0 2px 10px}
+.curve-sidebar p{font-size:12px;color:#486171;margin:11px 2px 0}
+.period-buttons{display:grid;gap:5px}
+.period-buttons button{border:1px solid #bdc9c8;border-left-width:3px;border-radius:0;background:#f8f5ec;text-align:left;padding:7px 11px 7px 12px;color:#234f69;display:grid;grid-template-columns:1fr 32px;align-items:end;column-gap:5px;row-gap:2px}
+.period-buttons time{grid-column:1 / -1;font:650 12px/1.2 "Segoe UI",sans-serif;font-variant-numeric:tabular-nums;color:#475f6b}
+.period-value{font:700 39px/.98 Georgia,"Times New Roman",serif;letter-spacing:-.045em;font-variant-numeric:tabular-nums lining-nums;white-space:nowrap}
+.period-value small{font:700 14px/1 "Segoe UI",sans-serif;letter-spacing:0}
+.period-value.negative{color:#864927}
+.period-key{width:31px;height:10px;margin-bottom:4px}
+.period-key line{stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.period-buttons button:hover{background:#e6edea}
+.period-buttons button[aria-pressed="true"]{background:#164253;border-color:#164253;border-left-color:#7abbc3;color:#fff8e8}
+.period-buttons button[aria-pressed="true"] time{color:#d1e4e7}
+.period-buttons button[aria-pressed="true"] .negative{color:#ffe0bd}
+.period-buttons button:focus-visible{outline-offset:-3px;z-index:2}
+.chart-holder{position:relative;min-width:0;border-top:1px solid #cbd1cc}
+.spread-detail{position:relative;border-block:1px solid #cbd1cc;min-height:64px;padding:8px 4px 10px}
+#curve-change-state{position:absolute;top:20px;left:4px;font:650 17px "Segoe UI",sans-serif;color:#365566}
+.curve-moving .spread-detail > :not(#curve-change-state){visibility:hidden}
+.curve-moving [data-marks]{display:none}
+.spread-detail dl{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:10px;margin:0}
+.spread-detail dt{font-size:12px;color:#4b6470}
+.spread-detail dd{font:740 21px/1.3 "Segoe UI",sans-serif;font-variant-numeric:tabular-nums;margin:3px 0 0}
+.screen-reader{position:absolute;width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.tick{stroke:#829b9b;stroke-width:1;fill:none}
+.axis-label,.axis-title{font-size:13.2px;fill:#506471}
+.axis-title{font-size:12.8px}
+.axis-label.key-tick{font-weight:750;fill:#235474}
+.curve,.active-trace{fill:none;stroke-linecap:round;stroke-linejoin:round}
+.curve.is-context{stroke:#84979c;stroke-width:1.85}
+.curve.is-base{stroke:#866e5d;stroke-width:2}
+.curve.is-active{stroke:transparent;stroke-width:2}
+.active-trace{stroke:#164f68;stroke-width:3.35;pointer-events:none}
+.curve-dot{fill:#faf8f0;stroke:#1d6489;stroke-width:1.5;cursor:crosshair}
+.curve-dot.hot{stroke-width:2.4}
+.direct-value{fill:#235474;paint-order:stroke;stroke:#faf8f0;stroke-width:4;stroke-linejoin:round;font:750 15px "Segoe UI",sans-serif;pointer-events:none}
+.chart-tooltip{position:absolute;background:#1b3442;color:white;padding:5px 9px;font-size:13px;white-space:nowrap;border-radius:3px;pointer-events:none;transform:translate(-50%,-100%)}
+.tenor-detail{display:flex;align-items:center;gap:10px 14px;flex-wrap:wrap;margin-top:12px;color:#234458;font-size:13px}
+.has-js .tenor-detail{display:flex!important}
+.tenor-detail select{font:inherit;color:inherit;background:#faf8f0;border:1px solid #829b9b;padding:5px 7px}
+.tenor-detail dl{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0}
+.tenor-detail dl[hidden]{display:none}
+.tenor-detail dl>div{display:flex;gap:5px;align-items:baseline;font-variant-numeric:tabular-nums}
+.tenor-detail dd{margin:0;font-weight:750}
+.tenor-detail [aria-current="true"]{color:#154f72;text-decoration:underline;text-underline-offset:3px}
+.yield-node.pinned .curve-dot{fill:#195b80;stroke:#fff;stroke-width:2.3}
+.difference{display:grid;grid-template-columns:230px minmax(0,1fr);gap:24px;border-top:1px solid var(--rule);padding-top:20px;margin-top:29px}
+.difference-intro p{margin-top:12px;line-height:1.65;color:#415564;font-size:15px}
+.difference-intro .fine{font-size:12px;color:var(--muted)}
+.delta-chart .zero-line{stroke:#708588;stroke-width:1.3}
+.delta-chart .delta-span{stroke:#8daab5;stroke-width:7;stroke-linecap:round}
+.delta-chart .delta-tip{fill:var(--paper);stroke:#6f909d;stroke-width:1.6}
+.delta-focus.negative .delta-span{stroke:#286e8d}
+.delta-focus.negative .delta-tip{stroke:#286e8d}
+.delta-chart .positive .delta-span{stroke:#b47244}.delta-chart .positive .delta-tip{stroke:#b47244}
+.delta-name,.delta-number{fill:#234458;font-size:16px}
+.delta-number{font-family:"Segoe UI",sans-serif;font-weight:750}
+.delta-chart .positive .delta-number{fill:#92522d}
+.value-section{margin-top:24px;padding-top:17px;border-top:1px solid var(--rule)}
+.rate-ledger{min-width:565px;border-top:2px solid #234659;color:#344e5e}
+.rate-ledger th,.rate-ledger td{text-align:right}
+.rate-ledger th:first-child{text-align:left}
+.rate-ledger th:last-child{text-align:center}
+.rate-ledger td:nth-child(n+2):nth-child(-n+5){font:620 16px/1.2 "Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+.rate-ledger td.current,.rate-ledger thead th.current{background:#dfebea;color:#154f72}
+.rate-ledger thead th.current{box-shadow:inset 0 3px #35738a}
+.rate-ledger .key-rate>th,.rate-ledger .key-rate>td.current{font-weight:800}
+.rate-ledger tr.pinned>th{box-shadow:inset 3px 0 #246989;background:#d8e7e7;font-weight:850}
+.rate-ledger tr.spread-row>*{border-top:2px solid #718d96;font-weight:760}
+.rate-ledger .rate-spark{width:103px;margin:auto}
+.rate-spark path{stroke:#567c8c;stroke-width:1.55;fill:none;stroke-linejoin:round}
+.rate-spark circle{fill:#f3f0e8;stroke:#567c8c;stroke-width:1.1}
+.rate-spark circle.current{fill:#1c5879;stroke:#1c5879;r:3.6}
+footer a{margin-left:6px}
+@media(max-width:720px){.wrap{width:calc(100% - 32px)}.curve-layout{grid-template-columns:1fr;gap:16px}.period-buttons{grid-template-columns:repeat(2,minmax(0,1fr))}.period-value{font-size:32px}.difference{grid-template-columns:1fr;gap:8px}.delta-holder{margin-left:-8px}}
+@media(max-width:450px){.spread-detail dd{font-size:17px}}
+@media(prefers-reduced-motion:no-preference){.period-buttons button{transition:background-color 150ms,border-color 150ms}}
+</style></head><body><main class="wrap">
+  <header class="mast"><span>美国国债</span><a href="#values">查收益率 ↓</a></header>
+  <section class="intro"><p class="time-frame">2024 年 6 月—2025 年 12 月</p><h1>美债走出倒挂</h1><p>2024 年 6 月，2 年期收益率比 10 年期高 <b>35 个基点</b>。到 2025 年末，10 年期高出 <b>71 个基点</b>。</p></section>
+  <section class="curve-section" aria-labelledby="curve-heading">
+    <div class="section-head"><h2 id="curve-heading">从 3 个月到 30 年</h2><button id="play-snapshots" type="button" class="js-control">▶ 播放四期</button></div>
+    <div class="curve-layout">
+      <div class="curve-main">
+        <div class="chart-holder"><svg class="yield-chart" viewBox="0 0 708 334" role="img" aria-label="四个观察日十个到期期限的收益率，期限节点等距"><path d="M44 257L49 257" class="tick"/><text x="37" y="261" class="axis-label" text-anchor="end">3.5</text><path d="M44 204.5L49 204.5" class="tick"/><text x="37" y="208.5" class="axis-label" text-anchor="end">4.0</text><path d="M44 152L49 152" class="tick"/><text x="37" y="156" class="axis-label" text-anchor="end">4.5</text><path d="M44 99.5L49 99.5" class="tick"/><text x="37" y="103.5" class="axis-label" text-anchor="end">5.0</text><path d="M44 47L49 47" class="tick"/><text x="37" y="51" class="axis-label" text-anchor="end">5.5</text><path d="M52 278L52 284" class="tick"/><text x="52" y="305" class="axis-label" text-anchor="middle">3月</text><path d="M121 278L121 284" class="tick"/><text x="121" y="305" class="axis-label" text-anchor="middle">6月</text><path d="M190 278L190 284" class="tick"/><text x="190" y="305" class="axis-label" text-anchor="middle">1年</text><path d="M259 278L259 284" class="tick"/><text x="259" y="305" class="axis-label key-tick" text-anchor="middle">2年</text><path d="M328 278L328 284" class="tick"/><text x="328" y="305" class="axis-label" text-anchor="middle">3年</text><path d="M397 278L397 284" class="tick"/><text x="397" y="305" class="axis-label" text-anchor="middle">5年</text><path d="M466 278L466 284" class="tick"/><text x="466" y="305" class="axis-label" text-anchor="middle">7年</text><path d="M535 278L535 284" class="tick"/><text x="535" y="305" class="axis-label key-tick" text-anchor="middle">10年</text><path d="M604 278L604 284" class="tick"/><text x="604" y="305" class="axis-label" text-anchor="middle">20年</text><path d="M673 278L673 284" class="tick"/><text x="673" y="305" class="axis-label" text-anchor="middle">30年</text><path d="M52 278L673 278" class="tick"/><text x="52" y="28" class="axis-title" text-anchor="start">收益率（%）</text><text x="673" y="327" class="axis-title" text-anchor="end">到期期限 · 节点等距</text><path d="M52 49.1L121 64.85L190 90.05L259 129.95L328 149.9L397 169.85L466 169.85L535 166.7L604 140.45L673 150.95" stroke-dasharray="2 5" data-curve="0" class="curve is-base"><title>2024-06-28</title></path><path d="M52 165.65L121 179.3L190 187.7L259 178.25L328 176.15L397 164.6L466 154.1L535 143.6L604 114.2L673 122.6" stroke-dasharray="9 5" data-curve="1" class="curve is-context"><title>2024-12-31</title></path><path d="M52 161.45L121 174.05L190 208.7L259 233.9L328 238.1L397 226.55L466 206.6L535 179.3L604 121.55L673 122.6" stroke-dasharray="10 4 2 4" data-curve="2" class="curve is-context"><title>2025-06-30</title></path><path d="M52 239.15L121 247.55L190 259.1L259 260.15L328 251.75L397 232.85L466 210.8L535 185.6L604 121.55L673 116.3" stroke-dasharray="none" data-curve="3" class="curve is-active"><title>2025-12-31</title></path><path id="active-trace" d="M52 239.15L121 247.55L190 259.1L259 260.15L328 251.75L397 232.85L466 210.8L535 185.6L604 121.55L673 116.3" class="active-trace"/><g data-marks="0" hidden><g class="yield-node" data-node="0"><title>3月 5.48%</title><circle cx="52" cy="49.1" r="3" class="curve-dot"/></g><g class="yield-node" data-node="1"><title>6月 5.33%</title><circle cx="121" cy="64.85" r="3" class="curve-dot"/></g><g class="yield-node" data-node="2"><title>1年 5.09%</title><circle cx="190" cy="90.05" r="3" class="curve-dot"/></g><g class="yield-node" data-node="3"><title>2年 4.71%</title><circle cx="259" cy="129.95" r="5" class="curve-dot hot"/><text x="259" y="116.95" class="direct-value" text-anchor="middle">4.71%</text></g><g class="yield-node" data-node="4"><title>3年 4.52%</title><circle cx="328" cy="149.9" r="3" class="curve-dot"/></g><g class="yield-node" data-node="5"><title>5年 4.33%</title><circle cx="397" cy="169.85" r="3" class="curve-dot"/></g><g class="yield-node" data-node="6"><title>7年 4.33%</title><circle cx="466" cy="169.85" r="3" class="curve-dot"/></g><g class="yield-node" data-node="7"><title>10年 4.36%</title><circle cx="535" cy="166.7" r="5" class="curve-dot hot"/><text x="535" y="153.7" class="direct-value" text-anchor="middle">4.36%</text></g><g class="yield-node" data-node="8"><title>20年 4.61%</title><circle cx="604" cy="140.45" r="3" class="curve-dot"/></g><g class="yield-node" data-node="9"><title>30年 4.51%</title><circle cx="673" cy="150.95" r="3" class="curve-dot"/></g></g><g data-marks="1" hidden><g class="yield-node" data-node="0"><title>3月 4.37%</title><circle cx="52" cy="165.65" r="3" class="curve-dot"/></g><g class="yield-node" data-node="1"><title>6月 4.24%</title><circle cx="121" cy="179.3" r="3" class="curve-dot"/></g><g class="yield-node" data-node="2"><title>1年 4.16%</title><circle cx="190" cy="187.7" r="3" class="curve-dot"/></g><g class="yield-node" data-node="3"><title>2年 4.25%</title><circle cx="259" cy="178.25" r="5" class="curve-dot hot"/><text x="259" y="165.25" class="direct-value" text-anchor="middle">4.25%</text></g><g class="yield-node" data-node="4"><title>3年 4.27%</title><circle cx="328" cy="176.15" r="3" class="curve-dot"/></g><g class="yield-node" data-node="5"><title>5年 4.38%</title><circle cx="397" cy="164.6" r="3" class="curve-dot"/></g><g class="yield-node" data-node="6"><title>7年 4.48%</title><circle cx="466" cy="154.1" r="3" class="curve-dot"/></g><g class="yield-node" data-node="7"><title>10年 4.58%</title><circle cx="535" cy="143.6" r="5" class="curve-dot hot"/><text x="535" y="130.6" class="direct-value" text-anchor="middle">4.58%</text></g><g class="yield-node" data-node="8"><title>20年 4.86%</title><circle cx="604" cy="114.2" r="3" class="curve-dot"/></g><g class="yield-node" data-node="9"><title>30年 4.78%</title><circle cx="673" cy="122.6" r="3" class="curve-dot"/></g></g><g data-marks="2" hidden><g class="yield-node" data-node="0"><title>3月 4.41%</title><circle cx="52" cy="161.45" r="3" class="curve-dot"/></g><g class="yield-node" data-node="1"><title>6月 4.29%</title><circle cx="121" cy="174.05" r="3" class="curve-dot"/></g><g class="yield-node" data-node="2"><title>1年 3.96%</title><circle cx="190" cy="208.7" r="3" class="curve-dot"/></g><g class="yield-node" data-node="3"><title>2年 3.72%</title><circle cx="259" cy="233.9" r="5" class="curve-dot hot"/><text x="259" y="220.9" class="direct-value" text-anchor="middle">3.72%</text></g><g class="yield-node" data-node="4"><title>3年 3.68%</title><circle cx="328" cy="238.1" r="3" class="curve-dot"/></g><g class="yield-node" data-node="5"><title>5年 3.79%</title><circle cx="397" cy="226.55" r="3" class="curve-dot"/></g><g class="yield-node" data-node="6"><title>7年 3.98%</title><circle cx="466" cy="206.6" r="3" class="curve-dot"/></g><g class="yield-node" data-node="7"><title>10年 4.24%</title><circle cx="535" cy="179.3" r="5" class="curve-dot hot"/><text x="535" y="166.3" class="direct-value" text-anchor="middle">4.24%</text></g><g class="yield-node" data-node="8"><title>20年 4.79%</title><circle cx="604" cy="121.55" r="3" class="curve-dot"/></g><g class="yield-node" data-node="9"><title>30年 4.78%</title><circle cx="673" cy="122.6" r="3" class="curve-dot"/></g></g><g data-marks="3" ><g class="yield-node" data-node="0"><title>3月 3.67%</title><circle cx="52" cy="239.15" r="3" class="curve-dot"/></g><g class="yield-node" data-node="1"><title>6月 3.59%</title><circle cx="121" cy="247.55" r="3" class="curve-dot"/></g><g class="yield-node" data-node="2"><title>1年 3.48%</title><circle cx="190" cy="259.1" r="3" class="curve-dot"/></g><g class="yield-node" data-node="3"><title>2年 3.47%</title><circle cx="259" cy="260.15" r="5" class="curve-dot hot"/><text x="259" y="247.15" class="direct-value" text-anchor="middle">3.47%</text></g><g class="yield-node" data-node="4"><title>3年 3.55%</title><circle cx="328" cy="251.75" r="3" class="curve-dot"/></g><g class="yield-node" data-node="5"><title>5年 3.73%</title><circle cx="397" cy="232.85" r="3" class="curve-dot"/></g><g class="yield-node" data-node="6"><title>7年 3.94%</title><circle cx="466" cy="210.8" r="3" class="curve-dot"/></g><g class="yield-node" data-node="7"><title>10年 4.18%</title><circle cx="535" cy="185.6" r="5" class="curve-dot hot"/><text x="535" y="172.6" class="direct-value" text-anchor="middle">4.18%</text></g><g class="yield-node" data-node="8"><title>20年 4.79%</title><circle cx="604" cy="121.55" r="3" class="curve-dot"/></g><g class="yield-node" data-node="9"><title>30年 4.84%</title><circle cx="673" cy="116.3" r="3" class="curve-dot"/></g></g></svg><script type="application/json" id="shape-data">[{"3月":[52,49.09999999999994],"6月":[121,64.84999999999997],"1年":[190,90.04999999999998],"2年":[259,129.95],"3年":[328,149.90000000000003],"5年":[397,169.84999999999997],"7年":[466,169.84999999999997],"10年":[535,166.69999999999993],"20年":[604,140.44999999999996],"30年":[673,150.95]},{"3月":[52,165.64999999999998],"6月":[121,179.29999999999995],"1年":[190,187.69999999999996],"2年":[259,178.25],"3年":[328,176.15000000000003],"5年":[397,164.6],"7年":[466,154.09999999999994],"10年":[535,143.59999999999997],"20年":[604,114.19999999999996],"30年":[673,122.59999999999997]},{"3月":[52,161.44999999999996],"6月":[121,174.04999999999998],"1年":[190,208.7],"2年":[259,233.89999999999998],"3年":[328,238.09999999999997],"5年":[397,226.54999999999998],"7年":[466,206.59999999999997],"10年":[535,179.29999999999995],"20年":[604,121.54999999999998],"30年":[673,122.59999999999997]},{"3月":[52,239.14999999999998],"6月":[121,247.55],"1年":[190,259.09999999999997],"2年":[259,260.15],"3年":[328,251.75],"5年":[397,232.84999999999997],"7年":[466,210.79999999999998],"10年":[535,185.60000000000002],"20年":[604,121.54999999999998],"30年":[673,116.29999999999998]}]</script><div class="chart-tooltip" id="chart-tooltip" hidden></div></div>
+        <div class="spread-detail" aria-live="polite">
+          <span id="curve-change-state"></span>
+          <dl><div><dt>交易日</dt><dd id="spot-date">2025-12-31</dd></div><div><dt>2 年期</dt><dd id="spot-2">3.47%</dd></div><div><dt>10 年期</dt><dd id="spot-10">4.18%</dd></div></dl>
+          <span id="spot-spread" class="screen-reader">+71 bp</span>
+        </div>
+        <div class="tenor-detail js-control"><label for="tenor-select">查其他期限</label><select id="tenor-select"><option value="">选择期限</option><option value="0">3月</option><option value="1">6月</option><option value="2">1年</option><option value="3">2年</option><option value="4">3年</option><option value="5">5年</option><option value="6">7年</option><option value="7">10年</option><option value="8">20年</option><option value="9">30年</option></select><dl id="tenor-readings" hidden></dl></div>
+      </div>
+      <aside class="curve-sidebar">
+        <h3>10 年期 − 2 年期</h3>
+        <div class="period-buttons" aria-label="选择交易日"><button type="button" data-period="0" aria-pressed="false"><time datetime="2024-06-28">2024-06-28</time><span class="period-value negative">−35<small> bp</small></span><svg class="period-key" viewBox="0 0 31 10" aria-hidden="true"><line x1="1" y1="5" x2="30" y2="5" stroke-dasharray="2 5"/></svg></button><button type="button" data-period="1" aria-pressed="false"><time datetime="2024-12-31">2024-12-31</time><span class="period-value ">+33<small> bp</small></span><svg class="period-key" viewBox="0 0 31 10" aria-hidden="true"><line x1="1" y1="5" x2="30" y2="5" stroke-dasharray="9 5"/></svg></button><button type="button" data-period="2" aria-pressed="false"><time datetime="2025-06-30">2025-06-30</time><span class="period-value ">+52<small> bp</small></span><svg class="period-key" viewBox="0 0 31 10" aria-hidden="true"><line x1="1" y1="5" x2="30" y2="5" stroke-dasharray="10 4 2 4"/></svg></button><button type="button" data-period="3" aria-pressed="true"><time datetime="2025-12-31">2025-12-31</time><span class="period-value ">+71<small> bp</small></span><svg class="period-key" viewBox="0 0 31 10" aria-hidden="true"><line x1="1" y1="5" x2="30" y2="5" stroke-dasharray="none"/></svg></button></div>
+        <p>四个半年度的最后一个交易日</p>
+      </aside>
+    </div>
+  </section>
+  <section class="difference"><div class="difference-intro"><h2>短期利率降得更多</h2><p>3 个月期降了 <strong>181 个基点</strong>，10 年期只降了 <strong>18 个</strong>。30 年期涨了 <strong>33 个基点</strong>。</p><p class="fine">2024 年 6 月 28 日至 2025 年 12 月 31 日</p></div><div class="delta-holder"><svg viewBox="0 0 835 330" class="delta-chart" role="img" aria-label="2025 年末减 2024 年中，十个期限收益率变动基点"><path d="M588 24L588 294" class="zero-line"/><path d="M114 298L114 303" class="tick"/><text x="114" y="317" class="axis-label" text-anchor="middle">−200</text><path d="M232.5 298L232.5 303" class="tick"/><text x="232.5" y="317" class="axis-label" text-anchor="middle">−150</text><path d="M351 298L351 303" class="tick"/><text x="351" y="317" class="axis-label" text-anchor="middle">−100</text><path d="M469.5 298L469.5 303" class="tick"/><text x="469.5" y="317" class="axis-label" text-anchor="middle">−50</text><path d="M588 298L588 303" class="tick"/><text x="588" y="317" class="axis-label" text-anchor="middle">0</text><path d="M706.5 298L706.5 303" class="tick"/><text x="706.5" y="317" class="axis-label" text-anchor="middle">+50</text><g class="delta-focus negative"><text x="12" y="43" class="delta-name" text-anchor="start">3月</text><path d="M588 39L159.03 39" class="delta-span"/><circle cx="159.03" cy="39" r="4.2" class="delta-tip"/><text x="148.03" y="43" class="delta-number" text-anchor="end">−181</text></g><g class="delta-context negative"><text x="12" y="69" class="delta-name" text-anchor="start">6月</text><path d="M588 65L175.62 65" class="delta-span"/><circle cx="175.62" cy="65" r="4.2" class="delta-tip"/><text x="164.62" y="69" class="delta-number" text-anchor="end">−174</text></g><g class="delta-context negative"><text x="12" y="95" class="delta-name" text-anchor="start">1年</text><path d="M588 91L206.43 91" class="delta-span"/><circle cx="206.43" cy="91" r="4.2" class="delta-tip"/><text x="195.43" y="95" class="delta-number" text-anchor="end">−161</text></g><g class="delta-focus negative"><text x="12" y="121" class="delta-name" text-anchor="start">2年</text><path d="M588 117L294.12 117" class="delta-span"/><circle cx="294.12" cy="117" r="4.2" class="delta-tip"/><text x="283.12" y="121" class="delta-number" text-anchor="end">−124</text></g><g class="delta-context negative"><text x="12" y="147" class="delta-name" text-anchor="start">3年</text><path d="M588 143L358.11 143" class="delta-span"/><circle cx="358.11" cy="143" r="4.2" class="delta-tip"/><text x="347.11" y="147" class="delta-number" text-anchor="end">−97</text></g><g class="delta-context negative"><text x="12" y="173" class="delta-name" text-anchor="start">5年</text><path d="M588 169L445.8 169" class="delta-span"/><circle cx="445.8" cy="169" r="4.2" class="delta-tip"/><text x="434.8" y="173" class="delta-number" text-anchor="end">−60</text></g><g class="delta-context negative"><text x="12" y="199" class="delta-name" text-anchor="start">7年</text><path d="M588 195L495.57 195" class="delta-span"/><circle cx="495.57" cy="195" r="4.2" class="delta-tip"/><text x="484.57" y="199" class="delta-number" text-anchor="end">−39</text></g><g class="delta-focus negative"><text x="12" y="225" class="delta-name" text-anchor="start">10年</text><path d="M588 221L545.34 221" class="delta-span"/><circle cx="545.34" cy="221" r="4.2" class="delta-tip"/><text x="534.34" y="225" class="delta-number" text-anchor="end">−18</text></g><g class="delta-context positive"><text x="12" y="251" class="delta-name" text-anchor="start">20年</text><path d="M588 247L630.66 247" class="delta-span"/><circle cx="630.66" cy="247" r="4.2" class="delta-tip"/><text x="641.66" y="251" class="delta-number" text-anchor="start">+18</text></g><g class="delta-focus positive"><text x="12" y="277" class="delta-name" text-anchor="start">30年</text><path d="M588 273L666.21 273" class="delta-span"/><circle cx="666.21" cy="273" r="4.2" class="delta-tip"/><text x="677.21" y="277" class="delta-number" text-anchor="start">+33</text></g><text x="821" y="317" class="axis-title" text-anchor="end">bp</text></svg></div></section>
+  <section class="value-section" id="values"><div class="section-head"><div><h2>各期限收益率</h2><p>各行折线共用 3.0%–5.5% 的纵轴。</p></div></div><div class="table-scroll"><table class="rate-ledger"><thead><tr><th scope="col">期限</th><th scope="col" data-snapshot="0" ><time datetime="2024-06-28">2024/06/28</time></th><th scope="col" data-snapshot="1" ><time datetime="2024-12-31">2024/12/31</time></th><th scope="col" data-snapshot="2" ><time datetime="2025-06-30">2025/06/30</time></th><th scope="col" data-snapshot="3" class="current"><time datetime="2025-12-31">2025/12/31</time></th><th scope="col">四期走势</th></tr></thead><tbody><tr data-rate-tenor="0" class=""><th scope="row">3月</th><td data-snapshot="0" >5.48%</td><td data-snapshot="1" >4.37%</td><td data-snapshot="2" >4.41%</td><td data-snapshot="3" class="current">3.67%</td><td><svg class="rate-spark" viewBox="0 0 103 36" aria-hidden="true"><path d="M7 5.208L37 16.752L67 16.336L97 24.032"/><circle cx="7" cy="5.207999999999991" r="2.5" data-snapshot="0" /><circle cx="37" cy="16.752" r="2.5" data-snapshot="1" /><circle cx="67" cy="16.336" r="2.5" data-snapshot="2" /><circle cx="97" cy="24.032" r="2.5" data-snapshot="3" class="current"/></svg></td></tr><tr data-rate-tenor="1" class=""><th scope="row">6月</th><td data-snapshot="0" >5.33%</td><td data-snapshot="1" >4.24%</td><td data-snapshot="2" >4.29%</td><td data-snapshot="3" class="current">3.59%</td><td><svg class="rate-spark" viewBox="0 0 103 36" aria-hidden="true"><path d="M7 6.768L37 18.104L67 17.584L97 24.864"/><circle cx="7" cy="6.768000000000001" r="2.5" data-snapshot="0" /><circle cx="37" cy="18.103999999999996" r="2.5" data-snapshot="1" /><circle cx="67" cy="17.584" r="2.5" data-snapshot="2" /><circle cx="97" cy="24.864" r="2.5" data-snapshot="3" class="current"/></svg></td></tr><tr data-rate-tenor="2" class=""><th scope="row">1年</th><td data-snapshot="0" >5.09%</td><td data-snapshot="1" >4.16%</td><td data-snapshot="2" >3.96%</td><td data-snapshot="3" class="current">3.48%</td><td><svg class="rate-spark" viewBox="0 0 103 36" aria-hidden="true"><path d="M7 9.264L37 18.936L67 21.016L97 26.008"/><circle cx="7" cy="9.264000000000003" r="2.5" data-snapshot="0" /><circle cx="37" cy="18.936" r="2.5" data-snapshot="1" /><circle cx="67" cy="21.016" r="2.5" data-snapshot="2" /><circle cx="97" cy="26.008" r="2.5" data-snapshot="3" class="current"/></svg></td></tr><tr data-rate-tenor="3" class="key-rate"><th scope="row">2年</th><td data-snapshot="0" >4.71%</td><td data-snapshot="1" >4.25%</td><td data-snapshot="2" >3.72%</td><td data-snapshot="3" class="current">3.47%</td><td><svg class="rate-spark" viewBox="0 0 103 36" aria-hidden="true"><path d="M7 13.216L37 18L67 23.512L97 26.112"/><circle cx="7" cy="13.216000000000001" r="2.5" data-snapshot="0" /><circle cx="37" cy="18" r="2.5" data-snapshot="1" /><circle cx="67" cy="23.511999999999997" r="2.5" data-snapshot="2" /><circle cx="97" cy="26.112" r="2.5" data-snapshot="3" class="current"/></svg></td></tr><tr data-rate-tenor="4" class=""><th scope="row">3年</th><td data-snapshot="0" >4.52%</td><td data-snapshot="1" >4.27%</td><td data-snapshot="2" >3.68%</td><td data-snapshot="3" class="current">3.55%</td><td><svg class="rate-spark" viewBox="0 0 103 36" aria-hidden="true"><path d="M7 15.192L37 17.792L67 23.928L97 25.28"/><circle cx="7" cy="15.192000000000004" r="2.5" data-snapshot="0" /><circle cx="37" cy="17.792000000000005" r="2.5" data-snapshot="1" /><circle cx="67" cy="23.927999999999997" r="2.5" data-snapshot="2" /><circle cx="97" cy="25.28" r="2.5" data-snapshot="3" class="current"/></svg></td></tr><tr data-rate-tenor="5" class=""><th scope="row">5年</th><td data-snapshot="0" >4.33%</td><td data-snapshot="1" >4.38%</td><td data-snapshot="2" >3.79%</td><td data-snapshot="3" class="current">3.73%</td><td><svg class="rate-spark" viewBox="0 0 103 36" aria-hidden="true"><path d="M7 17.168L37 16.648L67 22.784L97 23.408"/><circle cx="7" cy="17.168" r="2.5" data-snapshot="0" /><circle cx="37" cy="16.648000000000003" r="2.5" data-snapshot="1" /><circle cx="67" cy="22.784" r="2.5" data-snapshot="2" /><circle cx="97" cy="23.408" r="2.5" data-snapshot="3" class="current"/></svg></td></tr><tr data-rate-tenor="6" class=""><th scope="row">7年</th><td data-snapshot="0" >4.33%</td><td data-snapshot="1" >4.48%</td><td data-snapshot="2" >3.98%</td><td data-snapshot="3" class="current">3.94%</td><td><svg class="rate-spark" viewBox="0 0 103 36" aria-hidden="true"><path d="M7 17.168L37 15.608L67 20.808L97 21.224"/><circle cx="7" cy="17.168" r="2.5" data-snapshot="0" /><circle cx="37" cy="15.607999999999995" r="2.5" data-snapshot="1" /><circle cx="67" cy="20.808" r="2.5" data-snapshot="2" /><circle cx="97" cy="21.224" r="2.5" data-snapshot="3" class="current"/></svg></td></tr><tr data-rate-tenor="7" class="key-rate"><th scope="row">10年</th><td data-snapshot="0" >4.36%</td><td data-snapshot="1" >4.58%</td><td data-snapshot="2" >4.24%</td><td data-snapshot="3" class="current">4.18%</td><td><svg class="rate-spark" viewBox="0 0 103 36" aria-hidden="true"><path d="M7 16.856L37 14.568L67 18.104L97 18.728"/><circle cx="7" cy="16.855999999999998" r="2.5" data-snapshot="0" /><circle cx="37" cy="14.568000000000001" r="2.5" data-snapshot="1" /><circle cx="67" cy="18.103999999999996" r="2.5" data-snapshot="2" /><circle cx="97" cy="18.728" r="2.5" data-snapshot="3" class="current"/></svg></td></tr><tr data-rate-tenor="8" class=""><th scope="row">20年</th><td data-snapshot="0" >4.61%</td><td data-snapshot="1" >4.86%</td><td data-snapshot="2" >4.79%</td><td data-snapshot="3" class="current">4.79%</td><td><svg class="rate-spark" viewBox="0 0 103 36" aria-hidden="true"><path d="M7 14.256L37 11.656L67 12.384L97 12.384"/><circle cx="7" cy="14.255999999999997" r="2.5" data-snapshot="0" /><circle cx="37" cy="11.655999999999999" r="2.5" data-snapshot="1" /><circle cx="67" cy="12.384" r="2.5" data-snapshot="2" /><circle cx="97" cy="12.384" r="2.5" data-snapshot="3" class="current"/></svg></td></tr><tr data-rate-tenor="9" class=""><th scope="row">30年</th><td data-snapshot="0" >4.51%</td><td data-snapshot="1" >4.78%</td><td data-snapshot="2" >4.78%</td><td data-snapshot="3" class="current">4.84%</td><td><svg class="rate-spark" viewBox="0 0 103 36" aria-hidden="true"><path d="M7 15.296L37 12.488L67 12.488L97 11.864"/><circle cx="7" cy="15.296000000000003" r="2.5" data-snapshot="0" /><circle cx="37" cy="12.487999999999996" r="2.5" data-snapshot="1" /><circle cx="67" cy="12.487999999999996" r="2.5" data-snapshot="2" /><circle cx="97" cy="11.864" r="2.5" data-snapshot="3" class="current"/></svg></td></tr><tr class="spread-row"><th scope="row">10 年 − 2 年</th><td data-snapshot="0" >−35 bp</td><td data-snapshot="1" >+33 bp</td><td data-snapshot="2" >+52 bp</td><td data-snapshot="3" class="current">+71 bp</td><td></td></tr></tbody></table></div></section>
+  <footer><p>1 个基点（bp）等于 0.01 个百分点。</p><p>数据来自美国财政部 <a href="https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&amp;field_tdr_date_value=2024">2024 年</a> <a href="https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&amp;field_tdr_date_value=2025">2025 年</a></p></footer>
+</main>
+<script id="source-data" type="application/json">{"subject":"美国国债期限收益率","scope":"U.S. Treasury Daily Treasury Par Yield Curve Rates。四个半年度期末交易日快照；单位%；相减为百分点，以 100 倍折为 bp。不是每日连续走势。","prompt":"2024 年年中到 2025 年年底，收益率曲线怎样从倒挂走向上倾？能直接读 2 年与 10 年利差，看到不同期限并非等幅下行，并逐个快照核对。期限轴可用明示对数或按节点等距的有序轴，不可把期限当时间。","sources":["https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&field_tdr_date_value=2024","https://home.treasury.gov/resource-center/data-chart-center/interest-rates/TextView?type=daily_treasury_yield_curve&field_tdr_date_value=2025"],"maturities":["3月","6月","1年","2年","3年","5年","7年","10年","20年","30年"],"maturityMonths":[3,6,12,24,36,60,84,120,240,360],"snapshots":[["2024-06-28",[5.48,5.33,5.09,4.71,4.52,4.33,4.33,4.36,4.61,4.51]],["2024-12-31",[4.37,4.24,4.16,4.25,4.27,4.38,4.48,4.58,4.86,4.78]],["2025-06-30",[4.41,4.29,3.96,3.72,3.68,3.79,3.98,4.24,4.79,4.78]],["2025-12-31",[3.67,3.59,3.48,3.47,3.55,3.73,3.94,4.18,4.79,4.84]]]}</script><script>(function(root){
+"use strict";
+
+function create({request, cancel} = {}) {
+  const requestFrame = request ?? (callback => root.requestAnimationFrame(callback));
+  const cancelFrame = cancel ?? (id => root.cancelAnimationFrame(id));
+  let generation = 0;
+  let pending = null;
+  let running = false;
+
+  function stop() {
+    generation++;
+    if (pending !== null) cancelFrame(pending);
+    pending = null;
+    running = false;
+  }
+
+  function start(beats, paint, done = () => {}) {
+    const ends = [];
+    let total = 0;
+    for (const beat of beats) {
+      if (![beat.move, beat.hold].every(time => Number.isFinite(time) && time >= 0) ||
+          beat.move + beat.hold === 0) throw new RangeError("Each beat needs a duration.");
+      total += beat.move + beat.hold;
+      ends.push(total);
+    }
+    if (!ends.length) throw new RangeError("At least one beat is required.");
+    stop();
+    running = true;
+    const id = generation;
+    let origin;
+    function frame(time) {
+      if (id !== generation) return;
+      pending = null;
+      origin ??= time;
+      const elapsed = Math.max(0, time - origin);
+      const index = ends.findIndex(end => elapsed < end);
+      if (index === -1) {
+        running = false;
+        done();
+        return;
+      }
+      const offset = elapsed - (ends[index - 1] || 0);
+      const move = beats[index].move;
+      const progress = move ? Math.min(1, offset / move) : 1;
+      paint({index, progress, arrived: progress === 1});
+      if (id === generation) pending = requestFrame(frame);
+    }
+    pending = requestFrame(frame);
+  }
+
+  return {start, stop, isRunning: () => running};
+}
+
+const api = {create};
+if (typeof module === "object" && module.exports) module.exports = api;
+else root.EvidenceTimeline = api;
+})(globalThis);
+
+/* ChartMotion 1.0.1 | optional, dependency-free scene transitions | MIT */
+(function (root, factory) {
+  'use strict';
+  var api = factory();
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  else root.ChartMotion = api;
+})(typeof globalThis !== 'undefined' ? globalThis : this, function () {
+  'use strict';
+
+  function clone(value, path) {
+    path = path || 'geometry';
+    if (typeof value === 'number') {
+      if (!Number.isFinite(value)) throw new TypeError(path + ': expected a finite number');
+      return value;
+    }
+    if (value === null || typeof value === 'string' || typeof value === 'boolean') return value;
+    if (Array.isArray(value)) {
+      for (var i = 0; i < value.length; i += 1) {
+        if (!Object.prototype.hasOwnProperty.call(value, i)) throw new TypeError(path + ': sparse arrays are not supported');
+      }
+      return value.map(function (v, index) { return clone(v, path + '[' + index + ']'); });
+    }
+    if (value && (Object.getPrototypeOf(value) === Object.prototype || Object.getPrototypeOf(value) === null)) {
+      var copy = Object.create(null);
+      Object.keys(value).forEach(function (key) { copy[key] = clone(value[key], path + '.' + key); });
+      return copy;
+    }
+    throw new TypeError(path + ': expected numbers, static strings/booleans/null, arrays or plain objects');
+  }
+  function scene(input) {
+    var result = new Map();
+    var entries;
+    if (input instanceof Map) entries = input.entries();
+    else if (input && (Object.getPrototypeOf(input) === Object.prototype || Object.getPrototypeOf(input) === null)) entries = Object.entries(input);
+    else throw new TypeError('scene must be a Map or plain object keyed by stable string IDs');
+    for (var pair of entries) {
+      if (typeof pair[0] !== 'string' || !pair[0]) throw new TypeError('scene IDs must be nonempty strings');
+      result.set(pair[0], clone(pair[1], pair[0]));
+    }
+    return result;
+  }
+  function equal(a, b) {
+    if (a === b) return true;
+    if (!a || !b || typeof a !== 'object' || typeof b !== 'object' || Array.isArray(a) !== Array.isArray(b)) return false;
+    var ak = Object.keys(a), bk = Object.keys(b);
+    return ak.length === bk.length && ak.every(function (key) { return Object.prototype.hasOwnProperty.call(b, key) && equal(a[key], b[key]); });
+  }
+  function equalScene(a, b) {
+    return a.size === b.size && Array.from(a).every(function (pair) { return b.has(pair[0]) && equal(pair[1], b.get(pair[0])); });
+  }
+  function compatible(a, b, path) {
+    if (typeof a === 'number' && typeof b === 'number') return;
+    if (a === b) return;
+    if (a && b && typeof a === 'object' && typeof b === 'object' && Array.isArray(a) === Array.isArray(b)) {
+      var ak = Object.keys(a), bk = Object.keys(b);
+      if (ak.length === bk.length && ak.every(function (k) { return Object.prototype.hasOwnProperty.call(b, k); })) {
+        ak.forEach(function (k) { compatible(a[k], b[k], path + '.' + k); });
+        return;
+      }
+    }
+    throw new TypeError(path + ': incompatible geometry; supply interpolate or make an explicit staged transition (SVG path strings are never number-morphed)');
+  }
+  function interpolateNumbers(a, b, t) {
+    if (typeof a === 'number' && typeof b === 'number') return a * (1 - t) + b * t;
+    if (a === b) return a;
+    var output = Array.isArray(a) ? [] : Object.create(null);
+    Object.keys(a).forEach(function (k) { output[k] = interpolateNumbers(a[k], b[k], t); });
+    return output;
+  }
+  function create(options) {
+    options = options || {};
+    if (typeof options.paint !== 'function') throw new TypeError('paint is required');
+    var host = typeof window !== 'undefined' ? window : null;
+    var env = options.environment || {};
+    var now = env.now || function () { return typeof performance !== 'undefined' ? performance.now() : Date.now(); };
+    var raf = env.requestFrame || (host && host.requestAnimationFrame ? host.requestAnimationFrame.bind(host) : function (fn) { return setTimeout(fn, 16); });
+    var caf = env.cancelFrame || (host && host.cancelAnimationFrame ? host.cancelAnimationFrame.bind(host) : clearTimeout);
+    var eventTarget = Object.prototype.hasOwnProperty.call(env, 'eventTarget') ? env.eventTarget : host;
+    var media = Object.prototype.hasOwnProperty.call(env, 'mediaQuery') ? env.mediaQuery : (host && host.matchMedia ? host.matchMedia('(prefers-reduced-motion: reduce)') : null);
+    var current = scene(options.scene || {}), destination = scene(current);
+    var job = null, pending = null, frame = null, generation = 0, destroyed = false, stableDepth = 0;
+    var reduced = !!(media && media.matches), lastMeta = options.meta, visiblePhase = 'settled', visibleProgress = 1;
+    function alive() { if (destroyed) throw new Error('ChartMotion has been destroyed'); }
+    function invalidate() {
+      generation += 1;
+      if (frame !== null) caf(frame);
+      frame = null;
+      job = null;
+      return generation;
+    }
+    function info(phase, progress, reason, active) {
+      return { phase: phase, progress: progress, reason: reason, meta: active ? active.meta : lastMeta,
+        entering: active ? active.entering.slice() : [], exiting: active ? active.exiting.slice() : [] };
+    }
+    function paint(phase, progress, reason, active) {
+      visiblePhase = phase; visibleProgress = progress;
+      options.paint(scene(current), info(phase, progress, reason, active));
+    }
+    function settle(active, reason) {
+      var token = invalidate();
+      pending = null;
+      current = scene(active.target);
+      destination = scene(active.target);
+      lastMeta = active.meta;
+      paint('settled', 1, reason, active);
+      if (!destroyed && token === generation && typeof options.onSettled === 'function') options.onSettled(scene(current), info('settled', 1, reason, active));
+    }
+    function finish(reason) {
+      alive();
+      if (job || pending) settle(job || pending, reason || 'finish');
+      return scene(current);
+    }
+    function tick(token, active) {
+      if (destroyed || token !== generation || job !== active) return;
+      frame = null;
+      try {
+        var elapsed = Math.max(0, now() - active.start);
+        var progress = Math.min(1, elapsed / active.duration);
+        if (progress >= 1) { settle(active, 'complete'); return; }
+        var eased = active.ease(progress);
+        if (destroyed || generation !== token || job !== active) return;
+        if (!Number.isFinite(eased)) throw new TypeError('ease must return a finite number');
+        eased = Math.max(0, Math.min(1, eased));
+        var next = new Map();
+        active.from.forEach(function (from, id) {
+          if (destroyed || generation !== token || job !== active) return;
+          var value = active.interpolate ? active.interpolate(clone(from), clone(active.to.get(id)), eased, id,
+            { progress: progress, meta: active.meta, entering: active.entering.includes(id), exiting: active.exiting.includes(id) }) : interpolateNumbers(from, active.to.get(id), eased);
+          next.set(id, clone(value, id));
+        });
+        if (destroyed || generation !== token || job !== active) return;
+        current = next;
+        active.progress = progress;
+        paint('transition', progress, 'frame', active);
+        if (!destroyed && generation === token && job === active) frame = raf(function () { tick(token, active); });
+      } catch (error) {
+        // Never erase a replacement transition created by a reentrant author callback.
+        if (generation === token) invalidate();
+        throw error;
+      }
+    }
+    function to(input, settings) {
+      alive();
+      settings = settings || {};
+      var target = scene(input);
+      var duration = settings.duration === undefined ? (options.duration === undefined ? 320 : options.duration) : settings.duration;
+      if (!Number.isFinite(duration) || duration < 0) throw new RangeError('duration must be a finite nonnegative number');
+      var custom = settings.interpolate || options.interpolate;
+      if (custom !== undefined && typeof custom !== 'function') throw new TypeError('interpolate must be a function');
+      var ease = settings.ease || options.ease || function (t) { return t; };
+      if (typeof ease !== 'function') throw new TypeError('ease must be a function');
+      var from = scene(current), aligned = new Map(), entering = [], exiting = [];
+      var preparationGeneration = generation;
+      var enter = settings.enter || options.enter, exit = settings.exit || options.exit;
+      target.forEach(function (value, id) {
+        if (!from.has(id)) { entering.push(id); from.set(id, enter ? clone(enter(id, clone(value)), id) : clone(value)); }
+        aligned.set(id, clone(value));
+      });
+      Array.from(from).forEach(function (pair) {
+        if (!target.has(pair[0])) {
+          exiting.push(pair[0]);
+          if (exit) aligned.set(pair[0], clone(exit(pair[0], clone(pair[1])), pair[0]));
+          else from.delete(pair[0]); // Explicit default: membership switches immediately, never by index.
+        }
+      });
+      if (destroyed || generation !== preparationGeneration) return api;
+      if (!custom) from.forEach(function (value, id) { compatible(value, aligned.get(id), id); });
+      // Validate first; an invalid request must not interrupt the current animation.
+      var token = invalidate();
+      destination = scene(target);
+      var active = { from: from, to: aligned, target: target, duration: duration, start: now(), progress: 0, ease: ease,
+        interpolate: custom, entering: entering, exiting: exiting, meta: settings.meta === undefined ? options.meta : settings.meta };
+      job = active;
+      pending = active;
+      lastMeta = active.meta;
+      try {
+        if (typeof options.onStart === 'function') options.onStart(scene(current), scene(target), info('start', 0, 'to', active));
+      } catch (error) {
+        if (generation === token) invalidate();
+        throw error;
+      }
+      if (destroyed || generation !== token || job !== active) return api;
+      if (reduced || stableDepth || duration === 0 || equalScene(current, target)) {
+        settle(active, reduced ? 'reduced-motion' : stableDepth ? 'stable-frame' : duration === 0 ? 'immediate' : 'unchanged');
+        return api;
+      }
+      current = scene(from);
+      try { paint('transition', 0, 'start', active); }
+      catch (error) {
+        if (generation === token) invalidate();
+        throw error;
+      }
+      if (!destroyed && generation === token && job === active) frame = raf(function () { tick(token, active); });
+      return api;
+    }
+    function withStableFrame(callback) {
+      alive();
+      if (typeof callback !== 'function') throw new TypeError('callback is required');
+      stableDepth += 1;
+      try {
+        finish('export');
+        if (job || pending) throw new Error('Stable frame was interrupted by an author callback; finish the retained target before exporting');
+        return callback(scene(current));
+      }
+      finally { stableDepth -= 1; }
+    }
+    function mediaChange(event) {
+      reduced = !!event.matches;
+      if (!destroyed && reduced) finish('reduced-motion');
+    }
+    function beforePrint() { if (!destroyed) withStableFrame(function () {}); }
+    function afterPrint() { if (!destroyed) paint(visiblePhase, visibleProgress, 'afterprint', job); }
+    if (media) {
+      if (media.addEventListener) media.addEventListener('change', mediaChange);
+      else if (media.addListener) media.addListener(mediaChange);
+    }
+    if (eventTarget && eventTarget.addEventListener) {
+      eventTarget.addEventListener('beforeprint', beforePrint);
+      eventTarget.addEventListener('afterprint', afterPrint);
+    }
+    var api = {
+      to: to, transition: to, finish: finish,
+      cancel: function () {
+        alive();
+        var active = job;
+        invalidate();
+        if (active) paint('cancelled', active.progress, 'cancel', active);
+        return scene(current);
+      },
+      snapshot: function () { return scene(current); }, target: function () { return scene(destination); },
+      isRunning: function () { return !!job; }, withStableFrame: withStableFrame,
+      destroy: function () {
+        if (destroyed) return;
+        invalidate(); pending = null; destroyed = true;
+        if (media) {
+          if (media.removeEventListener) media.removeEventListener('change', mediaChange);
+          else if (media.removeListener) media.removeListener(mediaChange);
+        }
+        if (eventTarget && eventTarget.removeEventListener) {
+          eventTarget.removeEventListener('beforeprint', beforePrint);
+          eventTarget.removeEventListener('afterprint', afterPrint);
+        }
+      }
+    };
+    try { paint('settled', 1, 'initial', null); }
+    catch (error) { api.destroy(); throw error; }
+    return api;
+  }
+  function captureFocus(root, attribute) {
+    attribute = attribute || 'data-focus-key';
+    var active = root && root.ownerDocument && root.ownerDocument.activeElement;
+    if (!active || !root.contains(active) || !active.hasAttribute(attribute)) return null;
+    var token = { key: active.getAttribute(attribute), attribute: attribute };
+    if (typeof active.selectionStart === 'number') {
+      token.start = active.selectionStart; token.end = active.selectionEnd; token.direction = active.selectionDirection;
+    }
+    return token;
+  }
+  function restoreFocus(root, token) {
+    if (!root || !token) return false;
+    var nodes = Array.from(root.querySelectorAll('*'));
+    if (root.getAttribute) nodes.unshift(root);
+    var matches = nodes.filter(function (node) { return node.getAttribute(token.attribute) === token.key; });
+    if (matches.length !== 1 || typeof matches[0].focus !== 'function' || matches[0].disabled) return false;
+    var node = matches[0];
+    node.focus({ preventScroll: true });
+    if (typeof token.start === 'number' && node.setSelectionRange) {
+      try { node.setSelectionRange(token.start, token.end, token.direction); } catch (_) { /* non-text controls */ }
+    }
+    return root.ownerDocument.activeElement === node;
+  }
+  function preserveFocus(root, render) {
+    var token = captureFocus(root);
+    var result = render();
+    restoreFocus(root, token);
+    return result;
+  }
+  return { version: '1.0.1', create: create, captureFocus: captureFocus, restoreFocus: restoreFocus, preserveFocus: preserveFocus };
+});
+
+(()=>{
+  'use strict';
+  const $=(s)=>document.querySelector(s), all=(s)=>[...document.querySelectorAll(s)];
+  const {snapshots,maturities}=JSON.parse($('#source-data').textContent);
+  const root=document.documentElement;
+  const buttons=all('[data-period]'), curves=all('[data-curve]'), marks=all('[data-marks]'), rows=all('[data-snapshot]');
+  const rateRows=all('[data-rate-tenor]');
+  const play=$('#play-snapshots'), trace=$('#active-trace'), tip=$('#chart-tooltip');
+  const tenor=$('#tenor-select'), readings=$('#tenor-readings');
+  const shapes=JSON.parse($('#shape-data').textContent);
+  const holder=$('.chart-holder');
+  const motion=matchMedia('(prefers-reduced-motion: reduce)');
+  const clock=EvidenceTimeline.create();
+  const i2=maturities.indexOf('2年'), i10=maturities.indexOf('10年');
+  const bp=(a,b)=>Math.round((a-b)*100);
+  const signed=(v)=>v>0?'+'+v:v<0?'−'+Math.abs(v):'0';
+  const pct=(v)=>v.toFixed(2)+'%';
+  const spreads=snapshots.map(([,v])=>bp(v[i10],v[i2]));
+  let current=snapshots.length-1, requested=current, playing=false;
+  function pin(value){
+    tenor.value=value;
+    const selected=value===''?-1:Number(value);
+    for(const node of all('.yield-node'))node.classList.toggle('pinned',+node.dataset.node===selected);
+    for(const row of rateRows)row.classList.toggle('pinned',Number(row.dataset.rateTenor)===selected);
+    readings.hidden=selected<0;
+    readings.replaceChildren();
+    if(selected<0)return;
+    snapshots.forEach(([date,values],i)=>{
+      const row=document.createElement('div'), day=document.createElement('dt'), rate=document.createElement('dd');
+      day.textContent=date;
+      rate.textContent=pct(values[selected]);
+      if(i===current)row.setAttribute('aria-current','true');
+      row.append(day,rate);
+      readings.append(row);
+    });
+  }
+  function publish(i){
+    current=i;
+    const [date,values]=snapshots[i], spread=spreads[i];
+    tip.hidden=true;
+    for(const [j,button] of buttons.entries()){
+      button.setAttribute('aria-pressed',String(i===j));
+      marks[j].toggleAttribute('hidden',i!==j);
+      curves[j].classList.toggle('is-active',i===j);
+      curves[j].classList.toggle('is-base',j===0&&i!==0);
+      curves[j].classList.toggle('is-context',i!==j&&j!==0);
+    }
+    for(const cell of rows)cell.classList.toggle('current',Number(cell.dataset.snapshot)===i);
+    trace.setAttribute('d',curves[i].getAttribute('d'));
+    trace.setAttribute('stroke-dasharray',curves[i].getAttribute('stroke-dasharray'));
+    $('#spot-date').textContent=date;
+    $('#spot-spread').textContent=signed(spread)+' bp';
+    $('#spot-2').textContent=pct(values[i2]);$('#spot-10').textContent=pct(values[i10]);
+    if(!readings.hidden)for(const [j,row] of [...readings.children].entries()){
+      if(j===current)row.setAttribute('aria-current','true');else row.removeAttribute('aria-current');
+    }
+  }
+  const curveMotion=ChartMotion.create({scene:shapes[current],meta:{index:current},duration:680,ease:t=>t*t*(3-2*t),
+    paint(scene,info){
+      const d=maturities.map((name,i)=>(i?'L':'M')+shapes[0][name][0]+' '+scene.get(name)[1]).join(' ');
+      trace.setAttribute('d',d);
+      const moving=info.phase==='transition';
+      root.classList.toggle('curve-moving',moving);
+      if(moving) {
+        trace.removeAttribute('stroke-dasharray');
+        marks.forEach(group=>group.hidden=true);
+        tip.hidden=true;
+        return;
+      }
+      $('.spread-detail').removeAttribute('aria-busy');
+      publish(info.meta.index);
+      $('#curve-change-state').textContent='';
+    }
+  });
+  function switchDate(i,immediate=false){
+    if(i===requested&&!curveMotion.isRunning())return;
+    requested=i;
+    $('.spread-detail').setAttribute('aria-busy','true');
+    $('#curve-change-state').textContent=snapshots[i][0];
+    curveMotion.to(shapes[i],{meta:{index:i}});
+    if(immediate)curveMotion.finish();
+  }
+  function reset(){
+    clock.stop();
+    playing=false;
+    play.textContent=motion.matches?'下一期':'▶ 播放四期';
+  }
+  function launch(){
+    reset();
+    if(motion.matches){switchDate((current+1)%snapshots.length,true);return;}
+    playing=true;
+    play.textContent='■ 停在此期';
+    switchDate(0,true);
+    clock.start(snapshots.map((_,i)=>({move:i?680:0,hold:spreads[i-1]<0&&spreads[i]>0?1100:850})),({index})=>{
+      if(requested!==index)switchDate(index);
+    },()=>{curveMotion.finish();reset();});
+  }
+  for(const [i,button] of buttons.entries()){
+    button.addEventListener('click',()=>{reset();switchDate(i);});
+  }
+  play.addEventListener('click',()=>{if(playing){curveMotion.finish();reset();}else launch();});
+  function motionChanged(){
+    reset();
+  }
+  motion.addEventListener('change',motionChanged);
+  addEventListener('beforeprint',reset);
+  tenor.addEventListener('change',()=>pin(tenor.value));
+  for(const mark of all('.yield-node')){
+    mark.addEventListener('click',()=>pin(mark.dataset.node));
+    mark.addEventListener('pointerenter',()=>{
+      const pos=mark.querySelector('circle').getBoundingClientRect(), base=holder.getBoundingClientRect();
+      const i=+mark.dataset.node;
+      tip.textContent=maturities[i]+' · '+pct(snapshots[current][1][i]);
+      tip.style.left=Math.min(base.width-45,Math.max(45,pos.left-base.left+pos.width/2))+'px';
+      tip.style.top=pos.top-base.top-7+'px';
+      tip.hidden=false;
+    });
+    mark.addEventListener('pointerleave',()=>{tip.hidden=true;});
+  }
+  root.classList.add('has-js');
+  motionChanged();
+})();
+</script></body></html>

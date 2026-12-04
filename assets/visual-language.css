@@ -1,6 +1,6 @@
 /* See references/design-language.md for the shared visual roles. */
 :root{
-  --paper:#fbf8f5;--surface:#fffdfa;--ink:#30262d;--muted:#6e6067;--grid:#e4d9dc;
+  --paper:#F7F8FA;--surface:#FCFDFF;--ink:#30262d;--muted:#6e6067;--grid:#e4d9dc;
   --accent:#a51d36;--accent2:#287c82;--neutral:#9a8c92;--positive:#167763;--negative:#af4a25;
   --sans:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;
   --serif:"Songti SC","Noto Serif CJK SC","SimSun",Georgia,serif;
@@ -12,7 +12,7 @@
 [data-style="scan"]{--headline:var(--sans)}
 [data-style="story"]{--headline:var(--serif)}
 [data-style="check"]{--headline:var(--sans);--number:"Consolas","Microsoft YaHei",monospace}
-[data-theme="nocturne"]{color-scheme:dark}
+[data-theme="nocturne"],[data-theme="midnight-cyan"]{color-scheme:dark}
 .jee-chart{display:block;width:100%;height:auto;overflow:visible;color:var(--ink)}
 .jee-chart text{font:15px var(--sans);fill:var(--ink);font-variant-numeric:tabular-nums}
 .jee-chart .vg-muted{fill:var(--muted)}
@@ -21,7 +21,7 @@
 .jee-chart .vg-axis{stroke:var(--line);stroke-width:1;fill:none}
 .jee-chart .vg-base{stroke:var(--muted);stroke-width:1;stroke-dasharray:4 5;fill:none}
 .jee-chart .vg-trace{stroke:var(--accent);stroke-width:2.6;fill:none;stroke-linejoin:round}
-.jee-chart .vg-highlight{fill:var(--accent)}
+.jee-chart .vg-highlight{fill:var(--accent-mark,var(--accent));stroke:var(--accent-mark-outline,none);stroke-width:1}
 .jee-chart .vg-quiet{fill:var(--quiet)}
 .jee-chart .vg-outline{fill:none;stroke:var(--neutral);stroke-width:1}
 .jee-chart .vg-zone{fill:var(--wash)}

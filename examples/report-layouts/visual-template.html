@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>园区充电周报 · @@FORMAT_NAME@@</title>
+<style>@@VISUAL_CSS@@</style>
+<style>@@REPORT_CSS@@</style>
+</head>
+<body data-format="@@FORMAT@@">
+<header class="masthead shell">
+  <a href="../../catalog.html" class="signature">见数<span>园区充电周报</span></a>
+  <nav aria-label="报告形式" class="format-nav">
+    <a href="brief.html" data-route="brief">一页简报</a>
+    <a href="report.html" data-route="report">连续报告</a>
+    <a href="slides.html" data-route="slides">16:9 演示</a>
+  </nav>
+  <div class="appearance">
+    <label>配色 <select id="theme"></select></label>
+    <label>风格 <select id="style"></select></label>
+  </div>
+</header>
+<main id="main" class="shell"></main>
+<footer class="shell report-footer">
+  <span id="source-note"></span>
+  <button id="data-open" aria-haspopup="dialog">核对原值</button>
+</footer>
+<dialog id="data-dialog" aria-labelledby="data-title">
+  <h2 id="data-title">园区充电周报 · 原值</h2>
+  <div id="data-detail"></div>
+  <div class="dialog-tools"><button id="download">下载源数据</button><button id="data-close">关闭</button></div>
+</dialog>
+<script id="palette-data" type="application/json">@@PALETTES@@</script>
+<script id="business-data" type="application/json">@@DATA@@</script>
+<script>@@VISUAL_JS@@</script>
+<script>@@REPORT_JS@@</script>
+</body>
+</html>

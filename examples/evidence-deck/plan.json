@@ -1,0 +1,595 @@
+{
+  "title": "英国礼品电商：提前准备九至十一月旺季",
+  "style": "narrative",
+  "source": {
+    "label": "Daqing Chen · UCI Online Retail · CC BY 4.0",
+    "url": "https://doi.org/10.24432/C5BW33",
+    "note": "范围为2011年1—11月完整月份，覆盖该英国电商的全部交易国家，不限英国客户。12月仅录至9日，排除。仅纳入五位数字开头、后缀至多两位大写英文字母的商品码。正向商品记账额为非C发票中数量、单价均为正的数量×单价，不代表利润或净收入；C开头且数量为负的冲销额以绝对值单列，不从正向金额中扣减。金额由整数便士换算为英镑。订单按正向发票去重，件数为正向商品数量。顾客编号缺失仅反映覆盖缺口，不能推算复购或客户流失。日图只展示所选区间内有记录的交易日，不将缺失日期补零。历史峰值用于准备检查，不作为下次旺季预测。"
+  },
+  "facts": {
+    "jan-billings": {
+      "value": 670919.52,
+      "unit": "英镑",
+      "format": "number",
+      "label": "1月正向商品记账额"
+    },
+    "feb-billings": {
+      "value": 506852.06,
+      "unit": "英镑",
+      "format": "number",
+      "label": "2月正向商品记账额"
+    },
+    "mar-billings": {
+      "value": 688967.58,
+      "unit": "英镑",
+      "format": "number",
+      "label": "3月正向商品记账额"
+    },
+    "apr-billings": {
+      "value": 514414.54,
+      "unit": "英镑",
+      "format": "number",
+      "label": "4月正向商品记账额"
+    },
+    "may-billings": {
+      "value": 738489.48,
+      "unit": "英镑",
+      "format": "number",
+      "label": "5月正向商品记账额"
+    },
+    "jun-billings": {
+      "value": 736867.98,
+      "unit": "英镑",
+      "format": "number",
+      "label": "6月正向商品记账额"
+    },
+    "jul-billings": {
+      "value": 687961.06,
+      "unit": "英镑",
+      "format": "number",
+      "label": "7月正向商品记账额"
+    },
+    "aug-billings": {
+      "value": 723813.62,
+      "unit": "英镑",
+      "format": "number",
+      "label": "8月正向商品记账额"
+    },
+    "sep-billings": {
+      "value": 1028517.73,
+      "unit": "英镑",
+      "format": "number",
+      "label": "9月正向商品记账额"
+    },
+    "oct-billings": {
+      "value": 1104063.49,
+      "unit": "英镑",
+      "format": "number",
+      "label": "10月正向商品记账额"
+    },
+    "nov-billings": {
+      "value": 1453809.79,
+      "unit": "英镑",
+      "format": "number",
+      "label": "11月正向商品记账额"
+    },
+    "billings-increase": {
+      "value": 349746.3,
+      "unit": "英镑",
+      "format": "delta",
+      "label": "11月较10月正向商品记账额增量"
+    },
+    "nov07-billings": {
+      "value": 84169.49,
+      "unit": "英镑",
+      "format": "number",
+      "label": "11月7日正向商品记账额"
+    },
+    "nov08-billings": {
+      "value": 54402.57,
+      "unit": "英镑",
+      "format": "number",
+      "label": "11月8日正向商品记账额"
+    },
+    "nov09-billings": {
+      "value": 65112.73,
+      "unit": "英镑",
+      "format": "number",
+      "label": "11月9日正向商品记账额"
+    },
+    "nov10-billings": {
+      "value": 68733.78,
+      "unit": "英镑",
+      "format": "number",
+      "label": "11月10日正向商品记账额"
+    },
+    "nov11-billings": {
+      "value": 52836,
+      "unit": "英镑",
+      "format": "number",
+      "label": "11月11日正向商品记账额"
+    },
+    "nov13-billings": {
+      "value": 32532.72,
+      "unit": "英镑",
+      "format": "number",
+      "label": "11月13日正向商品记账额"
+    },
+    "nov14-billings": {
+      "value": 111531.1,
+      "unit": "英镑",
+      "format": "number",
+      "label": "11月14日正向商品记账额"
+    },
+    "nov15-billings": {
+      "value": 58302.03,
+      "unit": "英镑",
+      "format": "number",
+      "label": "11月15日正向商品记账额"
+    },
+    "nov16-billings": {
+      "value": 62177.2,
+      "unit": "英镑",
+      "format": "number",
+      "label": "11月16日正向商品记账额"
+    },
+    "nov17-billings": {
+      "value": 58923.47,
+      "unit": "英镑",
+      "format": "number",
+      "label": "11月17日正向商品记账额"
+    },
+    "nov18-billings": {
+      "value": 49417.52,
+      "unit": "英镑",
+      "format": "number",
+      "label": "11月18日正向商品记账额"
+    },
+    "oct-orders": {
+      "value": 2005,
+      "unit": "单",
+      "format": "int",
+      "label": "10月正向发票去重订单量"
+    },
+    "nov-orders": {
+      "value": 2751,
+      "unit": "单",
+      "format": "int",
+      "label": "11月正向发票去重订单量"
+    },
+    "oct-units": {
+      "value": 621333,
+      "unit": "件",
+      "format": "int",
+      "label": "10月正向商品件数"
+    },
+    "nov-units": {
+      "value": 749429,
+      "unit": "件",
+      "format": "int",
+      "label": "11月正向商品件数"
+    },
+    "rabbit-billings": {
+      "value": 34556.72,
+      "unit": "英镑",
+      "format": "number",
+      "label": "11月兔子夜灯23084记账额"
+    },
+    "christmas-chain-billings": {
+      "value": 28985.04,
+      "unit": "英镑",
+      "format": "number",
+      "label": "11月五十年代圣诞纸链22086记账额"
+    },
+    "popcorn-billings": {
+      "value": 14195.6,
+      "unit": "英镑",
+      "format": "number",
+      "label": "11月爆米花容器22197记账额"
+    },
+    "heart-holder-billings": {
+      "value": 14136.7,
+      "unit": "英镑",
+      "format": "number",
+      "label": "11月白色心形烛台85123A记账额"
+    },
+    "cakestand-billings": {
+      "value": 13799.58,
+      "unit": "英镑",
+      "format": "number",
+      "label": "11月三层蛋糕架22423记账额"
+    },
+    "vintage-chain-billings": {
+      "value": 12944.49,
+      "unit": "英镑",
+      "format": "number",
+      "label": "11月复古圣诞纸链22910记账额"
+    },
+    "oct-credit": {
+      "value": 43992.16,
+      "unit": "英镑",
+      "format": "number",
+      "label": "10月C类冲销额绝对值"
+    },
+    "nov-credit": {
+      "value": 25010.54,
+      "unit": "英镑",
+      "format": "number",
+      "label": "11月C类冲销额绝对值"
+    },
+    "nov-missing-billings": {
+      "value": 311664.02,
+      "unit": "英镑",
+      "format": "number",
+      "label": "11月缺失顾客编号的正向记账额"
+    },
+    "nov-known-billings": {
+      "value": 1142145.77,
+      "unit": "英镑",
+      "format": "number",
+      "label": "11月有顾客编号的正向记账额"
+    },
+    "oct-known-customers": {
+      "value": 1361,
+      "unit": "人",
+      "format": "int",
+      "label": "10月可识别顾客数"
+    },
+    "oct-prior-customers": {
+      "value": 987,
+      "unit": "人",
+      "format": "int",
+      "label": "10月可识别顾客中1—9月曾出现人数"
+    },
+    "nov-known-customers": {
+      "value": 1660,
+      "unit": "人",
+      "format": "int",
+      "label": "11月可识别顾客数"
+    },
+    "nov-prior-customers": {
+      "value": 1211,
+      "unit": "人",
+      "format": "int",
+      "label": "11月可识别顾客中1—9月曾出现人数"
+    },
+    "nov-coverage-gap": {
+      "value": 21.44,
+      "unit": "%",
+      "format": "rate",
+      "label": "11月顾客编号缺失金额占比"
+    }
+  },
+  "charts": {
+    "monthly-season": {
+      "kind": "trend",
+      "mark": "nov-billings",
+      "rows": [
+        {
+          "label": "1月",
+          "fact": "jan-billings"
+        },
+        {
+          "label": "2月",
+          "fact": "feb-billings"
+        },
+        {
+          "label": "3月",
+          "fact": "mar-billings"
+        },
+        {
+          "label": "4月",
+          "fact": "apr-billings"
+        },
+        {
+          "label": "5月",
+          "fact": "may-billings"
+        },
+        {
+          "label": "6月",
+          "fact": "jun-billings"
+        },
+        {
+          "label": "7月",
+          "fact": "jul-billings"
+        },
+        {
+          "label": "8月",
+          "fact": "aug-billings"
+        },
+        {
+          "label": "9月",
+          "fact": "sep-billings"
+        },
+        {
+          "label": "10月",
+          "fact": "oct-billings"
+        },
+        {
+          "label": "11月",
+          "fact": "nov-billings"
+        }
+      ]
+    },
+    "late-season-increase": {
+      "kind": "bridge",
+      "mark": "billings-increase",
+      "rows": [
+        {
+          "label": "十月记账额",
+          "fact": "oct-billings"
+        },
+        {
+          "label": "环比净增量",
+          "fact": "billings-increase"
+        },
+        {
+          "label": "十一月记账额",
+          "fact": "nov-billings"
+        }
+      ]
+    },
+    "daily-peak": {
+      "kind": "trend",
+      "mark": "nov14-billings",
+      "rows": [
+        {
+          "label": "11月7日",
+          "fact": "nov07-billings",
+          "x": 7
+        },
+        {
+          "label": "11月8日",
+          "fact": "nov08-billings",
+          "x": 8
+        },
+        {
+          "label": "11月9日",
+          "fact": "nov09-billings",
+          "x": 9
+        },
+        {
+          "label": "11月10日",
+          "fact": "nov10-billings",
+          "x": 10
+        },
+        {
+          "label": "11月11日",
+          "fact": "nov11-billings",
+          "x": 11
+        },
+        {
+          "label": "11月13日",
+          "fact": "nov13-billings",
+          "x": 13
+        },
+        {
+          "label": "11月14日",
+          "fact": "nov14-billings",
+          "x": 14
+        },
+        {
+          "label": "11月15日",
+          "fact": "nov15-billings",
+          "x": 15
+        },
+        {
+          "label": "11月16日",
+          "fact": "nov16-billings",
+          "x": 16
+        },
+        {
+          "label": "11月17日",
+          "fact": "nov17-billings",
+          "x": 17
+        },
+        {
+          "label": "11月18日",
+          "fact": "nov18-billings",
+          "x": 18
+        }
+      ],
+      "interval": 1
+    },
+    "fulfilment-load": {
+      "kind": "paired",
+      "mark": "nov-orders",
+      "periods": [
+        "十月",
+        "十一月"
+      ],
+      "rows": [
+        {
+          "label": "订单数",
+          "fact": "oct-orders"
+        },
+        {
+          "label": "订单数",
+          "fact": "nov-orders"
+        },
+        {
+          "label": "商品件数",
+          "fact": "oct-units"
+        },
+        {
+          "label": "商品件数",
+          "fact": "nov-units"
+        }
+      ]
+    },
+    "product-priorities": {
+      "kind": "bars",
+      "mark": "rabbit-billings",
+      "rows": [
+        {
+          "label": "兔子夜灯 · 23084",
+          "fact": "rabbit-billings"
+        },
+        {
+          "label": "五十年代圣诞纸链 · 22086",
+          "fact": "christmas-chain-billings"
+        },
+        {
+          "label": "爆米花容器 · 22197",
+          "fact": "popcorn-billings"
+        },
+        {
+          "label": "白色心形烛台 · 85123A",
+          "fact": "heart-holder-billings"
+        },
+        {
+          "label": "三层蛋糕架 · 22423",
+          "fact": "cakestand-billings"
+        },
+        {
+          "label": "复古圣诞纸链 · 22910",
+          "fact": "vintage-chain-billings"
+        }
+      ]
+    },
+    "separate-credit": {
+      "kind": "bars",
+      "mark": "nov-credit",
+      "rows": [
+        {
+          "label": "10月冲销",
+          "fact": "oct-credit"
+        },
+        {
+          "label": "11月冲销",
+          "fact": "nov-credit"
+        }
+      ]
+    },
+    "customer-coverage": {
+      "kind": "share",
+      "mark": "nov-missing-billings",
+      "rows": [
+        {
+          "label": "有顾客编号",
+          "fact": "nov-known-billings"
+        },
+        {
+          "label": "缺失顾客编号",
+          "fact": "nov-missing-billings"
+        }
+      ]
+    },
+    "identified-history": {
+      "kind": "ledger",
+      "mark": "nov-prior-customers",
+      "rows": [
+        {
+          "label": "10月可识别顾客",
+          "fact": "oct-known-customers"
+        },
+        {
+          "label": "其中1—9月曾出现",
+          "fact": "oct-prior-customers"
+        },
+        {
+          "label": "11月可识别顾客",
+          "fact": "nov-known-customers"
+        },
+        {
+          "label": "其中1—9月曾出现",
+          "fact": "nov-prior-customers"
+        }
+      ]
+    }
+  },
+  "pages": [
+    {
+      "layout": "poster",
+      "topic": "旺季窗口",
+      "title": "下次旺季，什么时候开始备？",
+      "note": "2011年，记账额九月首次突破百万英镑，十一月达到峰值。",
+      "fact": "nov-billings",
+      "chart": "monthly-season",
+      "titleLines": [
+        "下次旺季，",
+        "什么时候开始备？"
+      ]
+    },
+    {
+      "layout": "bridge",
+      "topic": "旺季增量",
+      "title": "十一月又增近35万英镑",
+      "note": "十月110.41万英镑，十一月145.38万英镑。冲销额单列。",
+      "fact": "billings-increase",
+      "chart": "late-season-increase"
+    },
+    {
+      "layout": "trajectory",
+      "topic": "单日峰值",
+      "title": "十一月十四日记账额最高",
+      "note": "展示11月7—18日。12日无记录。用订单与件数复核履约负荷。",
+      "fact": "nov14-billings",
+      "chart": "daily-peak"
+    },
+    {
+      "layout": "parallel",
+      "topic": "履约准备",
+      "title": "订单增幅快过商品件数",
+      "note": "十月到十一月，订单多了37.2%，商品件数多了20.6%。",
+      "fact": "nov-orders",
+      "chart": "fulfilment-load"
+    },
+    {
+      "layout": "rank",
+      "topic": "备货取舍",
+      "title": "先查兔子夜灯与圣诞纸链",
+      "note": "兔子夜灯记账额居首。两款纸链各自核对到货时间与毛利。",
+      "fact": "rabbit-billings",
+      "chart": "product-priorities",
+      "titleLines": [
+        "先查兔子夜灯",
+        "与圣诞纸链"
+      ]
+    },
+    {
+      "layout": "compare",
+      "topic": "冲销核查",
+      "title": "十一月冲销低于十月",
+      "note": "仅比较C类负数量冲销额绝对值；未匹配原订单，不能据此判断退货率改善。",
+      "fact": "nov-credit",
+      "chart": "separate-credit"
+    },
+    {
+      "layout": "structure",
+      "topic": "识别缺口",
+      "title": "两成记账额缺顾客编号",
+      "note": "十一月145.38万英镑记账额中，31.17万英镑缺顾客编号。",
+      "fact": "nov-coverage-gap",
+      "chart": "customer-coverage"
+    },
+    {
+      "layout": "ledger",
+      "topic": "客户判断",
+      "title": "1,211位顾客在前九月已有记录",
+      "note": "十一月有编号的1,660位顾客中，1,211位曾在1—9月出现。",
+      "fact": "nov-prior-customers",
+      "chart": "identified-history",
+      "titleLines": [
+        "1,211位顾客",
+        "在前九月已有记录"
+      ]
+    },
+    {
+      "layout": "decision",
+      "topic": "下次旺季",
+      "title": "九月前，把三件事查清",
+      "note": "以2011年十一月的2,751笔订单为履约复盘起点。",
+      "fact": "nov-orders",
+      "actions": [
+        "运营｜核对接单、拣配和发货能力。按订单和件数分别测算。",
+        "采购｜查清兔子夜灯及两款圣诞纸链的库存、交期和毛利。",
+        "数据与财务｜追查编号缺失来源，按月复核比例。关联原单核对冲销。"
+      ],
+      "titleLines": [
+        "九月前，",
+        "把三件事查清"
+      ]
+    }
+  ]
+}

@@ -101,15 +101,21 @@ The 54-case gallery recomposes KPI cards, mini-trends and complete readings for 
   <img src="docs/assets/mobile-showcase.png" alt="Mobile KPI, target and butterfly layouts" width="100%">
 </picture>
 
-## Skill update 5.66.30
+## Skill update 5.81.1
 
-Build a data-driven opening from comparable periods, render two layouts for review, and inspect the original records in a dense scatterplot. [Runnable briefing](examples/briefing/README.md) · [Interactive density example](examples/structure-density/index.html)
+Annual reviews put both period totals, the monthly series, and the differences together. Comparison matrices open with the original figures and can emphasize absolute or relative change. Reports and 16:9 briefings verify that readings match their rows in the rendered chart. [Annual review workflow](references/annual-review.md) · [Chart catalog](catalog.html) · [Report layouts](report-catalog.md) · [Presentation layouts](presentation-catalog.md)
 
 ## Install and use
 
 **Only browsing?** Open the [gallery](https://jigongxian900-dotcom.github.io/data-charts-master/), or download the [latest release](https://github.com/jigongxian900-dotcom/data-charts-master/releases/latest) and open `docs/index.html`. Viewing needs no Node.js, Python or API key.
 
-**For an agent:** run one command from your project root. Install Git first.
+**For an agent:** run this command from your project root and choose your agent.
+
+```sh
+npx skills add jigongxian900-dotcom/data-charts-master --skill jee-charts
+```
+
+You can also install the skill with Git.
 
 Codex:
 

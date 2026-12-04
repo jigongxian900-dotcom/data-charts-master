@@ -1,0 +1,1678 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>图表目录 · Jee Charts</title>
+<style>/* See references/design-language.md for the shared visual roles. */
+:root{
+  --paper:#F7F8FA;--surface:#FCFDFF;--ink:#30262d;--muted:#6e6067;--grid:#e4d9dc;
+  --accent:#a51d36;--accent2:#287c82;--neutral:#9a8c92;--positive:#167763;--negative:#af4a25;
+  --sans:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;
+  --serif:"Songti SC","Noto Serif CJK SC","SimSun",Georgia,serif;
+  --number:Georgia,"Microsoft YaHei",serif;
+  --line:color-mix(in srgb,var(--grid) 85%,var(--ink));
+  --wash:color-mix(in srgb,var(--accent) 7%,var(--paper));
+  --quiet:color-mix(in srgb,var(--neutral) 48%,var(--surface));
+}
+[data-style="scan"]{--headline:var(--sans)}
+[data-style="story"]{--headline:var(--serif)}
+[data-style="check"]{--headline:var(--sans);--number:"Consolas","Microsoft YaHei",monospace}
+[data-theme="nocturne"],[data-theme="midnight-cyan"]{color-scheme:dark}
+.jee-chart{display:block;width:100%;height:auto;overflow:visible;color:var(--ink)}
+.jee-chart text{font:15px var(--sans);fill:var(--ink);font-variant-numeric:tabular-nums}
+.jee-chart .vg-muted{fill:var(--muted)}
+.jee-chart .vg-key{font-weight:700;fill:var(--accent)}
+.jee-chart .vg-total{font-size:25px;font-weight:700}
+.jee-chart .vg-axis{stroke:var(--line);stroke-width:1;fill:none}
+.jee-chart .vg-base{stroke:var(--muted);stroke-width:1;stroke-dasharray:4 5;fill:none}
+.jee-chart .vg-trace{stroke:var(--accent);stroke-width:2.6;fill:none;stroke-linejoin:round}
+.jee-chart .vg-highlight{fill:var(--accent-mark,var(--accent));stroke:var(--accent-mark-outline,none);stroke-width:1}
+.jee-chart .vg-quiet{fill:var(--quiet)}
+.jee-chart .vg-outline{fill:none;stroke:var(--neutral);stroke-width:1}
+.jee-chart .vg-zone{fill:var(--wash)}
+.jee-chart .vg-paper{fill:var(--surface)}
+.jee-chart .vg-dot{fill:var(--surface);stroke:var(--accent);stroke-width:1.5}
+.jee-chart .vg-soft-line{fill:none;stroke:var(--neutral);stroke-width:1.7}
+.jee-chart .vg-refer{fill:var(--surface);stroke:var(--muted);stroke-width:1.4}
+.jee-chart .vg-focus{fill:var(--wash);opacity:0;pointer-events:none}
+.jee-chart .vg-focus[data-active]{opacity:1}
+@media (prefers-reduced-motion:no-preference){.jee-chart .vg-focus{transition:opacity 220ms ease-out}}
+[data-style="check"] .jee-chart .vg-key,[data-style="check"] .jee-chart .vg-mono{font-family:var(--number)}
+@media print{.jee-chart{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style>
+<style>
+  :root{--paper:#F7F8FA;--surface:#FDFEFF;--ink:#30262d;--muted:#66595d;--grid:#ded6d4;--accent:#a51d36;--accent2:#405872;--neutral:#b2a6a8;--tint:color-mix(in srgb,var(--accent) 8%,var(--surface));--text-serif:"Noto Serif CJK SC","Songti SC","SimSun",serif;--text-sans:"Microsoft YaHei","PingFang SC",system-ui,sans-serif}
+  *{box-sizing:border-box}
+  html{scroll-padding-top:24px}
+  body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.6 var(--text-sans)}
+  a{color:var(--accent);text-underline-offset:.24em;text-decoration-thickness:1px}
+  a:hover{text-decoration-thickness:2px}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+  [hidden]{display:none!important}
+  .shell{width:min(1280px,calc(100% - 96px));margin-inline:auto}
+  .masthead{display:flex;justify-content:space-between;gap:16px;align-items:center;padding:13px 0;border-bottom:1px solid var(--ink)}
+  .brand{display:inline-flex;align-items:center;gap:9px;white-space:nowrap}
+  .brand strong{font:700 23px/1 var(--text-serif)}
+  .brand span{font:600 13px/1.1 Georgia,serif;color:var(--muted)}
+  .masthead nav{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px}
+  .masthead nav a,.index a{color:var(--ink);text-decoration:none}
+  .masthead nav a:hover,.index a:hover{color:var(--accent);text-decoration:underline}
+  .intro{display:grid;grid-template-columns:1fr minmax(305px,.52fr);align-items:end;gap:28px;padding:25px 0 19px}
+  h1,h2{font-family:var(--text-serif);line-height:1.14;margin:0}
+  h1{font-size:clamp(42px,5.1vw,72px);letter-spacing:-.055em}
+  h2{font-size:clamp(25px,3vw,37px)}
+  h3{font-size:18px;line-height:1.35;margin:0}
+  .intro p{margin:7px 0 0;color:var(--muted)}
+  .search label{font-size:13px;font-weight:700}
+  .search-row{display:flex;margin-top:3px}
+  input,button{font:inherit}
+  #query{width:100%;min-width:0;padding:7px 10px;background:var(--surface);color:var(--ink);border:1px solid var(--neutral);border-radius:0}
+  button{border:1px solid var(--neutral);background:var(--surface);color:var(--ink);cursor:pointer;padding:5px 9px;white-space:nowrap;border-radius:0}
+  button:hover{color:var(--accent)}
+  .search button{background:var(--tint);border-left:0}
+  #result{font-size:12px;margin:4px 0 0;min-height:1.5em;font-variant-numeric:tabular-nums}
+  .live{border-top:1px solid var(--ink);border-bottom:1px solid var(--grid)}
+  .live-controls{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 18px;padding:9px 16px;border-bottom:1px solid var(--grid)}
+  .control,.choice{display:flex;flex-wrap:wrap;align-items:center;gap:5px 8px}
+  .control{font-size:13px}
+  .control-label{font-weight:700}
+  #auto-style{border:0;background:none;padding:0;color:var(--accent);text-decoration:underline}
+  .choice button{padding:3px 9px;border-color:transparent;background:transparent}
+  .choice button[aria-pressed=true]{border-color:var(--accent);color:var(--accent);background:var(--tint)}
+  button[data-theme-option]{display:grid;place-items:center;width:29px;height:28px;padding:3px}
+  button[data-priority-theme]{display:flex;gap:6px;width:auto;padding-inline:5px}
+  button[data-theme-option] i{display:block;width:19px;height:15px;border:1px solid var(--neutral);background:linear-gradient(112deg,var(--sample-paper) 53%,var(--sample-accent) 54%)}
+  #theme-name{min-width:74px;color:var(--muted);font-size:14px}
+  #other-themes{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--neutral);padding:3px 4px;max-width:145px}
+  .stage{display:grid;grid-template-columns:minmax(255px,.41fr) minmax(0,1fr);min-height:330px}
+  .stage-copy{padding:16px 18px 17px 0;display:flex;flex-direction:column;justify-content:space-between}
+  .stage-topic{margin:0 0 12px;color:var(--muted);font-size:12px}
+  .stage-copy h2{font-size:clamp(25px,2.45vw,36px)}
+  .readout{margin:10px 0 0;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .readout strong{font:600 clamp(48px,6vw,83px)/.98 Georgia,serif;letter-spacing:-.055em}
+  .readout span{font-size:18px;color:var(--muted);margin-left:6px}
+  .stage-note{margin:9px 0 0;color:var(--muted);font-size:14px}
+  .stage-picture{margin:0;min-width:0;padding:13px 0 7px 17px;display:flex;flex-direction:column;justify-content:space-between;gap:8px}
+  #live-graphic{display:grid;place-items:center;min-width:0;flex:1}
+  #live-graphic svg{display:block;width:100%;height:auto;max-height:304px;overflow:visible}
+  .picture-footer{display:flex;align-items:center;justify-content:space-between;gap:8px 15px;flex-wrap:wrap;color:var(--muted);font-size:12px}
+  .picture-footer button{background:transparent;border-color:var(--grid)}
+  [data-style=scan] .stage-copy h2{font-family:var(--text-sans);font-weight:800;letter-spacing:-.04em}
+  [data-style=scan] .readout strong{font-family:var(--text-sans);font-weight:800}
+  [data-style=check] .stage-copy h2{font-family:var(--text-sans);font-size:clamp(23px,2.1vw,31px)}
+  [data-style=check] .readout strong{font-family:"IBM Plex Mono","Cascadia Mono",Consolas,monospace;font-weight:600}
+  .formats{padding:14px 0 17px;border-bottom:1px solid var(--grid)}
+  .formats h2{font:700 13px/1.3 var(--text-sans);margin-bottom:8px}
+  .formats .cards{gap:9px 15px}
+  .formats article{min-width:0}
+  .formats article a{display:grid;grid-template-columns:1fr auto;column-gap:8px;align-items:center;padding:8px 0;border-top:1px solid var(--ink);color:var(--ink);text-decoration:none}
+  .formats article a:hover{border-top-color:var(--accent);color:var(--accent)}
+  .formats article h3{font:700 20px/1.3 var(--text-serif)}
+  .formats article p{margin:2px 0 0;font-size:12px;color:var(--muted)}
+  .formats article a span{color:var(--accent);grid-column:2;grid-row:1/3;font-size:17px}
+  .index{display:flex;flex-wrap:wrap;gap:3px 17px;padding:10px 0 11px;border-bottom:1px solid var(--grid);font-size:13px}
+  .inventory,.style-shelf{padding:26px 0;border-bottom:1px solid var(--grid)}
+  .inventory header,.style-shelf header{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 20px;margin-bottom:14px}
+  .inventory header p,.style-shelf header p{margin:0;color:var(--muted)}
+  .inventory-filters{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin:0 0 16px}
+  .inventory-filters button{padding:5px 11px;font:inherit;color:var(--muted);background:transparent;border:1px solid var(--grid);cursor:pointer}
+  .inventory-filters button[aria-pressed="true"]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+  .inventory-filters output{font-size:14px;color:var(--muted);margin-left:7px}
+  .inventory-shelf{border-top:1px solid var(--ink);border-bottom:0;padding:0;margin:0;font-size:15px}
+  .inventory-shelf summary{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:12px 0;font-size:19px}
+  .inventory-shelf summary strong::before{content:"+";display:inline-block;width:1.35em;color:var(--accent)}
+  .inventory-shelf[open] summary strong::before{content:"−"}
+  .inventory-shelf summary span,.inventory-shelf>p{font-size:15px;color:var(--muted);font-weight:400}
+  .inventory-shelf>p{margin:0 0 15px}
+  .inventory-topic{margin-bottom:18px}
+  .inventory-topic h3{font-size:16px;margin:0 0 8px}
+  .inventory-topic ul,.style-shelf ul{list-style:none;margin:0;padding:0}
+  .inventory-topic ul{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:24px}
+  .inventory-topic li,.style-shelf li{padding:9px 0 11px;border-top:1px solid var(--grid)}
+  .inventory-name,.style-shelf li>a{color:var(--ink);font-weight:700}
+  .inventory-topic li p,.style-shelf li p{margin:3px 0 0;color:var(--muted)}
+  .business-links{display:flex;flex-wrap:wrap;gap:3px 12px;margin-top:7px}
+  .palette-shelf{padding:27px 0 22px;border-bottom:1px solid var(--grid)}
+  .palette-shelf h2{margin:0 0 15px}
+  .palette-shelf p{margin:10px 0 0;color:var(--muted)}
+  .palette-cards{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:12px;margin-top:14px}
+  .palette-card{display:grid;grid-template-rows:2.6em auto auto auto;align-content:start;gap:7px;background:var(--chip-paper);color:var(--chip-ink);border:1px solid var(--chip-grid);text-align:left;padding:12px 12px 10px;cursor:pointer;min-width:0}
+  .palette-card[aria-pressed="true"]{outline:2px solid var(--accent);outline-offset:2px}
+  .palette-label{font-size:14px;font-weight:700;line-height:1.3}
+  .palette-reading{display:flex;gap:4px;align-items:baseline;color:var(--chip-accent)}
+  .palette-reading strong{font:700 36px/.92 Georgia,var(--text-serif);font-variant-numeric:tabular-nums}
+  .palette-reading small{color:var(--chip-ink);font-size:12px}
+  .palette-plot{display:block;width:100%;height:auto;color:var(--chip-accent)}
+  .palette-plot .reference{stroke:var(--chip-accent2);stroke-dasharray:3 4}
+  .palette-plot .actual{fill:none;stroke:currentColor;stroke-width:2}
+  .palette-plot .peak{fill:var(--chip-mark);stroke:currentColor;stroke-width:1.4}
+  .palette-sample{display:grid;grid-template-columns:2fr 1fr .55fr;height:19px}
+  .palette-sample i:nth-child(1){background:var(--chip-mark)}
+  .palette-sample i:nth-child(2){background:var(--chip-accent2)}
+  .palette-sample i:nth-child(3){background:var(--chip-grid)}
+  .style-shot{display:block;margin:0 0 13px;border:1px solid var(--grid);background:var(--paper);overflow:hidden;aspect-ratio:16/8}
+  .style-shot img{height:100%;width:100%;display:block;object-fit:cover;object-position:center top}
+  @media(max-width:970px){.palette-cards{grid-template-columns:repeat(4,minmax(0,1fr))}}
+  @media(max-width:530px){.palette-cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  .inventory-variants{display:flex;gap:5px 12px;flex-wrap:wrap;margin-top:3px}
+  .style-choices{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:24px}
+  .style-choices article{min-width:0;grid-column:span 2}
+  .style-choices article:nth-child(n+4){grid-column:span 3}
+  .style-choices article:nth-child(n+4) .style-shot{aspect-ratio:16/6}
+  .style-choices h3{padding-block:8px;border-top:1px solid var(--ink)}
+  .group,.feature{padding:21px 0 28px;border-bottom:1px solid var(--grid)}
+  .group header{display:flex;align-items:baseline;gap:12px 22px;flex-wrap:wrap;margin-bottom:14px}
+  .group header p{margin:0;color:var(--muted)}
+  .spotlight{display:flex;justify-content:space-between;align-items:baseline;gap:6px 20px;flex-wrap:wrap;margin:0 0 14px;padding:7px 10px;border-block:1px solid var(--grid);background:var(--tint);font-size:13px}
+  .spotlight h3{font-size:15px}
+  .spotlight-links{display:flex;gap:6px 15px;flex-wrap:wrap}
+  .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:21px 18px;align-items:start}
+  .chart{min-width:0;border:1px solid var(--grid);background:var(--surface)}
+  .preview{display:block;aspect-ratio:1.72;overflow:hidden;background:var(--paper);border-bottom:1px solid var(--grid)}
+  .preview img{display:block;width:100%;height:100%;object-fit:contain}
+  .chart-text{padding:13px 15px 14px}
+  .chart-text p{margin:4px 0 11px;color:var(--muted);font-size:14px}
+  details{border-top:1px solid var(--grid);border-bottom:1px solid var(--grid);padding:7px 0;margin-bottom:9px;font-size:14px}
+  summary{cursor:pointer;font-weight:700}
+  dl{margin:9px 0;display:grid;grid-template-columns:auto 1fr;gap:5px 10px}
+  dt{color:var(--muted);white-space:nowrap}
+  dd{margin:0}
+  .sample{font-size:14px}
+  .card-links{display:flex;gap:5px 16px;flex-wrap:wrap}
+  .feature .cards{margin-top:16px}
+  .feature article{border-top:1px solid var(--accent);padding:11px 8px 8px 0}
+  .feature article p{margin:5px 0 7px;color:var(--muted);font-size:14px}
+  .feature article strong{color:var(--ink)}
+  .case-image{display:block;aspect-ratio:2.56;margin-bottom:11px;background:var(--surface)}
+  .case-image img{display:block;width:100%;height:100%;object-fit:contain}
+  footer{display:flex;gap:10px 28px;flex-wrap:wrap;padding:20px 0 30px;color:var(--muted);font-size:14px}
+  @media(max-width:900px){.shell{width:calc(100% - 42px)}.group .cards,.feature .cards{grid-template-columns:repeat(2,minmax(0,1fr))}.stage{grid-template-columns:minmax(212px,.46fr) minmax(0,1fr)}}
+  @media(max-width:650px){.shell{width:calc(100% - 32px)}.intro,.stage,.cards,.group .cards,.feature .cards{grid-template-columns:1fr}.intro{gap:15px}.masthead{align-items:flex-start;flex-direction:column;gap:8px}.masthead nav{gap:8px 13px}.stage{min-height:0}.stage-copy{border-right:0;border-bottom:1px solid var(--grid);padding:14px 14px 10px}.stage-picture{padding:10px}.stage-topic{margin-top:8px}.formats p{font-size:13px}}
+</style>
+<style>
+  @media(max-width:850px){.inventory-topic ul,.style-choices{grid-template-columns:repeat(2,minmax(0,1fr))}.style-choices article,.style-choices article:nth-child(n+4){grid-column:auto}.style-choices article:last-child{grid-column:1/-1}}
+  @media(max-width:530px){.inventory-topic ul,.style-choices{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="shell">
+  <header class="masthead">
+    <div class="brand"><strong>见数</strong><span>Jee Charts</span></div>
+    <nav aria-label="相关目录"><a href="#business-tasks">按业务选图</a><a href="#inventory">图表索引</a><a href="#palette-shelf">七套配色</a><a href="#style-shelf">风格实物</a><a href="#library">图例</a><a href="#figure-forms">图形表现</a><a href="#combinations">复杂图型</a><a href="#map-catalog">地图</a><a href="#dashboard-mode">数据看板</a><a href="#formats">动态报告</a><a href="examples/presentation-editorial/index.html">动态演示</a><a href="examples/motion-gallery/index.html">动效图集</a><a href="examples/diagram-atlas/index.html">流程与结构图谱</a></nav>
+  </header>
+  <main>
+    <header class="intro">
+      <div><h1>图表目录</h1><p>按问题选图，试读法和配色，再打开完整样例。<a id="question-figure" href="examples/question-figure/index.html">同一份数据，换个问法 ↗</a></p></div>
+      <form class="search" hidden role="search">
+        <label for="query">搜索图名或业务问题</label>
+        <div class="search-row"><input id="query" type="search" placeholder="例如 KPI、目标、留存"><button type="reset">清除</button></div>
+        <p id="result" role="status"></p>
+      </form>
+    </header>
+    <section class="live" id="live-preview" aria-label="图表实物预览" hidden>
+      <div class="live-controls">
+        <div class="control"><span class="control-label" id="style-label">图表读法</span><div class="choice" id="styles" role="group" aria-labelledby="style-label"></div><button type="button" id="auto-style" hidden>恢复自动</button><a href="#style-shelf">查看整页风格</a></div>
+        <div class="control"><span class="control-label" id="theme-label">配色</span><div class="choice" id="themes" role="group" aria-labelledby="theme-label"></div><select id="other-themes" aria-label="更多配色"><option value="">更多配色</option></select><span id="theme-name"></span></div>
+      </div>
+      <div class="stage">
+        <div class="stage-copy">
+          <div>
+            <div class="choice" id="topics" role="group" aria-label="预览主题">
+              <button type="button" data-topic="trend" aria-pressed="true">峰值趋势</button>
+              <button type="button" data-topic="sites" aria-pressed="false">核对实测与配额</button>
+              <button type="button" data-topic="targets" aria-pressed="false">看目标达成</button>
+            </div>
+            <p class="stage-topic">园区充电周报 · <span id="period-label"></span></p>
+            <h2 id="preview-title"></h2>
+            <p class="readout"><strong id="preview-reading"></strong><span id="preview-unit"></span></p>
+            <p class="stage-note" id="preview-note"></p>
+          </div>
+        </div>
+        <figure class="stage-picture">
+          <div id="live-graphic" aria-labelledby="preview-title"></div>
+          <figcaption class="picture-footer"><span>五个充电场站 · 见数合成样例</span><button type="button" id="play-preview">重播图表</button></figcaption>
+        </figure>
+      </div>
+    </section>
+    <section class="inventory" id="business-tasks">
+      <header><h2>按业务问题选图</h2></header>
+      <div class="inventory-topic"><ul><li><h3>先看哪些经营指标</h3><p>每个数带期间和单位。有可比历史、目标或分母时，再配相应的小图。</p><div class="business-links"><a href="examples/kpi-brief/overview.html">独立大数卡</a><a href="examples/dashboard-atlas/atlas.html#kpi-spark">读数与趋势卡</a><a href="examples/dashboard-atlas/atlas.html#kpi-compare">同期与上期对照卡</a><a href="examples/report-kpis/market.html">阈值与达标卡</a><a href="examples/report-kpis/states.html">分子分母卡</a></div></li><li><h3>谁更高，前后差多少</h3><p>完整非负的两期原量可并列；同对象怎么移动看端点连线，先找净增净减看共零线。原值核对用对齐表。</p><div class="business-links"><a href="examples/question-figure/paired-readings.html">同表比三种画法</a><a href="examples/dashboard-atlas/atlas.html#rankedbar">零基条形图</a><a href="examples/dashboard-atlas/atlas.html#grouped-bars">分组柱图</a><a href="examples/dashboard-atlas/atlas.html#dumbbell">成对位置图</a><a href="examples/dashboard-atlas/atlas.html#butterfly">蝴蝶图</a><a href="examples/specialty-figures/index.html#unit-bars">图标计数条</a></div></li><li><h3>何时转向，是否持续</h3><p>沿真实时间排列。同比需要相同窗口，缺报要留断点。</p><div class="business-links"><a href="examples/dashboard-atlas/atlas.html#line">折线图</a><a href="examples/dashboard-atlas/atlas.html#smallmultiples">共享尺小多图</a><a href="examples/comparison-patterns/index.html#index-compare">原值与同基期指数</a><a href="examples/comparison-patterns/index.html#status-strip">状态条码</a><a href="examples/specialty-figures/index.html#period-pair">投入与结果双轨趋势</a><a href="examples/specialty-figures/index.html#price-volume">K 线与成交量</a><a href="examples/specialty-figures/index.html#calendar-trend">日历热力与连续趋势</a></div></li><li><h3>离目标或预警线还有多远</h3><p>使用同期目标或经核实的阈值。预测区间与已发生的实绩分开。</p><div class="business-links"><a href="examples/dashboard-atlas/atlas.html#bullet">子弹图</a><a href="examples/dashboard-atlas/atlas.html#attainment-ring">单目标达成弧</a><a href="examples/comparison-patterns/index.html#target-gap">逐期实际与偏差</a><a href="examples/dashboard-atlas/atlas.html#actual-forecast">实绩与预测区间</a><a href="examples/dashboard-atlas/atlas.html#forest">试点效果区间图</a></div></li><li><h3>哪一块占得多</h3><p>分项要互斥并能对上总体。跨期要同时交代总体变化。</p><div class="business-links"><a href="examples/expressive-forms/index.html">同表看份额与分母</a><a href="examples/dashboard-atlas/atlas.html#donut">饼图与构成环</a><a href="examples/dashboard-atlas/atlas.html#percentstack">比例堆叠</a><a href="examples/dashboard-atlas/atlas.html#treemap">矩形树图</a><a href="examples/structure-density/index.html#icicle">冰柱图</a><a href="examples/report-kpis/market.html#volume-share">规模柱与占比线</a><a href="examples/specialty-figures/index.html#circle-pack">层级圆堆</a></div></li><li><h3>谁拉动，谁拖累</h3><p>看分项大小用共零线条形。能从期初对到期末时，才用瀑布接起来。</p><div class="business-links"><a href="examples/dashboard-atlas/atlas.html#rankedbar">零基条形图</a><a href="examples/dashboard-atlas/atlas.html#waterfall">增减瀑布图</a><a href="examples/evidence-bridge/index.html">构成与组内变化解释桥</a><a href="examples/dashboard-atlas/atlas.html#arithmetic-tree">指标分解树</a></div></li><li><h3>多数门店怎样，长尾多长</h3><p>按真实记录比较。各组用同一尺度和统计定义，样本量随图给出。</p><div class="business-links"><a href="examples/dashboard-atlas/atlas.html#histogram">直方图</a><a href="examples/dashboard-atlas/atlas.html#box">箱线图</a><a href="examples/distribution-and-network/swarm.html#flipper-length">蜂群点图</a><a href="examples/dashboard-atlas/atlas.html#ecdf">经验累计分布</a></div></li><li><h3>哪些因素一起变</h3><p>配对在同一个对象与期间。点太密时用固定分箱。因果另找证据。</p><div class="business-links"><a href="examples/dashboard-atlas/atlas.html#scatter">散点图</a><a href="examples/specialty-figures/index.html#marginal-scatter">散点与双边际频数</a><a href="examples/structure-density/index.html#hexbin">六边形分箱</a><a href="examples/structure-density/index.html#matrix-totals">时序矩阵与边际合计</a><a href="examples/specialty-figures/index.html#set-intersections">多组交集矩阵</a><a href="examples/specialty-figures/index.html#keyword-counts">关键词图与精确频次</a></div></li><li><h3>哪期新客更容易留下</h3><p>按入组后经过的时间对齐。未成熟、缺报和实测零分别显示。</p><div class="business-links"><a href="examples/dashboard-atlas/atlas.html#retention-curves">分群留存曲线</a><a href="examples/dashboard-atlas/atlas.html#cohort-triangle">同期群三角</a><a href="examples/specialty-figures/index.html#lifecycle-balance">会员活跃净增与生命周期</a><a href="examples/specialty-figures/index.html#migration-matrix">双期状态迁移矩阵</a></div></li><li><h3>卡在哪一步，又去了哪</h3><p>同批次看漏斗，有实测边和流量看流带，有责任或真实连接看流程与网络。</p><div class="business-links"><a href="examples/dashboard-atlas/atlas.html#funnel">同批漏斗</a><a href="examples/dashboard-atlas/atlas.html#sankey">定量流带</a><a href="examples/common-charts/trace.html">逐条归属轨迹</a><a href="examples/dashboard-atlas/atlas.html#swimlane">泳道图</a><a href="examples/distribution-and-network/dependencies.html">关系网络</a><a href="examples/diagram-atlas/index.html#blueprint">服务蓝图</a><a href="examples/specialty-figures/index.html#work-backlog">工单积压与阶段累计流</a></div></li><li><h3>哪里最需要覆盖</h3><p>用真实边界作底图。区域比例用色阶，总量用面积，方向用实测起终点。</p><div class="business-links"><a href="examples/geospatial/index.html#coverage-rate">分级设色地图</a><a href="examples/geospatial/story.html#volume">比例符号地图</a><a href="examples/geospatial/story.html#both">双变量分级地图</a><a href="examples/geospatial/story.html#routes">定量地理流向图</a><a href="examples/specialty-figures/index.html#site-overlay">区域分级与点位叠图</a><a href="examples/specialty-figures/index.html#catchment-map">商圈与配送等时圈</a></div></li><li><h3>要对账，还要跟踪变化</h3><p>对账给表，查总体模式给图。互相联动时用同一对象、期间和筛选范围。</p><div class="business-links"><a href="examples/dashboard-atlas/atlas.html#rank-spark-table">排名与行内趋势</a><a href="examples/dashboard-atlas/atlas.html#margin-scale">规模与利润率</a><a href="examples/structure-density/index.html#matrix-totals">时序矩阵与边际合计</a><a href="examples/dashboard-atlas/atlas.html#operating-overview">经营看板组合</a><a href="examples/question-figure/exact-lookup.html">两期精确对账表</a></div></li><li><h3>项目会晚几天</h3><p>同一日轴比计划与已完成日期，关键路径另用真实依赖确认。</p><div class="business-links"><a href="examples/diagram-atlas/index.html#gantt">甘特图</a><a href="examples/specialty-figures/index.html#schedule-variance">计划与实际工期对照</a><a href="examples/diagram-atlas/index.html#schedule-network">项目关键路径网络</a><a href="examples/diagram-atlas/index.html#requirement-traceability">需求与验收追踪矩阵</a></div></li><li><h3>库存和回款哪一块需要处理</h3><p>用批次和截止日核库龄、临期或账龄。预计可用量由期初、到货与需求重算。</p><div class="business-links"><a href="examples/specialty-figures/index.html#aging-profile">库龄、临期与应收账龄</a><a href="examples/specialty-figures/index.html#available-inventory">可用库存与补货时间轴</a></div></li><li><h3>价格和销量怎样组合才达标</h3><p>用同一利润公式逐格计算，保留假设和共同目标线。</p><div class="business-links"><a href="examples/specialty-figures/index.html#scenario-grid">双变量利润情景矩阵</a></div></li></ul></div>
+    </section>
+    <section class="inventory" id="inventory">
+      <header><h2>图表索引</h2><p>按 AntV 九类数据关系查找。121 种图表均有实物。</p></header>
+      <div class="inventory-filters" role="group" aria-label="按制作形式筛选">
+        <button type="button" data-inventory-kind="" aria-pressed="true">全部</button>
+        <button type="button" data-inventory-kind="basics" aria-pressed="false">基础图</button>
+        <button type="button" data-inventory-kind="kpis" aria-pressed="false">KPI 卡片</button>
+        <button type="button" data-inventory-kind="minis" aria-pressed="false">迷你图</button>
+        <button type="button" data-inventory-kind="complex" aria-pressed="false">复杂图</button>
+        <button type="button" data-inventory-kind="composites" aria-pressed="false">组合图</button>
+        <output id="inventory-count" aria-live="polite"></output>
+      </div>
+      <details class="inventory-shelf" id="inventory-comparison"><summary><strong>比较</strong><span data-category-count>24 种</span></summary><p>谁更高，差多少，谁推动了变化</p><div class="inventory-topic"><ul><li data-inventory-item="kpi-value" data-kind="kpis" data-names="独立大数卡|单数字|当前值|指标卡|主次指标带"><a class="inventory-name" href="examples/kpi-brief/overview.html">独立大数卡 ↗</a><p>本期值、单位、期间与范围清楚。适用于只需看当前读数的指标。</p><div class="inventory-variants"><a href="examples/figure-forms/index.html#milestones">主次指标带 ↗</a></div></li><li data-inventory-item="kpi-compare" data-kind="kpis" data-names="同期与上期对照卡|同比|环比|KPI对比"><a class="inventory-name" href="examples/dashboard-atlas/atlas.html#kpi-compare">同期与上期对照卡 ↗</a><p>本期、上期、同期范围可比；百分比、百分点和绝对差分别计算。</p></li><li data-inventory-item="mini-pair" data-kind="minis" data-names="迷你两期条|两期量对照"><a class="inventory-name" href="examples/report-kpis/final.html">迷你两期条 ↗</a><p>同单位两项原量，适合在大数下就地读基期差，两个原值都显示。</p></li><li data-inventory-item="rankedbar" data-kind="basics" data-names="零基条形图|排名图|柱状图|正负条形|零基柱"><a class="inventory-name" href="examples/dashboard-atlas/atlas.html#rankedbar">零基条形图 ↗</a><p>同单位的类别量或有符号差额。长名称用横条，少量有序类别用竖柱。</p></li><li data-inventory-item="grouped-bars" data-kind="basics" data-names="分组柱图|簇状柱|并列柱|同表比原量、移动与净差"><a class="inventory-name" href="examples/dashboard-atlas/atlas.html#grouped-bars">分组柱图 ↗</a><p>少量对象和少量系列，同一度量、同一零基线。</p><div class="inventory-variants"><a href="examples/question-figure/paired-readings.html">同表比原量、移动与净差 ↗</a></div></li><li data-inventory-item="dot" data-kind="basics" data-names="位置点图|Cleveland 点图"><a class="inventory-name" href="examples/dashboard-atlas/atlas.html#dot">位置点图 ↗</a><p>一组可比观测，点的位置读数，适合看窄幅差异。</p></li><li data-inventory-item="dumbbell" data-kind="basics" data-names="成对位置图|哑铃图|两期端点|斜率图|同表比原量、移动与净差"><a class="inventory-name" href="examples/dashboard-atlas/atlas.html#dumbbell">成对位置图 ↗</a><p>同对象的两期或两种测量，共尺保留两端。按对象读差用哑铃，按两期读走向用斜率。</p><div class="inventory-variants"><a href="examples/dashboard-atlas/atlas.html#slope">斜率图 ↗</a><a href="examples/question-figure/paired-readings.html">同表比原量、移动与净差 ↗</a></div></li><li data-inventory-item="butterfly" data-kind="basics" data-names="蝴蝶图|镜像条|人口金字塔"><a class="inventory-name" href="examples/dashboard-atlas/atlas.html#butterfly">蝴蝶图 ↗</a><p>互相对应的两组量，共用行和数轴，读左右相对大小。</p></li><li data-inventory-item="stacked" data-kind="basics" data-names="绝对量堆叠|堆叠条|堆叠柱"><a class="inventory-name" href="examples/dashboard-atlas/atlas.html#stacked">绝对量堆叠 ↗</a><p>每个对象都有互斥可加的构成；读总量及各分项。</p></li><li data-inventory-item="grouped-radial-bar" data-kind="complex" data-names="环形分组柱|极坐标柱|径向分组"><a class="inventory-name" href="examples/specialty-figures/index.html#grouped-radial-bar">环形分组柱 ↗</a><p>各组同尺度非负数，径向长度编码读数，角宽等分，组内并列比较。</p></li><li data-inventory-item="radar" data-kind="complex" data-names="雷达图|蛛网图"><a class="inventory-name" href="examples/diagram-atlas/index.html#radar">雷达图 ↗</a><p>少量共同定义、同向且同范围的指标；看轮廓，精确值另直标。</p></li><li data-inventory-item="waterfall" data-kind="complex" data-names="增减瀑布图|利润桥|桥接图"><a class="inventory-name" href="examples/dashboard-atlas/atlas.html#waterfall">增减瀑布图 ↗</a><p>可加的分项把起点推到终点，起止总柱从零起，解释正负抵消。</p></li><li data-inventory-item="target-gap" data-kind="composites" data-names="逐期实际与偏差|逐期差值|目标偏差"><a class="inventory-name" href="examples/comparison-patterns/index.html#target-gap">逐期实际与偏差 ↗</a><p>同期目标，差值可按期复算。差值用零线，缺报不猜成达标。</p></li><li data-inventory-item="pareto" data-kind="composites" data-names="帕累托组合|二八图|累计贡献"><a class="inventory-name" href="examples/dashboard-atlas/atlas.html#pareto">帕累托组合 ↗</a><p>可加类别数量，从大到小排；柱读原量，累计线读覆盖份额。</p></li><li data-inventory-item="rate-bridge" data-kind="composites" data-names="构成与组内变化解释桥|反转解释|率归因"><a class="inventory-name" href="examples/evidence-bridge/index.html">构成与组内变化解释桥 ↗</a><p>有各组样本分母和组内率。给出固定权重，分项可代数回加。</p></li><li data-inventory-item="margin-scale" data-kind="composites" data-names="规模与利润率|利润与规模|金额加比例"><a class="inventory-name" href="examples/dashboard-atlas/atlas.html#margin-scale">规模与利润率 ↗</a><p>同一对象有绝对规模和对应率；比较规模和效率时各有自己的刻度。</p></li><li data-inventory-item="rank-spark-table" data-kind="composites" data-names="排名与行内趋势|趋势表|行内迷你图"><a class="inventory-name" href="examples/dashboard-atlas/atlas.html#rank-spark-table">排名与行内趋势 ↗</a><p>同对象的当期排名及同口径可比时段，迷你线接着行名读。</p></li><li data-inventory-item="arithmetic-tree" data-kind="composites" data-names="指标分解树|指标树|杜邦分解"><a class="inventory-name" href="examples/dashboard-atlas/atlas.html#arithmetic-tree">指标分解树 ↗</a><p>父子是可核对的确定运算，公式和单位保持一致。</p></li><li data-inventory-item="operating-overview" data-kind="composites" data-names="经营看板组合|联动总览|经营驾驶舱"><a class="inventory-name" href="examples/dashboard-atlas/atlas.html#operating-overview">经营看板组合 ↗</a><p>同范围的关键结果、变化、驱动与证据，标题和图表随筛选一起变。</p></li><li data-inventory-item="unit-bars" data-kind="complex" data-names="图标计数条|pictorial bar|象形条形图|象形柱|图标柱"><a class="inventory-name" href="examples/specialty-figures/index.html#unit-bars">图标计数条 ↗</a><p>每个图形对应固定整数单位。用相同符号和单元尺度比较多期或多组实物数量。</p></li><li data-inventory-item="keyword-counts" data-kind="composites" data-names="关键词图与精确频次|词云|关键词频次|VOC|意见关键词"><a class="inventory-name" href="examples/specialty-figures/index.html#keyword-counts">关键词图与精确频次 ↗</a><p>同一语料和统一分词规则得到真实次数。词图读主题，右侧按精确次数排序。</p></li><li data-inventory-item="decision-matrix" data-kind="complex" data-names="加权决策矩阵|决策矩阵|方案比选|权重评分"><a class="inventory-name" href="examples/diagram-atlas/index.html#decision-matrix">加权决策矩阵 ↗</a><p>有候选、逐项评分尺度与明确权重。用行对齐总分和分项结果，保留权重来源。</p></li><li data-inventory-item="scenario-grid" data-kind="composites" data-names="双变量利润情景矩阵|敏感性分析|保本点|what if|价格销量|情景矩阵"><a class="inventory-name" href="examples/specialty-figures/index.html#scenario-grid">双变量利润情景矩阵 ↗</a><p>从同一利润公式逐格计算两项假设。用共同目标线标示达标组合，保留各格原值。</p></li><li data-inventory-item="exact-lookup" data-kind="composites" data-names="两期精确对账表|明细表|对账|查原值|原值核对|两期对账"><a class="inventory-name" href="examples/question-figure/exact-lookup.html">两期精确对账表 ↗</a><p>保留同一对象的两期原值、差额和缺报说明。读者需要找精确数或逐行核对时使用。</p></li></ul></div></details>
+<details class="inventory-shelf" id="inventory-distribution"><summary><strong>分布</strong><span data-category-count>12 种</span></summary><p>样本在哪里集中，长尾和例外在哪里</p><div class="inventory-topic"><ul><li data-inventory-item="histogram" data-kind="basics" data-names="直方图|频数|分箱"><a class="inventory-name" href="examples/dashboard-atlas/atlas.html#histogram">直方图 ↗</a><p>逐条观测或有边界的原始分箱。箱宽不等时，柱面积代表频数。</p></li><li data-inventory-item="box" data-kind="basics" data-names="箱线图|盒须图|箱形图"><a class="inventory-name" href="examples/dashboard-atlas/atlas.html#box">箱线图 ↗</a><p>比较分组的样本分布，说明分位数、须和离群点规则。</p></li><li data-inventory-item="beeswarm" data-kind="complex" data-names="蜂群点图|蜂群|条带点图|beeswarm|swarm plot|逐记录点阵"><a class="inventory-name" href="examples/distribution-and-network/swarm.html#flipper-length">蜂群点图 ↗</a><p>一条观测一个点。共用纵尺，同组横向避让，可查原值。</p><div class="inventory-variants"><a href="examples/figure-forms/index.html#field">逐记录点阵 ↗</a></div></li><li data-inventory-item="ecdf" data-kind="complex" data-names="经验累计分布|ECDF|累计分布"><a class="inventory-name" href="examples/dashboard-atlas/atlas.html#ecdf">经验累计分布 ↗</a><p>各组有原始观测，使用阶梯累计；按各自有效样本量归一。</p></li><li data-inventory-item="ridgeline" data-kind="complex" data-names="山脊分布|山脊图|ridge"><a class="inventory-name" href="examples/dashboard-atlas/atlas.html#ridgeline">山脊分布 ↗</a><p>多个组的连续分布，共用横轴和估计规则；避免遮掉峰与尾。</p></li><li data-inventory-item="hexbin" data-kind="complex" data-names="六边形分箱|hexbin|双变量密度"><a class="inventory-name" href="examples/structure-density/index.html#hexbin">六边形分箱 ↗</a><p>大量真实配对点重叠；固定同一分箱网格及数值域。</p></li><li data-inventory-item="heatmap" data-kind="basics" data-names="热力矩阵|交叉矩阵|热力图"><a class="inventory-name" href="examples/dashboard-atlas/atlas.html#heatmap">热力矩阵 ↗</a><p>两项离散维度及单元格读数，矩阵零值和缺报分开。</p></li><li data-inventory-item="likert" data-kind="complex" data-names="发散李克特图|发散堆叠|满意度"><a class="inventory-name" href="examples/dashboard-atlas/atlas.html#likert">发散李克特图 ↗</a><p>共同有序量表；中立和缺答分别处理，显示样本数。</p></li><li data-inventory-item="wind" data-kind="complex" data-names="风玫瑰图|方向分布|风向"><a class="inventory-name" href="examples/figure-forms/index.html#wind">风玫瑰图 ↗</a><p>真实方位与风速档，固定分档、方向起点和统计分母。</p></li><li data-inventory-item="mini-count" data-kind="minis" data-names="迷你计数刻痕|tally|逐个计数"><a class="inventory-name" href="examples/report-kpis/states.html">迷你计数刻痕 ↗</a><p>少量真实的整数对象；每一笔对应一项，够空间时才用。</p></li><li data-inventory-item="matrix-totals" data-kind="composites" data-names="时序矩阵与边际合计|行列合计|矩阵边际"><a class="inventory-name" href="examples/structure-density/index.html#matrix-totals">时序矩阵与边际合计 ↗</a><p>纵横两个维度，可加的单元格量值和覆盖范围。由格子追查合计与异常。</p></li><li data-inventory-item="aging-profile" data-kind="composites" data-names="库龄、临期与应收账龄|库龄|临期|逾期|账龄|临期总额|库存库龄|应收账龄"><a class="inventory-name" href="examples/specialty-figures/index.html#aging-profile">库龄、临期与应收账龄 ↗</a><p>逐笔未结余额或当前在库批次，先定截止日和日期口径，再按金额分桶，缺日期单列。</p><div class="inventory-variants"><a href="examples/specialty-figures/index.html#stock-age-profile">库存库龄 ↗</a><a href="examples/specialty-figures/index.html#receivables-profile">应收账龄 ↗</a></div></li></ul></div></details>
+<details class="inventory-shelf" id="inventory-flow"><summary><strong>流程</strong><span data-category-count>10 种</span></summary><p>沿哪一步推进，由谁经手，最后去了哪里</p><div class="inventory-topic"><ul><li data-inventory-item="funnel" data-kind="complex" data-names="同批漏斗|漏斗图|阶段条|连续漏斗|转化率|同批余量漏斗"><a class="inventory-name" href="examples/dashboard-atlas/atlas.html#funnel">同批漏斗 ↗</a><p>同批对象、去重、阶段分母，归因流失须能核对这些对象。</p><div class="inventory-variants"><a href="examples/figure-forms/index.html#funnel">同批余量漏斗 ↗</a></div></li><li data-inventory-item="sankey" data-kind="complex" data-names="定量流带|桑基图|alluvial|路径流|双侧流带|双侧定量流带"><a class="inventory-name" href="examples/dashboard-atlas/atlas.html#sankey">定量流带 ↗</a><p>有真实连接边和量。对每个节点验带宽守恒，缺去向单列。</p><div class="inventory-variants"><a href="examples/figure-forms/index.html#flow">双侧定量流带 ↗</a></div></li><li data-inventory-item="trace" data-kind="complex" data-names="逐条归属轨迹|逐条去向|thread"><a class="inventory-name" href="examples/common-charts/trace.html">逐条归属轨迹 ↗</a><p>逐条记录与已知归属，线对应真实一条记录，可停在单条核对。</p></li><li data-inventory-item="process" data-kind="complex" data-names="流程图|决策流程|步骤"><a class="inventory-name" href="examples/dashboard-atlas/atlas.html#process">流程图 ↗</a><p>有明确状态或步骤及允许的转移；规则关系可与实际计数分开。</p></li><li data-inventory-item="swimlane" data-kind="complex" data-names="泳道图|跨职能流程"><a class="inventory-name" href="examples/dashboard-atlas/atlas.html#swimlane">泳道图 ↗</a><p>有阶段顺序、任务归属及跨岗交接。</p></li><li data-inventory-item="workflow-proof" data-kind="composites" data-names="流程规则与实际路径|流程联动|路径核验"><a class="inventory-name" href="examples/workflow/index.html">流程规则与实际路径 ↗</a><p>有规则、角色和真实穿过各步的对象。规则和观测各自清楚。</p></li><li data-inventory-item="blueprint" data-kind="complex" data-names="服务蓝图|service blueprint|服务流程|前后台"><a class="inventory-name" href="examples/diagram-atlas/index.html#blueprint">服务蓝图 ↗</a><p>同一阶段有客户动作、前台接触和后台支持。明确责任与可见分界。</p></li><li data-inventory-item="journey" data-kind="complex" data-names="顾客旅程图|旅程地图|用户旅程|客户旅程"><a class="inventory-name" href="examples/diagram-atlas/index.html#journey">顾客旅程图 ↗</a><p>按真实阶段归纳任务、接触点和证据。只有实际调研支持时才画情绪或满意度。</p></li><li data-inventory-item="procedure-chart" data-kind="complex" data-names="文件流转规程图|审批流转|文件规程|交接责任"><a class="inventory-name" href="examples/diagram-atlas/index.html#procedure-chart">文件流转规程图 ↗</a><p>每个文件有提交人、处理动作和下一责任。路径来自实际规程或记录。</p></li><li data-inventory-item="work-backlog" data-kind="composites" data-names="工单积压与阶段累计流|工单积压|累计流图|CFD|未结单|在制品|待办余额"><a class="inventory-name" href="examples/specialty-figures/index.html#work-backlog">工单积压与阶段累计流 ↗</a><p>按期初余额、新开、完工、取消和净调入对账。阶段快照齐全时呈现各状态积压。</p></li></ul></div></details>
+<details class="inventory-shelf" id="inventory-map"><summary><strong>地图</strong><span data-category-count>7 种</span></summary><p>位置、范围、覆盖和去向是否改变判断</p><div class="inventory-topic"><ul><li data-inventory-item="choropleth" data-kind="complex" data-names="分级设色地图|区域热力地图|比率地图"><a class="inventory-name" href="examples/geospatial/index.html#coverage-rate">分级设色地图 ↗</a><p>可核对的地区边界及率或密度。同一量度用同一分级阈值。</p></li><li data-inventory-item="symbol-map" data-kind="complex" data-names="比例符号地图|气泡地图|符号地图"><a class="inventory-name" href="examples/geospatial/story.html#volume">比例符号地图 ↗</a><p>可核对的点位和非负总量，符号面积成比例。</p></li><li data-inventory-item="site-overlay" data-kind="composites" data-names="区域分级与点位叠图|双层地图|点面叠图|站点地图|点位覆盖"><a class="inventory-name" href="examples/specialty-figures/index.html#site-overlay">区域分级与点位叠图 ↗</a><p>区域率须有分母和边界，点位需要稳定 ID 和有效经纬度。色阶读区域率，符号面积读点位规模。</p></li><li data-inventory-item="bivariate-map" data-kind="complex" data-names="双变量分级地图|双变量地图|九宫格地图"><a class="inventory-name" href="examples/geospatial/story.html#both">双变量分级地图 ↗</a><p>同一地理 ID 有两项实测数，各自固定分档；联合图例区分组合，缺一项单独标记。</p></li><li data-inventory-item="flow-map" data-kind="complex" data-names="定量地理流向图|迁移地图|连线地图|OD流向"><a class="inventory-name" href="examples/geospatial/story.html#routes">定量地理流向图 ↗</a><p>实测起点、终点、方向与正流量；线宽对应流量。没有坐标轨迹时用区域代表点。</p></li><li data-inventory-item="cartogram" data-kind="complex" data-names="格网地图|方格地图|tile map"><a class="inventory-name" href="examples/dashboard-atlas/atlas.html#cartogram">格网地图 ↗</a><p>地区 ID 可稳定映射到格子。每区一格，优先保证易读和可辨。</p></li><li data-inventory-item="catchment-map" data-kind="composites" data-names="商圈与配送等时圈|等时圈|商圈覆盖|配送圈|isochrone|步行覆盖|道路时距"><a class="inventory-name" href="examples/specialty-figures/index.html#catchment-map">商圈与配送等时圈 ↗</a><p>提供同一出发点、通行方式和路网轮廓。将带坐标的站点分到最先可达的时间圈。</p></li></ul></div></details>
+<details class="inventory-shelf" id="inventory-proportion"><summary><strong>占比</strong><span data-category-count>12 种</span></summary><p>总量怎么拆，每部分占哪个整体</p><div class="inventory-topic"><ul><li data-inventory-item="donut" data-kind="basics" data-names="饼图与构成环|环形图|饼图|薄环|薄环构成"><a class="inventory-name" href="examples/dashboard-atlas/atlas.html#donut">饼图与构成环 ↗</a><p>单个有效总量和少量互斥分项；读整体份额，直标数值。</p><div class="inventory-variants"><a href="examples/figure-forms/index.html#ring">薄环构成 ↗</a></div></li><li data-inventory-item="percentstack" data-kind="basics" data-names="比例堆叠|百分百堆叠|构成带"><a class="inventory-name" href="examples/dashboard-atlas/atlas.html#percentstack">比例堆叠 ↗</a><p>每组分母已知且各自闭合；同一 0–100% 尺比较结构。</p></li><li data-inventory-item="waffle" data-kind="basics" data-names="方格构成图|华夫格|单位网格|小比例人数图"><a class="inventory-name" href="examples/dashboard-atlas/atlas.html#waffle">方格构成图 ↗</a><p>已知分子和分母。说明每格代表人数，或说明归一化后的比例单位。</p><div class="inventory-variants"><a href="examples/figure-forms/index.html#counted-share">小比例人数图 ↗</a></div></li><li data-inventory-item="kpi-share" data-kind="kpis" data-names="分子分母卡|渗透率|指标占比|份额KPI"><a class="inventory-name" href="examples/report-kpis/states.html">分子分母卡 ↗</a><p>分项确实属于总体；从分项与总量复算份额并保留原值。</p></li><li data-inventory-item="mini-share" data-kind="minis" data-names="迷你比例带|小比例条"><a class="inventory-name" href="examples/report-kpis/states.html">迷你比例带 ↗</a><p>一项占已知总体；按 0–100% 绘制并直标原分子和分母。</p></li><li data-inventory-item="treemap" data-kind="complex" data-names="矩形树图|面积树|treemap|计数面积拼版"><a class="inventory-name" href="examples/dashboard-atlas/atlas.html#treemap">矩形树图 ↗</a><p>互斥、可加的非负叶级值和父子关系。以面积读份额。</p><div class="inventory-variants"><a href="examples/figure-forms/index.html#tiles">计数面积拼版 ↗</a></div></li><li data-inventory-item="sunburst" data-kind="complex" data-names="多层旭日图|sunburst|多层环|层级构成"><a class="inventory-name" href="examples/specialty-figures/index.html#sunburst">多层旭日图 ↗</a><p>互斥的正权重叶节点，内外环共享父层角域；看层级归属及总体份额。</p></li><li data-inventory-item="icicle" data-kind="complex" data-names="冰柱图|层级分区|icicle"><a class="inventory-name" href="examples/structure-density/index.html#icicle">冰柱图 ↗</a><p>多级父子归属可守恒；同一层按长度对比，支持逐层找贡献。</p></li><li data-inventory-item="circle-pack" data-kind="complex" data-names="层级圆堆|circle packing|圆堆图|打包气泡"><a class="inventory-name" href="examples/specialty-figures/index.html#circle-pack">层级圆堆 ↗</a><p>互斥的正数叶项。叶圆面积编码实际量，外轮廓标归属。需要准确比较相近的量时用条形图。</p></li><li data-inventory-item="weighted-sector" data-kind="complex" data-names="双变量扇区|径向多变量|双编码"><a class="inventory-name" href="examples/figure-forms/index.html#weighted-sector">双变量扇区 ↗</a><p>指标可拆为份额与强度。角度和着墨面积各承担可复算的数量。</p></li><li data-inventory-item="marimekko" data-kind="complex" data-names="马赛克矩形图|Mekko|交叉构成"><a class="inventory-name" href="examples/dashboard-atlas/atlas.html#marimekko">马赛克矩形图 ↗</a><p>两维交叉总量；组宽表示组规模，组内分段面积代表联合数量。</p></li><li data-inventory-item="volume-share" data-kind="composites" data-names="规模柱与占比线|柱线组合|原量及比例|同轴联动"><a class="inventory-name" href="examples/report-kpis/market.html#volume-share">规模柱与占比线 ↗</a><p>各期子集和总体可核对。共用时间轴，量与占比各有单位和参照。</p></li></ul></div></details>
+<details class="inventory-shelf" id="inventory-interval"><summary><strong>区间</strong><span data-category-count>8 种</span></summary><p>离目标多远，哪些值落在界限以内</p><div class="inventory-topic"><ul><li data-inventory-item="bullet" data-kind="basics" data-names="子弹图|目标子弹图|目标横条|多指标子弹组"><a class="inventory-name" href="examples/dashboard-atlas/atlas.html#bullet">子弹图 ↗</a><p>同单位下比较实际、目标与有依据的区间。比较多对象时对齐量尺。</p><div class="inventory-variants"><a href="examples/dashboard-atlas/atlas.html#multi-bullet">多指标子弹组 ↗</a></div></li><li data-inventory-item="attainment-ring" data-kind="basics" data-names="单目标达成弧|进度环|目标仪表|达成环|径向达成刻度|留口达成弧"><a class="inventory-name" href="examples/dashboard-atlas/atlas.html#attainment-ring">单目标达成弧 ↗</a><p>同单位实际和正目标，或单比例。超额时显示原数，留出合理量程。</p><div class="inventory-variants"><a href="examples/dashboard-atlas/atlas.html#radial-progress">径向达成刻度 ↗</a><a href="examples/figure-forms/index.html#meter">留口达成弧 ↗</a></div></li><li data-inventory-item="kpi-goal" data-kind="kpis" data-names="阈值与达标卡|达标灯|告警KPI|目标缺口"><a class="inventory-name" href="examples/report-kpis/market.html">阈值与达标卡 ↗</a><p>当前值、对照阈值和业务方向已知。状态文字和数值一起读。</p></li><li data-inventory-item="kpi-target-trend" data-kind="kpis" data-names="KPI 目标趋势卡|目标进度|KPI目标"><a class="inventory-name" href="examples/dashboard-atlas/atlas.html#kpi-target-trend">KPI 目标趋势卡 ↗</a><p>实际与目标都有可对齐的期间和单位，终点与目标差直接显示。</p></li><li data-inventory-item="mini-goal" data-kind="minis" data-names="迷你目标条|mini bullet|小子弹图"><a class="inventory-name" href="examples/report-kpis/market.html">迷你目标条 ↗</a><p>单项实际对明确的阈值；目标短刻和实际条共享尺度，贴单位。</p></li><li data-inventory-item="forest" data-kind="complex" data-names="试点效果区间图|点区间|置信区间"><a class="inventory-name" href="examples/dashboard-atlas/atlas.html#forest">试点效果区间图 ↗</a><p>对照口径一致的效果估计、区间和样本。零线与推广门槛分别标明。</p></li><li data-inventory-item="actual-forecast" data-kind="composites" data-names="实绩与预测区间|预测带|情景带"><a class="inventory-name" href="examples/dashboard-atlas/atlas.html#actual-forecast">实绩与预测区间 ↗</a><p>实际终点、预测起点与情景界限明确，未来区间单独区分。</p></li><li data-inventory-item="control-chart" data-kind="composites" data-names="趋势与控制界限|过程监测|SPC"><a class="inventory-name" href="examples/dashboard-atlas/atlas.html#control-chart">趋势与控制界限 ↗</a><p>同口径时序和可解释的控制界限，必要时标注过程变更。</p></li></ul></div></details>
+<details class="inventory-shelf" id="inventory-relation"><summary><strong>关联</strong><span data-category-count>15 种</span></summary><p>哪些量同向，哪些对象相连或同时出现</p><div class="inventory-topic"><ul><li data-inventory-item="scatter" data-kind="basics" data-names="散点图|相关|XY 点图"><a class="inventory-name" href="examples/dashboard-atlas/atlas.html#scatter">散点图 ↗</a><p>每个对象有两项配对数值，可对齐到共同坐标。</p></li><li data-inventory-item="bubble" data-kind="basics" data-names="气泡散点图|气泡图"><a class="inventory-name" href="examples/dashboard-atlas/atlas.html#bubble">气泡散点图 ↗</a><p>配对的两项坐标加上第三项非负规模，圆面积与规模成正比。</p></li><li data-inventory-item="quadrant-layered" data-kind="complex" data-names="定量四象限|气泡矩阵|优先级矩阵"><a class="inventory-name" href="examples/dashboard-atlas/atlas.html#quadrant-layered">定量四象限 ↗</a><p>两项配对坐标和有来源的两条阈值。额外规模可用面积编码。</p></li><li data-inventory-item="marginal-scatter" data-kind="complex" data-names="散点与双边际频数|联合分布|边际散点|joint plot"><a class="inventory-name" href="examples/specialty-figures/index.html#marginal-scatter">散点与双边际频数 ↗</a><p>每行的两项数可配对，主图看关系，边际频数单独看量值的分布。</p></li><li data-inventory-item="regression-marginal" data-kind="complex" data-names="散点回归与双边际密度|scatter regression|核密度|kde"><a class="inventory-name" href="examples/specialty-figures/index.html#regression-marginal">散点回归与双边际密度 ↗</a><p>同批配对值可画样本拟合，边际密度报告估计方法。拟合只支持样本内描述。</p></li><li data-inventory-item="scatter-matrix" data-kind="complex" data-names="散点矩阵|Pearson矩阵|pair plot"><a class="inventory-name" href="examples/specialty-figures/index.html#scatter-matrix">散点矩阵 ↗</a><p>同一批样本每行对齐多项连续特征，逐对比较关系和单项分布。</p></li><li data-inventory-item="cluster-heatmap" data-kind="complex" data-names="聚类树与热力矩阵|聚类热图|树状图|cluster heatmap"><a class="inventory-name" href="examples/specialty-figures/index.html#cluster-heatmap">聚类树与热力矩阵 ↗</a><p>行列各有同尺度数值向量，明确距离与连接算法，再依树叶排序。</p></li><li data-inventory-item="parallel-coordinates" data-kind="complex" data-names="平行坐标|多维变量|parallel coordinates"><a class="inventory-name" href="examples/dashboard-atlas/atlas.html#parallel-coordinates">平行坐标 ↗</a><p>同对象有多维可对齐值；明示每根轴的单位和归一化规则。</p></li><li data-inventory-item="connected-scatter" data-kind="complex" data-names="轨迹散点|连线散点|相图"><a class="inventory-name" href="examples/dashboard-atlas/atlas.html#connected-scatter">轨迹散点 ↗</a><p>同对象在连续时点的双变量配对；标转向和时间，缺项断开。</p></li><li data-inventory-item="weighted-chord" data-kind="complex" data-names="定量弦图|chord|弦图|双边强度"><a class="inventory-name" href="examples/specialty-figures/index.html#weighted-chord">定量弦图 ↗</a><p>同一单位的双边成对数量，外弧按组内全部关系，连接带按配对量。</p></li><li data-inventory-item="network" data-kind="complex" data-names="关系网络|力导网络|关系图|依赖弧|有向网络|node-link|依赖弧图|树状归属"><a class="inventory-name" href="examples/distribution-and-network/dependencies.html">关系网络 ↗</a><p>有稳定节点与真实边。可按箭头看直接上游下游，或查无向关联。</p><div class="inventory-variants"><a href="examples/diagram-atlas/index.html#arc-diagram">依赖弧图 ↗</a><a href="examples/diagram-atlas/index.html#tree">树状归属 ↗</a></div></li><li data-inventory-item="set-intersections" data-kind="composites" data-names="多组交集矩阵|UpSet|维恩|集合交集|去重触达|会员重叠|两组定量维恩"><a class="inventory-name" href="examples/specialty-figures/index.html#set-intersections">多组交集矩阵 ↗</a><p>同一批对象有稳定 ID 和完整成员关系。按互斥交集统计，保留同时未进入各组的对象。</p><div class="inventory-variants"><a href="examples/specialty-figures/index.html#set-pair">两组定量维恩 ↗</a></div></li><li data-inventory-item="axis-transition" data-kind="composites" data-names="同对象换轴追踪|视图联动|散点转排名"><a class="inventory-name" href="examples/axis-transition/index.html">同对象换轴追踪 ↗</a><p>稳定对象 ID；不同投影所需维度各有原值，切换时保留选中对象。</p></li><li data-inventory-item="requirement-traceability" data-kind="complex" data-names="需求与验收追踪矩阵|验收追踪|RTM|需求覆盖"><a class="inventory-name" href="examples/diagram-atlas/index.html#requirement-traceability">需求与验收追踪矩阵 ↗</a><p>需求、实现和验收记录以 ID 关联。保留缺少验收或无证据的格子。</p></li><li data-inventory-item="migration-matrix" data-kind="composites" data-names="双期状态迁移矩阵|升降档|门店转档|客户迁移|状态转移|迁移热力"><a class="inventory-name" href="examples/specialty-figures/index.html#migration-matrix">双期状态迁移矩阵 ↗</a><p>按稳定对象 ID 连接两期档位，升档、降档、新入、退出和缺报分别计数。</p></li></ul></div></details>
+<details class="inventory-shelf" id="inventory-time"><summary><strong>时间</strong><span data-category-count>12 种</span></summary><p>什么时候发生，工期如何排，某个周期内哪里集中</p><div class="inventory-topic"><ul><li data-inventory-item="gantt" data-kind="complex" data-names="甘特图|进度计划|时间区间"><a class="inventory-name" href="examples/diagram-atlas/index.html#gantt">甘特图 ↗</a><p>任务、起止日期与计划或实际状态；未完任务标明观察截止。</p></li><li data-inventory-item="schedule-variance" data-kind="composites" data-names="计划与实际工期对照|甘特对比|双层甘特|工期偏差|项目延期"><a class="inventory-name" href="examples/specialty-figures/index.html#schedule-variance">计划与实际工期对照 ↗</a><p>每项都有计划起止日，有实绩时记录实际起止日。按共同日期对齐，直接标完成日差。</p></li><li data-inventory-item="schedule-network" data-kind="complex" data-names="项目关键路径网络|关键路径|CPM|工期网络"><a class="inventory-name" href="examples/diagram-atlas/index.html#schedule-network">项目关键路径网络 ↗</a><p>输入任务、工期和真实前置关系。核对无环，并区分关键路径与有余量的任务。</p></li><li data-inventory-item="fan" data-kind="complex" data-names="上线时间扇|上线扇|发布事件"><a class="inventory-name" href="examples/common-charts/fan.html">上线时间扇 ↗</a><p>对象有可核实的上线时间与可加规模，位置/面积分别承担两项信息。</p></li><li data-inventory-item="clock" data-kind="complex" data-names="24 小时事件环|时钟图|事件环"><a class="inventory-name" href="examples/common-charts/clock.html">24 小时事件环 ↗</a><p>每项真实记录有同一时区的时刻。角度读时钟时间，复核重复事件。</p></li><li data-inventory-item="rose" data-kind="complex" data-names="等角玫瑰图|玫瑰图|极坐标周期|时点玫瑰"><a class="inventory-name" href="examples/figure-forms/index.html#rose">等角玫瑰图 ↗</a><p>等宽周期区间的观测量；按扇区面积编码强弱。</p><div class="inventory-variants"><a href="examples/figure-forms/index.html#clock">时点玫瑰 ↗</a></div></li><li data-inventory-item="calendar" data-kind="complex" data-names="日历热力图|日期热力|活动日历"><a class="inventory-name" href="examples/dashboard-atlas/atlas.html#calendar">日历热力图 ↗</a><p>实际日期及日级值。同一日历槽位，日期缺报可见。</p></li><li data-inventory-item="calendar-trend" data-kind="composites" data-names="日历热力与连续趋势|日历联动|日历折线|客流高峰|工作日周期"><a class="inventory-name" href="examples/specialty-figures/index.html#calendar-trend">日历热力与连续趋势 ↗</a><p>带日期的经营量。按自然日保留缺报，日历查重复规律，折线看连续变化。</p></li><li data-inventory-item="polar-heatmap" data-kind="complex" data-names="环形热力图|径向热图|极坐标矩阵"><a class="inventory-name" href="examples/specialty-figures/index.html#polar-heatmap">环形热力图 ↗</a><p>角度是确实有周期的有序维度，圈层是比较对象；颜色读值，缺报单列。</p></li><li data-inventory-item="mini-event" data-kind="minis" data-names="迷你事件带|里程碑带"><a class="inventory-name" href="examples/report-kpis/final.html">迷你事件带 ↗</a><p>少量有时间戳的离散事件，位置按时距。保留观测起止。</p></li><li data-inventory-item="mini-status" data-kind="minis" data-names="状态条码|达标条码|状态点阵"><a class="inventory-name" href="examples/comparison-patterns/index.html#status-strip">状态条码 ↗</a><p>等间隔日期、状态阈值和观测完整性；达标、未达标与缺报分开。</p></li><li data-inventory-item="mini-cells" data-kind="minis" data-names="表内热度条|微型热力|表内热度"><a class="inventory-name" href="examples/structure-density/index.html#matrix-totals">表内热度条 ↗</a><p>少量等粒度同单位的有序位置，色阶固定；原值在本行可读。</p></li></ul></div></details>
+<details class="inventory-shelf" id="inventory-trend"><summary><strong>趋势</strong><span data-category-count>21 种</span></summary><p>一个读数随时间怎么变，何时转折或换位</p><div class="inventory-topic"><ul><li data-inventory-item="line" data-kind="basics" data-names="折线图|多折线|时间序列|趋势图"><a class="inventory-name" href="examples/dashboard-atlas/atlas.html#line">折线图 ↗</a><p>按真实时距排序的连续观测；多序列共单位，缺报处断线。</p></li><li data-inventory-item="area" data-kind="basics" data-names="面积图|零基面积"><a class="inventory-name" href="examples/dashboard-atlas/atlas.html#area">面积图 ↗</a><p>同单位非负连续量，面积从零起，适合读规模随时间变化。</p></li><li data-inventory-item="kpi-spark" data-kind="kpis" data-names="读数与趋势卡|KPI趋势卡|sparkline"><a class="inventory-name" href="examples/dashboard-atlas/atlas.html#kpi-spark">读数与趋势卡 ↗</a><p>最后一期的读数配可比时段轨迹。连续水平选迷你线，离散期间量选迷你柱。</p></li><li data-inventory-item="mini-line" data-kind="minis" data-names="迷你折线|微型折线|sparkline"><a class="inventory-name" href="examples/report-kpis/retail.html">迷你折线 ↗</a><p>短时序的形状、转折和末期；留起止日期，缺报断开。</p></li><li data-inventory-item="mini-columns" data-kind="minis" data-names="迷你柱|sparkbar|迷你条|正负迷你柱"><a class="inventory-name" href="examples/report-kpis/market.html">迷你柱 ↗</a><p>离散期间的量。正负偏差共零，实测零与缺报各保留符号。</p></li><li data-inventory-item="bump" data-kind="complex" data-names="名次轨迹|排名变动图|bump chart"><a class="inventory-name" href="examples/dashboard-atlas/atlas.html#bump">名次轨迹 ↗</a><p>同批对象有连续报告期；缺报、并列与真实零分开。</p></li><li data-inventory-item="candles" data-kind="complex" data-names="开高低收图|蜡烛图|K线|OHLC"><a class="inventory-name" href="examples/common-charts/candles.html">开高低收图 ↗</a><p>每期有开、高、低、收，数值有一致单位且满足高低边界。</p></li><li data-inventory-item="price-volume" data-kind="composites" data-names="K 线与成交量|量价|成交量联动|OHLCV|蜡烛与成交量"><a class="inventory-name" href="examples/specialty-figures/index.html#price-volume">K 线与成交量 ↗</a><p>统一交易期，开高低收和成交量逐期对齐。上图看价格，下图看量，并查同一期原值。</p></li><li data-inventory-item="stream" data-kind="complex" data-names="堆叠面积图|河流图|streamgraph"><a class="inventory-name" href="examples/common-charts/stream.html">堆叠面积图 ↗</a><p>按真实时间排序的完整互斥系列。零基读总量，居中河流形读组间波动。</p></li><li data-inventory-item="horizon" data-kind="complex" data-names="地平线图|horizon|折叠面积"><a class="inventory-name" href="examples/specialty-figures/index.html#horizon">地平线图 ↗</a><p>多组同尺度时序偏差共享折叠带宽，色相标方向、深浅标幅度。</p></li><li data-inventory-item="smallmultiples" data-kind="composites" data-names="共享尺小多图|小倍数|分面|同构柱|季节性小多图|同构柱图"><a class="inventory-name" href="examples/dashboard-atlas/atlas.html#smallmultiples">共享尺小多图 ↗</a><p>同类对象、同轴域和顺序。分面留足图幅，季节比较先对齐季节位置。</p><div class="inventory-variants"><a href="examples/dashboard-atlas/atlas.html#seasonal-smallmultiples">季节性小多图 ↗</a><a href="examples/figure-forms/index.html#same-periods">同构柱图 ↗</a></div></li><li data-inventory-item="actual-target" data-kind="composites" data-names="实际与目标轨迹|计划与实际|同期对照"><a class="inventory-name" href="examples/dashboard-atlas/atlas.html#actual-target">实际与目标轨迹 ↗</a><p>每期都能对齐实际和目标，两者单位相同；目标不插补。</p></li><li data-inventory-item="cumulative-plan" data-kind="composites" data-names="累计实绩与计划|累计进度|S曲线"><a class="inventory-name" href="examples/dashboard-atlas/atlas.html#cumulative-plan">累计实绩与计划 ↗</a><p>相同起算点、期间和单位，可加的期间量与累计计划。</p></li><li data-inventory-item="index-compare" data-kind="composites" data-names="原值与同基期指数|指数化|原值指数联动"><a class="inventory-name" href="examples/comparison-patterns/index.html#index-compare">原值与同基期指数 ↗</a><p>有正的同一基期；各组自己的基值为 100，保留独立原量和单位。</p></li><li data-inventory-item="window" data-kind="composites" data-names="区间轨迹与端点对照|时窗|滚动区间"><a class="inventory-name" href="examples/time-window/g17.html">区间轨迹与端点对照 ↗</a><p>有真实时间戳与观测，用两个有效点回答指定时窗内怎样变。</p></li><li data-inventory-item="state-observation" data-kind="composites" data-names="状态阶梯与观测点|阶段上限|阶梯线"><a class="inventory-name" href="examples/variants/index.html#chart-1">状态阶梯与观测点 ↗</a><p>有状态生效范围和带日期的独立观测，在正确的状态区间上比较。</p></li><li data-inventory-item="cohort-triangle" data-kind="composites" data-names="同期群三角|批次留存|队列三角"><a class="inventory-name" href="examples/dashboard-atlas/atlas.html#cohort-triangle">同期群三角 ↗</a><p>随入组后的月龄对齐；分别说明未成熟、缺报和实际为零。</p></li><li data-inventory-item="retention-curves" data-kind="composites" data-names="分群留存曲线|留存对照|同批曲线"><a class="inventory-name" href="examples/dashboard-atlas/atlas.html#retention-curves">分群留存曲线 ↗</a><p>批次和月龄一致、各期分母可查。比较共同成熟窗口。</p></li><li data-inventory-item="period-pair" data-kind="composites" data-names="投入与结果双轨趋势|双指标联动|双时间序列|共用日期轴|投入与产出"><a class="inventory-name" href="examples/specialty-figures/index.html#period-pair">投入与结果双轨趋势 ↗</a><p>两个指标有相同的真实日期，各写单位和刻度。选择一期同时读两项，缺报保留断点。</p></li><li data-inventory-item="available-inventory" data-kind="composites" data-names="可用库存与补货时间轴|缺货预测|安全库存|补货点|库存预计|到货时间"><a class="inventory-name" href="examples/specialty-figures/index.html#available-inventory">可用库存与补货时间轴 ↗</a><p>由期初库存、逐日到货和需求重算。区分实绩与预计，保留安全库存和已知下穿日期。</p></li><li data-inventory-item="lifecycle-balance" data-kind="composites" data-names="会员活跃净增与生命周期|会员生命周期|活跃净增|用户回流|沉默|客户生命周期"><a class="inventory-name" href="examples/specialty-figures/index.html#lifecycle-balance">会员活跃净增与生命周期 ↗</a><p>同口径活动记录按稳定成员 ID 去重。首次活跃、持续活跃、回流、转沉默分别计数，与活跃净增对平。</p></li></ul></div></details>
+    </section>
+    <section class="palette-shelf" id="palette-shelf">
+      <h2>七套设计师配色</h2>
+      <p>同一张充电峰值图试色，虚线标上限。</p>
+      <div class="palette-cards" role="group" aria-label="切换图表配色"><button type="button" class="palette-card" style="--chip-paper:#F5F7FA;--chip-ink:#2B2029;--chip-accent:#772B45;--chip-accent2:#405F7E;--chip-grid:#D9DDE5;--chip-mark:#88344F" data-palette-card="burgundy" aria-label="使用勃艮第红 · 冰蓝" aria-pressed="false"><span class="palette-label">勃艮第红 · 冰蓝</span><span class="palette-reading" aria-hidden="true"><strong>428</strong><small>kW</small></span><svg class="palette-plot" viewBox="0 0 142 42" aria-hidden="true"><line class="reference" x1="6" x2="136" y1="13.3" y2="13.3"/><polyline class="actual" points="6.0,36.0 27.3,23.3 48.7,28.7 70.0,20.7 91.3,17.3 112.7,14.7 134.0,8.0"/><circle class="peak" cx="134.0" cy="8.0" r="3.5"/></svg><span class="palette-sample" aria-hidden="true"><i></i><i></i><i></i></span></button><button type="button" class="palette-card" style="--chip-paper:#F7F8FA;--chip-ink:#2C251F;--chip-accent:#AC430C;--chip-accent2:#554036;--chip-grid:#DDDAD6;--chip-mark:#EE7428" data-palette-card="saddle-orange" aria-label="使用爱马仕橙调 · 咖啡" aria-pressed="false"><span class="palette-label">爱马仕橙调 · 咖啡</span><span class="palette-reading" aria-hidden="true"><strong>428</strong><small>kW</small></span><svg class="palette-plot" viewBox="0 0 142 42" aria-hidden="true"><line class="reference" x1="6" x2="136" y1="13.3" y2="13.3"/><polyline class="actual" points="6.0,36.0 27.3,23.3 48.7,28.7 70.0,20.7 91.3,17.3 112.7,14.7 134.0,8.0"/><circle class="peak" cx="134.0" cy="8.0" r="3.5"/></svg><span class="palette-sample" aria-hidden="true"><i></i><i></i><i></i></span></button><button type="button" class="palette-card" style="--chip-paper:#F7F8F8;--chip-ink:#262722;--chip-accent:#835100;--chip-accent2:#474A51;--chip-grid:#DADCD6;--chip-mark:#EFD05C" data-palette-card="amber-ochre" aria-label="使用黄油黄 · 石墨" aria-pressed="false"><span class="palette-label">黄油黄 · 石墨</span><span class="palette-reading" aria-hidden="true"><strong>428</strong><small>kW</small></span><svg class="palette-plot" viewBox="0 0 142 42" aria-hidden="true"><line class="reference" x1="6" x2="136" y1="13.3" y2="13.3"/><polyline class="actual" points="6.0,36.0 27.3,23.3 48.7,28.7 70.0,20.7 91.3,17.3 112.7,14.7 134.0,8.0"/><circle class="peak" cx="134.0" cy="8.0" r="3.5"/></svg><span class="palette-sample" aria-hidden="true"><i></i><i></i><i></i></span></button><button type="button" class="palette-card" style="--chip-paper:#F4F7F5;--chip-ink:#22322B;--chip-accent:#265C47;--chip-accent2:#566443;--chip-grid:#D4DFD6;--chip-mark:#367757" data-palette-card="grove" aria-label="使用森林绿 · 鼠尾草" aria-pressed="false"><span class="palette-label">森林绿 · 鼠尾草</span><span class="palette-reading" aria-hidden="true"><strong>428</strong><small>kW</small></span><svg class="palette-plot" viewBox="0 0 142 42" aria-hidden="true"><line class="reference" x1="6" x2="136" y1="13.3" y2="13.3"/><polyline class="actual" points="6.0,36.0 27.3,23.3 48.7,28.7 70.0,20.7 91.3,17.3 112.7,14.7 134.0,8.0"/><circle class="peak" cx="134.0" cy="8.0" r="3.5"/></svg><span class="palette-sample" aria-hidden="true"><i></i><i></i><i></i></span></button><button type="button" class="palette-card" style="--chip-paper:#F3F6FC;--chip-ink:#1E2C48;--chip-accent:#284DB4;--chip-accent2:#4C607E;--chip-grid:#D8E0EE;--chip-mark:#3860D8" data-palette-card="cobalt" aria-label="使用钴蓝 · 银灰" aria-pressed="false"><span class="palette-label">钴蓝 · 银灰</span><span class="palette-reading" aria-hidden="true"><strong>428</strong><small>kW</small></span><svg class="palette-plot" viewBox="0 0 142 42" aria-hidden="true"><line class="reference" x1="6" x2="136" y1="13.3" y2="13.3"/><polyline class="actual" points="6.0,36.0 27.3,23.3 48.7,28.7 70.0,20.7 91.3,17.3 112.7,14.7 134.0,8.0"/><circle class="peak" cx="134.0" cy="8.0" r="3.5"/></svg><span class="palette-sample" aria-hidden="true"><i></i><i></i><i></i></span></button><button type="button" class="palette-card" style="--chip-paper:#F7F5FA;--chip-ink:#342B40;--chip-accent:#674381;--chip-accent2:#52633B;--chip-grid:#E0DAE6;--chip-mark:#9068A5" data-palette-card="iris" aria-label="使用烟紫 · 橄榄" aria-pressed="false"><span class="palette-label">烟紫 · 橄榄</span><span class="palette-reading" aria-hidden="true"><strong>428</strong><small>kW</small></span><svg class="palette-plot" viewBox="0 0 142 42" aria-hidden="true"><line class="reference" x1="6" x2="136" y1="13.3" y2="13.3"/><polyline class="actual" points="6.0,36.0 27.3,23.3 48.7,28.7 70.0,20.7 91.3,17.3 112.7,14.7 134.0,8.0"/><circle class="peak" cx="134.0" cy="8.0" r="3.5"/></svg><span class="palette-sample" aria-hidden="true"><i></i><i></i><i></i></span></button><button type="button" class="palette-card" style="--chip-paper:#152129;--chip-ink:#EFF4EF;--chip-accent:#7BD7C2;--chip-accent2:#F2BB83;--chip-grid:#3E5460;--chip-mark:#7BD7C2" data-palette-card="midnight-cyan" aria-label="使用午夜青 · 暖金" aria-pressed="false"><span class="palette-label">午夜青 · 暖金</span><span class="palette-reading" aria-hidden="true"><strong>428</strong><small>kW</small></span><svg class="palette-plot" viewBox="0 0 142 42" aria-hidden="true"><line class="reference" x1="6" x2="136" y1="13.3" y2="13.3"/><polyline class="actual" points="6.0,36.0 27.3,23.3 48.7,28.7 70.0,20.7 91.3,17.3 112.7,14.7 134.0,8.0"/><circle class="peak" cx="134.0" cy="8.0" r="3.5"/></svg><span class="palette-sample" aria-hidden="true"><i></i><i></i><i></i></span></button></div>
+      <p><a href="#live-preview">用选中的配色看完整图</a></p>
+    </section>
+    <section class="style-shelf" id="style-shelf">
+      <header><h2>整页风格实物</h2><p>打开成品看构图、字级和证据出现的顺序。</p></header>
+      <div class="style-choices"><article><a class="style-shot" href="examples/expressive-forms/switch-exact.html" aria-label="打开决策版实物"><img src="assets/style-previews/report.jpg" alt="" loading="lazy" width="1440" height="980"></a><h3>自读报告</h3><ul><li><a href="examples/expressive-forms/switch-exact.html">决策版 ↗</a><p>短题眼、左文右证据，就地给同比、差额和原量。</p></li><li><a href="examples/report-kpis/market.html">纪事版 ↗</a><p>横向时间铺满图幅，标题和段落按真实转折接续。</p></li><li><a href="examples/report-kpis/states.html">图录版 ↗</a><p>数据形态先露出，标题和释义作为下沿题签。</p></li><li><a href="examples/report-kpis/retail.html">研究版 ↗</a><p>题名压实，窄侧注和可核查的大图对齐，适合原值与样本。</p></li></ul></article>
+<article><a class="style-shot" href="examples/editorial-monthly/styles.html" aria-label="打开版式与柱形试排实物"><img src="assets/style-previews/brief.jpg" alt="" loading="lazy" width="1440" height="980"></a><h3>一页简报</h3><ul><li><a href="examples/editorial-monthly/styles.html">版式与柱形试排 ↗</a><p>同一份数据上试黑白报刊、酒红出版、海军蓝、松绿年鉴、陶棕图录与深夜蓝。</p></li></ul></article>
+<article><a class="style-shot" href="examples/deck-style-profiles/spotify-modernist.html" aria-label="打开现代编辑实物"><img src="assets/style-previews/decks.jpg" alt="" loading="lazy" width="1440" height="980"></a><h3>16:9 演示</h3><ul><li><a href="examples/deck-style-profiles/spotify-modernist.html">现代编辑 ↗</a><p>以标题和阅读顺序组织证据。</p></li><li><a href="examples/deck-style-profiles/spotify-exhibition.html">展陈叙事 ↗</a><p>把图形和大数作为画面主体。</p></li><li><a href="examples/deck-style-profiles/spotify-technical.html">技术核查 ↗</a><p>让尺度、层级与比较位置沿页保持一致。</p></li></ul></article>
+<article><a class="style-shot" href="examples/specialty-figures/index.html#available-inventory" aria-label="打开横幅证据实物"><img src="assets/style-previews/data.jpg" alt="" loading="lazy" width="1440" height="980"></a><h3>数据形成版面</h3><ul><li><a href="examples/specialty-figures/index.html#available-inventory">横幅证据 ↗</a><p>连续日期占满横宽，库存轨迹和每天的到货、需求对齐。</p></li><li><a href="examples/specialty-figures/index.html#migration-matrix">图数并置 ↗</a><p>矩阵与关键读数并列，可看到档位、人数和共同对象。</p></li><li><a href="examples/specialty-figures/index.html#catchment-map">地图主构图 ↗</a><p>由覆盖轮廓与坐标组织画面，把站点数字贴到地图旁。</p></li><li><a href="examples/question-figure/exact-lookup.html">精确对账 ↗</a><p>单位贴表，齐行比较两期金额与差值。</p></li></ul></article>
+<article><a class="style-shot" href="examples/kpi-operations/index.html" aria-label="打开经营看板实物"><img src="assets/style-previews/dashboard.jpg" alt="" loading="lazy" width="1440" height="980"></a><h3>数据看板与社媒</h3><ul><li><a href="examples/kpi-operations/index.html">经营看板 ↗</a><p>先看指标的职责，再选首屏布局。</p></li><li><a href="examples/social-posters/style-directions/index.html">社媒信息图 ↗</a><p>按内容选择单幅的主图和文字方向。</p></li></ul></article></div>
+    </section>
+    <section class="formats" id="formats">
+      <h2>动态报告</h2>
+      <div class="cards">
+        <article><a href="examples/report-layouts/brief.html" data-report><h3>一页简报</h3><p>同一屏读完结论、证据和行动。</p><span aria-hidden="true">↗</span></a></article>
+        <article><a href="examples/report-layouts/report.html" data-report><h3>连续报告</h3><p>按章推进，读到有证据的地方再展开。</p><span aria-hidden="true">↗</span></a></article>
+        <article><a href="examples/report-layouts/slides.html" data-report><h3>16:9 演示</h3><p>一幕一个判断，支持键盘翻页。</p><span aria-hidden="true">↗</span></a></article>
+      </div>
+    </section>
+    <section class="formats" id="dashboard-mode">
+      <h2>数据看板</h2>
+      <div class="cards">
+        <article><a href="examples/retail-kpi/index.html"><h3>经营复盘</h3><p>换期看 KPI、趋势、市场差异和增量来源。</p><span aria-hidden="true">↗</span></a></article>
+        <article><a href="examples/kpi-operations/index.html"><h3>指标监测</h3><p>以实际值、目标或上限决定首屏阅读重点。</p><span aria-hidden="true">↗</span></a></article>
+        <article><a href="examples/linked-route-motion/reviewed.html"><h3>问题诊断</h3><p>固定异常线路，查看逐日证据，再恢复全景。</p><span aria-hidden="true">↗</span></a></article>
+      </div>
+    </section>
+    <nav class="index" id="library" aria-label="按业务问题浏览">
+      <a href="#figure-forms">图形表现</a>
+      <a href="#group-1">目标与指标</a>
+<a href="#group-2">大小与差距</a>
+<a href="#group-3">趋势与变化</a>
+<a href="#group-4">构成与占比</a>
+<a href="#group-5">增减与贡献</a>
+<a href="#group-6">分布与区间</a>
+<a href="#group-7">关系与矩阵</a>
+<a href="#group-8">批次与留存</a>
+<a href="#group-9">流程与流向</a>
+<a href="#group-10">地点与日期</a>
+<a href="#group-11">组合与总览</a>
+    </nav>
+    <section class="group" id="figure-forms">
+      <header><h2>图形表现</h2><p>同时比较数据是否好读、图形是否好看，以及它和整页构图如何配合。</p></header>
+      <article class="spotlight"><h3>图形实物与选图条件</h3><div class="spotlight-links"><a href="examples/figure-forms/index.html">打开动态样例</a><a href="examples/editorial-series/milestone-rail.html">等距年份轴</a><a href="examples/editorial-series/event-clock.html">逐条时钟</a><a href="references/figure-forms.md">查数据条件与制作方法</a></div></article>
+      <article class="spotlight"><h3>同一组数，两种读法</h3><p>双柱连边读份额差，比例带读各自原量。拆开头部看组成，沿着台阶看逐项累积。</p><div class="spotlight-links"><a href="examples/expressive-forms/index.html">同屏看四种图形</a><a href="references/expressive-forms.md">用数据组合新图形</a></div></article>
+      <article class="spotlight"><h3>主图与补充小图</h3><p>用事件带、逐个计数、基期对照、占比和小趋势给关键数字补上下文。</p><div class="spotlight-links"><a href="examples/report-kpis/index.html">打开完整报告</a><a href="examples/report-kpis/market.html">迷你柱、目标刻度与柱线组合</a><a href="references/kpi-trend-composition.md#主图与补充小图">按问题选择小图</a></div></article>
+      <article class="spotlight"><h3>一组数据，多种读法</h3><p>把同一组期间与分类数据组合成趋势、排序、构成、贡献和分布。</p><div class="spotlight-links"><a href="examples/chart-combinations/index.html">探索 221 种真数组合</a><a href="references/chart-combinations.md">生成同题候选</a></div></article>
+      <div class="cards"><article class="chart" id="form-same-periods" data-aliases="小倍数柱|并排柱状图|三年对比|同尺度对比"><a class="preview" href="examples/figure-forms/index.html#same-periods" aria-label="打开同构柱图"><img src="examples/figure-forms/previews/same-periods.jpg" alt="" loading="lazy"></a><div class="chart-text"><h3>同构柱图</h3><p>同一个时间顺序比较多项指标。期末直标，量纲一致时共用尺度。</p><div class="card-links"><a class="sample" href="examples/figure-forms/index.html#same-periods">打开动效样例 ↗</a></div></div></article>
+<article class="chart" id="form-milestones" data-aliases="KPI|看板首屏|指标卡|里程碑"><a class="preview" href="examples/figure-forms/index.html#milestones" aria-label="打开主次指标带"><img src="examples/figure-forms/previews/milestones.jpg" alt="" loading="lazy"></a><div class="chart-text"><h3>主次指标带</h3><p>首要或当前指标带视觉重心，其余节点有顺序和关系。</p><div class="card-links"><a class="sample" href="examples/figure-forms/index.html#milestones">打开动效样例 ↗</a></div></div></article>
+<article class="chart" id="form-clock" data-aliases="玫瑰图|径向图|时段分布"><a class="preview" href="examples/figure-forms/index.html#clock" aria-label="打开时点玫瑰"><img src="examples/figure-forms/previews/clock.jpg" alt="" loading="lazy"></a><div class="chart-text"><h3>时点玫瑰</h3><p>角度对应时间，扇区面积对应数量。标记有特殊事件的时段。</p><div class="card-links"><a class="sample" href="examples/figure-forms/index.html#clock">打开动效样例 ↗</a></div></div></article>
+<article class="chart" id="form-rose" data-aliases="玫瑰图|周期分布|扇区图"><a class="preview" href="examples/figure-forms/index.html#rose" aria-label="打开等角玫瑰"><img src="examples/figure-forms/previews/rose.jpg" alt="" loading="lazy"></a><div class="chart-text"><h3>等角玫瑰</h3><p>等角扇区表达重复周期，每瓣面积按区间数量变化。</p><div class="card-links"><a class="sample" href="examples/figure-forms/index.html#rose">打开动效样例 ↗</a></div></div></article>
+<article class="chart" id="form-wind" data-aliases="风玫瑰图|方向分布|风向|风速"><a class="preview" href="examples/figure-forms/index.html#wind" aria-label="打开风玫瑰"><img src="examples/figure-forms/previews/wind.jpg" alt="" loading="lazy"></a><div class="chart-text"><h3>风玫瑰</h3><p>罗盘方向定位风向，扇区面积表达频数，分层表达风速档。</p><div class="card-links"><a class="sample" href="examples/figure-forms/index.html#wind">打开动效样例 ↗</a></div></div></article>
+<article class="chart" id="form-weighted-sector" data-aliases="份额|强度|极坐标|双编码"><a class="preview" href="examples/figure-forms/index.html#weighted-sector" aria-label="打开双变量扇区"><img src="examples/figure-forms/previews/weighted-sector.jpg" alt="" loading="lazy"></a><div class="chart-text"><h3>双变量扇区</h3><p>用角度看占比，用着墨面积看该类对总量的贡献，旁列每组的单位强度。</p><div class="card-links"><a class="sample" href="examples/figure-forms/index.html#weighted-sector">打开动效样例 ↗</a></div></div></article>
+<article class="chart" id="form-ring" data-aliases="圆环图|圆环变形|分段环|结构占比"><a class="preview" href="examples/figure-forms/index.html#ring" aria-label="打开薄环构成"><img src="examples/figure-forms/previews/ring.jpg" alt="" loading="lazy"></a><div class="chart-text"><h3>薄环构成</h3><p>各项共享分母，环侧直标。把构成和正文放在同一阅读区。</p><div class="card-links"><a class="sample" href="examples/figure-forms/index.html#ring">打开动效样例 ↗</a></div></div></article>
+<article class="chart" id="form-meter" data-aliases="仪表图|半圆图|单目标|进度环"><a class="preview" href="examples/figure-forms/index.html#meter" aria-label="打开留口达成弧"><img src="examples/figure-forms/previews/meter.jpg" alt="" loading="lazy"></a><div class="chart-text"><h3>留口达成弧</h3><p>实际对目标或单项占整体。弧线旁保留真实分母。</p><div class="card-links"><a class="sample" href="examples/figure-forms/index.html#meter">打开动效样例 ↗</a></div></div></article>
+<article class="chart" id="form-flow" data-aliases="流向图|桑基图|流带图|去向|分流"><a class="preview" href="examples/figure-forms/index.html#flow" aria-label="打开双侧定量流带"><img src="examples/figure-forms/previews/flow.jpg" alt="" loading="lazy"></a><div class="chart-text"><h3>双侧定量流带</h3><p>带宽守恒，两端写合计，细路径仍能查到实际值。</p><div class="card-links"><a class="sample" href="examples/figure-forms/index.html#flow">打开动效样例 ↗</a></div></div></article>
+<article class="chart" id="form-funnel" data-aliases="漏斗图|转化漏斗|阶段流失|转化率"><a class="preview" href="examples/figure-forms/index.html#funnel" aria-label="打开同批余量漏斗"><img src="examples/figure-forms/previews/funnel.jpg" alt="" loading="lazy"></a><div class="chart-text"><h3>同批余量漏斗</h3><p>比较同批对象的阶段余量，单列上一步相比的留存率及流失数。</p><div class="card-links"><a class="sample" href="examples/figure-forms/index.html#funnel">打开动效样例 ↗</a></div></div></article>
+<article class="chart" id="form-tiles" data-aliases="矩形树图|面积图|提及人数|构成"><a class="preview" href="examples/figure-forms/index.html#tiles" aria-label="打开计数面积拼版"><img src="examples/figure-forms/previews/tiles.jpg" alt="" loading="lazy"></a><div class="chart-text"><h3>计数面积拼版</h3><p>同口径的提及次数决定面积，直接写人数和任务。</p><div class="card-links"><a class="sample" href="examples/figure-forms/index.html#tiles">打开动效样例 ↗</a></div></div></article>
+<article class="chart" id="form-field" data-aliases="单位点阵|逐条记录|点图|人群分布"><a class="preview" href="examples/figure-forms/index.html#field" aria-label="打开逐记录点阵"><img src="examples/figure-forms/previews/field.jpg" alt="" loading="lazy"></a><div class="chart-text"><h3>逐记录点阵</h3><p>每个点代表一条真实记录，用组间留白代替背景网格。</p><div class="card-links"><a class="sample" href="examples/figure-forms/index.html#field">打开动效样例 ↗</a></div></div></article>
+<article class="chart" id="form-counted-share" data-aliases="个体|逐人|小分支|候补|低占比|countedShare"><a class="preview" href="examples/figure-forms/index.html#counted-share" aria-label="打开小比例人数图"><img src="examples/figure-forms/previews/counted-share.jpg" alt="" loading="lazy"></a><div class="chart-text"><h3>小比例人数图</h3><p>看清少数人占多少。每格一人，分组布局保留实际总数。</p><div class="card-links"><a class="sample" href="examples/figure-forms/index.html#counted-share">打开动效样例 ↗</a></div></div></article></div>
+    </section>
+    <section class="group" id="group-1"><header><h2>目标与指标</h2><p>进度到了哪里，和目标或基期差多少？</p></header><article class="spotlight">
+      <h3>看板首屏 KPI</h3>
+      <div class="spotlight-links"><a href="examples/kpi-operations/index.html">对比三版首屏</a><a href="examples/kpi-brief/overview.html">查看基础指标带</a><a href="examples/evidence-shapes/index.html">单项比例环</a><a href="references/kpi-dashboard-routing.md">按指标职责选版</a></div>
+    </article><div class="cards"><article class="chart" id="chart-kpi-spark" data-aliases="KPI趋势卡|指标卡|迷你图">
+  <a class="preview" href="examples/dashboard-atlas/atlas.html#kpi-spark" aria-label="打开KPI与迷你趋势样例"><img src="examples/dashboard-atlas/svg/31-kpi-spark.svg" alt="" loading="lazy" width="1200" height="820"></a>
+  <div class="chart-text">
+    <h3>KPI与迷你趋势</h3>
+    <p>当前规模是多少，相比去年与上月怎样？</p>
+    <details>
+      <summary>数据与动效</summary>
+      <dl>
+        <dt>示例字段</dt><dd>月份、2026营业额、2025同月营业额、2026目标</dd>
+        <dt>怎么读</dt><dd>大数给当前值，邻近比较给方向，十二期趋势保留路径。</dd>
+        <dt>动效建议</dt><dd>先摆当前值、单位和目标，再呈现趋势或差距。目标标记保持固定。</dd>
+      </dl>
+    </details>
+    <div class="card-links"><a class="sample" href="examples/dashboard-atlas/atlas.html#kpi-spark">打开样例 <span aria-hidden="true">↗</span></a><a class="sample" href="references/dashboard-chart-patterns.md">制作说明</a></div>
+  </div>
+</article><article class="chart" id="chart-kpi-compare" data-aliases="同环比|同比环比|KPI对比卡">
+  <a class="preview" href="examples/dashboard-atlas/atlas.html#kpi-compare" aria-label="打开KPI同环比对照样例"><img src="examples/dashboard-atlas/svg/32-kpi-compare.svg" alt="" loading="lazy" width="1200" height="820"></a>
+  <div class="chart-text">
+    <h3>KPI同环比对照</h3>
+    <p>规模、利润率与单位成本怎样变化？</p>
+    <details>
+      <summary>数据与动效</summary>
+      <dl>
+        <dt>示例字段</dt><dd>指标、2026年12月、2026年11月、2025年12月、单位、比较方式、有利方向、2026年1至12月趋势</dd>
+        <dt>怎么读</dt><dd>每项指标邻近显示两个明确基期；率差用百分点，低为优指标保留有利方向。</dd>
+        <dt>动效建议</dt><dd>当前值直接可读；依次聚焦同比、环比，分别保留其比较期间。</dd>
+      </dl>
+    </details>
+    <div class="card-links"><a class="sample" href="examples/dashboard-atlas/atlas.html#kpi-compare">打开样例 <span aria-hidden="true">↗</span></a><a class="sample" href="references/dashboard-chart-patterns.md">制作说明</a></div>
+  </div>
+</article><article class="chart" id="chart-kpi-target-trend" data-aliases="">
+  <a class="preview" href="examples/dashboard-atlas/atlas.html#kpi-target-trend" aria-label="打开KPI目标与趋势样例"><img src="examples/dashboard-atlas/svg/33-kpi-target-trend.svg" alt="" loading="lazy" width="1200" height="820"></a>
+  <div class="chart-text">
+    <h3>KPI目标与趋势</h3>
+    <p>当前增长是否足以达到本期目标？</p>
+    <details>
+      <summary>数据与动效</summary>
+      <dl>
+        <dt>示例字段</dt><dd>月份、2026营业额、2025同月营业额、2026目标</dd>
+        <dt>怎么读</dt><dd>当前值、目标差距和同轴实际/目标轨迹连成同一条阅读线。</dd>
+        <dt>动效建议</dt><dd>先摆当前值、单位和目标，再呈现趋势或差距。目标标记保持固定。</dd>
+      </dl>
+    </details>
+    <div class="card-links"><a class="sample" href="examples/dashboard-atlas/atlas.html#kpi-target-trend">打开样例 <span aria-hidden="true">↗</span></a><a class="sample" href="references/dashboard-chart-patterns.md">制作说明</a></div>
+  </div>
+</article><article class="chart" id="chart-multi-bullet" data-aliases="">
+  <a class="preview" href="examples/dashboard-atlas/atlas.html#multi-bullet" aria-label="打开多指标目标子弹样例"><img src="examples/dashboard-atlas/svg/34-multi-bullet.svg" alt="" loading="lazy" width="1200" height="820"></a>
+  <div class="chart-text">
+    <h3>多指标目标子弹</h3>
+    <p>规模、准确率与时长是否满足各自目标？</p>
+    <details>
+      <summary>数据与动效</summary>
+      <dl>
+        <dt>示例字段</dt><dd>指标、实际、目标、单位、有利方向、轴最大值</dd>
+        <dt>怎么读</dt><dd>独立数轴分面，目标短线配直接标签，避免异单位柱长相互比较。</dd>
+        <dt>动效建议</dt><dd>先摆当前值、单位和目标，再呈现趋势或差距。目标标记保持固定。</dd>
+      </dl>
+    </details>
+    <div class="card-links"><a class="sample" href="examples/dashboard-atlas/atlas.html#multi-bullet">打开样例 <span aria-hidden="true">↗</span></a><a class="sample" href="references/dashboard-chart-patterns.md">制作说明</a></div>
+  </div>
+</article><article class="chart" id="chart-attainment-ring" data-aliases="达成环|目标完成率|进度环">
+  <a class="preview" href="examples/dashboard-atlas/atlas.html#attainment-ring" aria-label="打开单项达成圆环样例"><img src="examples/dashboard-atlas/svg/35-attainment-ring.svg" alt="" loading="lazy" width="1200" height="820"></a>
+  <div class="chart-text">
+    <h3>单项达成圆环</h3>
+    <p>实际相对目标达到多少，超额有多少？</p>
+    <details>
+      <summary>数据与动效</summary>
+      <dl>
+        <dt>示例字段</dt><dd>情景、实际、目标</dd>
+        <dt>怎么读</dt><dd>有效正目标才计算实际÷目标；满环表示100%门槛，超额另列。</dd>
+        <dt>动效建议</dt><dd>目标刻度固定，单方向揭示实际弧。超额数值用直标或换子弹图。</dd>
+      </dl>
+    </details>
+    <div class="card-links"><a class="sample" href="examples/dashboard-atlas/atlas.html#attainment-ring">打开样例 <span aria-hidden="true">↗</span></a><a class="sample" href="references/dashboard-chart-patterns.md">制作说明</a></div>
+  </div>
+</article><article class="chart" id="chart-radial-progress" data-aliases="">
+  <a class="preview" href="examples/dashboard-atlas/atlas.html#radial-progress" aria-label="打开多任务径向进度样例"><img src="examples/dashboard-atlas/svg/36-radial-progress.svg" alt="" loading="lazy" width="1200" height="820"></a>
+  <div class="chart-text">
+    <h3>多任务径向进度</h3>
+    <p>四项任务完成到哪一步，有没有超额？</p>
+    <details>
+      <summary>数据与动效</summary>
+      <dl>
+        <dt>示例字段</dt><dd>任务、完成数、目标数</dd>
+        <dt>怎么读</dt><dd>同心轨道展示各自完成率，邻近清单给出实际、目标和超额。</dd>
+        <dt>动效建议</dt><dd>先摆当前值、单位和目标，再呈现趋势或差距。目标标记保持固定。</dd>
+      </dl>
+    </details>
+    <div class="card-links"><a class="sample" href="examples/dashboard-atlas/atlas.html#radial-progress">打开样例 <span aria-hidden="true">↗</span></a><a class="sample" href="references/dashboard-chart-patterns.md">制作说明</a></div>
+  </div>
+</article></div></section>
+<section class="group" id="group-2"><header><h2>大小与差距</h2><p>谁领先、谁落后，差距有多大？</p></header><div class="cards"><article class="chart" id="chart-rankedbar" data-aliases="横向条形图|排名图|横条图">
+  <a class="preview" href="examples/dashboard-atlas/atlas.html#rankedbar" aria-label="打开排序条形图样例"><img src="examples/dashboard-atlas/svg/01-rankedbar.svg" alt="" loading="lazy" width="1200" height="820"></a>
+  <div class="chart-text">
+    <h3>排序条形图</h3>
+    <p>2026年6月末，哪类订阅计划贡献的 MRR 更高？</p>
+    <details>
+      <summary>数据与动效</summary>
+      <dl>
+        <dt>示例字段</dt><dd>订阅计划、MRR</dd>
+        <dt>怎么读</dt><dd>同一零基线、按值排序，长度直接回答月度经常性收入差异。</dd>
+        <dt>动效建议</dt><dd>保留共同基线、名称和读数。重排时按对象 ID 移位，新对象独立显现。</dd>
+      </dl>
+    </details>
+    <div class="card-links"><a class="sample" href="examples/dashboard-atlas/atlas.html#rankedbar">打开样例 <span aria-hidden="true">↗</span></a><a class="sample" href="references/html-delivery.md">制作说明</a><a class="sample" href="examples/motion-gallery/index.html#ranking">动效 · 排名迁移 <span aria-hidden="true">↗</span></a></div>
+  </div>
+</article><article class="chart" id="chart-dot" data-aliases="">
+  <a class="preview" href="examples/dashboard-atlas/atlas.html#dot" aria-label="打开点图样例"><img src="examples/dashboard-atlas/svg/02-dot.svg" alt="" loading="lazy" width="1200" height="820"></a>
+  <div class="chart-text">
+    <h3>点图</h3>
+    <p>哪几个仓库的平均出库时间更短？</p>
+    <details>
+      <summary>数据与动效</summary>
+      <dl>
+        <dt>示例字段</dt><dd>仓库、平均出库时间</dd>
+        <dt>怎么读</dt><dd>点的位置给出精确比较，省去大面积填色。</dd>
+        <dt>动效建议</dt><dd>保留共同基线、名称和读数。重排时按对象 ID 移位，新对象独立显现。</dd>
+      </dl>
+    </details>
+    <div class="card-links"><a class="sample" href="examples/dashboard-atlas/atlas.html#dot">打开样例 <span aria-hidden="true">↗</span></a><a class="sample" href="references/chart-catalog.md">制作说明</a></div>
+  </div>
+</article><article class="chart" id="chart-dumbbell" data-aliases="">
+  <a class="preview" href="examples/dashboard-atlas/atlas.html#dumbbell" aria-label="打开哑铃图样例"><img src="examples/dashboard-atlas/svg/03-dumbbell.svg" alt="" loading="lazy" width="1200" height="820"></a>
+  <div class="chart-text">
+    <h3>哑铃图</h3>
+    <p>五项指标提高多少，哪项绝对和相对改善最大？</p>
+    <details>
+      <summary>数据与动效</summary>
+      <dl>
+        <dt>示例字段</dt><dd>指标、Before、After</dd>
+        <dt>怎么读</dt><dd>同轴端点同时显示前后水平，右侧分别列绝对差与相对变化。</dd>
+        <dt>动效建议</dt><dd>保留共同基线、名称和读数。重排时按对象 ID 移位，新对象独立显现。</dd>
+      </dl>
+    </details>
+    <div class="card-links"><a class="sample" href="examples/dashboard-atlas/atlas.html#dumbbell">打开样例 <span aria-hidden="true">↗</span></a><a class="sample" href="references/chart-catalog.md">制作说明</a></div>
+  </div>
+</article><article class="chart" id="chart-bullet" data-aliases="目标子弹图|子弹条|实际对目标">
+  <a class="preview" href="examples/dashboard-atlas/atlas.html#bullet" aria-label="打开子弹图样例"><img src="examples/dashboard-atlas/svg/04-bullet.svg" alt="" loading="lazy" width="1200" height="820"></a>
+  <div class="chart-text">
+    <h3>子弹图</h3>
+    <p>实际、目标与预警线是什么关系？</p>
+    <details>
+      <summary>数据与动效</summary>
+      <dl>
+        <dt>示例字段</dt><dd>市场、实际、目标、预警线</dd>
+        <dt>怎么读</dt><dd>实际条、目标线和背景区间共用零基线，避免双轴。</dd>
+        <dt>动效建议</dt><dd>先让目标刻线和量尺可读，再显现实际条。不同指标只在有共同尺度时比长度。</dd>
+      </dl>
+    </details>
+    <div class="card-links"><a class="sample" href="examples/dashboard-atlas/atlas.html#bullet">打开样例 <span aria-hidden="true">↗</span></a><a class="sample" href="references/chart-catalog.md">制作说明</a><a class="sample" href="examples/motion-gallery/index.html#bullet">动效 · 目标子弹图 <span aria-hidden="true">↗</span></a></div>
+  </div>
+</article><article class="chart" id="chart-butterfly" data-aliases="">
+  <a class="preview" href="examples/dashboard-atlas/atlas.html#butterfly" aria-label="打开蝴蝶对照图样例"><img src="examples/dashboard-atlas/svg/37-butterfly.svg" alt="" loading="lazy" width="1200" height="820"></a>
+  <div class="chart-text">
+    <h3>蝴蝶对照图</h3>
+    <p>四种履约方式的两期规模差多少？</p>
+    <details>
+      <summary>数据与动效</summary>
+      <dl>
+        <dt>示例字段</dt><dd>履约方式、2025、2026</dd>
+        <dt>怎么读</dt><dd>中央类别保持对齐，两侧正值使用同一尺度，中央类别下方列绝对差。</dd>
+        <dt>动效建议</dt><dd>固定中心类别和两侧同尺度；两侧同步呈现，便于逐行对照。</dd>
+      </dl>
+    </details>
+    <div class="card-links"><a class="sample" href="examples/dashboard-atlas/atlas.html#butterfly">打开样例 <span aria-hidden="true">↗</span></a><a class="sample" href="references/chart-catalog.md">制作说明</a></div>
+  </div>
+</article><article class="chart" id="chart-likert" data-aliases="">
+  <a class="preview" href="examples/dashboard-atlas/atlas.html#likert" aria-label="打开Likert发散条样例"><img src="examples/dashboard-atlas/svg/38-likert.svg" alt="" loading="lazy" width="1200" height="820"></a>
+  <div class="chart-text">
+    <h3>Likert发散条</h3>
+    <p>四个服务环节的满意度结构如何？</p>
+    <details>
+      <summary>数据与动效</summary>
+      <dl>
+        <dt>示例字段</dt><dd>环节、很不满意、不满意、中立、满意、很满意</dd>
+        <dt>怎么读</dt><dd>在零线两侧对齐不同意见，直接给出五档比例和共同样本量。</dd>
+        <dt>动效建议</dt><dd>保留共同基线、名称和读数。重排时按对象 ID 移位，新对象独立显现。</dd>
+      </dl>
+    </details>
+    <div class="card-links"><a class="sample" href="examples/dashboard-atlas/atlas.html#likert">打开样例 <span aria-hidden="true">↗</span></a><a class="sample" href="references/chart-catalog.md">制作说明</a></div>
+  </div>
+</article><article class="chart" id="chart-grouped-bars" data-aliases="分组柱图|并列柱状图">
+  <a class="preview" href="examples/dashboard-atlas/atlas.html#grouped-bars" aria-label="打开分组柱状图样例"><img src="examples/dashboard-atlas/svg/39-grouped-bars.svg" alt="" loading="lazy" width="1200" height="820"></a>
+  <div class="chart-text">
+    <h3>分组柱状图</h3>
+    <p>三个区域在四个季度各自表现怎样？</p>
+    <details>
+      <summary>数据与动效</summary>
+      <dl>
+        <dt>示例字段</dt><dd>季度、北区、东区、南区</dd>
+        <dt>怎么读</dt><dd>共享零基线的并列柱支持组内与组间比较，保留自然季度顺序。</dd>
+        <dt>动效建议</dt><dd>保留共同基线、名称和读数。重排时按对象 ID 移位，新对象独立显现。</dd>
+      </dl>
+    </details>
+    <div class="card-links"><a class="sample" href="examples/dashboard-atlas/atlas.html#grouped-bars">打开样例 <span aria-hidden="true">↗</span></a><a class="sample" href="references/chart-catalog.md">制作说明</a></div>
+  </div>
+</article><article class="chart" id="chart-actual-target" data-aliases="">
+  <a class="preview" href="examples/dashboard-atlas/atlas.html#actual-target" aria-label="打开多期实际与目标样例"><img src="examples/dashboard-atlas/svg/40-actual-target.svg" alt="" loading="lazy" width="1200" height="820"></a>
+  <div class="chart-text">
+    <h3>多期实际与目标</h3>
+    <p>六个月实际规模与当月目标有何差距？</p>
+    <details>
+      <summary>数据与动效</summary>
+      <dl>
+        <dt>示例字段</dt><dd>月份、实际、目标</dd>
+        <dt>怎么读</dt><dd>实际柱保留零基线，短横线表示每月目标，顶部列差额。</dd>
+        <dt>动效建议</dt><dd>保留共同基线、名称和读数。重排时按对象 ID 移位，新对象独立显现。</dd>
+      </dl>
+    </details>
+    <div class="card-links"><a class="sample" href="examples/dashboard-atlas/atlas.html#actual-target">打开样例 <span aria-hidden="true">↗</span></a><a class="sample" href="references/chart-catalog.md">制作说明</a></div>
+  </div>
+</article><article class="chart" id="chart-rank-spark-table" data-aliases="">
+  <a class="preview" href="examples/dashboard-atlas/atlas.html#rank-spark-table" aria-label="打开排名表与迷你趋势样例"><img src="examples/dashboard-atlas/svg/50-rank-spark-table.svg" alt="" loading="lazy" width="1200" height="820"></a>
+  <div class="chart-text">
+    <h3>排名表与迷你趋势</h3>
+    <p>各区域本月规模、同比和近半年走势怎样？</p>
+    <details>
+      <summary>数据与动效</summary>
+      <dl>
+        <dt>示例字段</dt><dd>区域、7月、8月、9月、10月、11月、12月、去年12月</dd>
+        <dt>怎么读</dt><dd>一行一个区域，数值列可精确核对，迷你线用共享范围补充走势。</dd>
+        <dt>动效建议</dt><dd>保留共同基线、名称和读数。重排时按对象 ID 移位，新对象独立显现。</dd>
+      </dl>
+    </details>
+    <div class="card-links"><a class="sample" href="examples/dashboard-atlas/atlas.html#rank-spark-table">打开样例 <span aria-hidden="true">↗</span></a><a class="sample" href="references/chart-catalog.md">制作说明</a></div>
+  </div>
+</article></div></section>
+<section class="group" id="group-3"><header><h2>趋势与变化</h2><p>什么时候转向、换位或跨线？</p></header><div class="cards"><article class="chart" id="chart-slope" data-aliases="">
+  <a class="preview" href="examples/dashboard-atlas/atlas.html#slope" aria-label="打开坡度图样例"><img src="examples/dashboard-atlas/svg/05-slope.svg" alt="" loading="lazy" width="1200" height="820"></a>
+  <div class="chart-text">
+    <h3>坡度图</h3>
+    <p>两期份额变化如何改变市场位置？</p>
+    <details>
+      <summary>数据与动效</summary>
+      <dl>
+        <dt>示例字段</dt><dd>市场、2025份额、2026份额</dd>
+        <dt>怎么读</dt><dd>直接连接两个时间点，突出方向与排名变化。</dd>
+        <dt>动效建议</dt><dd>沿真实时间顺序显现；固定日期、单位和参照，缺报处保持断开。</dd>
+      </dl>
+    </details>
+    <div class="card-links"><a class="sample" href="examples/dashboard-atlas/atlas.html#slope">打开样例 <span aria-hidden="true">↗</span></a><a class="sample" href="references/chart-catalog.md">制作说明</a></div>
+  </div>
+</article><article class="chart" id="chart-line" data-aliases="">
+  <a class="preview" href="examples/dashboard-atlas/atlas.html#line" aria-label="打开折线图样例"><img src="examples/dashboard-atlas/svg/06-line.svg" alt="" loading="lazy" width="1200" height="820"></a>
+  <div class="chart-text">
+    <h3>折线图</h3>
+    <p>全年规模如何变化，哪里缺数据？</p>
+    <details>
+      <summary>数据与动效</summary>
+      <dl>
+        <dt>示例字段</dt><dd>月份、出库量</dd>
+        <dt>怎么读</dt><dd>按真实月序连接观测，缺测月份断线。</dd>
+        <dt>动效建议</dt><dd>沿真实时间顺序显现；固定日期、单位和参照，缺报处保持断开。</dd>
+      </dl>
+    </details>
+    <div class="card-links"><a class="sample" href="examples/dashboard-atlas/atlas.html#line">打开样例 <span aria-hidden="true">↗</span></a><a class="sample" href="references/html-delivery.md">制作说明</a><a class="sample" href="examples/motion-gallery/index.html#trend">动效 · 面积折线 <span aria-hidden="true">↗</span></a></div>
+  </div>
+</article><article class="chart" id="chart-area" data-aliases="">
+  <a class="preview" href="examples/dashboard-atlas/atlas.html#area" aria-label="打开面积图样例"><img src="examples/dashboard-atlas/svg/07-area.svg" alt="" loading="lazy" width="1200" height="820"></a>
+  <div class="chart-text">
+    <h3>面积图</h3>
+    <p>累计订单量走到哪里？</p>
+    <details>
+      <summary>数据与动效</summary>
+      <dl>
+        <dt>示例字段</dt><dd>月份、当月新增</dd>
+        <dt>怎么读</dt><dd>从零开始的面积强调累计总量，边缘线保留读数。</dd>
+        <dt>动效建议</dt><dd>沿真实时间顺序显现；固定日期、单位和参照，缺报处保持断开。</dd>
+      </dl>
+    </details>
+    <div class="card-links"><a class="sample" href="examples/dashboard-atlas/atlas.html#area">打开样例 <span aria-hidden="true">↗</span></a><a class="sample" href="references/chart-catalog.md">制作说明</a></div>
+  </div>
+</article><article class="chart" id="chart-smallmultiples" data-aliases="">
+  <a class="preview" href="examples/dashboard-atlas/atlas.html#smallmultiples" aria-label="打开共享尺度小多图样例"><img src="examples/dashboard-atlas/svg/08-smallmultiples.svg" alt="" loading="lazy" width="1200" height="820"></a>
+  <div class="chart-text">
+    <h3>共享尺度小多图</h3>
+    <p>四个仓库的月度平均处理时长轨迹是否相似？</p>
+    <details>
+      <summary>数据与动效</summary>
+      <dl>
+        <dt>示例字段</dt><dd>仓库、1月、2月、3月、4月、5月、6月</dd>
+        <dt>怎么读</dt><dd>拆开折线减少遮挡，保持相同纵轴支持绝对量比较。</dd>
+        <dt>动效建议</dt><dd>沿真实时间顺序显现；固定日期、单位和参照，缺报处保持断开。</dd>
+      </dl>
+    </details>
+    <div class="card-links"><a class="sample" href="examples/dashboard-atlas/atlas.html#smallmultiples">打开样例 <span aria-hidden="true">↗</span></a><a class="sample" href="references/chart-catalog.md">制作说明</a></div>
+  </div>
+</article><article class="chart" id="chart-bump" data-aliases="">
+  <a class="preview" href="examples/dashboard-atlas/atlas.html#bump" aria-label="打开排名变化图样例"><img src="examples/dashboard-atlas/svg/26-bump.svg" alt="" loading="lazy" width="1200" height="820"></a>
+  <div class="chart-text">
+    <h3>排名变化图</h3>
+    <p>四个团队的季度排名如何变动？</p>
+    <details>
+      <summary>数据与动效</summary>
+      <dl>
+        <dt>示例字段</dt><dd>团队、Q1、Q2、Q3、Q4</dd>
+        <dt>怎么读</dt><dd>位置编码名次，连线保持团队身份，直接标注首尾。</dd>
+        <dt>动效建议</dt><dd>按相同对象 ID 沿真实报告期换位。名次与实际量分开读。</dd>
+      </dl>
+    </details>
+    <div class="card-links"><a class="sample" href="examples/dashboard-atlas/atlas.html#bump">打开样例 <span aria-hidden="true">↗</span></a><a class="sample" href="references/chart-catalog.md">制作说明</a></div>
+  </div>
+</article><article class="chart" id="chart-actual-forecast" data-aliases="">
+  <a class="preview" href="examples/dashboard-atlas/atlas.html#actual-forecast" aria-label="打开实际与情景预测样例"><img src="examples/dashboard-atlas/svg/41-actual-forecast.svg" alt="" loading="lazy" width="1200" height="820"></a>
+  <div class="chart-text">
+    <h3>实际与情景预测</h3>
+    <p>已发生走势与未来测算如何区分？</p>
+    <details>
+      <summary>数据与动效</summary>
+      <dl>
+        <dt>示例字段</dt><dd>月份、实际、情景中值、情景下界、情景上界</dd>
+        <dt>怎么读</dt><dd>实线与实心点表示实际，虚线与区间带表示情景，分界线明确切开。</dd>
+        <dt>动效建议</dt><dd>在最近一次观测处停留，再分段显现情景与区间；保留日期断点。</dd>
+      </dl>
+    </details>
+    <div class="card-links"><a class="sample" href="examples/dashboard-atlas/atlas.html#actual-forecast">打开样例 <span aria-hidden="true">↗</span></a><a class="sample" href="references/chart-catalog.md">制作说明</a></div>
+  </div>
+</article><article class="chart" id="chart-control-chart" data-aliases="">
+  <a class="preview" href="examples/dashboard-atlas/atlas.html#control-chart" aria-label="打开过程监控阈值图样例"><img src="examples/dashboard-atlas/svg/42-control-chart.svg" alt="" loading="lazy" width="1200" height="820"></a>
+  <div class="chart-text">
+    <h3>过程监控阈值图</h3>
+    <p>哪些批次的时长超过已声明的监控阈值？</p>
+    <details>
+      <summary>数据与动效</summary>
+      <dl>
+        <dt>示例字段</dt><dd>批次、平均处理时长</dd>
+        <dt>怎么读</dt><dd>本例选择前10批均值±3倍样本标准差作监控规则，后续观测共用这组阈值。</dd>
+        <dt>动效建议</dt><dd>沿真实时间顺序显现；固定日期、单位和参照，缺报处保持断开。</dd>
+      </dl>
+    </details>
+    <div class="card-links"><a class="sample" href="examples/dashboard-atlas/atlas.html#control-chart">打开样例 <span aria-hidden="true">↗</span></a><a class="sample" href="references/chart-catalog.md">制作说明</a></div>
+  </div>
+</article><article class="chart" id="chart-cumulative-plan" data-aliases="">
+  <a class="preview" href="examples/dashboard-atlas/atlas.html#cumulative-plan" aria-label="打开累计实际与计划样例"><img src="examples/dashboard-atlas/svg/43-cumulative-plan.svg" alt="" loading="lazy" width="1200" height="820"></a>
+  <div class="chart-text">
+    <h3>累计实际与计划</h3>
+    <p>执行进度累积到哪里，落后计划多少？</p>
+    <details>
+      <summary>数据与动效</summary>
+      <dl>
+        <dt>示例字段</dt><dd>月份、当月实际、当月计划</dd>
+        <dt>怎么读</dt><dd>实际与计划从同一起点累计，差距带保留每期差额。</dd>
+        <dt>动效建议</dt><dd>沿真实时间顺序显现；固定日期、单位和参照，缺报处保持断开。</dd>
+      </dl>
+    </details>
+    <div class="card-links"><a class="sample" href="examples/dashboard-atlas/atlas.html#cumulative-plan">打开样例 <span aria-hidden="true">↗</span></a><a class="sample" href="references/chart-catalog.md">制作说明</a></div>
+  </div>
+</article><article class="chart" id="chart-seasonal-smallmultiples" data-aliases="">
+  <a class="preview" href="examples/dashboard-atlas/atlas.html#seasonal-smallmultiples" aria-label="打开周期同比小多图样例"><img src="examples/dashboard-atlas/svg/46-seasonal-smallmultiples.svg" alt="" loading="lazy" width="1200" height="820"></a>
+  <div class="chart-text">
+    <h3>周期同比小多图</h3>
+    <p>各区域本年各月是否高于去年同月，变化路径有何不同？</p>
+    <details>
+      <summary>数据与动效</summary>
+      <dl>
+        <dt>示例字段</dt><dd>区域、月份、本年、去年同月</dd>
+        <dt>怎么读</dt><dd>共享尺度小多图叠放本年与去年同月曲线，降低跨区域遮挡。</dd>
+        <dt>动效建议</dt><dd>沿真实时间顺序显现；固定日期、单位和参照，缺报处保持断开。</dd>
+      </dl>
+    </details>
+    <div class="card-links"><a class="sample" href="examples/dashboard-atlas/atlas.html#seasonal-smallmultiples">打开样例 <span aria-hidden="true">↗</span></a><a class="sample" href="references/chart-catalog.md">制作说明</a></div>
+  </div>
+</article><article class="chart" id="chart-fan" data-aliases="发布扇|时间扇|上线日期"><a class="preview" href="examples/common-charts/fan.html" aria-label="打开上线时间扇"><img src="examples/common-charts/fan.svg" width="1200" height="820" loading="lazy" alt=""></a><div class="chart-text"><h3>上线时间扇</h3><p>各项目何时上线，如今各有多大？</p><div class="card-links"><a class="sample" href="examples/common-charts/fan.html">打开动效样例 ↗</a></div></div></article><article class="chart" id="chart-candles" data-aliases="K线|蜡烛图|OHLC"><a class="preview" href="examples/common-charts/candles.html" aria-label="打开开高低收"><img src="examples/common-charts/candles.svg" width="1200" height="820" loading="lazy" alt=""></a><div class="chart-text"><h3>开高低收</h3><p>期间内报价怎样波动？</p><div class="card-links"><a class="sample" href="examples/common-charts/candles.html">打开动效样例 ↗</a></div></div></article></div></section>
+<section class="group" id="group-4"><header><h2>构成与占比</h2><p>总量由什么组成，各部分怎么变？</p></header><div class="cards"><article class="chart" id="chart-stacked" data-aliases="">
+  <a class="preview" href="examples/dashboard-atlas/atlas.html#stacked" aria-label="打开绝对堆叠条样例"><img src="examples/dashboard-atlas/svg/09-stacked.svg" alt="" loading="lazy" width="1200" height="820"></a>
+  <div class="chart-text">
+    <h3>绝对堆叠条</h3>
+    <p>各渠道的订单总量与构成如何？</p>
+    <details>
+      <summary>数据与动效</summary>
+      <dl>
+        <dt>示例字段</dt><dd>区域、到店、外送、自提</dd>
+        <dt>怎么读</dt><dd>总条长比较规模，分段保留组成，旁侧提供分项值。</dd>
+        <dt>动效建议</dt><dd>总量口径稳定时按类别移动边界；分母或测量定义变更就给出独立状态。</dd>
+      </dl>
+    </details>
+    <div class="card-links"><a class="sample" href="examples/dashboard-atlas/atlas.html#stacked">打开样例 <span aria-hidden="true">↗</span></a><a class="sample" href="references/html-delivery.md">制作说明</a></div>
+  </div>
+</article><article class="chart" id="chart-percentstack" data-aliases="">
+  <a class="preview" href="examples/dashboard-atlas/atlas.html#percentstack" aria-label="打开100%堆叠条样例"><img src="examples/dashboard-atlas/svg/10-percentstack.svg" alt="" loading="lazy" width="1200" height="820"></a>
+  <div class="chart-text">
+    <h3>100%堆叠条</h3>
+    <p>各区域的渠道占比是否相同？</p>
+    <details>
+      <summary>数据与动效</summary>
+      <dl>
+        <dt>示例字段</dt><dd>区域、到店、外送、自提</dd>
+        <dt>怎么读</dt><dd>统一到 100% 后比较结构，旁侧仍保留总量。</dd>
+        <dt>动效建议</dt><dd>先摆总量或分母，再显现构成。同一构成项保持顺序和身份。</dd>
+      </dl>
+    </details>
+    <div class="card-links"><a class="sample" href="examples/dashboard-atlas/atlas.html#percentstack">打开样例 <span aria-hidden="true">↗</span></a><a class="sample" href="references/html-delivery.md">制作说明</a><a class="sample" href="examples/motion-gallery/index.html#stack">动效 · 百分比堆叠 <span aria-hidden="true">↗</span></a></div>
+  </div>
+</article><article class="chart" id="chart-treemap" data-aliases="">
+  <a class="preview" href="examples/dashboard-atlas/atlas.html#treemap" aria-label="打开矩形树图样例"><img src="examples/dashboard-atlas/svg/13-treemap.svg" alt="" loading="lazy" width="1200" height="820"></a>
+  <div class="chart-text">
+    <h3>矩形树图</h3>
+    <p>预算在两条业务线中如何分配？</p>
+    <details>
+      <summary>数据与动效</summary>
+      <dl>
+        <dt>示例字段</dt><dd>业务线、项目、预算</dd>
+        <dt>怎么读</dt><dd>嵌套矩形保留父子层级，面积对应金额。</dd>
+        <dt>动效建议</dt><dd>先摆总量或分母，再显现构成。同一构成项保持顺序和身份。</dd>
+      </dl>
+    </details>
+    <div class="card-links"><a class="sample" href="examples/dashboard-atlas/atlas.html#treemap">打开样例 <span aria-hidden="true">↗</span></a><a class="sample" href="references/chart-catalog.md">制作说明</a><a class="sample" href="examples/motion-gallery/index.html#treemap">动效 · 矩形树图 <span aria-hidden="true">↗</span></a></div>
+  </div>
+</article><article class="chart" id="chart-waffle" data-aliases="">
+  <a class="preview" href="examples/dashboard-atlas/atlas.html#waffle" aria-label="打开华夫图样例"><img src="examples/dashboard-atlas/svg/14-waffle.svg" alt="" loading="lazy" width="1200" height="820"></a>
+  <div class="chart-text">
+    <h3>华夫图</h3>
+    <p>100 个同批任务中完成了多少？</p>
+    <details>
+      <summary>数据与动效</summary>
+      <dl>
+        <dt>示例字段</dt><dd>状态、数量</dd>
+        <dt>怎么读</dt><dd>一格代表一个任务单位；本例为合成数据，不用抽象面积猜比例。</dd>
+        <dt>动效建议</dt><dd>先摆总量或分母，再显现构成。同一构成项保持顺序和身份。</dd>
+      </dl>
+    </details>
+    <div class="card-links"><a class="sample" href="examples/dashboard-atlas/atlas.html#waffle">打开样例 <span aria-hidden="true">↗</span></a><a class="sample" href="references/chart-catalog.md">制作说明</a></div>
+  </div>
+</article><article class="chart" id="chart-donut" data-aliases="环图|构成圆环">
+  <a class="preview" href="examples/dashboard-atlas/atlas.html#donut" aria-label="打开环形图样例"><img src="examples/dashboard-atlas/svg/15-donut.svg" alt="" loading="lazy" width="1200" height="820"></a>
+  <div class="chart-text">
+    <h3>环形图</h3>
+    <p>总体订单结构如何分配？</p>
+    <details>
+      <summary>数据与动效</summary>
+      <dl>
+        <dt>示例字段</dt><dd>渠道、订单量</dd>
+        <dt>怎么读</dt><dd>少量互斥类别可用角度显示构成，直接标签给出精确值。</dd>
+        <dt>动效建议</dt><dd>先摆总量或分母，再显现构成。同一构成项保持顺序和身份。</dd>
+      </dl>
+    </details>
+    <div class="card-links"><a class="sample" href="examples/dashboard-atlas/atlas.html#donut">打开样例 <span aria-hidden="true">↗</span></a><a class="sample" href="references/chart-catalog.md">制作说明</a><a class="sample" href="examples/motion-gallery/index.html#donut">动效 · 环形构成 <span aria-hidden="true">↗</span></a></div>
+  </div>
+</article><article class="chart" id="chart-marimekko" data-aliases="">
+  <a class="preview" href="examples/dashboard-atlas/atlas.html#marimekko" aria-label="打开Marimekko结构图样例"><img src="examples/dashboard-atlas/svg/47-marimekko.svg" alt="" loading="lazy" width="1200" height="820"></a>
+  <div class="chart-text">
+    <h3>Marimekko结构图</h3>
+    <p>不同规模渠道的产品组合怎样分配？</p>
+    <details>
+      <summary>数据与动效</summary>
+      <dl>
+        <dt>示例字段</dt><dd>渠道、产品A、产品B、产品C</dd>
+        <dt>怎么读</dt><dd>列宽表示渠道总量占比，列内高度表示产品份额，面积对应总体份额。</dd>
+        <dt>动效建议</dt><dd>先摆总量或分母，再显现构成。同一构成项保持顺序和身份。</dd>
+      </dl>
+    </details>
+    <div class="card-links"><a class="sample" href="examples/dashboard-atlas/atlas.html#marimekko">打开样例 <span aria-hidden="true">↗</span></a><a class="sample" href="references/chart-catalog.md">制作说明</a></div>
+  </div>
+</article><article class="chart" id="chart-stream" data-aliases="堆叠面积图|分项趋势"><a class="preview" href="examples/common-charts/stream.html" aria-label="打开堆叠面积"><img src="examples/common-charts/stream.svg" width="1200" height="820" loading="lazy" alt=""></a><div class="chart-text"><h3>堆叠面积</h3><p>渠道构成和总量怎样一起变化？</p><div class="card-links"><a class="sample" href="examples/common-charts/stream.html">打开动效样例 ↗</a></div></div></article></div></section>
+<section class="group" id="group-5"><header><h2>增减与贡献</h2><p>哪些项目解释差距，各贡献多少？</p></header><div class="cards"><article class="chart" id="chart-waterfall" data-aliases="">
+  <a class="preview" href="examples/dashboard-atlas/atlas.html#waterfall" aria-label="打开瀑布图样例"><img src="examples/dashboard-atlas/svg/11-waterfall.svg" alt="" loading="lazy" width="1200" height="820"></a>
+  <div class="chart-text">
+    <h3>瀑布图</h3>
+    <p>FY25 到 FY26 的云预算为何减少？</p>
+    <details>
+      <summary>数据与动效</summary>
+      <dl>
+        <dt>示例字段</dt><dd>项目、月成本变化</dd>
+        <dt>怎么读</dt><dd>连续累加明确桥接起点与终点，新增成本与节省分开。</dd>
+        <dt>动效建议</dt><dd>一项一项接到上一个累计点，保留中间和与固定基准。</dd>
+      </dl>
+    </details>
+    <div class="card-links"><a class="sample" href="examples/dashboard-atlas/atlas.html#waterfall">打开样例 <span aria-hidden="true">↗</span></a><a class="sample" href="references/html-delivery.md">制作说明</a><a class="sample" href="examples/motion-gallery/index.html#waterfall">动效 · 贡献瀑布 <span aria-hidden="true">↗</span></a><a class="sample" href="examples/evidence-bridge/index.html">动效 · 反转解释桥 <span aria-hidden="true">↗</span></a><a class="sample" href="examples/briefing/cash.json">投屏瀑布输入</a></div>
+  </div>
+</article><article class="chart" id="chart-pareto" data-aliases="">
+  <a class="preview" href="examples/dashboard-atlas/atlas.html#pareto" aria-label="打开帕累托图样例"><img src="examples/dashboard-atlas/svg/12-pareto.svg" alt="" loading="lazy" width="1200" height="820"></a>
+  <div class="chart-text">
+    <h3>帕累托图</h3>
+    <p>哪些投诉类别覆盖多数问题？</p>
+    <details>
+      <summary>数据与动效</summary>
+      <dl>
+        <dt>示例字段</dt><dd>问题、件数</dd>
+        <dt>怎么读</dt><dd>排序条展示件数，累计线展示覆盖比例。</dd>
+        <dt>动效建议</dt><dd>按可复算的增减顺序显现。起点、基准和终点可直接核对。</dd>
+      </dl>
+    </details>
+    <div class="card-links"><a class="sample" href="examples/dashboard-atlas/atlas.html#pareto">打开样例 <span aria-hidden="true">↗</span></a><a class="sample" href="references/chart-catalog.md">制作说明</a></div>
+  </div>
+</article><article class="chart" id="chart-arithmetic-tree" data-aliases="">
+  <a class="preview" href="examples/dashboard-atlas/atlas.html#arithmetic-tree" aria-label="打开指标算术树样例"><img src="examples/dashboard-atlas/svg/53-arithmetic-tree.svg" alt="" loading="lazy" width="1200" height="820"></a>
+  <div class="chart-text">
+    <h3>指标算术树</h3>
+    <p>营业额如何与订单数、客单价及店日数连接？</p>
+    <details>
+      <summary>数据与动效</summary>
+      <dl>
+        <dt>示例字段</dt><dd>指标、数值、单位、计算说明</dd>
+        <dt>怎么读</dt><dd>树展示乘法等式与单位转换，叶节点数值能精确重算根节点。</dd>
+        <dt>动效建议</dt><dd>按可复算的增减顺序显现。起点、基准和终点可直接核对。</dd>
+      </dl>
+    </details>
+    <div class="card-links"><a class="sample" href="examples/dashboard-atlas/atlas.html#arithmetic-tree">打开样例 <span aria-hidden="true">↗</span></a><a class="sample" href="references/chart-catalog.md">制作说明</a></div>
+  </div>
+</article></div></section>
+<section class="group" id="group-6"><header><h2>分布与区间</h2><p>样本集中在哪，差异和不确定性多大？</p></header><div class="cards"><article class="chart" id="chart-histogram" data-aliases="">
+  <a class="preview" href="examples/dashboard-atlas/atlas.html#histogram" aria-label="打开直方图样例"><img src="examples/dashboard-atlas/svg/21-histogram.svg" alt="" loading="lazy" width="1200" height="820"></a>
+  <div class="chart-text">
+    <h3>直方图</h3>
+    <p>处理时间主要集中在哪段？</p>
+    <details>
+      <summary>数据与动效</summary>
+      <dl>
+        <dt>示例字段</dt><dd>观测编号、处理时间</dd>
+        <dt>怎么读</dt><dd>连续等宽分箱，条间无缝，显示频数与整体形状。</dd>
+        <dt>动效建议</dt><dd>先亮出共同尺度、样本量和分组，再显示分布。切换统计定义时分步换帧。</dd>
+      </dl>
+    </details>
+    <div class="card-links"><a class="sample" href="examples/dashboard-atlas/atlas.html#histogram">打开样例 <span aria-hidden="true">↗</span></a><a class="sample" href="references/chart-catalog.md">制作说明</a></div>
+  </div>
+</article><article class="chart" id="chart-box" data-aliases="">
+  <a class="preview" href="examples/dashboard-atlas/atlas.html#box" aria-label="打开箱线与原始点样例"><img src="examples/dashboard-atlas/svg/22-box.svg" alt="" loading="lazy" width="1200" height="820"></a>
+  <div class="chart-text">
+    <h3>箱线与原始点</h3>
+    <p>两组时长分布差异体现在哪里？</p>
+    <details>
+      <summary>数据与动效</summary>
+      <dl>
+        <dt>示例字段</dt><dd>组别、观测编号、处理时间</dd>
+        <dt>怎么读</dt><dd>箱体给四分位，原始点保留每个观测，避免只有均值。</dd>
+        <dt>动效建议</dt><dd>先亮出共同尺度、样本量和分组，再显示分布。切换统计定义时分步换帧。</dd>
+      </dl>
+    </details>
+    <div class="card-links"><a class="sample" href="examples/dashboard-atlas/atlas.html#box">打开样例 <span aria-hidden="true">↗</span></a><a class="sample" href="references/html-delivery.md">制作说明</a></div>
+  </div>
+</article><article class="chart" id="chart-ecdf" data-aliases="">
+  <a class="preview" href="examples/dashboard-atlas/atlas.html#ecdf" aria-label="打开经验累计分布样例"><img src="examples/dashboard-atlas/svg/23-ecdf.svg" alt="" loading="lazy" width="1200" height="820"></a>
+  <div class="chart-text">
+    <h3>经验累计分布</h3>
+    <p>30 分钟内完成的任务比例是多少？</p>
+    <details>
+      <summary>数据与动效</summary>
+      <dl>
+        <dt>示例字段</dt><dd>观测编号、处理时间</dd>
+        <dt>怎么读</dt><dd>阶梯高度是已完成比例，直接回答服务时限覆盖。</dd>
+        <dt>动效建议</dt><dd>先亮出共同尺度、样本量和分组，再显示分布。切换统计定义时分步换帧。</dd>
+      </dl>
+    </details>
+    <div class="card-links"><a class="sample" href="examples/dashboard-atlas/atlas.html#ecdf">打开样例 <span aria-hidden="true">↗</span></a><a class="sample" href="references/chart-catalog.md">制作说明</a></div>
+  </div>
+</article><article class="chart" id="chart-ridgeline" data-aliases="">
+  <a class="preview" href="examples/dashboard-atlas/atlas.html#ridgeline" aria-label="打开分布山脊图样例"><img src="examples/dashboard-atlas/svg/24-ridgeline.svg" alt="" loading="lazy" width="1200" height="820"></a>
+  <div class="chart-text">
+    <h3>分布山脊图</h3>
+    <p>三个班次的时长分布有什么区别？</p>
+    <details>
+      <summary>数据与动效</summary>
+      <dl>
+        <dt>示例字段</dt><dd>班次、0—10、10—20、20—30、30—40、40—50、50—60</dd>
+        <dt>怎么读</dt><dd>错位的等宽频数分布，保留共享横轴与相同高度标尺。</dd>
+        <dt>动效建议</dt><dd>先亮出共同尺度、样本量和分组，再显示分布。切换统计定义时分步换帧。</dd>
+      </dl>
+    </details>
+    <div class="card-links"><a class="sample" href="examples/dashboard-atlas/atlas.html#ridgeline">打开样例 <span aria-hidden="true">↗</span></a><a class="sample" href="references/chart-catalog.md">制作说明</a></div>
+  </div>
+</article><article class="chart" id="chart-forest" data-aliases="试点效果区间|点区间图|置信区间">
+  <a class="preview" href="examples/dashboard-atlas/atlas.html#forest" aria-label="打开试点效果区间图样例"><img src="examples/dashboard-atlas/svg/25-forest.svg" alt="" loading="lazy" width="1200" height="820"></a>
+  <div class="chart-text">
+    <h3>试点效果区间图</h3>
+    <p>五项经营试点的效果估计和区间如何？</p>
+    <details>
+      <summary>数据与动效</summary>
+      <dl>
+        <dt>示例字段</dt><dd>试点、估计差异、95%下界、95%上界、样本量</dd>
+        <dt>怎么读</dt><dd>点表示估计，线表示给定 95% 区间，以零线区分方向。</dd>
+        <dt>动效建议</dt><dd>估计值和原区间同步可读。探索实用门槛时只移动门槛，保留零线。</dd>
+      </dl>
+    </details>
+    <div class="card-links"><a class="sample" href="examples/dashboard-atlas/atlas.html#forest">打开样例 <span aria-hidden="true">↗</span></a><a class="sample" href="references/chart-catalog.md">制作说明</a><a class="sample" href="examples/motion-gallery/index.html#interval">动效 · 点与置信区间 <span aria-hidden="true">↗</span></a></div>
+  </div>
+</article></div></section>
+<section class="group" id="group-7"><header><h2>关系与矩阵</h2><p>哪些变量同向，哪些组合值得追查？</p></header><div class="cards"><article class="chart" id="chart-heatmap" data-aliases="热力图|矩阵图">
+  <a class="preview" href="examples/dashboard-atlas/atlas.html#heatmap" aria-label="打开热力矩阵样例"><img src="examples/dashboard-atlas/svg/18-heatmap.svg" alt="" loading="lazy" width="1200" height="820"></a>
+  <div class="chart-text">
+    <h3>热力矩阵</h3>
+    <p>不同仓库与星期的平均等待时间如何？</p>
+    <details>
+      <summary>数据与动效</summary>
+      <dl>
+        <dt>示例字段</dt><dd>仓库、周一、周二、周三、周四、周五、周六、周日</dd>
+        <dt>怎么读</dt><dd>行列位置保留类别，顺序色表达量级，每格显示原值。</dd>
+        <dt>动效建议</dt><dd>固定轴和坐标域，先定位选中的点、行或列，再提供精确值。</dd>
+      </dl>
+    </details>
+    <div class="card-links"><a class="sample" href="examples/dashboard-atlas/atlas.html#heatmap">打开样例 <span aria-hidden="true">↗</span></a><a class="sample" href="references/chart-catalog.md">制作说明</a><a class="sample" href="examples/motion-gallery/index.html#heat">动效 · 时段矩阵 <span aria-hidden="true">↗</span></a></div>
+  </div>
+</article><article class="chart" id="chart-scatter" data-aliases="">
+  <a class="preview" href="examples/dashboard-atlas/atlas.html#scatter" aria-label="打开散点图样例"><img src="examples/dashboard-atlas/svg/19-scatter.svg" alt="" loading="lazy" width="1200" height="820"></a>
+  <div class="chart-text">
+    <h3>散点图</h3>
+    <p>培训时长与准确率是否相关？</p>
+    <details>
+      <summary>数据与动效</summary>
+      <dl>
+        <dt>示例字段</dt><dd>站点、培训时长、准确率</dd>
+        <dt>怎么读</dt><dd>每个点对应一个站点，两个连续变量放在独立坐标。</dd>
+        <dt>动效建议</dt><dd>固定轴和坐标域，先定位选中的点、行或列，再提供精确值。</dd>
+      </dl>
+    </details>
+    <div class="card-links"><a class="sample" href="examples/dashboard-atlas/atlas.html#scatter">打开样例 <span aria-hidden="true">↗</span></a><a class="sample" href="references/html-delivery.md">制作说明</a><a class="sample" href="examples/motion-gallery/index.html#scatter">动效 · 散点与参照 <span aria-hidden="true">↗</span></a></div>
+  </div>
+</article><article class="chart" id="chart-bubble" data-aliases="">
+  <a class="preview" href="examples/dashboard-atlas/atlas.html#bubble" aria-label="打开气泡图样例"><img src="examples/dashboard-atlas/svg/20-bubble.svg" alt="" loading="lazy" width="1200" height="820"></a>
+  <div class="chart-text">
+    <h3>气泡图</h3>
+    <p>哪些市场规模大但同店走弱？</p>
+    <details>
+      <summary>数据与动效</summary>
+      <dl>
+        <dt>示例字段</dt><dd>市场、总盘同比、同店同比、营业额</dd>
+        <dt>怎么读</dt><dd>横轴总盘增长、纵轴同店增长、面积是本期营业额。</dd>
+        <dt>动效建议</dt><dd>固定轴和坐标域，先定位选中的点、行或列，再提供精确值。</dd>
+      </dl>
+    </details>
+    <div class="card-links"><a class="sample" href="examples/dashboard-atlas/atlas.html#bubble">打开样例 <span aria-hidden="true">↗</span></a><a class="sample" href="references/chart-catalog.md">制作说明</a></div>
+  </div>
+</article><article class="chart" id="chart-parallel-coordinates" data-aliases="">
+  <a class="preview" href="examples/dashboard-atlas/atlas.html#parallel-coordinates" aria-label="打开平行坐标样例"><img src="examples/dashboard-atlas/svg/48-parallel-coordinates.svg" alt="" loading="lazy" width="1200" height="820"></a>
+  <div class="chart-text">
+    <h3>平行坐标</h3>
+    <p>六个站点的规模、利润、时长与准确率各自怎样？</p>
+    <details>
+      <summary>数据与动效</summary>
+      <dl>
+        <dt>示例字段</dt><dd>站点、订单量(万单)、利润率(%)、处理时长(分钟)、准确率(%)</dd>
+        <dt>怎么读</dt><dd>每轴保留独立单位和明确范围，连线关联同一站点的四个值。</dd>
+        <dt>动效建议</dt><dd>固定轴和坐标域，先定位选中的点、行或列，再提供精确值。</dd>
+      </dl>
+    </details>
+    <div class="card-links"><a class="sample" href="examples/dashboard-atlas/atlas.html#parallel-coordinates">打开样例 <span aria-hidden="true">↗</span></a><a class="sample" href="references/chart-catalog.md">制作说明</a></div>
+  </div>
+</article><article class="chart" id="chart-quadrant-layered" data-aliases="">
+  <a class="preview" href="examples/dashboard-atlas/atlas.html#quadrant-layered" aria-label="打开四象限与规模达成样例"><img src="examples/dashboard-atlas/svg/49-quadrant-layered.svg" alt="" loading="lazy" width="1200" height="820"></a>
+  <div class="chart-text">
+    <h3>四象限与规模达成</h3>
+    <p>哪些区域增长慢、利润率低，且没有完成目标？</p>
+    <details>
+      <summary>数据与动效</summary>
+      <dl>
+        <dt>示例字段</dt><dd>区域、同比增长(%)、利润率(%)、营业额、目标</dd>
+        <dt>怎么读</dt><dd>坐标表达增长与利润率，面积表示规模，外圈线型表示是否达标。</dd>
+        <dt>动效建议</dt><dd>固定轴和坐标域，先定位选中的点、行或列，再提供精确值。</dd>
+      </dl>
+    </details>
+    <div class="card-links"><a class="sample" href="examples/dashboard-atlas/atlas.html#quadrant-layered">打开样例 <span aria-hidden="true">↗</span></a><a class="sample" href="references/chart-catalog.md">制作说明</a></div>
+  </div>
+</article><article class="chart" id="chart-margin-scale" data-aliases="">
+  <a class="preview" href="examples/dashboard-atlas/atlas.html#margin-scale" aria-label="打开利润率与规模组合样例"><img src="examples/dashboard-atlas/svg/51-margin-scale.svg" alt="" loading="lazy" width="1200" height="820"></a>
+  <div class="chart-text">
+    <h3>利润率与规模组合</h3>
+    <p>各市场的营业额规模与利润率如何对应？</p>
+    <details>
+      <summary>数据与动效</summary>
+      <dl>
+        <dt>示例字段</dt><dd>市场、营业额、利润</dd>
+        <dt>怎么读</dt><dd>共享类别的两个面板分别编码规模与利润率，使用各自单位和基线。</dd>
+        <dt>动效建议</dt><dd>固定轴和坐标域，先定位选中的点、行或列，再提供精确值。</dd>
+      </dl>
+    </details>
+    <div class="card-links"><a class="sample" href="examples/dashboard-atlas/atlas.html#margin-scale">打开样例 <span aria-hidden="true">↗</span></a><a class="sample" href="references/chart-catalog.md">制作说明</a></div>
+  </div>
+</article><article class="chart" id="chart-connected-scatter" data-aliases="连线散点|轨迹散点">
+  <a class="preview" href="examples/dashboard-atlas/atlas.html#connected-scatter" aria-label="打开时间路径散点样例"><img src="examples/dashboard-atlas/svg/52-connected-scatter.svg" alt="" loading="lazy" width="1200" height="820"></a>
+  <div class="chart-text">
+    <h3>时间路径散点</h3>
+    <p>投入与线索量在连续月份如何共同移动？</p>
+    <details>
+      <summary>数据与动效</summary>
+      <dl>
+        <dt>示例字段</dt><dd>月份、投入、有效线索</dd>
+        <dt>怎么读</dt><dd>点的位置给两个变量，箭头和月份给时间顺序，避免误看为无序散点。</dd>
+        <dt>动效建议</dt><dd>按周期连接同一对象在双变量坐标中的位置，同步标注日期；遇缺报停笔。</dd>
+      </dl>
+    </details>
+    <div class="card-links"><a class="sample" href="examples/dashboard-atlas/atlas.html#connected-scatter">打开样例 <span aria-hidden="true">↗</span></a><a class="sample" href="references/chart-catalog.md">制作说明</a></div>
+  </div>
+</article></div></section>
+<section class="group" id="group-8"><header><h2>批次与留存</h2><p>换了批次、月龄或分母之后，结论还成立吗？</p></header><div class="cards"><article class="chart" id="chart-cohort-triangle" data-aliases="同期群|同期群留存|队列留存">
+  <a class="preview" href="examples/dashboard-atlas/atlas.html#cohort-triangle" aria-label="打开Cohort留存矩阵样例"><img src="examples/dashboard-atlas/svg/44-cohort-triangle.svg" alt="" loading="lazy" width="1200" height="820"></a>
+  <div class="chart-text">
+    <h3>Cohort留存矩阵</h3>
+    <p>不同新客批次在相同存续月份留存如何？</p>
+    <details>
+      <summary>数据与动效</summary>
+      <dl>
+        <dt>示例字段</dt><dd>加入批次、M0、M1、M2、M3、M4、M5</dd>
+        <dt>怎么读</dt><dd>每行固定首月批次分母，每列为加入后第几个月，未到观察期留空。</dd>
+        <dt>动效建议</dt><dd>同一批次移到新坐标时保留其身份；未成熟、未上报和实测零分别显示。</dd>
+      </dl>
+    </details>
+    <div class="card-links"><a class="sample" href="examples/dashboard-atlas/atlas.html#cohort-triangle">打开样例 <span aria-hidden="true">↗</span></a><a class="sample" href="references/dashboard-chart-patterns.md">制作说明</a></div>
+  </div>
+</article><article class="chart" id="chart-retention-curves" data-aliases="">
+  <a class="preview" href="examples/dashboard-atlas/atlas.html#retention-curves" aria-label="打开留存曲线样例"><img src="examples/dashboard-atlas/svg/45-retention-curves.svg" alt="" loading="lazy" width="1200" height="820"></a>
+  <div class="chart-text">
+    <h3>留存曲线</h3>
+    <p>前三批客户的留存路径有何差别？</p>
+    <details>
+      <summary>数据与动效</summary>
+      <dl>
+        <dt>示例字段</dt><dd>加入批次、M0、M1、M2、M3、M4、M5</dd>
+        <dt>怎么读</dt><dd>横轴为加入后月份，曲线显示同批存续比例，未观测端点不延长。</dd>
+        <dt>动效建议</dt><dd>保留批次 ID；同一记录可重排，分母和可比窗随状态明示。</dd>
+      </dl>
+    </details>
+    <div class="card-links"><a class="sample" href="examples/dashboard-atlas/atlas.html#retention-curves">打开样例 <span aria-hidden="true">↗</span></a><a class="sample" href="references/dashboard-chart-patterns.md">制作说明</a></div>
+  </div>
+</article></div></section>
+<section class="group" id="group-9"><header><h2>流程与流向</h2><p>对象实际经过哪几步，由谁接手？</p></header><div class="cards"><article class="chart" id="chart-funnel" data-aliases="漏斗图|转化漏斗|阶段转化">
+  <a class="preview" href="examples/dashboard-atlas/atlas.html#funnel" aria-label="打开同批阶段条样例"><img src="examples/dashboard-atlas/svg/16-funnel.svg" alt="" loading="lazy" width="1200" height="820"></a>
+  <div class="chart-text">
+    <h3>同批阶段条</h3>
+    <p>同一批报名对象在哪个阶段流失？</p>
+    <details>
+      <summary>数据与动效</summary>
+      <dl>
+        <dt>示例字段</dt><dd>阶段、人数</dd>
+        <dt>怎么读</dt><dd>按顺序保留阶段人数与上一步转化率，等高条长度编码数量。</dd>
+        <dt>动效建议</dt><dd>阶段条按同批次顺序呈现；保留阶段间比例及其分母。</dd>
+      </dl>
+    </details>
+    <div class="card-links"><a class="sample" href="examples/dashboard-atlas/atlas.html#funnel">打开样例 <span aria-hidden="true">↗</span></a><a class="sample" href="references/chart-catalog.md">制作说明</a><a class="sample" href="examples/evidence-shapes/index.html">动效 · 连续漏斗与比例环 <span aria-hidden="true">↗</span></a></div>
+  </div>
+</article><article class="chart" id="chart-sankey" data-aliases="">
+  <a class="preview" href="examples/dashboard-atlas/atlas.html#sankey" aria-label="打开桑基图样例"><img src="examples/dashboard-atlas/svg/17-sankey.svg" alt="" loading="lazy" width="1200" height="820"></a>
+  <div class="chart-text">
+    <h3>桑基图</h3>
+    <p>同一批 1000 个订单如何分配履约方式？</p>
+    <details>
+      <summary>数据与动效</summary>
+      <dl>
+        <dt>示例字段</dt><dd>来源、去向、订单量</dd>
+        <dt>怎么读</dt><dd>每条带宽对应订单量，各节点入流等于出流。</dd>
+        <dt>动效建议</dt><dd>只追踪可证明的路径；合流后保留开始与结束节点，停帧能查到路径。</dd>
+      </dl>
+    </details>
+    <div class="card-links"><a class="sample" href="examples/dashboard-atlas/atlas.html#sankey">打开样例 <span aria-hidden="true">↗</span></a><a class="sample" href="references/chart-catalog.md">制作说明</a><a class="sample" href="examples/motion-gallery/index.html#hero-chart">动效 · 流向带 <span aria-hidden="true">↗</span></a></div>
+  </div>
+</article><article class="chart" id="chart-process" data-aliases="">
+  <a class="preview" href="examples/dashboard-atlas/atlas.html#process" aria-label="打开条件过程图样例"><img src="examples/dashboard-atlas/svg/29-process.svg" alt="" loading="lazy" width="1200" height="820"></a>
+  <div class="chart-text">
+    <h3>条件过程图</h3>
+    <p>一个订单怎样通过校验并进入执行？</p>
+    <details>
+      <summary>数据与动效</summary>
+      <dl>
+        <dt>示例字段</dt><dd>起点、条件、终点</dd>
+        <dt>怎么读</dt><dd>节点表达状态，连接线表达明确的条件与顺序。</dd>
+        <dt>动效建议</dt><dd>保持起终点和责任定位，按已知路径逐段点亮；停下来可以核对。</dd>
+      </dl>
+    </details>
+    <div class="card-links"><a class="sample" href="examples/dashboard-atlas/atlas.html#process">打开样例 <span aria-hidden="true">↗</span></a><a class="sample" href="references/workflow-diagrams.md">制作说明</a></div>
+  </div>
+</article><article class="chart" id="chart-swimlane" data-aliases="">
+  <a class="preview" href="examples/dashboard-atlas/atlas.html#swimlane" aria-label="打开职责泳道图样例"><img src="examples/dashboard-atlas/svg/30-swimlane.svg" alt="" loading="lazy" width="1200" height="820"></a>
+  <div class="chart-text">
+    <h3>职责泳道图</h3>
+    <p>申请、审核、执行分别由谁完成？</p>
+    <details>
+      <summary>数据与动效</summary>
+      <dl>
+        <dt>示例字段</dt><dd>序号、角色、活动、下一步</dd>
+        <dt>怎么读</dt><dd>横向阶段、纵向职责，箭头明确跨团队交接。</dd>
+        <dt>动效建议</dt><dd>保持起终点和责任定位，按已知路径逐段点亮；停下来可以核对。</dd>
+      </dl>
+    </details>
+    <div class="card-links"><a class="sample" href="examples/dashboard-atlas/atlas.html#swimlane">打开样例 <span aria-hidden="true">↗</span></a><a class="sample" href="references/workflow-diagrams.md">制作说明</a></div>
+  </div>
+</article><article class="chart" id="chart-trace" data-aliases="归类|去向|责任组"><a class="preview" href="examples/common-charts/trace.html" aria-label="打开逐条归属"><img src="examples/common-charts/trace.svg" width="1200" height="820" loading="lazy" alt=""></a><div class="chart-text"><h3>逐条归属</h3><p>每一条请求最终由谁负责？</p><div class="card-links"><a class="sample" href="examples/common-charts/trace.html">打开动效样例 ↗</a></div></div></article></div></section>
+<section class="group" id="group-10"><header><h2>地点与日期</h2><p>哪些地方或日期集中？</p></header><div class="cards"><article class="chart" id="chart-cartogram" data-aliases="">
+  <a class="preview" href="examples/dashboard-atlas/atlas.html#cartogram" aria-label="打开区域方格示意样例"><img src="examples/dashboard-atlas/svg/27-cartogram.svg" alt="" loading="lazy" width="1200" height="820"></a>
+  <div class="chart-text">
+    <h3>区域方格示意</h3>
+    <p>服务站在各区域的密度如何？</p>
+    <details>
+      <summary>数据与动效</summary>
+      <dl>
+        <dt>示例字段</dt><dd>区域、行、列、密度</dd>
+        <dt>怎么读</dt><dd>等面积格子保留粗略方位，不让大地理面积主导视觉。</dd>
+        <dt>动效建议</dt><dd>地图范围或日历位置固定，只聚焦变化地区、日期或度量。</dd>
+      </dl>
+    </details>
+    <div class="card-links"><a class="sample" href="examples/dashboard-atlas/atlas.html#cartogram">打开样例 <span aria-hidden="true">↗</span></a><a class="sample" href="references/chart-catalog.md">制作说明</a></div>
+  </div>
+</article><article class="chart" id="chart-calendar" data-aliases="">
+  <a class="preview" href="examples/dashboard-atlas/atlas.html#calendar" aria-label="打开日历热力图样例"><img src="examples/dashboard-atlas/svg/28-calendar.svg" alt="" loading="lazy" width="1200" height="820"></a>
+  <div class="chart-text">
+    <h3>日历热力图</h3>
+    <p>一个月中哪些日期处理量更高？</p>
+    <details>
+      <summary>数据与动效</summary>
+      <dl>
+        <dt>示例字段</dt><dd>日期、处理量</dd>
+        <dt>怎么读</dt><dd>保留星期与日期位置，用同一顺序色显示每天数量。</dd>
+        <dt>动效建议</dt><dd>地图范围或日历位置固定，只聚焦变化地区、日期或度量。</dd>
+      </dl>
+    </details>
+    <div class="card-links"><a class="sample" href="examples/dashboard-atlas/atlas.html#calendar">打开样例 <span aria-hidden="true">↗</span></a><a class="sample" href="references/chart-catalog.md">制作说明</a></div>
+  </div>
+</article><article class="chart" id="chart-clock" data-aliases="事件环|时刻|交班|昼夜"><a class="preview" href="examples/common-charts/clock.html" aria-label="打开24 小时事件环"><img src="examples/common-charts/clock.svg" width="1200" height="820" loading="lazy" alt=""></a><div class="chart-text"><h3>24 小时事件环</h3><p>交接集中在一天的几点？</p><div class="card-links"><a class="sample" href="examples/common-charts/clock.html">打开动效样例 ↗</a></div></div></article></div></section>
+<section class="group" id="group-11"><header><h2>组合与总览</h2><p>哪些证据需要一起看才能采取行动？</p></header><div class="cards"><article class="chart" id="chart-operating-overview" data-aliases="">
+  <a class="preview" href="examples/dashboard-atlas/atlas.html#operating-overview" aria-label="打开一页经营综合样例"><img src="examples/dashboard-atlas/svg/54-operating-overview.svg" alt="" loading="lazy" width="1200" height="820"></a>
+  <div class="chart-text">
+    <h3>一页经营综合</h3>
+    <p>本月是否增长、是否达标，订单结构怎样？</p>
+    <details>
+      <summary>数据与动效</summary>
+      <dl>
+        <dt>示例字段</dt><dd>区域、月份、营业额、去年同月营业额、目标、到店订单、外送订单、自提订单</dd>
+        <dt>怎么读</dt><dd>当前规模、同环比、六期实际/目标与渠道组成共享区域筛选。</dd>
+        <dt>动效建议</dt><dd>按读者的检查顺序呈现主指标、解释和明细；保持筛选范围同步。</dd>
+      </dl>
+    </details>
+    <div class="card-links"><a class="sample" href="examples/dashboard-atlas/atlas.html#operating-overview">打开样例 <span aria-hidden="true">↗</span></a><a class="sample" href="references/dashboard-chart-patterns.md">制作说明</a></div>
+  </div>
+</article></div></section>
+    <section class="feature" id="combinations">
+      <h2>图型补充与复杂组合</h2>
+      <p><a href="examples/specialty-figures/index.html">打开复杂图与组合图实例</a></p>
+      <div class="cards"><article data-aliases="hexbin|六边形散点|密度散点|双变量分箱"><a class="case-image" href="examples/structure-density/index.html#hexbin" aria-label="打开六边形分箱"><img src="examples/structure-density/hexbin.png" alt="" loading="lazy"></a><h3>六边形分箱</h3><p><strong>响应慢的工单，集中在哪些区间？</strong></p><p>逐条配对的响应分钟数、解决小时数及工单 ID。固定网格和计数尺度，分开未配对记录。</p><p>原点和分箱在固定坐标下淡入；点选一格，查到对应工单。</p><a href="examples/structure-density/index.html#hexbin">打开交互样例 <span aria-hidden="true">↗</span></a></article>
+<article data-aliases="icicle|层级分区|分层构成"><a class="case-image" href="examples/structure-density/index.html#icicle" aria-label="打开冰柱图"><img src="examples/structure-density/icicle.png" alt="" loading="lazy"></a><h3>冰柱图</h3><p><strong>能否从总支出逐层找到造成大头的原因？</strong></p><p>真实父子键和互斥、可加的叶级金额。逐层核对合计。</p><p>沿同一节点 ID 展开分支；切换范围时标出分母并保留返回路径。</p><a href="examples/structure-density/index.html#icicle">打开交互样例 <span aria-hidden="true">↗</span></a></article>
+<article data-aliases="边际矩阵|热力矩阵合计|矩阵边际合计"><a class="case-image" href="examples/structure-density/index.html#matrix-totals" aria-label="打开时序矩阵与行列合计"><img src="examples/structure-density/matrix-totals.png" alt="" loading="lazy"></a><h3>时序矩阵与行列合计</h3><p><strong>哪类问题在某周积压，它平时的规模多大？</strong></p><p>按队列和周汇总的同口径计数。合计使用已知值并交代覆盖。</p><p>轻移行列焦点到选中的格子，固定所有数值和尺度。</p><a href="examples/structure-density/index.html#matrix-totals">打开交互样例 <span aria-hidden="true">↗</span></a></article>
+<article data-aliases=""><a class="case-image" href="examples/comparison-patterns/index.html#index-compare" aria-label="打开指数对照"><img src="examples/comparison-patterns/index-plot.png" alt="" loading="lazy"></a><h3>指数对照</h3><p><strong>规模不同的对象，谁相对同一基期增长更快？</strong></p><p>对象、期间、原值。基期统一，分对象计算指数；缺少正基值时只展示原值。</p><p>保留日期轴，以轻显区分换基后的整组读数。</p><a href="examples/comparison-patterns/index.html#index-compare">打开交互样例 <span aria-hidden="true">↗</span></a></article>
+<article data-aliases=""><a class="case-image" href="examples/comparison-patterns/index.html#target-gap" aria-label="打开逐期目标偏差"><img src="examples/comparison-patterns/gap-plot.png" alt="" loading="lazy"></a><h3>逐期目标偏差</h3><p><strong>哪些期间低于各期自己的目标？</strong></p><p>各期同口径实际与目标。统一零线与差值单位，缺报留空。</p><p>只移动当前期焦点，保留整段偏差。</p><a href="examples/comparison-patterns/index.html#target-gap">打开交互样例 <span aria-hidden="true">↗</span></a></article>
+<article data-aliases=""><a class="case-image" href="examples/comparison-patterns/index.html#status-strip" aria-label="打开达标条码"><img src="examples/comparison-patterns/strip-plot.png" alt="" loading="lazy"></a><h3>达标条码</h3><p><strong>未达标是偶发，还是连续出现？</strong></p><p>日期、观测和阈值。用位置与符号区分达标、未达标、缺报，持续长度按实际日期。</p><p>切换对象时保留日期与三类状态的位置。</p><a href="examples/comparison-patterns/index.html#status-strip">打开交互样例 <span aria-hidden="true">↗</span></a></article>
+<article data-aliases=""><h3>看清小额差异</h3><p><strong>两年都显示同一个数，原表差多少？</strong></p><p>相同统计口径和货币、显示单位换算及舍入规则。</p><p>在写明范围的局部刻度上直接读两期原值和差额。</p><a href="examples/comparison-patterns/cd-revenue.html">打开交互样例 <span aria-hidden="true">↗</span></a></article>
+<article data-aliases=""><h3>跨视角追踪</h3><p><strong>换一把尺，刚才的产品去了哪里？</strong></p><p>每项有稳定身份、两项坐标和可加的规模。</p><p>固定一个产品，沿同一标记切换散点、排名与份额。</p><a href="examples/axis-transition/index.html">打开交互样例 <span aria-hidden="true">↗</span></a></article>
+<article data-aliases=""><h3>跨期换位</h3><p><strong>哪一季、哪一项超过了原先的领先者？</strong></p><p>各期的对象及名次或原始量，缺报保留缺口。</p><p>停在换位发生的两期，用键盘逐期核对。</p><a href="examples/editorial-series/rank-timeline.html">打开交互样例 <span aria-hidden="true">↗</span></a></article>
+<article data-aliases=""><h3>区间追读</h3><p><strong>换个时段后，起止值和差额是多少？</strong></p><p>真实观测位置、单位、允许的缺失。</p><p>拖选或用键盘选择任意两个有效端点。</p><a href="examples/time-window/g17.html">打开交互样例 <span aria-hidden="true">↗</span></a></article>
+<article data-aliases=""><h3>服务依赖</h3><p><strong>一个服务与谁直接相连？</strong></p><p>每条箭头按已知转发关系绘制。</p><p>查直接上游、下游，拖动或用键盘微调，再恢复全图。</p><a href="examples/distribution-and-network/dependencies.html">打开交互样例 <span aria-hidden="true">↗</span></a></article>
+<article data-aliases=""><h3>缺报与双变量</h3><p><strong>等待和负荷何时分离？</strong></p><p>周、负荷、等待、阈值。每周两项齐全才连轨迹，时序图各留各的缺口。</p><p>按周定位同一对点，观察缺失边界。</p><a href="examples/decision-atlas/index.html#capacity">打开交互样例 <span aria-hidden="true">↗</span></a></article>
+<article data-aliases=""><h3>状态阶梯与观测</h3><p><strong>哪些观测超过当时的上限？</strong></p><p>状态起止区间、状态值、带时间戳的观测。未知状态单独留白。</p><p>先显有效区间，再落观测点。</p><a href="examples/variants/index.html#chart-1">打开交互样例 <span aria-hidden="true">↗</span></a></article>
+<article data-aliases=""><h3>批次与分母变化</h3><p><strong>留存变了，还是比较的批次变了？</strong></p><p>入组日期、批次人数和各月回访数。先圈定两端均成熟并上报的共同批次。</p><p>月龄与日历月换位时保留批次身份，新口径显示相应分母。</p><a href="examples/decision-atlas/index.html#cohort">打开交互样例 <span aria-hidden="true">↗</span></a></article>
+<article data-aliases=""><h3>完整路径与终态</h3><p><strong>从当前环节到哪一个终态？</strong></p><p>完整路径计数或贯穿阶段的对象 ID；只有阶段量时画阶段条。</p><p>先保留对象和节点，再点亮它确实走过的边。</p><a href="examples/decision-atlas/index.html#route">打开交互样例 <span aria-hidden="true">↗</span></a></article>
+<article data-aliases=""><h3>同箱分布与累计</h3><p><strong>样本量不同时怎样比较分布？</strong></p><p>观测值、组别和共同分箱。区分频数、组内比率与累计比例。</p><p>切换统计量时保留横轴，明确切换后的度量。</p><a href="examples/variants/index.html#chart-3">打开交互样例 <span aria-hidden="true">↗</span></a></article>
+<article data-aliases=""><h3>流程图与实绩</h3><p><strong>谁决定下一步，实际卡在哪？</strong></p><p>规则、责任、真实事件与对象 ID。规则图与实测结果标明各自含义。</p><p>先交代规则和责任，再逐段追踪实际事件。</p><a href="examples/workflow/index.html">打开交互样例 <span aria-hidden="true">↗</span></a></article>
+<article data-aliases=""><h3>蜂群点图</h3><p><strong>各组的原始观测在哪些区间重叠？</strong></p><p>一条记录一个点。横向避让保留真实纵坐标。</p><p>点选或键盘查记录名、分组与原值。</p><a href="examples/distribution-and-network/swarm.html#flipper-length">打开交互样例 <span aria-hidden="true">↗</span></a></article></div>
+    </section>
+    <section class="feature" id="map-catalog">
+      <h2>地图</h2>
+      <div class="cards"><article data-aliases="地图|行政区|分级设色|choropleth"><a class="case-image" href="examples/geospatial/index.html#coverage-rate" aria-label="打开站点巡检覆盖率"><img src="examples/geospatial/coverage-rate.png" alt="" loading="lazy"></a><h3>站点巡检覆盖率</h3><p><strong>哪个区域的覆盖较低？</strong></p><p>区域边界、稳定区域 ID、巡检站点数与应检站点数。分级阈值固定。</p><p>点选区域时保持边界和色阶，只强调对应区域与原值。</p><a href="examples/geospatial/index.html#coverage-rate">打开交互样例 <span aria-hidden="true">↗</span></a></article>
+<article data-aliases="地图|比例符号地图|点位|气泡地图"><a class="case-image" href="examples/geospatial/index.html#delivery-volume" aria-label="打开签收量比例符号"><img src="examples/geospatial/delivery-volume.png" alt="" loading="lazy"></a><h3>签收量比例符号</h3><p><strong>签收总量集中在什么位置？</strong></p><p>区域总量、经核对的坐标或明确标注的代表位置。圆面积与总量成正比。</p><p>选择国家时图表定位保持不变，完整显示零和缺报。</p><a href="examples/geospatial/index.html#delivery-volume">打开交互样例 <span aria-hidden="true">↗</span></a></article></div>
+    </section>
+  </main>
+  <footer><span>样例中的数据及口径随原图提供。</span><a href="references/chart-catalog.md">选图与制作说明</a><a href="references/presentation-and-report.md">报告与演示排版</a><a href="references/color-system.md">见数配色</a></footer>
+</div>
+<script id="visual-palette-data" type="application/json">[{"id":"burgundy","name":"勃艮第红 · 冰蓝","use":"勃艮第红与冰蓝灰给年度总结、消费和财务报告建立清晰主次。","paper":"#F5F7FA","surface":"#FFFFFF","ink":"#2B2029","muted":"#625860","grid":"#D9DDE5","accent":"#772B45","accent2":"#405F7E","accentMark":"#88344F","neutral":"#687482","positive":"#35604A","negative":"#A12D47","categorical":["#772B45","#405F7E","#82652D","#5F657F","#4E6B4C","#8C5C42","#7A5074","#606469"],"sequential":["#F3E5EC","#E5C5D2","#CB99AF","#AC6786","#772B45","#501A31"],"diverging":["#772B45","#AB6783","#DABACB","#F5F7FA","#C0D0E0","#7999B8","#405F7E"]},{"id":"saddle-orange","name":"爱马仕橙调 · 咖啡","use":"鲜橙与深咖啡色适合新品、商品和渠道。大图形用亮橙，数字和细线用深橙。","paper":"#F7F8FA","surface":"#FFFFFF","ink":"#2C251F","muted":"#655951","grid":"#DDDAD6","accent":"#AC430C","accent2":"#554036","accentMark":"#EE7428","neutral":"#81756C","positive":"#326449","negative":"#993548","categorical":["#AC430C","#554036","#356481","#526943","#76547E","#9A4357","#327079","#626770"],"sequential":["#FBE6D8","#F8C5A5","#F39457","#DB621D","#AC430C","#6C2E10"],"diverging":["#AC430C","#DB8858","#F2CBB1","#F7F8FA","#D6C9C0","#988476","#554036"]},{"id":"amber-ochre","name":"黄油黄 · 石墨","use":"浅黄和炭灰适合目标进度、预算和重点提醒。浅黄只填图，深赭负责文字和关键边界。","paper":"#F7F8F8","surface":"#FFFFFF","ink":"#262722","muted":"#5A5D51","grid":"#DADCD6","accent":"#835100","accent2":"#474A51","accentMark":"#EFD05C","neutral":"#73776D","positive":"#32644B","negative":"#982C43","categorical":["#835100","#474A51","#773E60","#577143","#355F7F","#9A4C37"],"sequential":["#FBF2CD","#F3DE90","#E4BE42","#BC8C24","#835100"],"diverging":["#982C43","#BA6979","#E3BEC6","#F4F2EC","#C8DAD2","#659483","#32644B"]},{"id":"grove","name":"森林绿 · 鼠尾草","use":"森林绿、鼠尾草色与绿调冷白适合门店、履约、长期运营和地理情报。","paper":"#F4F7F5","surface":"#FFFFFF","ink":"#22322B","muted":"#51645A","grid":"#D4DFD6","accent":"#265C47","accent2":"#566443","accentMark":"#367757","neutral":"#728575","positive":"#217249","negative":"#A44241","categorical":["#265C47","#566443","#566E91","#8B527B","#89682A","#914A37","#406F76","#6E6253"],"sequential":["#ECF4EC","#CFE1D0","#A6C4A9","#79A583","#4A8260","#265C47"],"diverging":["#A44241","#CF826E","#E8C5B6","#F4F7F5","#BFD8C5","#78AB90","#265C47"]},{"id":"cobalt","name":"钴蓝 · 银灰","use":"钴蓝、钢蓝和银灰适合产品数据、趋势转折与投屏精确比较。","paper":"#F3F6FC","surface":"#FFFFFF","ink":"#1E2C48","muted":"#4C5D78","grid":"#D8E0EE","accent":"#284DB4","accent2":"#4C607E","accentMark":"#3860D8","neutral":"#7485A1","positive":"#1D6C5D","negative":"#A63A4B","categorical":["#284DB4","#4C607E","#946724","#347C6E","#8E4C83","#AE5345","#637B3C","#776154"],"sequential":["#E7EDFD","#C7D4FA","#9CB2EF","#698BE0","#3860D8","#28469C"],"diverging":["#95601E","#C1904B","#E9CFA6","#F3F6FC","#C3D0F1","#7995DB","#284DB4"]},{"id":"iris","name":"烟紫 · 橄榄","use":"灰紫与橄榄绿适合客群画像、专题报告和作品集，用小面积颜色区分两个对象。","paper":"#F7F5FA","surface":"#FFFFFF","ink":"#342B40","muted":"#615769","grid":"#E0DAE6","accent":"#674381","accent2":"#52633B","accentMark":"#9068A5","neutral":"#817687","positive":"#3C684A","negative":"#A13956","categorical":["#674381","#52633B","#9E583E","#426985","#8C4C66","#367470","#896927","#666472"],"sequential":["#EFE9F5","#DFD2E8","#C4ACD3","#AA87BF","#9068A5","#674381"],"diverging":["#674381","#A380B4","#DBC7E3","#F7F5FA","#CCD8BC","#859C6C","#52633B"]},{"id":"midnight-cyan","name":"午夜青 · 暖金","use":"墨蓝深底、浅翡翠和暖金，给暗场演示留出明确的读数与参照。","paper":"#152129","surface":"#20303A","ink":"#EFF4EF","muted":"#BCC9C8","grid":"#3E5460","accent":"#7BD7C2","accent2":"#F2BB83","neutral":"#8BA4AC","positive":"#7BD7C2","negative":"#F4A69D","categorical":["#7BD7C2","#F2BB83","#B0A7E1","#7BB8E7","#F0A6B9","#A7C57F","#C3B59F","#88CAD5"],"sequential":["#203D44","#2F5D60","#3C7980","#4EA39A","#7BD7C2","#CBF3DC"],"diverging":["#C36C73","#BA9C87","#8D7570","#20303A","#397D79","#65B4A5","#A2E1CB"]},{"id":"wine-brief","name":"酒红经营简报","use":"管理层快扫目标差，浅冷灰、单重点、右栏大数","paper":"#EFF0F2","surface":"#F9FAFC","ink":"#332328","muted":"#675052","grid":"#DFCDC7","accent":"#882255","accent2":"#332288","positive":"#305443","negative":"#9A4332","neutral":"#826C70","categorical":["#882255","#332288","#556564","#A3593D","#6D536D","#79663A","#396857","#795246"],"sequential":["#F9E9E9","#EACBD7","#DDA9BC","#BC7396","#A24575","#882255"],"diverging":["#9A4332","#CD887A","#F7ECE4","#7EAA96","#305443"],"attribution":"重点色取样 Paul Tol Muted（酒红、靛蓝）；原色见 https://sronpersonalpages.nl/~pault/。角色与其余配色由见数设计。"},{"id":"harbor-finance","name":"港湾财务","use":"预算差额、现金流、成本与对账。底色冷白，参照用灰蓝，差额用独立正负色。","paper":"#F2F5F8","surface":"#FFFFFF","ink":"#243748","muted":"#4C6070","grid":"#D3DDE5","accent":"#254F71","accent2":"#866225","positive":"#33624F","negative":"#963E32","neutral":"#6A7C89","categorical":["#254F71","#866225","#33624F","#963E32","#665B87","#6B5A50","#376775","#7C4966"],"sequential":["#EAF1F7","#C8D8E5","#A2BED0","#7299B6","#487493","#254F71"],"diverging":["#963E32","#D39B87","#F2F5F8","#90AF9D","#33624F"]},{"id":"copper-retail","name":"陶铜零售","use":"门店、品类和渠道结构。浅冷灰配陶铜与橄榄，门店比较另保留形状和名称。","paper":"#EFF0F2","surface":"#F9FAFC","ink":"#3B2D27","muted":"#635448","grid":"#DED0BE","accent":"#963F2B","accent2":"#536236","positive":"#34624B","negative":"#992F48","neutral":"#88715F","categorical":["#963F2B","#536236","#73527D","#336579","#8A5C21","#974E66","#625344","#4B6960"],"sequential":["#FBEADB","#EFCCB4","#DEA788","#C47B57","#AD5638","#963F2B"],"diverging":["#992F48","#CE96A1","#EFF0F2","#96B69E","#34624B"]},{"id":"azure-growth","name":"晴蓝增长","use":"漏斗、留存和渠道分析。冷白加群青与浆果紫，成熟度和缺报独立标记。","paper":"#EFF4F8","surface":"#FFFFFF","ink":"#233448","muted":"#4E5E71","grid":"#D4E0E9","accent":"#28539B","accent2":"#963A71","positive":"#306650","negative":"#9F402C","neutral":"#718098","categorical":["#28539B","#963A71","#36715E","#9F402C","#765D30","#655697","#326F81","#6F5D52"],"sequential":["#EDF3FF","#CDDBF4","#A7BEE6","#7D9FD3","#547CB8","#28539B"],"diverging":["#9F402C","#DEA78D","#EFF4F8","#94B8A7","#306650"]},{"id":"moss-monitor","name":"苔绿运营监测","use":"屏幕监测和共享尺度小多图；打印切回浅底松绿","paper":"#202720","surface":"#272E24","ink":"#F2F2D9","muted":"#CCCDB5","grid":"#57614E","accent":"#D9F0A3","accent2":"#ADDD8E","positive":"#ADDD8E","negative":"#FFBB96","neutral":"#A4AC94","categorical":["#D9F0A3","#F9C582","#BBD5EA","#E7B5CD","#ADDD8E","#F4DFAE","#ABC1C4","#CCBCEC"],"sequential":["#485340","#626F53","#7E8A60","#A0AD72","#ADDD8E","#D9F0A3"],"diverging":["#FFBB96","#B78369","#4D5445","#8AA46E","#D9F0A3"],"print_theme":"grove","attribution":"绿调取样 ColorBrewer YlGn（© Cynthia Brewer、Mark Harrower、The Pennsylvania State University，https://colorbrewer2.org/）；角色与其他颜色由见数设计。"},{"id":"violet-editorial","name":"紫墨编辑复盘","use":"深读长文、可审阅的费用或贡献分解","paper":"#F9FAFC","surface":"#F9FAFC","ink":"#2C2635","muted":"#5D5364","grid":"#DED7DF","accent":"#542788","accent2":"#A45006","positive":"#46644D","negative":"#A45006","neutral":"#786380","categorical":["#542788","#A45006","#446965","#7A536C","#676C4D","#8A5B29","#4A5876","#685C59"],"sequential":["#F3EDF5","#E2D9EA","#CAC0DF","#B2ABD2","#7960A5","#542788"],"diverging":["#A45006","#FDB863","#F9FAFC","#B2ABD2","#542788"],"attribution":"紫、灰紫和橙色取样 ColorBrewer PuOr（© Cynthia Brewer、Mark Harrower、The Pennsylvania State University，https://colorbrewer2.org/）；角色与其他颜色由见数设计。"},{"id":"ink-research","name":"墨青","use":"论文图、区间估计和方法核查。白底、墨青和褐橙，保留灰度分辨。","paper":"#FAFAF7","surface":"#FFFFFF","ink":"#263135","muted":"#536066","grid":"#D5DDDE","accent":"#185967","accent2":"#925016","positive":"#33644D","negative":"#9E4551","neutral":"#68787C","categorical":["#185967","#925016","#6B527E","#38704F","#9E4551","#525E86","#5D6664","#796347"],"sequential":["#ECF3F2","#CEDFDB","#AACAC5","#81B0AC","#548987","#185967"],"diverging":["#9E4551","#D4A2A8","#FAFAF7","#96B8AB","#33644D"]},{"id":"amber-night","name":"夜色金","use":"暗场专题与现场大屏；焦墨底、琥珀焦点、铜橘次证据。用于明确的起始、终点或关键变化。","paper":"#1D1D19","surface":"#25251F","ink":"#F3E9D5","muted":"#C4B8A2","grid":"#4F4C40","accent":"#F6C56E","accent2":"#E79A70","neutral":"#A79C84","positive":"#AFC494","negative":"#EEA293","categorical":["#F6C56E","#E79A70","#606B60","#9B947C","#9A775D","#757F83","#484A41","#B1AA99"],"sequential":["#302E24","#53462C","#7F6234","#B48A4D","#F6C56E","#FFE2A7"],"diverging":["#E79780","#AB6E5A","#6C4E40","#302E24","#514F36","#A47F48","#F6C56E"]},{"id":"lacquer-red","name":"朱漆红","use":"消费品、零售与中文经营年报；冷灰底，朱漆红聚焦，胡桃褐支撑对照。","paper":"#EFF0F2","surface":"#F7F8FA","ink":"#2F2322","muted":"#66564E","grid":"#D3C4B8","accent":"#8D263B","accent2":"#85512F","neutral":"#796B62","positive":"#3C6454","negative":"#7D4637","categorical":["#8D263B","#85512F","#636D60","#A39B8D","#B56861","#8B766C","#C7B9AA","#535D6D"],"sequential":["#F6E8E1","#E8C6C1","#CC938F","#AE615F","#8D263B","#5F1828"],"diverging":["#7D4637","#AC7661","#D8B1A0","#EFF0F2","#BBC7B9","#799282","#3C6454"]},{"id":"glacier-blue","name":"冰川蓝","use":"产品、科技与试点对照；冷瓷白底、矿物蓝焦点、低饱和苔色第二证据。","paper":"#EDF3F5","surface":"#F6FAFB","ink":"#202D35","muted":"#475E69","grid":"#C2D0D6","accent":"#275B83","accent2":"#4F633B","neutral":"#647985","positive":"#426548","negative":"#855342","categorical":["#275B83","#4F633B","#5A7584","#91A6AB","#8D7773","#788E98","#B0BCC3","#6A6282"],"sequential":["#E7EFF3","#C7DCE7","#A2C2D4","#6794B3","#275B83","#173C59"],"diverging":["#855342","#B9826D","#DDBCB0","#EDF3F5","#AEC8D9","#7297B3","#275B83"]},{"id":"print-red","name":"胶印红","use":"看净变动与动作优先级。冷灰纸面、深炭正文、浆果红决策焦点。","paper":"#EBECEE","surface":"#F9FAFC","ink":"#27201F","muted":"#62514B","grid":"#CFC0B4","accent":"#A02248","accent2":"#624F63","neutral":"#766A65","positive":"#36624D","negative":"#A02248","categorical":["#A02248","#62566A","#9B512F","#375C50","#7D493A","#725875","#415469","#685629"],"sequential":["#F8EEE9","#E7BEC8","#D7879C","#BF4E72","#A02248","#661631"],"diverging":["#9A2E44","#C85B72","#EAA3A8","#EBECEE","#ADD0B9","#608971","#365B4A"]},{"id":"shop-blue","name":"工装蓝","use":"指标核对、计划与实绩的并读。高明度冷白、深蓝数字和带条件的橙色偏差。","paper":"#ECF0F6","surface":"#F9FBFE","ink":"#152743","muted":"#4D5E73","grid":"#B8C5D8","accent":"#1946A4","accent2":"#965025","neutral":"#657895","positive":"#27604F","negative":"#97432F","categorical":["#1946A4","#965025","#376E70","#684979","#6E6542","#8D405B","#415C78","#5D6C37"],"sequential":["#E6EDF9","#BCD1F0","#8FB1E4","#5183CB","#1946A4","#102961"],"diverging":["#96472B","#BB734C","#E3AF93","#ECF0F6","#9FBCE5","#5A86C5","#1946A4"]},{"id":"tidal","name":"墨海 · 珊瑚","use":"编辑式经营分析与对比叙事","paper":"#F4F5F7","surface":"#FFFFFF","ink":"#162F40","muted":"#596974","grid":"#D8DFDF","accent":"#176B87","accent2":"#C65338","positive":"#087F73","negative":"#B83D45","neutral":"#87969E","categorical":["#176B87","#C65338","#67823D","#7D62A3","#B47C16","#A74978","#3B8880","#686173"],"sequential":["#EAF3F3","#C4DEDF","#93BFC6","#609DAB","#337A90","#15536E"],"diverging":["#A6334E","#D5788D","#EFC1CB","#ECEBE7","#B6DADB","#5FA7AD","#176B78"]},{"id":"nocturne","name":"夜航 · 流光","use":"屏幕探索与演示；打印切换浅色主题","paper":"#101C2C","surface":"#16263A","ink":"#F0F5F9","muted":"#ACBBCB","grid":"#35495F","accent":"#ACDE6B","accent2":"#77C6F0","positive":"#63D5B1","negative":"#FF9589","neutral":"#879AAE","categorical":["#ACDE6B","#77C6F0","#F5AD79","#C3A2EA","#64D4C0","#F28BB2","#E9D178","#BBC8D5"],"sequential":["#263E4D","#365F64","#4A8280","#63A79A","#82C9A9","#B1E5BC"],"diverging":["#F49A99","#B8798B","#735A74","#354153","#406F7D","#58ABB0","#83DDD3"]},{"id":"graphite","name":"石墨 · 印刷","use":"黑白打印与无彩色检查；必须加线型/纹理/直接标签","paper":"#F8F9FB","surface":"#FFFFFF","ink":"#252727","muted":"#626565","grid":"#D6D8D5","accent":"#353A3C","accent2":"#7A8082","positive":"#404A48","negative":"#6E625E","neutral":"#929695","categorical":["#353A3C","#6D7476","#7D8687","#545859","#858D88","#6E7B73","#484D4C","#7C8076"],"sequential":["#ECEEEB","#D2D6D2","#B4BAB6","#909994","#68736D","#3D4A42"],"diverging":["#414141","#7C7C7C","#BABABA","#F2F2F2","#B4BDBA","#75867F","#33483F"]},{"id":"ruby","name":"石榴红 · Ruby","use":"强调重点与差额的原创石榴红；冷灰底色，青瓷作第二比较色","paper":"#F7F8FA","surface":"#FFFFFF","ink":"#30262D","muted":"#6E6067","grid":"#E4D9DC","accent":"#A51D36","accent2":"#287C82","positive":"#167763","negative":"#AF4A25","neutral":"#9A8C92","categorical":["#A51D36","#287C82","#A77B27","#79618F","#42759A","#B45D71","#58764C","#76656B"],"sequential":["#FBEDEF","#F3CDD4","#E7A4B0","#D57286","#B94660","#8E1D38"],"diverging":["#2F6B83","#77A5B8","#CADFE5","#F2EEEB","#F0C6CF","#D67B90","#A51D36"]},{"id":"carto-antique","name":"CARTO · Antique","use":"柔和分类色与中性冷底；颜色改编自 CARTOColors，见引用与许可","paper":"#F4F5F7","surface":"#FFFFFF","ink":"#292630","muted":"#625B60","grid":"#DFD9D7","accent":"#855C75","accent2":"#526A83","positive":"#316A55","negative":"#9F463D","neutral":"#87827E","categorical":["#855C75","#D9AF6B","#AF6458","#736F4C","#526A83","#625377","#68855C","#7C7C7C"],"sequential":["#FBE6C5","#F5BA98","#EE8A82","#DC7176","#C8586C","#9C3F5D","#70284A"],"diverging":["#A16928","#BD925A","#D6BD8D","#EDEAC2","#B5C8B8","#79A7AC","#2887A1"],"attribution":"CARTOColors Antique 7+other, BurgYl 7, Earth 7, © CARTO. Source: https://github.com/CartoDB/CartoColor. License: https://creativecommons.org/licenses/by/4.0/. Combined with independent role colors."},{"id":"carbon-light","name":"IBM Carbon · Light","use":"清晰的冷中性色与分类色；分类色及蓝阶来自 IBM Carbon，见来源说明","paper":"#F5F7FA","surface":"#FFFFFF","ink":"#202632","muted":"#505C6E","grid":"#D6DCE5","accent":"#002D9C","accent2":"#9F1853","positive":"#176B42","negative":"#A53F38","neutral":"#798493","categorical":["#6929C4","#1192E8","#005D5D","#9F1853","#FA4D56","#570408","#198038","#002D9C"],"sequential":["#EDF5FF","#D0E2FF","#A6C8FF","#78A9FF","#4589FF","#0F62FE","#0043CE","#002D9C"],"diverging":["#A16928","#BD925A","#D6BD8D","#EDEAC2","#B5C8B8","#79A7AC","#2887A1"],"attribution":"IBM Carbon chart colors: https://v10.carbondesignsystem.com/data-visualization/color-palettes/. Earth diverging © CARTO, https://github.com/CartoDB/CartoColor, https://creativecommons.org/licenses/by/4.0/. Combined with independent role colors."}]</script>
+<script id="visual-period-data" type="application/json">{"id":"current","label":"11 月 9–15 日","dates":["11.9","11.10","11.11","11.12","11.13","11.14","11.15"],"dailyPeak":[386,405,397,409,414,418,428],"dailyRevenue":[21800,22800,23200,24400,27600,31400,35200],"availability":{"online":9680,"planned":10000},"energy":{"offPeak":20150,"total":47300},"limit":420,"offPeakGoal":48,"snapshot":"11 月 15 日 19:15","sites":[{"id":"north","name":"北园","actual":128,"allocation":120},{"id":"east","name":"东园","actual":103,"allocation":105},{"id":"expo","name":"会展站","actual":80,"allocation":75},{"id":"south","name":"南园","actual":69,"allocation":70},{"id":"west","name":"西园","actual":48,"allocation":50}]}</script>
+<script>(function(root){
+"use strict";
+const styles={scan:"速读",story:"叙事",check:"核查"};
+const readingStyles={result:"scan",process:"story",lookup:"check"};
+const colorRoles=["paper","surface","ink","muted","grid","accent","accent2","neutral","positive","negative"];
+const fmt=new Intl.NumberFormat("zh-CN",{maximumFractionDigits:1});
+const n=value=>fmt.format(value);
+const sign=value=>(value>0?"+":"")+n(value);
+const safe=value=>String(value).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[c]);
+const sum=items=>items.reduce((a,b)=>a+b,0);
+const reduced=matchMedia("(prefers-reduced-motion: reduce)");
+const running=new Map();
+
+function defaults(palettes, task="process"){
+  const params=new URLSearchParams(location.search);
+  const allowed=palettes.find(theme=>theme.id===params.get("theme"));
+  const requested=params.get("style");
+  return {
+    theme:allowed?.id??palettes[0].id,
+    task,
+    styleOverride:Object.hasOwn(styles,requested)?requested:null,
+    get autoStyle(){return Object.hasOwn(readingStyles,this.task)?readingStyles[this.task]:"story"},
+    get style(){return this.styleOverride??this.autoStyle}
+  };
+}
+function apply(palettes,state,element=document.documentElement){
+  const theme=palettes.find(item=>item.id===state.theme)??palettes[0];
+  element.dataset.theme=theme.id;
+  element.dataset.style=Object.hasOwn(styles,state.style)?state.style:"story";
+  for(const role of colorRoles)element.style.setProperty("--"+role,theme[role]);
+  element.style.setProperty("--accent-mark",theme.accentMark??theme.accent);
+  element.style.setProperty("--accent-mark-outline",theme.accentMark?theme.accent:"none");
+}
+function link(href,state){
+  const target=new URL(href,location.href);
+  target.searchParams.set("theme",state.theme);
+  if(state.styleOverride)target.searchParams.set("style",state.styleOverride);
+  else target.searchParams.delete("style");
+  return target.href;
+}
+function frame(w,h,title,axis,marks,anchors=""){
+  return `<svg class="jee-chart" viewBox="0 0 ${w} ${h}" role="img" aria-label="${safe(title)}">${axis}${marks}${anchors}</svg>`;
+}
+function line(x1,y1,x2,y2,kind="vg-axis"){
+  return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="${kind}"/>`;
+}
+function text(x,y,label,align="start",kind=""){
+  return `<text x="${x}" y="${y}" text-anchor="${align}" class="${kind}">${safe(label)}</text>`;
+}
+function rect(x,y,w,h,kind){
+  return `<rect x="${x}" y="${y}" width="${Math.max(0,w)}" height="${Math.max(0,h)}" class="${kind}"/>`;
+}
+function dot(x,y,r,kind="vg-highlight"){
+  return `<circle cx="${x}" cy="${y}" r="${r}" class="${kind}"/>`;
+}
+function mark(motion,markup){
+  return `<g data-visual-motion="${motion}">${markup}</g>`;
+}
+function evidenceBeats(count,{stops=[],segmentMs=150,holdMs=380}={}){
+  const holdAfter=new Set(stops);
+  let at=70;
+  return Array.from({length:count},(_,i)=>{
+    const start=at;
+    if(i>0)at+=segmentMs;
+    const reached=at;
+    if(holdAfter.has(i))at+=holdMs;
+    return {start,reached};
+  });
+}
+function arrived(at,markup){
+  return `<g data-visual-motion="arrival" data-visual-start="${at}">${markup}</g>`;
+}
+function trend(period,style,compact){
+  const values=period.dailyPeak,cap=period.limit,peak=Math.max(...values),which=values.indexOf(peak);
+  const w=760,h=compact?254:300,l=52,right=641,top=32,b=h-47;
+  const x=i=>72+(right-72)*i/(values.length-1);
+  const lo=style==="scan"?0:Math.floor((Math.min(...values,cap)-10)/10)*10;
+  const hi=Math.ceil((Math.max(peak,cap)+12)/10)*10;
+  const y=v=>b-(v-lo)/(hi-lo)*(b-top);
+  const guide=y(cap);
+  let axis=style==="story"?rect(l,top,right+32-l,guide-top,"vg-zone"):"";
+  axis+=text(l,18,"日峰值 / kW","start","vg-muted")+line(l,b,right+32,b)+
+    text(l-8,b+4,lo,"end","vg-muted")+line(l,guide,right+32,guide,"vg-base")+
+    text(right+42,guide+5,"上限 "+cap,"start","vg-muted");
+  period.dates.forEach((date,i)=>{axis+=text(x(i),h-16,date,"middle","vg-muted")});
+  let marks="",anchors="";
+  if(style==="scan"){
+    marks=values.map((v,i)=>mark("appear",rect(x(i)-19,y(v),38,b-y(v),i===which?"vg-highlight":"vg-quiet"))).join("");
+  }else if(style==="story"){
+    const crossing=values.findIndex(value=>value>cap);
+    const before=crossing>0?crossing-1:-1;
+    const beats=evidenceBeats(values.length,{stops:[before]});
+    marks=values.map((value,i)=>{
+      const beat=beats[i];
+      const segment=i===0?"":`<path class="vg-trace" data-visual-motion="trace" data-visual-start="${beat.start}"
+        data-visual-duration="${beat.reached-beat.start}" pathLength="1" d="M${x(i-1)},${y(values[i-1])} L${x(i)},${y(value)}"/>`;
+      let label=i===which?`<g data-visual-anchor="peak">${dot(x(i),y(value),4.5)}${text(x(i)-9,y(value)-9,value,"end","vg-key")}</g>`:
+        dot(x(i),y(value),3.1,"vg-dot");
+      if(i===before&&i!==which)label+=text(x(i)-6,y(value)+20,n(value),"end","vg-muted");
+      return segment+arrived(beat.reached,label);
+    }).join("");
+  }else{
+    marks=values.map((v,i)=>line(x(i),b,x(i),y(v),"vg-soft-line")+
+      (i===which?"":mark("appear",dot(x(i),y(v),4.1,"vg-refer")+text(x(i),y(v)-12,v,"middle","vg-mono")))).join("");
+  }
+  if(style!=="story")anchors=`<g data-visual-anchor="peak">${dot(x(which),y(peak),4.5)}${text(x(which)-9,y(peak)-9,peak,"end","vg-key")}</g>`;
+  return frame(w,h,"各日峰值 "+values.join("、")+" 千瓦，上限 "+cap+" 千瓦",axis,marks,anchors);
+}
+function sites(period,style,compact){
+  const list=period.sites.map(site=>({...site,delta:site.actual-site.allocation})).sort((a,b)=>b.delta-a.delta);
+  const w=compact?620:760,h=compact?246:300,top=compact?46:57,s=compact?34:42;
+  const sx=value=>value*w/760;
+  const maximum=Math.max(1,...list.map(site=>Math.abs(site.delta))),zero=sx(377),scale=sx(190)/(maximum+1);
+  const ceiling=Math.ceil(Math.max(...list.flatMap(site=>[site.actual,site.allocation]))/20)*20;
+  const x=value=>sx(152+value/ceiling*336);
+  let axis=list.map((site,i)=>`<rect x="0" y="${top+i*s-s/2}" width="${sx(730)}" height="${s}" class="vg-focus" data-site-highlight="${safe(site.id)}"/>`).join("");
+  axis+=text(7,18,"场站","start","vg-muted")+text(sx(719),18,"差额 / kW","end","vg-muted");
+  if(style==="check"){
+    axis+=text(sx(156),18,"配额与实际 / kW","start","vg-muted")+text(sx(570),18,"实际 / 配额","middle","vg-muted");
+  }else{
+    axis+=line(zero,30,zero,h-18,"vg-base")+text(zero,18,"0","middle","vg-muted");
+  }
+  let marks="";
+  list.forEach((site,i)=>{
+    const y=top+i*s;
+    const color=site.delta>0?"vg-key":"vg-muted";
+    axis+=text(7,y+4,site.name)+text(sx(719),y+4,sign(site.delta),"end",color)+line(7,y+s/2,sx(723),y+s/2);
+    const end=zero+site.delta*scale;
+    if(style==="scan"){
+      if(site.delta!==0)axis+=rect(Math.min(zero,end),y-9,Math.abs(end-zero),18,"vg-outline");
+      marks+=site.delta===0?dot(zero,y,4,"vg-refer"):mark(site.delta>0?"right":"left",
+        rect(Math.min(zero,end),y-9,Math.abs(end-zero),18,site.delta>0?"vg-highlight":"vg-quiet"));
+    }else if(style==="story"){
+      axis+=dot(end,y,3.1,"vg-refer");
+      marks+=mark(site.delta>0?"right":"left",line(zero,y,end,y,"vg-soft-line")+
+        dot(end,y,5.3,site.delta>0?"vg-highlight":"vg-refer"));
+    }else{
+      axis+=text(sx(570),y+4,site.actual+" / "+site.allocation,"middle","vg-mono");
+      marks+=line(x(0),y,x(ceiling),y)+line(x(site.allocation),y-8,x(site.allocation),y+8,"vg-base")+
+        mark("appear",dot(x(site.actual),y,5,"vg-highlight"));
+    }
+  });
+  return frame(w,h,list.map(site=>site.name+" "+site.actual+" 比 "+site.allocation+" 千瓦").join("；"),axis,marks);
+}
+function targets(period,style,compact){
+  const avail=period.availability.online/period.availability.planned*100;
+  const off=period.energy.offPeak/period.energy.total*100,goal=period.offPeakGoal;
+  const w=760,h=compact?193:230,x=v=>188+v*4.8,a=57,b=h-70;
+  let axis=text(7,a+4,"设备可用率")+text(7,b+4,"非峰充电量占比")+
+    text(x(0),h-18,"0%","middle","vg-muted")+text(x(100),h-18,"100%","middle","vg-muted");
+  const track=(y)=>style==="scan"?rect(x(0),y-7,480,14,"vg-quiet"):line(x(0),y,x(100),y);
+  axis+=track(a)+track(b)+line(x(goal),b-18,x(goal),b+13,"vg-base")+
+    text(x(goal),b-21,"目标 "+n(goal)+"%","middle","vg-muted");
+  let marks="";
+  for(const [y,value] of [[a,avail],[b,off]]){
+    marks+=style==="scan"?mark("right",rect(x(0),y-7,x(value)-x(0),14,"vg-highlight")):
+      style==="story"?mark("right",line(x(0),y,x(value),y,"vg-trace")+dot(x(value),y,5)):
+        mark("appear",dot(x(value),y,5,"vg-dot"));
+  }
+  const anchors=text(x(100)+15,a+4,n(avail)+"%","start","vg-key")+
+    text(x(100)+15,b+4,n(off)+"%","start","vg-key");
+  return frame(w,h,"设备可用率 "+n(avail)+"%，非峰充电量 "+n(off)+"%，目标 "+n(goal)+"%",axis,marks,anchors);
+}
+function capacity(period,style){
+  const actual=sum(period.sites.map(site=>site.actual)),cap=period.limit;
+  const w=730,h=style==="story"?222:210,start=98,end=635,a=58,b=137;
+  const x=value=>start+value/Math.max(actual,cap)*(end-start);
+  const limit=x(cap),point=x(actual);
+  let axis=text(start,16,"五站合计功率 / kW","start","vg-muted")+line(limit,27,limit,165,"vg-base")+
+    text(0,a+5,"总上限")+text(0,b+5,"峰时实测")+text(w-2,a+8,n(cap),"end","vg-total vg-mono")+
+    text(w-2,b+8,n(actual),"end","vg-total vg-key")+text(start,182,"0","middle","vg-muted");
+  let marks="";
+  if(style==="story"){
+    axis+=rect(start,a-17,limit-start,34,"vg-outline")+rect(start,b-23,point-start,46,"vg-outline");
+    const step=Math.max(10,Math.ceil(cap/500)*10);
+    for(let tick=step;tick<cap;tick+=step)axis+=line(x(tick),a-17,x(tick),a+17,tick%(5*step)===0?"vg-soft-line":"vg-axis");
+    axis+=text(start,a+36,"上限刻线每格 "+step+" kW","start","vg-muted");
+    let offset=0;
+    period.sites.forEach((site,index)=>{
+      const left=x(offset);
+      offset+=site.actual;
+      const right=x(offset);
+      marks+=mark("appear",rect(left,b-23,right-left,46,index%2===0?"vg-quiet":"vg-zone"));
+      const center=(left+right)/2;
+      axis+=`<g data-visual-site="${safe(site.id)}">${text(center,182,site.name,"middle","vg-muted")}${text(center,204,n(site.actual),"middle","vg-mono")}</g>`;
+      if(index<period.sites.length-1)axis+=line(right,b+21,right,162,"vg-axis");
+    });
+  }else if(style==="scan"){
+    axis+=rect(start,a-13,limit-start,26,"vg-quiet")+rect(start,b-20,point-start,40,"vg-outline");
+    marks=mark("appear",rect(start,b-20,point-start,40,"vg-quiet"));
+  }else{
+    axis+=line(start,a,end,a)+line(start,b,end,b)+dot(limit,a,5,"vg-refer")+dot(point,b,6);
+    marks=mark("appear",line(start,b,point,b,"vg-soft-line"));
+  }
+  const excess=actual>cap?text(limit-9,100,"合计超出","end","vg-key")+
+    mark("appear",rect(limit,93,point-limit,7,"vg-highlight")):"";
+  const details=style==="story"?"。"+period.sites.map(site=>site.name+" "+n(site.actual)+" 千瓦").join("，"):"";
+  return frame(w,h,"同一时点五站合计实测 "+actual+" 千瓦，总上限 "+cap+" 千瓦"+details,axis,marks+excess,
+    line(point,91,point,b+25,"vg-base"));
+}
+const pictures={trend,sites,targets,capacity};
+function picture(kind,period,style,{compact=false}={}){
+  if(!Object.hasOwn(pictures,kind))throw new Error("Unknown picture: "+kind);
+  return pictures[kind](period,Object.hasOwn(styles,style)?style:"story",compact);
+}
+function settle(scope=document){
+  for(const [element,effect] of running){
+    if(scope.contains(element)||!element.isConnected){effect.cancel();running.delete(element)}
+  }
+}
+function play(scope){
+  settle(scope);
+  if(reduced.matches||!Element.prototype.animate)return;
+  const frames={
+    trace:[{strokeDasharray:"1 1",strokeDashoffset:1},{strokeDasharray:"1 1",strokeDashoffset:0}],
+    right:[{clipPath:"inset(0 100% 0 0)"},{clipPath:"inset(0)"}],
+    left:[{clipPath:"inset(0 0 0 100%)"},{clipPath:"inset(0)"}],
+    appear:[{opacity:.08},{opacity:1}],
+    arrival:[{opacity:0},{opacity:1}],
+  };
+  const nodes=[...scope.querySelectorAll("[data-visual-motion]")];
+  nodes.forEach((element,i)=>{
+    const mode=element.dataset.visualMotion;
+    const effect=element.animate(frames[mode],{
+      duration:Number(element.dataset.visualDuration??(mode==="arrival"?160:mode==="trace"?960:mode==="appear"?350:520)),
+      delay:Number(element.dataset.visualStart??(mode==="trace"?70:Math.min(8,i)*(mode==="appear"?58:43))),fill:"backwards",
+      easing:mode==="trace"&&element.hasAttribute("data-visual-start")?"linear":"cubic-bezier(.22,.63,.24,1)"
+    });
+    running.set(element,effect);
+    effect.addEventListener("finish",()=>{if(running.get(element)===effect)running.delete(element)},{once:true});
+  });
+}
+reduced.addEventListener("change",event=>{if(event.matches)settle()});
+addEventListener("beforeprint",()=>settle());
+root.JeeVisual={styles,defaults,apply,link,picture,play,settle,evidenceBeats};
+})(globalThis);
+</script>
+<script>
+  "use strict";
+  const preview = document.getElementById("live-preview");
+  const graphic = document.getElementById("live-graphic");
+  const formats = document.getElementById("formats");
+  const palettes = JSON.parse(document.getElementById("visual-palette-data").textContent);
+  const period = JSON.parse(document.getElementById("visual-period-data").textContent);
+  const visual = window.JeeVisual;
+  const taskByTopic = {trend:"process", sites:"lookup", targets:"result"};
+  const requestedTopic = new URLSearchParams(location.search).get("topic");
+  let topic = Object.hasOwn(taskByTopic, requestedTopic) ? requestedTopic : "trend";
+  const state = visual.defaults(palettes, taskByTopic[topic]);
+  const styleGroup = document.getElementById("styles");
+  const autoStyle = document.getElementById("auto-style");
+  const themeGroup = document.getElementById("themes");
+  const otherThemes = document.getElementById("other-themes");
+  const visiblePalettes = 7;
+  const topicGroup = document.getElementById("topics");
+  const reportLinks = [...formats.querySelectorAll("[data-report]")].map(link => [link, link.getAttribute("href")]);
+  const locale = new Intl.NumberFormat("zh-CN", {maximumFractionDigits: 1});
+  const signed = value => (value >= 0 ? "+" : "−") + locale.format(Math.abs(value));
+  const maxPeak = Math.max(...period.dailyPeak);
+  const peakGap = maxPeak - period.limit;
+  const leadingSite = [...period.sites].sort((a,b) => (b.actual-b.allocation)-(a.actual-a.allocation))[0];
+  const siteGap = leadingSite.actual - leadingSite.allocation;
+  const offPeak = 100 * period.energy.offPeak / period.energy.total;
+  const goalGap = period.offPeakGoal - offPeak;
+  const readings = {
+    trend: ["周峰值" + (peakGap > 0 ? "高于" : peakGap < 0 ? "低于" : "达到") + "总上限", locale.format(maxPeak), "kW",
+      "总上限 " + locale.format(period.limit) + " kW" + (peakGap ? "，差值 " + signed(peakGap) + " kW。" : "。")],
+    sites: [leadingSite.name + (siteGap > 0 ? "超配额最多" : "最接近配额"), siteGap ? signed(siteGap) : "0", "kW",
+      period.snapshot + " 实际 " + leadingSite.actual + " kW，配额 " + leadingSite.allocation + " kW。"],
+    targets: ["非峰充电占比" + (goalGap > 0 ? "低于" : goalGap < 0 ? "高于" : "达到") + "目标", locale.format(offPeak), "%",
+      "目标 " + locale.format(period.offPeakGoal) + "%，相差 " + locale.format(Math.abs(goalGap)) + " 个百分点。"]
+  };
+  let played = false;
+  const observer = "IntersectionObserver" in window ? new IntersectionObserver(([entry]) => {
+    if (entry.intersectionRatio >= .42 && !played) playPreview();
+  }, {threshold: .42}) : null;
+
+  function playPreview() {
+    played = true;
+    observer?.disconnect();
+    visual.play(graphic);
+  }
+
+  function syncReadingControls() {
+    styleGroup.querySelectorAll("button").forEach(button => button.setAttribute("aria-pressed", button.dataset.styleOption === state.style));
+    autoStyle.hidden = state.styleOverride === null;
+    reportLinks.forEach(([link, href]) => link.setAttribute("href", visual.link(href, state)));
+  }
+  function setPreview(animate = true) {
+    visual.settle(graphic);
+    visual.apply(palettes, state);
+    const theme = palettes.find(item => item.id === state.theme);
+    const [title, value, unit, note] = readings[topic];
+    document.getElementById("preview-title").textContent = title;
+    document.getElementById("preview-reading").textContent = value;
+    document.getElementById("preview-unit").textContent = unit;
+    document.getElementById("preview-note").textContent = note;
+    document.getElementById("theme-name").textContent = theme.name.split("·")[0].trim();
+    graphic.innerHTML = visual.picture(topic, period, state.style, {compact:true});
+    syncReadingControls();
+    themeGroup.querySelectorAll("button").forEach(button => button.setAttribute("aria-pressed", button.dataset.themeOption === state.theme));
+    document.querySelectorAll("[data-palette-card]").forEach(button => button.setAttribute("aria-pressed", button.dataset.paletteCard === state.theme));
+    otherThemes.value = palettes.indexOf(theme) >= visiblePalettes ? state.theme : "";
+    topicGroup.querySelectorAll("button").forEach(button => button.setAttribute("aria-pressed", button.dataset.topic === topic));
+    if (animate && !preview.hidden) playPreview();
+  }
+  function rememberPreview() {
+    const url = new URL(visual.link(location.href, state));
+    if (topic === "trend") url.searchParams.delete("topic");
+    else url.searchParams.set("topic", topic);
+    history.replaceState(null, "", url);
+  }
+  function chooseReading(style) {
+    const previous = state.style;
+    state.styleOverride = style;
+    if (previous === state.style) syncReadingControls();
+    else setPreview();
+    rememberPreview();
+  }
+
+  for (const [key, name] of Object.entries(visual.styles)) {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.dataset.styleOption = key;
+    button.textContent = name;
+    styleGroup.append(button);
+  }
+  for (const [index, theme] of palettes.entries()) {
+    if (index >= visiblePalettes) {
+      otherThemes.add(new Option(theme.name, theme.id));
+      continue;
+    }
+    const button = document.createElement("button");
+    const swatch = document.createElement("i");
+    button.type = "button";
+    button.dataset.themeOption = theme.id;
+    button.title = theme.name;
+    button.setAttribute("aria-label", theme.name);
+    swatch.setAttribute("aria-hidden", "true");
+    swatch.style.setProperty("--sample-paper", theme.paper);
+    swatch.style.setProperty("--sample-accent", theme.accentMark ?? theme.accent);
+    button.append(swatch);
+    if (index < 2) {
+      button.dataset.priorityTheme = "";
+      button.append(theme.name);
+    }
+    themeGroup.append(button);
+  }
+  styleGroup.addEventListener("click", event => {
+    const button = event.target.closest("[data-style-option]");
+    if (button && state.styleOverride !== button.dataset.styleOption) chooseReading(button.dataset.styleOption);
+  });
+  autoStyle.addEventListener("click", () => {
+    chooseReading(null);
+    styleGroup.querySelector('[aria-pressed="true"]').focus({preventScroll:true});
+  });
+  function setTheme(id) {
+    if (id && state.theme !== id) {
+      state.theme = id;
+      setPreview(false);
+      rememberPreview();
+    }
+  }
+  themeGroup.addEventListener("click", event => {
+    setTheme(event.target.closest("[data-theme-option]")?.dataset.themeOption);
+  });
+  document.getElementById("palette-shelf").addEventListener("click", event => {
+    setTheme(event.target.closest("[data-palette-card]")?.dataset.paletteCard);
+  });
+  otherThemes.addEventListener("change", () => setTheme(otherThemes.value || palettes[0].id));
+  topicGroup.addEventListener("click", event => {
+    const button = event.target.closest("[data-topic]");
+    if (button && topic !== button.dataset.topic) {
+      topic = button.dataset.topic;
+      state.task = taskByTopic[topic];
+      setPreview();
+      rememberPreview();
+    }
+  });
+  document.getElementById("play-preview").addEventListener("click", playPreview);
+  document.getElementById("period-label").textContent = period.label;
+  preview.hidden = false;
+  setPreview(false);
+  if (observer) observer.observe(graphic);
+  else playPreview();
+
+  const form = document.querySelector(".search");
+  const input = document.querySelector("#query");
+  const result = document.querySelector("#result");
+  const spotlight = document.querySelector(".spotlight");
+  const inventory = document.getElementById("inventory");
+  const inventoryFilters = [...inventory.querySelectorAll("button[data-inventory-kind]")];
+  const inventoryCountLabel = document.getElementById("inventory-count");
+  let selectedKind = "";
+  const shelves = [...inventory.querySelectorAll(".inventory-shelf")].map(shelf=>({
+    shelf,
+    topics:[...shelf.querySelectorAll(".inventory-topic")].map(topic=>({
+      topic,
+      items:[...topic.querySelectorAll("[data-inventory-item]")].map(item=>({
+        item,names:item.dataset.names.toLowerCase().split("|"),words:(item.dataset.names+" "+item.textContent).toLowerCase()
+      }))
+    }))
+  }));
+  const features = [["combinations","个组合入口"],["map-catalog","个地图图例"]]
+    .map(([id,label])=>{
+      const section=document.getElementById(id);
+      return {section,label,cases:[...section.querySelectorAll("article")].map(card=>({
+        card,words:(card.textContent+" "+card.dataset.aliases).toLowerCase()
+      }))};
+    });
+  const groups = [...document.querySelectorAll(".group")].map(group => ({
+    group,
+    link: document.querySelector('.index a[href="#' + group.id + '"]'),
+    cards: [...group.querySelectorAll(".chart")].map(card => {
+      const names = [card.querySelector("h3").textContent, ...card.dataset.aliases.split("|")]
+        .filter(Boolean).map(name => name.toLowerCase());
+      return {card, names, words: [card.id, ...names, group.querySelector("header").textContent, card.textContent].join(" ").toLowerCase()};
+    })
+  }));
+  function search() {
+    const query = input.value.trim().toLowerCase();
+    const terms = query.split(/\s+/).filter(Boolean);
+    const matchesKind = item => !selectedKind || item.dataset.kind === selectedKind;
+    const exactInventory = Boolean(query) && shelves.some(({topics})=>
+      topics.some(({items})=>items.some(({item,names})=>matchesKind(item)&&names.includes(query))));
+    let inventoryCount=0;
+    for(const {shelf,topics} of shelves){
+      let found=0;
+      for(const {topic,items} of topics){
+        let count=0;
+        for(const {item,names,words} of items){
+          item.hidden=!matchesKind(item)||!(exactInventory ? names.includes(query) : terms.every(word=>words.includes(word)));
+          if (!item.hidden) count++;
+        }
+        topic.hidden=count===0;
+        found+=count;
+      }
+      shelf.hidden=found===0;
+      if (query || selectedKind) shelf.open=found>0;
+      else if (shelf.dataset.filtered) shelf.open=false;
+      shelf.dataset.filtered=query||selectedKind?"true":"";
+      shelf.querySelector("[data-category-count]").textContent=found+" 种";
+      inventoryCount+=found;
+    }
+    inventoryCountLabel.textContent=inventoryCount+" 种";
+    document.getElementById("business-tasks").hidden=Boolean(query);
+    inventory.hidden=Boolean(query)&&inventoryCount===0&&!selectedKind;
+    const useInventory=Boolean(query)&&inventoryCount>0;
+    const exact = groups.some(({cards}) => cards.some(({names}) => names.includes(query)));
+    let count = 0;
+    for (const {group, link, cards} of groups) {
+      let matches = 0;
+      for (const {card, names, words} of cards) {
+        const visible = exact ? names.includes(query) : terms.every(word => words.includes(word));
+        card.hidden = !visible;
+        if (visible) matches++;
+      }
+      group.hidden = link.hidden = useInventory || matches === 0;
+      count += matches;
+    }
+    const totals=useInventory?[inventoryCount+" 种图表"]:count?[count+" 个经营图例"]:[];
+    for(const {section,label,cases} of features){
+      let matches=0;
+      for(const {card,words} of cases){
+        card.hidden=!terms.every(word=>words.includes(word));
+        if(!card.hidden)matches++;
+      }
+      section.hidden=useInventory||matches===0;
+      if(matches&&!useInventory)totals.push(matches+" "+label);
+    }
+    spotlight.hidden = terms.length > 0;
+    preview.hidden = terms.length > 0;
+    if (terms.length) visual.settle(graphic);
+    result.textContent = totals.length ? totals.join(" · ") :
+      "没有匹配的图表。可试图名、字段或图表用途。";
+  }
+  form.hidden = false;
+  form.addEventListener("submit", event => event.preventDefault());
+  form.addEventListener("reset", event => {event.preventDefault(); input.value = ""; search(); input.focus();});
+  input.addEventListener("input", search);
+  function setInventoryKind(kind) {
+    selectedKind=kind;
+    inventoryFilters.forEach(button => button.setAttribute("aria-pressed", String(button.dataset.inventoryKind===kind)));
+    search();
+  }
+  inventoryFilters.forEach(button => button.addEventListener("click", () => setInventoryKind(button.dataset.inventoryKind)));
+  document.querySelector('a[href="#business-tasks"]').addEventListener('click', () => {
+    if (input.value) {
+      input.value = "";
+      search();
+    }
+  });
+  search();
+</script>
+</body>
+</html>

@@ -1,19 +1,54 @@
-# Capability boundaries / 能力边界
+# 能力实证矩阵
 
-This public snapshot includes independently implemented HTML/SVG examples and synthetic data.
+每次只填实际完成的格子。规范写入文件不等于已经掌握；样例只覆盖对应任务。
 
-| Output | Included | Boundary |
+| 能力 | 最小产物 | 实际检查 |
 |---|---|---|
-| HTML atlas | 54 examples, seven palettes, local filtering and export | Curated examples; not a universal arbitrary-JSON chart engine |
-| SVG | 54 standalone files | Text uses system fonts; rendering can vary by platform |
-| Interaction labs | Three complete HTML files | Fixed synthetic scenarios; recompute all derived values when reusing |
-| Report / presentation | Two runnable outputs from one validated source | Six generic chart kinds; supplied narrative; wide projection and narrow reading are separate |
-| Python helper | Six generic chart types, explicit bar targets and 26 behavioral tests | Validate the schema before building; use declared performance direction for target status |
-| Coherent operating case | One eight-market source, three linked views, 16 focused tests | Synthetic data; target gap is not resource priority; same-store denominator is unspecified |
-| PPTX | Production guidance | Requires a separate authoring tool and real save/reopen verification; no claim that every chart datum is native-editable |
-| Statistical figures | Distribution / interval examples | Synthetic samples and supplied intervals are not empirical evidence |
+| 业务选图 | 陌生业务题+数据+图+取舍理由 | 读者能回答问题，总量/比率/结构/贡献/归因不混淆 |
+| 视觉导演 | 同数据不同构图实稿 | 同范围、真实尺寸、主次、密度；用户选择与技术检查分开 |
+| HTML联动 | 筛选/聚焦+另一视图+表 | 鼠标/键盘/触摸，排序后ID不串，空结果恢复，分母同步 |
+| 数据动效 | 可重复状态变化 | 起/中/终帧、快速反转、减弱动态、稳定态导出打印 |
+| SVG | 独立文件+截图 | 无外链脚本foreignObject，文字仍为text，实际尺寸可读 |
+| PPTX对象编辑 | 实际PPTX+原生对象清单 | Office打开、修改标签/形状、保存重开；图片不冒称原生 |
+| PPTX数据编辑 | 原生图表+内嵌工作簿 | 修改数据后图/标签更新，缺失与零区分 |
+| 跨格式 | 同场景HTML/SVG/PPTX | 数值、单位、范围、文字、主要几何一致；逐项说明降级 |
+| 迁移 | 换数据/单位/长度的第二任务 | 计算、摘要、轴、注释更新，无残留示例结论 |
 
-See [public validation](../docs/validation.md) for checks of this exact release. Internal review scores and private Office evidence are not included as public certification.
+“精通”需跨题型稳定证据。本轮视觉样例是固定合成数据的候选，不能只替换JSON就用于业务；复用必须重新生成全部派生指标、摘要、轴与注释。
+
+升级保留实际证据与状态。95分只能基于评价量表与真实观察，不能先承诺再补分。未获用户接受的视觉仍标候选。
+
+## 5.4.18-dev 图型变体
+
+[变体生成](variant-charts.md) 以真实生效区间、同期配对、两组原始样本为三类明确输入。浏览器实测生效值与观察、缺报断开、交叉差带、组内直方图和累计比例，并换数复验窄箱宽、密集时点与小数阈值。配色可独立切换同色或双色，形状、读数和尺度不变。离线 HTML 的逐期播放、打断后保持当前输入及系统减少动态已验证。
+
+本轮交互动效表现为逐期播放、选中反馈和统计模式切换。此入口没有为不同统计量制作连续插值。独立 SVG、PPTX 和全新业务题自主选图稳定性不沿用此处证据。冻结首稿与同题修订的证据分别记录。
+
+## 2026-11-12本轮实证
+
+### 5.0经营图谱扩展
+
+54例保留旧30并补24个KPI、达成、对比、留存及复杂组合场景；七主题默认石榴红，51例合成数据与3个公开示例数据的独立表达。KPI卡内含12期趋势、同环比与明确基期，百分点和成本降低方向分开。环四态（未达/超额/未知/零目标）与综合四区选择同步图、表、JSON与SVG，原始全量数据另存。
+
+手机矩阵、留存、多轴、象限补紧凑比较图；部分其它复杂图仍用全景加原值阅读层，不声称54种完整原生手机图形。共享尺度、渠道分类定义和展开阅读状态发现后实际修正，不能用技术通过掩盖比较关系错误。
+
+54页PPTX以54张3600×2100图层及442段原生关键文字输出。实际PowerPoint16.0.20527.20112后台专用副本改唯一标题、保存关闭重开、导出54页2400×1400图像，主稿指纹前后不变，未观察到Office取得前台。验证只覆盖此版本与这套编辑合同，不承诺全部图形/数据原生编辑。
+
+Tableau研究为8件具体作品，5件实际嵌入默认状态与3件官方预览；没有验证原作全部交互或手机。研究结论已用于KPI阅读链、比较基准和组合设计，不宣称新作全面超越Tableau。
+
+### 4.0历史实证
+
+- 30类图谱、六主题；手机默认完整阅读，核心图有窄屏表达，另保留细节与原值。图谱的切图淡入只算界面过渡。
+- 三个深度专题另验证对象几何过渡、中间帧、快速反转、运行时减弱动态与稳定导出。不能写成30类都实现了高级数据动效。
+- PPTX采用高清PNG图形层与可编辑关键文字，另附30份真实文本SVG和源数据。PowerPoint 16.0.20527.20112通过官方文件接口，以WithWindow=false打开专用副本，实际改标题、保存、关闭、重开后读到新标题，并输出30页真实Office图像。后台方式未发送鼠标/键盘输入、未观察到Office获取前台。
+- 这证明该样本的关键文字编辑与Office图形显示，不证明全部图形原生可编辑、改数自动重算、播放效果或其它Office版本通用兼容。可选的PDF接口导出曾发生参数绑定错误，未用浏览器PDF代称Office PDF成功。
+- 既有原生chart“编辑数据”链接不可用问题仍保留。用户本专项已明确视觉优先，不要求全部数据可编辑；其它任务要求数据重算时仍须单独实测。
+
+## 5.1.0公开版复验范围
+
+本轮更新54例HTML/SVG、三种深度交互、六类通用图与报告/HTML演示，并补同源八市场连续经营案例。54例公开源现均为原创合成数据。桌面与手机分别布局；微量非零、缺失、零目标和部分覆盖分别验收。原始8条与派生图行分开，不自行补同店分母。
+
+上文5.0的Office打开、改字、保存重开证据仅对应当时PPTX；不能替代5.1.0新HTML/SVG的跨格式验证。本轮公开包不含新原生PPTX，HTML演示不称PowerPoint。技术验收、独立AI评审与用户审美接受继续分开。
 
 ## 5.2.0自主组合的实证边界
 
@@ -31,5 +66,3 @@ See [public validation](../docs/validation.md) for checks of this exact release.
 初始机制检查为32项Node行为测试与8组无头Edge夹具验证，覆盖真实中间帧、反转、取消后导出打印、运行时媒体偏好和焦点。取消后读数通知及半帧出口缺陷在冻结前修正，旧夹具记录保留。夹具和测试数量不证明新业务体验。
 
 此前三题99/100仅保留为当时量表下的局部记录。扩大到六个不同业务问题时，另冻交互/动效重点量表与新输入，由独立执行者制作后匿名评审；报告逐题分数、最低值、必修、首次失败及修复，不把新旧权重的分数作优劣比较。新题尚未评审时，不预先宣称稳定或普适9.9分。
-
-2026-11-17完成C3的六题回归与三题陌生输入评审。三角色主评及另一非作者交叉复核，逐题通过预先冻结的95分与各维门槛，必需缺项清零；保留首败和修订。陌生题允许交付前内部实看自修，已知题外部反馈后的修复只记回归。具体分数、限定公开差异和过程边界见[本版验证](../docs/validation.md)。本结论仅绑定5.3.0 C3公开派生版，不覆盖之后的本地5.3.1增量或任意未来输入。

@@ -1,0 +1,500 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>终点线上的五毫秒 · 见数</title><style>.viewport{position:fixed;inset:0;display:grid;place-items:center;background:var(--stage-surround,var(--paper,transparent))}
+.frame{position:relative;width:calc(1600px * var(--scale));height:calc(900px * var(--scale));background:var(--paper)}
+.stage{width:1600px;height:900px;zoom:var(--scale)}
+@supports not (zoom:1){.stage{transform:scale(var(--scale));transform-origin:0 0}}
+.scene{width:1600px;height:900px;position:relative;overflow:hidden;background:var(--paper);color:var(--ink)}
+.scene[hidden]{display:none}
+.variant-marks.enter{animation:arrive .38s ease-out}
+@media(prefers-reduced-motion:reduce){.variant-marks.enter{animation:none}}
+.moving .draw{stroke-dasharray:1;stroke-dashoffset:1;animation:draw var(--duration,1s) cubic-bezier(.32,.05,.28,1) var(--delay,0s) both}
+.moving .trace{clip-path:inset(0 100% 0 0);animation:trace var(--duration,1.2s) cubic-bezier(.30,.07,.23,1) var(--delay,0s) both}
+.moving .arrive{animation:arrive var(--duration,.46s) cubic-bezier(.2,.65,.25,1) var(--delay,0s) both}
+.moving .lineage{animation:lineage var(--duration,.65s) cubic-bezier(.22,.61,.31,1) var(--delay,0s) both;transform-box:fill-box;transform-origin:center}
+.moving .from-left{animation:from-left var(--duration,.65s) cubic-bezier(.22,.61,.31,1) var(--delay,0s) both;transform-box:fill-box;transform-origin:left center}
+.moving .from-right{animation:from-right var(--duration,.65s) cubic-bezier(.22,.61,.31,1) var(--delay,0s) both;transform-box:fill-box;transform-origin:right center}
+.moving .from-base{animation:from-base var(--duration,.6s) cubic-bezier(.22,.61,.31,1) var(--delay,0s) both;transform-box:fill-box;transform-origin:bottom}
+.moving .from-top{animation:from-top var(--duration,.6s) cubic-bezier(.22,.61,.31,1) var(--delay,0s) both;transform-box:fill-box;transform-origin:top}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes trace{to{clip-path:inset(0 0 0 0)}}
+@keyframes arrive{from{opacity:0}to{opacity:1}}
+@keyframes lineage{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+@keyframes from-left{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+@keyframes from-right{from{clip-path:inset(0 0 0 100%)}to{clip-path:inset(0)}}
+@keyframes from-base{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0)}}
+@keyframes from-top{from{clip-path:inset(0 0 100% 0)}to{clip-path:inset(0)}}
+.dockbar{position:fixed;z-index:3;inset:auto 0 0;display:flex;justify-content:center;height:47px;pointer-events:none}
+.dockbar .dock{display:flex;gap:8px;align-items:center;background:#221b22;color:#fff2e6;padding:6px 11px;font-size:14px;transform:translateY(calc(100% + 2px));transition:transform .2s ease;pointer-events:auto}
+.dockbar.shown .dock,.dockbar:focus-within .dock,.dockbar:hover .dock{transform:none}
+.dockbar button,.tray button{border:0;background:transparent;padding:6px 9px;color:inherit}
+.dockbar button:disabled{opacity:.35;cursor:default}
+.step-count{min-width:53px;text-align:center;font-variant-numeric:tabular-nums}
+.peek{position:fixed;right:14px;top:14px;z-index:3;border:0;background:#221b22;color:#fff2e6;font-size:16px;padding:6px 13px;opacity:0;transition:opacity .2s ease}
+.peek:hover,.peek:focus-visible,.peek.revealed{opacity:1}
+.visually-hidden{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+dialog.tray{border:0;background:#302631;color:#fff2e6;width:min(1160px,92vw);max-height:88dvh;padding:25px 30px 28px}
+dialog.tray::backdrop{background:#1e161ede}
+.tray header{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:17px;border-bottom:1px solid #6d5b68;margin-bottom:20px}
+.tray h2{font-size:26px}
+.tray p,.tray a{font-size:16px}
+.tray a{display:inline-block;margin:7px 16px 7px 0}
+.gallery{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px}
+.gallery button{text-align:left;border:1px solid #695667;min-height:68px;padding:9px 13px;font-size:16px}
+.gallery button:hover,.gallery button[aria-current=true]{background:#573e52}
+.gallery b{display:block;font-size:12px;color:#f7bdad}
+.gallery .thumb-frame{display:block;width:100%;aspect-ratio:16/9;position:relative;overflow:hidden;margin-bottom:6px;pointer-events:none}
+.gallery .thumb-frame .scene{position:absolute;inset:0;zoom:var(--thumb-scale,.205);display:block}
+@supports not (zoom:1){.gallery .thumb-frame .scene{transform:scale(var(--thumb-scale,.205));transform-origin:0 0}}
+.thumb-frame .scene .chooser{display:none}
+@media(max-width:760px){.gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.dockbar .dock{gap:2px}.dockbar button{padding-inline:4px}.peek{opacity:1}}
+@media(prefers-reduced-motion:reduce){.moving *{animation:none!important;transition:none!important;clip-path:none}.dockbar .dock,.peek{transition:none}}
+@page{size:1600px 900px;margin:0}
+@media print{.viewport{background:transparent}}
+@media print{html,body{width:1600px;height:auto;overflow:visible}.viewport,.frame,.stage{display:block;position:static;width:1600px;height:auto;transform:none;zoom:1}.scene,.scene[hidden]{display:block!important;width:1600px;height:900px;break-after:page;print-color-adjust:exact}.scene:last-child{break-after:auto}.moving *{animation:none!important;transition:none!important;clip-path:none!important}.moving .draw,.moving .kpi-trace,.moving .kpi-ring-fill{stroke-dashoffset:0!important}.dockbar,.peek,.chooser,dialog{display:none!important}}
+
+:root{--paper:#f4f5f3;--ink:#191c22;--accent:#4235ad;--quiet:#50535b;--pencil:#a2a4a6;--scale:1;--type:"Microsoft YaHei","PingFang SC","Noto Sans CJK SC",sans-serif;--digits:"Bahnschrift","DIN Alternate","Arial Narrow",Arial,sans-serif}
+*{box-sizing:border-box}body{margin:0;font-family:var(--type);color:var(--ink);background:var(--paper)}button,a{font:inherit}button{cursor:pointer}a{color:inherit}button:focus-visible,a:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.timing .stage{position:relative}.timing h1,.timing h2,.timing p,.timing figure{margin:0}.timing .keep{white-space:nowrap}
+.timing header.meet{position:absolute;left:76px;right:77px;top:40px;padding-bottom:14px;border-bottom:2px solid var(--ink);display:flex;justify-content:space-between;align-items:center;font:600 25px var(--type);letter-spacing:.035em}
+.meet span:last-child{font:500 24px var(--digits);letter-spacing:.075em;color:var(--quiet)}
+.timing .scene>h1{position:absolute;left:74px;right:73px;top:108px;line-height:1.2;font-size:78px;letter-spacing:-.061em;font-weight:800;text-wrap:balance}
+.timing .timing-lead{position:absolute;left:79px;right:85px;top:212px;font-size:30px;line-height:1.51;color:var(--quiet);text-wrap:pretty}
+.timing .scene footer{position:absolute;bottom:24px;left:78px;right:80px;font-size:22px;line-height:1.35;color:var(--quiet)}
+.timing .timing-cover>h1{font-size:88px;top:129px}.timing .timing-cover .timing-lead{top:722px;font-size:34px}
+.ident-anchor,.ident-live{position:absolute;left:73px;right:73px;display:grid;grid-template-columns:1fr 1fr;gap:59px}
+.ident-anchor[data-detail=reported],.ident-live[data-detail=reported]{top:339px}
+.ident-anchor[data-detail=fine],.ident-live[data-detail=fine]{top:252px}
+.clock-label{font:700 40px var(--type);letter-spacing:-.035em}.clock-label span{font:500 27px var(--digits);letter-spacing:.07em;color:var(--quiet);margin-left:12px}
+.clock-value{font:600 202px/.99 var(--digits);font-variant-numeric:tabular-nums;letter-spacing:-.077em;white-space:nowrap;display:flex;align-items:baseline;margin-top:14px}
+.clock-0 .clock-value{color:var(--accent)}.clock-value .seconds{font:600 42px var(--type);letter-spacing:0;margin-left:17px;color:var(--quiet)}
+[data-detail=fine] .clock-value{font-size:147px}[data-detail=fine] .clock-label{font-size:33px}[data-detail=fine] .seconds{font-size:33px}
+.tail-box{display:inline-grid;position:relative;overflow:clip;align-self:center;line-height:.99}
+.tail-box .tail,.tail-box .old-tail{grid-area:1/1;font:inherit;line-height:inherit;letter-spacing:inherit}
+.ident-live{z-index:1;pointer-events:none}.ident-live.linked{transition:top .62s cubic-bezier(.24,.02,.23,1)}
+.ident-live.linked .clock-value,.ident-live.linked .clock-label,.ident-live.linked .seconds{transition:font-size .62s cubic-bezier(.24,.02,.23,1)}
+.stage.has-identity .scene:not([hidden]) .ident-anchor{visibility:hidden}
+.shared-brace{display:none}
+.ident-anchor[data-shared=true],.ident-live[data-shared=true]{display:block;top:230px;height:470px}
+[data-shared=true] .shared-brace{display:block;position:absolute;inset:0;width:100%;height:auto;fill:none;stroke:var(--ink);stroke-width:2}
+[data-shared=true] .clock-label{position:absolute;left:1014px;top:83px;font-size:47px}
+[data-shared=true] .clock-label span{display:block;margin:4px 0 0;font-size:25px}
+[data-shared=true] .clock-1 .clock-label{top:300px}
+[data-shared=true] .clock-value{position:absolute;top:24px;left:-14px;font-size:420px;line-height:.96;color:var(--ink);letter-spacing:-.09em;margin:0}
+[data-shared=true] .seconds{font-size:59px;margin-left:13px}
+[data-shared=true] .clock-1 .clock-value{visibility:hidden}
+.ident-live.articulating,.ident-live.articulating .clock-value,.ident-live.articulating .clock-label,.ident-live.articulating .seconds{transition:none!important}
+.ident-live.articulating .clock-value,.ident-live.articulating .clock-label{transform-origin:top left;will-change:transform}
+.timing .timing-precision .timing-lead,.timing .timing-window .timing-lead{top:775px;font-size:28px}
+.zoom-scale{position:absolute;left:77px;right:77px;top:527px}
+.axis-caption,.reaction-axis figcaption,.check-chart figcaption{font:600 26px var(--type);display:flex;align-items:baseline;gap:24px;line-height:1.3}
+.axis-caption span,.reaction-axis figcaption span,.check-chart figcaption b{font:500 23px var(--type);color:var(--quiet)}
+.zoom-scale svg,.field-chart svg,.reaction-axis svg,.check-chart svg{width:100%;height:auto;display:block;overflow:visible}
+.fine-base,.fine-tick,.hair,.field-axis,.gap-brace,.reference-line,.check-stem{fill:none}
+.fine-base{stroke:var(--ink);stroke-width:2}.fine-tick,.gap-brace{stroke:var(--accent);stroke-width:2}
+.ruler-value,.limit,.field-gap,.field-rank,.field-time,.reaction-gap,.check-gap,.clock-evidence,.subtraction{font-family:var(--digits),var(--type);font-variant-numeric:tabular-nums}
+.ruler-value{fill:var(--quiet);font-size:26px}.gap-tag{font:650 31px var(--type);fill:var(--accent)}
+.first-ink{fill:var(--accent)}.other-ink{fill:var(--ink)}.field-ink{fill:#616775}
+.exact-tie,.ratio-unavailable{position:absolute;left:80px;top:570px;font-size:38px}
+.field-chart{position:absolute;left:78px;right:75px;top:283px}
+.field-head,.evidence-unit{font:500 23px var(--type);fill:var(--quiet)}.hair{stroke:var(--pencil);stroke-width:1.3}
+.field-axis{stroke:var(--quiet);stroke-width:1.5}.limit{fill:var(--quiet);font-size:19px}
+.field-name{fill:var(--ink);font:600 30px var(--type)}.field-rank{fill:var(--quiet);font-size:25px}
+.field-gap{fill:var(--quiet);font-size:25px}.field-time{fill:var(--ink);font-size:35px;font-weight:600}
+.field-row:first-of-type .field-time{fill:var(--accent)}
+.reaction-pair{position:absolute;left:75px;right:77px;top:301px;display:grid;grid-template-columns:1fr 1fr;gap:58px}
+.reaction-read h2{font:700 39px var(--type)}.reaction-read h2 span{font:500 24px var(--type);margin-left:21px;color:var(--quiet)}
+.reaction-read>div{display:flex;align-items:baseline;gap:19px}.reaction-read b{font:600 151px/.99 var(--digits);letter-spacing:-.07em}.reaction-read em{font:600 32px var(--type);color:var(--quiet)}
+.reaction-read.champion b{color:var(--accent)}
+.reaction-axis{position:absolute;left:76px;right:77px;top:584px}
+.reaction-axis figcaption{padding-bottom:15px}.ghost{fill:var(--paper);stroke:var(--quiet);stroke-width:2}.reaction-gap{font-size:31px;fill:var(--ink);font-weight:600}
+.check-chart{position:absolute;left:75px;right:75px;top:277px}.check-chart figcaption{margin-bottom:8px}
+.check-dist{font:700 32px var(--type);fill:var(--ink)}.reference-line{stroke:var(--ink);stroke-width:1.7}
+.check-stem{stroke:var(--accent);stroke-width:4}.check-gap{fill:var(--ink);font-size:39px;font-weight:650}.check-gap.final-gap{fill:var(--accent)}
+.clock-evidence{fill:var(--ink);font-size:28px}.evidence-name{font:700 26px var(--type)}
+.table-dist{font:600 23px var(--type);fill:var(--quiet)}
+.crossover{position:absolute;top:278px;left:78px;right:78px}
+.crossover figcaption{font:600 26px var(--type);line-height:1.4}
+.crossover figcaption b{font-size:24px;margin-left:23px;color:var(--quiet);font-weight:500}
+.crossover-charts{display:grid;grid-template-columns:1fr 1fr;gap:58px;margin-top:21px}
+.crossover-charts h2{font:700 28px var(--type);padding-top:11px;border-top:2px solid var(--ink)}
+.crossover-charts svg{display:block;width:100%;height:298px;overflow:visible}
+.course-lens h2,.lens-gap.is-final{color:var(--accent);fill:var(--accent)}
+.local-stem{stroke:var(--accent);stroke-width:3;fill:none}.overview-gap{font:600 34px var(--digits);fill:var(--ink)}
+.course-overview .check-dist{font-size:26px}.lens-dist,.lens-baseline{font:600 27px var(--type);fill:var(--quiet)}
+.lens-gap{font:650 48px var(--digits),var(--type);fill:var(--ink)}.lens-rule{stroke:var(--ink);stroke-width:2;fill:none}
+.lens-zero{stroke:var(--quiet);stroke-width:2}.before-dot{fill:var(--paper);stroke:var(--accent);stroke-width:3.5}
+.proof-table{display:grid;grid-template-columns:205px repeat(var(--n),minmax(0,1fr));border-top:1.5px solid var(--ink);margin-top:12px}
+.proof-table>div,.proof-table>button{display:grid;grid-template-rows:42px 42px 42px;align-items:center}
+.proof-table button{background:transparent;border:0;padding:0;color:var(--ink);font:500 27px var(--digits),var(--type)}
+.proof-column b,.proof-label b{font:600 23px var(--type);color:var(--quiet)}.proof-label span{font:600 25px var(--type)}
+.proof-label span:nth-child(2){color:var(--accent)}.proof-column[aria-pressed=true],.proof-column:focus-visible{color:var(--accent);outline:2px solid var(--accent);outline-offset:2px}
+.crossover [data-focused=true] circle{stroke:var(--accent);stroke-width:5}
+.moving .observed-dot,.moving .lens-observation{animation:timing-print .38s ease-out calc(.09s + .12s*var(--i)) both}
+.moving .lens-observation{animation-delay:calc(.62s + .19s*var(--i))}
+.checkpoint{cursor:pointer;outline:none}.checkpoint .pick{fill:transparent;pointer-events:all}
+.checkpoint[aria-pressed=true] .clock-evidence,.checkpoint:focus-visible .clock-evidence{fill:var(--accent);font-weight:700}
+.checkpoint[aria-pressed=true] .check-dist,.checkpoint:focus-visible .check-dist{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:8px}
+.timing .timing-closing>h1{font-size:86px;top:126px}
+.final-number{position:absolute;top:258px;left:74px;display:flex;align-items:baseline;gap:31px}
+.final-number b{font:600 378px/.99 var(--digits);letter-spacing:-.088em;color:var(--accent)}.final-number span{font:700 77px var(--type)}
+.final-proof{position:absolute;left:814px;right:80px;top:336px}
+.final-proof .last-split{display:flex;align-items:baseline;justify-content:space-between;gap:14px;padding:24px 0;border-top:1.5px solid var(--ink);color:var(--quiet);font-size:30px}
+.last-split strong{font-size:36px;color:var(--ink)}.last-split:nth-last-of-type(2) strong{color:var(--accent)}
+.subtraction{margin-top:22px!important;font-size:31px;color:var(--quiet);font-weight:500}
+.timing .timing-closing .timing-lead{top:714px;font-size:33px}
+.timing .tray,.timing .dockbar .dock,.timing .peek{background:var(--ink);color:var(--paper)}.timing .gallery button[aria-current=true],.timing .gallery button:hover{background:#393642}.timing .gallery b{color:#d6d1ff}
+.timing .peek{opacity:0}.timing .peek:hover,.timing .peek:focus-visible,.timing .peek.revealed{opacity:1}
+@keyframes timing-print{from{opacity:0;clip-path:inset(0 0 95% 0)}to{opacity:1;clip-path:inset(0)}}
+@keyframes timing-ink{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+@keyframes timing-number{from{clip-path:inset(0 0 0 80%)}to{clip-path:inset(0)}}
+.moving .field-row{animation:timing-print .31s ease-out calc(.08s + .055s*var(--i)) both}
+.moving .zoom-scale{animation:timing-print .36s ease-out .64s both}
+.moving .fine-tick{animation:timing-print .27s ease-out calc(.68s + .045s*var(--i,0)) both}
+.moving .gap-brace,.moving .check-stem{stroke-dasharray:1;animation:timing-ink .48s ease-out .27s both}
+.moving .checkpoint{animation:timing-print .43s ease-out calc(.1s + .17s*var(--i)) both}
+.moving .reaction-mark{animation:timing-print .36s ease-out .16s both}
+.moving .final-number b{animation:timing-number .60s cubic-bezier(.18,.65,.22,1) both}
+@media(prefers-reduced-motion:reduce){.timing .moving *,.timing .ident-live,.timing .ident-live *{animation:none!important;transition:none!important;clip-path:none!important;stroke-dashoffset:0!important}}
+@media print{.timing .ident-live{display:none}.timing .stage.has-identity .scene:not([hidden]) .ident-anchor{visibility:visible!important}}
+</style></head><body class="timing"><main class="viewport"><div class="frame"><div class="stage" tabindex="-1"><section class="scene timing-cover" data-kind="cover" data-motion="active" data-label="谁先冲线？"><header class="meet"><span>巴黎 2024 · 男子 100 米决赛</span><span>01 / 06</span></header><h1>谁先冲线？</h1><div class="ident-anchor" data-shared="true" data-detail="reported"><svg class="shared-brace" viewBox="0 0 1450 452" aria-hidden="true"><path d="M774 225H902M902 113V330M902 113H973M902 330H973"/></svg><div class="clock-id clock-0" data-prefix="9.7" data-tail="9"><div class="clock-label">莱尔斯 <span>USA</span></div><div class="clock-value"><span class="steady">9.7</span><span class="tail-box"><span class="tail">9</span></span><span class="seconds">秒</span></div></div><div class="clock-id clock-1" data-prefix="9.7" data-tail="9"><div class="clock-label">汤普森 <span>JAM</span></div><div class="clock-value"><span class="steady">9.7</span><span class="tail-box"><span class="tail">9</span></span><span class="seconds">秒</span></div></div></div></section><section class="scene timing-precision" data-kind="precision" data-motion="active" data-label="金银牌之间，只有五毫秒" hidden><header class="meet"><span>巴黎 2024 · 男子 100 米决赛</span><span>02 / 06</span></header><h1>金银牌之间，只有五毫秒</h1><div class="ident-anchor" data-shared="false" data-detail="fine"><svg class="shared-brace" viewBox="0 0 1450 452" aria-hidden="true"><path d="M774 225H902M902 113V330M902 113H973M902 330H973"/></svg><div class="clock-id clock-0" data-prefix="9.7" data-tail="84"><div class="clock-label">莱尔斯 <span>USA</span></div><div class="clock-value"><span class="steady">9.7</span><span class="tail-box"><span class="tail">84</span></span><span class="seconds">秒</span></div></div><div class="clock-id clock-1" data-prefix="9.7" data-tail="89"><div class="clock-label">汤普森 <span>JAM</span></div><div class="clock-value"><span class="steady">9.7</span><span class="tail-box"><span class="tail">89</span></span><span class="seconds">秒</span></div></div></div><figure class="zoom-scale"><div class="axis-caption"><b>终点判读</b><span>每格 1 毫秒</span></div><svg viewBox="0 0 1258 149" role="img" aria-label="9.784秒至9.789秒，相差5毫秒"><path class="fine-base" d="M42 58H1216"/><path class="fine-tick" style="--i:0" d="M42 57v29"/><path class="fine-tick" style="--i:1" d="M276.8 57v16"/><path class="fine-tick" style="--i:2" d="M511.6 57v16"/><path class="fine-tick" style="--i:3" d="M746.4 57v16"/><path class="fine-tick" style="--i:4" d="M981.2 57v16"/><path class="fine-tick" style="--i:5" d="M1216 57v29"/><circle cx="42" cy="58" r="7" class="first-ink"/><rect x="1210" y="52" width="12" height="12" class="other-ink"/><text class="ruler-value" text-anchor="start" x="42" y="122">9.784 s</text><text class="ruler-value" text-anchor="end" x="1216" y="122">9.789 s</text><text class="gap-tag" text-anchor="middle" x="629" y="40">5 毫秒</text></svg></figure><p class="timing-lead">百米成绩进位到百分秒。莱尔斯的 <span class="keep">9.784 秒</span>和汤普森的 <span class="keep">9.789 秒</span>，都记作 <span class="keep">9.79 秒</span>。</p></section><section class="scene timing-field" data-kind="field" data-motion="active" data-label="八人全部跑进十秒" hidden><header class="meet"><span>巴黎 2024 · 男子 100 米决赛</span><span>03 / 06</span></header><h1>八人全部跑进十秒</h1><figure class="field-chart"><svg viewBox="0 0 1440 554" role="img" aria-label="按公布成绩计算每位选手相对首名的时间差，共用一把秒尺"><text class="field-head" x="2" y="25">名次</text><text class="field-head" x="96" y="25">选手</text><text class="field-head" x="408" y="25">按公布成绩，距首名 · 秒</text><text class="field-head" x="1422" y="25" text-anchor="end">公布成绩 · 秒</text><path class="hair" d="M2 45H1422"/><path class="field-axis" d="M408 69v-8H1190v8"/><text class="limit" x="408" y="89">0</text><text class="limit" text-anchor="end" x="1190" y="89">0.12 s</text><g class="field-row" style="--i:0"><text class="field-rank" x="2" y="125">01</text><text class="field-name" x="96" y="125">莱尔斯</text><circle class="first-ink" cx="408" cy="117" r="9"/><text class="field-gap" x="427" y="125">0.00</text><text class="field-time" x="1422" y="126" text-anchor="end">9.79</text></g><g class="field-row" style="--i:1"><text class="field-rank" x="2" y="181">02</text><text class="field-name" x="96" y="181">汤普森</text><rect class="other-ink" x="401" y="166" width="14" height="14"/><text class="field-gap" x="427" y="181">同报 9.79 · 判读慢 0.005 秒</text><text class="field-time" x="1422" y="182" text-anchor="end">9.79</text></g><g class="field-row" style="--i:2"><text class="field-rank" x="2" y="237">03</text><text class="field-name" x="96" y="237">科尔利</text><circle class="field-ink" cx="538.3333333333333" cy="229" r="7"/><text class="field-gap" x="557.3333333333333" y="237">+0.02</text><text class="field-time" x="1422" y="238" text-anchor="end">9.81</text></g><g class="field-row" style="--i:3"><text class="field-rank" x="2" y="293">04</text><text class="field-name" x="96" y="293">辛比内</text><circle class="field-ink" cx="603.5" cy="285" r="7"/><text class="field-gap" x="622.5" y="293">+0.03</text><text class="field-time" x="1422" y="294" text-anchor="end">9.82</text></g><g class="field-row" style="--i:4"><text class="field-rank" x="2" y="349">05</text><text class="field-name" x="96" y="349">雅各布斯</text><circle class="field-ink" cx="799" cy="341" r="7"/><text class="field-gap" x="818" y="349">+0.06</text><text class="field-time" x="1422" y="350" text-anchor="end">9.85</text></g><g class="field-row" style="--i:5"><text class="field-rank" x="2" y="405">06</text><text class="field-name" x="96" y="405">特博戈</text><circle class="field-ink" cx="864.1666666666667" cy="397" r="7"/><text class="field-gap" x="883.1666666666667" y="405">+0.07</text><text class="field-time" x="1422" y="406" text-anchor="end">9.86</text></g><g class="field-row" style="--i:6"><text class="field-rank" x="2" y="461">07</text><text class="field-name" x="96" y="461">贝德纳雷克</text><circle class="field-ink" cx="994.5" cy="453" r="7"/><text class="field-gap" x="1013.5" y="461">+0.09</text><text class="field-time" x="1422" y="462" text-anchor="end">9.88</text></g><g class="field-row" style="--i:7"><text class="field-rank" x="2" y="517">08</text><text class="field-name" x="96" y="517">塞维尔</text><circle class="field-ink" cx="1190" cy="509" r="7"/><text class="field-gap" x="1209" y="517">+0.12</text><text class="field-time" x="1422" y="518" text-anchor="end">9.91</text></g></svg></figure><p class="timing-lead">首尾相差 <span class="keep">0.12 秒</span>。此页按公布成绩比较，保留到百分秒。</p></section><section class="scene timing-reaction" data-kind="reaction" data-motion="active" data-label="起跑反应最快的人，拿了铜牌" hidden><header class="meet"><span>巴黎 2024 · 男子 100 米决赛</span><span>04 / 06</span></header><h1>起跑反应最快的人，拿了铜牌</h1><div class="reaction-pair"><div class="reaction-read"><h2>科尔利<span>决赛第 3 名</span></h2><div><b>108</b><em>毫秒</em></div></div><div class="reaction-read champion"><h2>莱尔斯<span>决赛第 1 名</span></h2><div><b>178</b><em>毫秒</em></div></div></div><figure class="reaction-axis"><figcaption><strong>起跑反应时间</strong><span>全部 8 人</span></figcaption><svg viewBox="0 0 1430 164" role="img" aria-label="相隔70毫秒"><path class="hair" d="M65 74H1357"/><g class="reaction-mark" style="--i:2"><title>莱尔斯 0.178 秒</title><circle class="first-ink" cx="1324.7" cy="74" r="8"/></g><g class="reaction-mark" style="--i:2"><title>特博戈 0.178 秒</title><circle class="ghost" cx="1324.7" cy="54" r="6"/></g><g class="reaction-mark" style="--i:1"><title>汤普森 0.176 秒</title><circle class="ghost" cx="1292.4" cy="74" r="6"/></g><g class="reaction-mark" style="--i:1"><title>科尔利 0.108 秒</title><rect class="other-ink" x="187.2" y="67" width="14" height="14"/></g><g class="reaction-mark" style="--i:1"><title>辛比内 0.149 秒</title><circle class="ghost" cx="856.35" cy="74" r="6"/></g><g class="reaction-mark" style="--i:1"><title>雅各布斯 0.114 秒</title><circle class="ghost" cx="291.1" cy="74" r="6"/></g><g class="reaction-mark" style="--i:1"><title>贝德纳雷克 0.163 秒</title><circle class="ghost" cx="1082.45" cy="74" r="6"/></g><g class="reaction-mark" style="--i:1"><title>塞维尔 0.171 秒</title><circle class="ghost" cx="1211.65" cy="74" r="6"/></g><path class="gap-brace" pathLength="1" d="M194.2 90v14H1324.7v-14"/><text class="reaction-gap" x="759.45" y="147" text-anchor="middle">相差 70 毫秒</text><text class="limit" x="65" y="43">100 ms</text><text class="limit" x="1357" y="43" text-anchor="end">180 ms</text></svg></figure><p class="timing-lead">科尔利的起跑反应用时 <span class="keep">0.108 秒</span>，比莱尔斯快 <span class="keep">70 毫秒</span>。</p></section><section class="scene timing-checkpoints" data-kind="checkpoints" data-motion="active" data-label="从第八到第二，莱尔斯追到最后十米" hidden><header class="meet"><span>巴黎 2024 · 男子 100 米决赛</span><span>05 / 06</span></header><h1>从第八到第二，莱尔斯追到最后十米</h1><figure class="crossover"><figcaption>莱尔斯 相对 汤普森<b>毫秒</b></figcaption><div class="crossover-charts"><div class="course-overview"><h2>各计时点</h2><svg viewBox="0 0 700 335" role="img" aria-label="30 米 落后 60毫秒，60 米 落后 30毫秒，90 米 落后 10毫秒，终点 领先 5毫秒"><path class="reference-line" d="M36 104.84615384615384H674"/><text x="8" y="111.84615384615384" class="limit">0</text><g class="observed-dot" data-check="0" style="--i:0"><path class="local-stem" d="M53 104.84615384615384V235"/><circle class="first-ink" cx="53" cy="235" r="6"/><text class="overview-gap" text-anchor="middle" x="53" y="270">−60</text><text class="check-dist" text-anchor="middle" x="53" y="313">30 米</text></g><g class="observed-dot" data-check="1" style="--i:1"><path class="local-stem" d="M305.8571428571429 104.84615384615384V169.9230769230769"/><circle class="first-ink" cx="305.8571428571429" cy="169.9230769230769" r="6"/><text class="overview-gap" text-anchor="middle" x="305.8571428571429" y="204.9230769230769">−30</text><text class="check-dist" text-anchor="middle" x="305.8571428571429" y="313">60 米</text></g><g class="observed-dot" data-check="2" style="--i:2"><path class="local-stem" d="M558.7142857142858 104.84615384615384V126.53846153846155"/><circle class="first-ink" cx="558.7142857142858" cy="126.53846153846155" r="6"/><text class="check-dist" text-anchor="middle" x="558.7142857142858" y="313">90 米</text></g><g class="observed-dot" data-check="3" style="--i:3"><path class="local-stem" d="M643 104.84615384615384V94"/><circle class="first-ink" cx="643" cy="94" r="7"/><text class="check-dist" text-anchor="middle" x="643" y="313">终点</text></g></svg></div><div class="course-lens"><h2>90 米至终点</h2><svg viewBox="0 0 700 335" role="img" aria-label="90 米 落后 10毫秒；终点 领先 5毫秒"><path class="lens-rule" d="M58 198H658"/><path class="lens-zero" d="M418 177V225"/><text class="lens-baseline" text-anchor="middle" x="418" y="266">同刻 0</text><g class="lens-observation" data-check="2" style="--i:0"><text class="lens-dist" x="178" y="99" text-anchor="middle">90 米</text><text class="lens-gap" x="178" y="157" text-anchor="middle">落后 10</text><circle class="before-dot" cx="178" cy="198" r="10"/></g><g class="lens-observation" data-check="3" style="--i:1"><text class="lens-dist" x="538" y="99" text-anchor="middle">终点</text><text class="lens-gap is-final" x="538" y="157" text-anchor="middle">领先 5</text><circle class="first-ink" cx="538" cy="198" r="12"/></g></svg></div></div><div class="proof-table" style="--n:4"><div class="proof-label"><b>累计秒数 / 名次</b><span>莱尔斯</span><span>汤普森</span></div><button type="button" class="checkpoint proof-column" data-check="0" aria-pressed="false" aria-label="30 米，莱尔斯 3.90 秒，第 8 名；汤普森 3.84 秒，第 1 名"><b>30 米</b><span>3.90 / 第8</span><span>3.84 / 第1</span></button><button type="button" class="checkpoint proof-column" data-check="1" aria-pressed="false" aria-label="60 米，莱尔斯 6.44 秒，第 3 名；汤普森 6.41 秒，第 1 名"><b>60 米</b><span>6.44 / 第3</span><span>6.41 / 第1</span></button><button type="button" class="checkpoint proof-column" data-check="2" aria-pressed="false" aria-label="90 米，莱尔斯 8.93 秒，第 2 名；汤普森 8.92 秒，第 1 名"><b>90 米</b><span>8.93 / 第2</span><span>8.92 / 第1</span></button><button type="button" class="checkpoint proof-column" data-check="3" aria-pressed="false" aria-label="终点，莱尔斯 9.784 秒，第 1 名；汤普森 9.789 秒，第 2 名"><b>终点</b><span>9.784 / 第1</span><span>9.789 / 第2</span></button></div></figure><p class="timing-lead">汤普森始终先过前三个计时点。<span class="keep">90 米</span>处，他的领先只剩 <span class="keep">0.01 秒</span>。</p></section><section class="scene timing-closing" data-kind="closing" data-motion="active" data-label="最后十米，冠军换了人" hidden><header class="meet"><span>巴黎 2024 · 男子 100 米决赛</span><span>06 / 06</span></header><h1>最后十米，冠军换了人</h1><div class="final-number"><b>5</b><span>毫秒</span></div><div class="final-proof"><p class="last-split">90 米<strong>汤普森领先 10 毫秒</strong></p><p class="last-split">终点<strong>莱尔斯领先 5 毫秒</strong></p><p class="subtraction">9.789 − 9.784 = 0.005 秒</p></div><footer>世界田联决赛成绩、巴黎奥运会田径官方成绩册《男子 <span class="keep">100 米</span>决赛分段分析》。反应时间与终点判读以秒计。</footer></section></div></div></main><div class="dockbar"><nav class="dock"><button id="prev" data-action="prev">上一页</button><span id="count"></span><button id="next" data-action="next">下一页</button><button data-action="overview">总览</button><button data-action="full">全屏</button><button data-action="sources">来源</button></nav></div><button class="peek" data-action="overview" aria-label="查看页面总览">总览</button><span class="visually-hidden" id="announcement" aria-live="polite"></span><dialog class="tray" id="overview"><header><h2>全套演示</h2><form method="dialog"><button>关闭</button></form></header><div class="gallery"></div></dialog><dialog class="tray" id="sources"><header><h2>数据出处</h2><form method="dialog"><button>关闭</button></form></header><p>世界田联决赛成绩、巴黎奥运会田径官方成绩册《男子 100 米决赛分段分析》。反应时间与终点判读以秒计。</p><a href="https://worldathletics.org/results/olympic-games/2024/the-xxxiii-olympic-games-7153115/men/100-metres/final/result" target="_blank" rel="noopener">世界田联 · 男子 100 米决赛成绩</a><a href="https://iaafmedia.s3.amazonaws.com/misc/olympics/OG2024_ATHLETICS.pdf" target="_blank" rel="noopener">巴黎奥运会 · 田径成绩册（男子 100 米决赛分段分析）</a><a href="https://worldathletics.org/download/download?filename=3e00c833-d628-4ec7-a2b6-090748942573.pdf&amp;urlslug=Competition+and+Technical+Rules+%E2%80%93+2024+Edition" target="_blank" rel="noopener">世界田联 · 2024 技术规则 19.23.1</a></dialog><script id="source-data" type="application/json">{"designSystem":"finish-line","title":"终点线上的五毫秒","series":"巴黎 2024 · 男子 100 米决赛","provenance":"世界田联决赛成绩、巴黎奥运会田径官方成绩册《男子 100 米决赛分段分析》。反应时间与终点判读以秒计。","sources":[{"label":"世界田联 · 男子 100 米决赛成绩","url":"https://worldathletics.org/results/olympic-games/2024/the-xxxiii-olympic-games-7153115/men/100-metres/final/result"},{"label":"巴黎奥运会 · 田径成绩册（男子 100 米决赛分段分析）","url":"https://iaafmedia.s3.amazonaws.com/misc/olympics/OG2024_ATHLETICS.pdf"},{"label":"世界田联 · 2024 技术规则 19.23.1","url":"https://worldathletics.org/download/download?filename=3e00c833-d628-4ec7-a2b6-090748942573.pdf&urlslug=Competition+and+Technical+Rules+%E2%80%93+2024+Edition"}],"timing":{"finishMetres":100,"rows":[{"rank":1,"label":"莱尔斯","code":"USA","published":"9.79","precise":"9.784","reaction":"0.178"},{"rank":2,"label":"汤普森","code":"JAM","published":"9.79","precise":"9.789","reaction":"0.176"},{"rank":3,"label":"科尔利","code":"USA","published":"9.81","precise":null,"reaction":"0.108"},{"rank":4,"label":"辛比内","code":"RSA","published":"9.82","precise":null,"reaction":"0.149"},{"rank":5,"label":"雅各布斯","code":"ITA","published":"9.85","precise":null,"reaction":"0.114"},{"rank":6,"label":"特博戈","code":"BOT","published":"9.86","precise":null,"reaction":"0.178"},{"rank":7,"label":"贝德纳雷克","code":"USA","published":"9.88","precise":null,"reaction":"0.163"},{"rank":8,"label":"塞维尔","code":"JAM","published":"9.91","precise":null,"reaction":"0.171"}],"checkpoints":[{"metres":30,"first":"3.90","second":"3.84","firstRank":8,"secondRank":1},{"metres":60,"first":"6.44","second":"6.41","firstRank":3,"secondRank":1},{"metres":90,"first":"8.93","second":"8.92","firstRank":2,"secondRank":1}]},"slides":[{"kind":"cover","title":"谁先冲线？","lead":""},{"kind":"precision","title":"金银牌之间，只有五毫秒","lead":"百米成绩进位到百分秒。莱尔斯的 9.784 秒和汤普森的 9.789 秒，都记作 9.79 秒。"},{"kind":"field","title":"八人全部跑进十秒","lead":"首尾相差 0.12 秒。此页按公布成绩比较，保留到百分秒。"},{"kind":"reaction","title":"起跑反应最快的人，拿了铜牌","lead":"科尔利的起跑反应用时 0.108 秒，比莱尔斯快 70 毫秒。"},{"kind":"checkpoints","title":"从第八到第二，莱尔斯追到最后十米","lead":"汤普森始终先过前三个计时点。90 米处，他的领先只剩 0.01 秒。"},{"kind":"closing","title":"最后十米，冠军换了人","lead":""}]}</script><script>(() => {
+  'use strict';
+  const $ = (s, el=document) => el.querySelector(s);
+  const $$ = (s, el=document) => [...el.querySelectorAll(s)];
+  const scenes = $$('.stage .scene');
+  const stage = $('.stage');
+  const dock = $('.dockbar');
+  const nav = $('.peek');
+  const autoplayControl = $('#auto');
+  const gallery = $('#overview');
+  const sources = $('#sources');
+  const motionPreference = matchMedia('(prefers-reduced-motion: reduce)');
+  const variants = JSON.parse($('#variants')?.textContent ?? '{}');
+  let current = -1;
+  let dockTimer;
+  let playTimer;
+  let playing = false;
+  let gesture;
+
+  function fit() {
+    const scale = Math.min(window.innerWidth/1600, window.innerHeight/900);
+    document.documentElement.style.setProperty('--scale', scale);
+    if(gallery.open) sizeThumbnails();
+  }
+
+  function playMotion(scene) {
+    const replay = scene.classList.contains('moving');
+    scene.classList.remove('moving');
+    if (motionPreference.matches || scene.dataset.motion === 'idle') return;
+    // Resolve the old CSS animations before the class creates a fresh set on this scene.
+    if (replay) scene.getAnimations({subtree:true});
+    scene.classList.add('moving');
+  }
+
+  function schedule() {
+    clearTimeout(playTimer);
+    if (!playing) return;
+    playTimer = setTimeout(() => {
+      if (current === scenes.length-1) {
+        auto(false);
+      } else {
+        show(current+1);
+      }
+    }, scenes[current].dataset.motion === 'idle' ? 7600 : 9400);
+  }
+
+  function auto(run) {
+    playing = Boolean(autoplayControl && run);
+    if (autoplayControl) {
+      autoplayControl.textContent = playing ? '停连播' : '连播';
+      autoplayControl.setAttribute('aria-pressed', String(playing));
+    }
+    if (playing) schedule();
+    else clearTimeout(playTimer);
+  }
+
+  function show(index) {
+    if (!Number.isFinite(index)) return;
+    const i = Math.max(0,Math.min(scenes.length-1,Math.trunc(index)));
+    if (i === current) return;
+    const old = scenes[current];
+    if (old) {
+      if (old.contains(document.activeElement)) stage.focus({preventScroll:true});
+      old.hidden = true;
+      old.classList.remove('moving');
+    } else {
+      scenes.forEach((scene,j)=>{scene.hidden = j!==i;});
+    }
+    current = i;
+    const scene = scenes[i];
+    if(scene.dataset.chain && old?.dataset.chain===scene.dataset.chain && old.dataset.chainStep!==scene.dataset.chainStep)
+      scene.dataset.chainFrom=old.dataset.chainStep;
+    else delete scene.dataset.chainFrom;
+    scene.hidden = false;
+    syncSurround(scene);
+    $('#count').textContent = String(i+1).padStart(2,'0')+' / '+scenes.length;
+    $('#announcement').textContent = `第 ${i+1} 页，${scene.dataset.label}`;
+    $('#prev').disabled = i===0;
+    $('#next').disabled = i===scenes.length-1;
+    history.replaceState(null,'','#'+(i+1));
+    playMotion(scene);
+    schedule();
+  }
+
+  function syncSurround(scene) {
+    const canvas = stage.closest('.viewport');
+    if (canvas) canvas.style.setProperty('--stage-surround', getComputedStyle(scene).backgroundColor);
+  }
+
+  function copyThumb(scene) {
+    const clone=scene.cloneNode(true);
+    clone.hidden=false;
+    clone.classList.remove('moving');
+    clone.inert=true;
+    $$('button,a',clone).forEach(el=>{
+      const inert=document.createElement('span');
+      inert.className=el.className;
+      inert.append(...el.childNodes);
+      el.replaceWith(inert);
+    });
+    $$('[id]',clone).forEach(el=>el.removeAttribute('id'));
+    const wrapper=document.createElement('span');
+    wrapper.className='thumb-frame';
+    wrapper.setAttribute('aria-hidden','true');
+    wrapper.append(clone);
+    return wrapper;
+  }
+
+  function sizeThumbnails() {
+    $$('.thumb-frame',gallery).forEach(el=>el.style.setProperty('--thumb-scale',el.clientWidth/1600));
+  }
+
+  function openGallery() {
+    if(gallery.open){gallery.close();return;}
+    closePlayback();
+    const list = $('.gallery',gallery);
+    list.replaceChildren();
+    scenes.forEach((scene, index) => {
+      const button=document.createElement('button');
+      button.type='button';
+      button.setAttribute('aria-current',String(index===current));
+      button.setAttribute('aria-label',`第 ${index+1} 页 ${scene.dataset.label}`);
+      button.append(copyThumb(scene));
+      const number=document.createElement('b');
+      number.textContent=String(index+1).padStart(2,'0');
+      button.append(number,scene.dataset.label);
+      button.addEventListener('click',()=>{gallery.close();show(index);stage.focus({preventScroll:true})});
+      list.append(button);
+    });
+    gallery.showModal();
+    sizeThumbnails();
+    $('[aria-current="true"]',gallery)?.focus({preventScroll:true});
+  }
+
+  function closePlayback() {
+    auto(false);
+  }
+
+  function setVariant(button) {
+    const [name, value] = button.dataset.variant.split(':');
+    if (button.getAttribute('aria-pressed') === 'true') return;
+    const config = variants[name]?.[value];
+    if (!config) return;
+    closePlayback();
+    const scene = scenes[current];
+    scene.classList.remove('moving');
+    scene.dataset.state=value;
+    $$('.chooser button',scene).forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
+    for (const [selector,text] of Object.entries(config.text ?? {})) {
+      const node = $(selector,scene);
+      if (node) node.textContent=text;
+    }
+    for (const [selector,markup] of Object.entries(config.html ?? {})) {
+      const node = $(selector,scene);
+      if (node) node.innerHTML=markup;
+    }
+    syncSurround(scene);
+    if (config.replay) playMotion(scene);
+  }
+
+  async function fullScreen() {
+    try{
+      if (document.fullscreenElement) await document.exitFullscreen();
+      else await document.documentElement.requestFullscreen();
+    }catch{
+      $('#announcement').textContent = '当前窗口未启用全屏。';
+      wakeDock();
+    }
+  }
+
+  function wakeDock() {
+    dock.classList.add('shown');
+    nav.classList.add('revealed');
+    clearTimeout(dockTimer);
+    dockTimer=setTimeout(()=>{dock.classList.remove('shown');nav.classList.remove('revealed')},2500);
+  }
+
+  document.addEventListener('click',event=>{
+    const button=event.target.closest('button');
+    if(!button) return;
+    if(button.hasAttribute('data-go')){closePlayback();show(Number(button.dataset.go));return;}
+    if(button.hasAttribute('data-variant')){setVariant(button);return;}
+    const action=button.dataset.action;
+    if(action==='prev'||action==='next'){closePlayback();show(current+(action==='next'?1:-1));}
+    if(action==='replay'){closePlayback();playMotion(scenes[current]);}
+    if(action==='overview')openGallery();
+    if(action==='sources'&&sources){closePlayback();sources.showModal();}
+    if(action==='auto')auto(!playing);
+    if(action==='full')fullScreen();
+  });
+
+  window.addEventListener('keydown',event=>{
+    if (gallery.open||sources?.open||event.altKey||event.ctrlKey||event.metaKey) return;
+    const key=event.key.toLowerCase();
+    if (key==='o'||key==='c'){event.preventDefault();openGallery();}
+    else if (key==='r'){closePlayback();playMotion(scenes[current]);}
+    else if (key==='f'){fullScreen();}
+    else if (key==='p'){auto(!playing);wakeDock();}
+    else if (key==='?'||key==='escape'){wakeDock();}
+    else if (['arrowright','arrowleft','pagedown','pageup','home','end',' '].includes(key)) {
+      if (event.target.closest('input,select,textarea,button,a') && key===' ') return;
+      event.preventDefault();
+      closePlayback();
+      show(key==='home'?0:key==='end'?scenes.length-1:current+(['arrowright','pagedown',' '].includes(key)?1:-1));
+    }
+  });
+
+  window.addEventListener('pointermove',event=>{if(event.clientY>window.innerHeight-55||event.clientY<48&&event.clientX>window.innerWidth-100)wakeDock()});
+  stage.addEventListener('pointerdown',event=>{
+    if(event.pointerType==='touch'&&!event.target.closest('button,a'))gesture={x:event.clientX,y:event.clientY,id:event.pointerId};
+  });
+  stage.addEventListener('pointerup',event=>{
+    if(gesture?.id!==event.pointerId)return;
+    const dx=event.clientX-gesture.x,dy=event.clientY-gesture.y;gesture=null;
+    if(Math.abs(dx)>44&&Math.abs(dx)>Math.abs(dy)*1.2){closePlayback();show(current+(dx<0?1:-1))}
+    else wakeDock();
+  });
+  stage.addEventListener('pointercancel',()=>{gesture=null});
+  window.addEventListener('resize',fit);
+  function openFromAddress(){
+    show(Math.min(scenes.length,Math.max(1,Number.parseInt(location.hash.slice(1),10)||1))-1);
+  }
+  window.addEventListener('hashchange',()=>{closePlayback();openFromAddress()});
+  motionPreference.addEventListener('change',()=>{if(motionPreference.matches)scenes[current].classList.remove('moving')});
+  window.addEventListener('beforeprint',closePlayback);
+  fit();
+  openFromAddress();
+  if (document.body.classList.contains('deck')) wakeDock();
+})();
+
+(() => {
+  'use strict';
+  const stage=document.querySelector('.stage');
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  let anchor=null,live=null,animations=[],separationFrame=0;
+  function finishRoll() {
+    cancelAnimationFrame(separationFrame);
+    animations.forEach(a=>a.cancel());
+    animations=[];
+    if(live){
+      live.querySelectorAll('.old-tail').forEach(e=>e.remove());
+      live.querySelectorAll('.clock-value').forEach(el=>{el.style.removeProperty('visibility');el.style.removeProperty('opacity');});
+      if(anchor) [...live.querySelectorAll('.tail')].forEach((el,i)=>el.textContent=anchor.querySelectorAll('.clock-id')[i].dataset.tail);
+    }
+  }
+  function capture(el){
+    const r=el.getBoundingClientRect(),css=getComputedStyle(el);
+    return {x:r.x,y:r.y,size:parseFloat(css.fontSize),color:css.color};
+  }
+  function travel(el,from,zoom,{label=false,reverse=false}={}){
+    const to=capture(el),ratio=from.size/to.size;
+    const start='translate('+((from.x-to.x)/zoom)+'px,'+((from.y-to.y)/zoom)+'px) scale('+ratio+')';
+    el.style.visibility='visible';
+    const movement=el.animate([
+      {transform:start,color:from.color,offset:0},
+      {transform:start,color:from.color,offset:label?.06:.18},
+      {transform:'none',color:to.color,offset:1}
+    ],{duration:label?545:770,easing:'cubic-bezier(.22,.15,.23,1)',fill:'both'});
+    if(reverse)animations.push(el.animate([{opacity:1},{opacity:0,offset:.31},{opacity:0}],{duration:770,fill:'both'}));
+    movement.finished.then(()=>el.style.removeProperty('visibility')).catch(()=>{});
+    animations.push(movement);
+  }
+  function revealWhenClear(cells,dest,zoom){
+    const first=cells[0].querySelector('.clock-value'),second=cells[1].querySelector('.clock-value');
+    const started=performance.now();
+    second.style.opacity='0';
+    function check(){
+      if(performance.now()-started<530){separationFrame=requestAnimationFrame(check);return;}
+      const tail=first.querySelector('.tail'),before=tail.textContent;
+      tail.textContent=dest[0].dataset.tail;
+      const left=cells[1].querySelector('.steady').getBoundingClientRect().left;
+      const right=cells[0].querySelector('.seconds').getBoundingClientRect().right;
+      if(left<right+22*zoom){
+        tail.textContent=before;
+        separationFrame=requestAnimationFrame(check);return;
+      }
+      animations.push(tail.animate([{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0)'}],{duration:170,easing:'ease-out',fill:'both'}));
+      second.style.opacity='1';
+      animations.push(second.animate([{clipPath:'inset(0 0 91% 0)',opacity:0},{clipPath:'inset(0)',opacity:1}],{duration:210,easing:'ease-out',fill:'both'}));
+    }
+    separationFrame=requestAnimationFrame(check);
+  }
+  function update(){
+    const next=stage.querySelector('.scene:not([hidden]) .ident-anchor');
+    if(next===anchor)return;
+    finishRoll();
+    if(!next){live?.remove();live=null;anchor=null;stage.classList.remove('has-identity');return;}
+    if(!live){
+      live=next.cloneNode(true);
+      live.className='ident-live';
+      stage.append(live);
+    }else{
+      const linked=anchor!==null&&!reduced.matches;
+      const wasShared=live.dataset.shared==='true';
+      const split=linked && (wasShared || next.dataset.shared==='true');
+      const separating=split && wasShared && next.dataset.shared!=='true';
+      const oldCells=[...live.querySelectorAll('.clock-id')];
+      const poses=split?oldCells.map(c=>({number:capture(c.querySelector('.clock-value')),label:capture(c.querySelector('.clock-label'))})):[];
+      const zoom=stage.getBoundingClientRect().width/1600;
+      live.classList.toggle('linked',linked&&!split);
+      live.classList.toggle('articulating',split);
+      const oldValues=[...live.querySelectorAll('.tail')].map(el=>el.textContent);
+      const dest=[...next.querySelectorAll('.clock-id')];
+      live.dataset.detail=next.dataset.detail;
+      live.dataset.shared=next.dataset.shared;
+      [...live.querySelectorAll('.clock-id')].forEach((cell,i)=>{
+        const prefix=cell.querySelector('.steady'),tail=cell.querySelector('.tail'),box=cell.querySelector('.tail-box');
+        prefix.textContent=dest[i].dataset.prefix;
+        tail.textContent=separating && i===0?oldValues[i]:dest[i].dataset.tail;
+        if(split){
+          travel(cell.querySelector('.clock-value'),poses[wasShared?0:i].number,zoom,{reverse:!wasShared&&i===1});
+          travel(cell.querySelector('.clock-label'),poses[i].label,zoom,{label:true});
+        }
+        if(separating||!linked||tail.textContent===oldValues[i])return;
+        const old=tail.cloneNode(false);
+        old.className='old-tail';old.setAttribute('aria-hidden','true');old.textContent=oldValues[i];box.append(old);
+        const timing={duration:480,delay:split?230:0,easing:'cubic-bezier(.25,.03,.2,1)',fill:'both'};
+        const rollOut=old.animate([{transform:'translateY(0)'},{transform:'translateY(-105%)'}],timing);
+        const rollIn=tail.animate([{transform:'translateY(105%)'},{transform:'translateY(0)'}],timing);
+        animations.push(rollOut,rollIn);
+        rollOut.finished.then(()=>old.remove()).catch(()=>{});
+      });
+      if(separating)revealWhenClear(oldCells,dest,zoom);
+    }
+    anchor=next;stage.classList.add('has-identity');
+  }
+  new MutationObserver(update).observe(stage,{attributes:true,subtree:true,attributeFilter:['hidden']});
+  reduced.addEventListener('change',()=>{if(reduced.matches){finishRoll();live?.classList.remove('linked');}});
+  function focusPoint(point){
+    const current=point.getAttribute('aria-pressed')==='true';
+    const chart=point.closest('.crossover,svg');
+    chart.querySelectorAll('.checkpoint').forEach(g=>g.setAttribute('aria-pressed',String(g===point&&!current)));
+    chart.querySelectorAll('.observed-dot,.lens-observation').forEach(g=>g.dataset.focused=String(!current && g.dataset.check===point.dataset.check));
+  }
+  stage.addEventListener('click',e=>{const point=e.target.closest('.checkpoint');if(point)focusPoint(point);});
+  stage.addEventListener('keydown',e=>{
+    if(!['Enter',' '].includes(e.key))return;
+    const point=e.target.closest('.checkpoint');if(!point)return;
+    e.preventDefault();e.stopPropagation();focusPoint(point);
+  });
+  update();
+})();
+</script></body></html>

@@ -1,0 +1,212 @@
+{
+  "id": "levi-2025-channel-brief",
+  "delivery": "briefing",
+  "title": "谁撑起了净营收增长？",
+  "series": "LEVI STRAUSS & CO.  /  2025 财年",
+  "provenance": "2025 年 10-K 附注 17，分部及渠道净营收，按报告值。2023/24/25 财年分别截止 2023-11-26、2024-12-01、2025-11-30。数据以该 10-K 的可比披露为准；直营是 Direct-to-consumer 营收，不能等同电商或利润。只用公开数字。",
+  "sources": [
+    {
+      "label": "Levi Strauss & Co. FY2025 Form 10-K，Note 17 · Net Revenues",
+      "url": "https://s23.q4cdn.com/172692177/files/doc_financials/2025/q4/LS-Co-2025-YE-Form-10-K.pdf"
+    },
+    {
+      "label": "SEC 年报备份",
+      "url": "https://www.sec.gov/Archives/edgar/data/94845/000009484526000013/levistraussco2025annualrep.pdf"
+    }
+  ],
+  "sourceData": {
+    "unit": "百万美元",
+    "groupLabels": [
+      "美洲",
+      "欧洲",
+      "亚洲",
+      "Beyond Yoga"
+    ],
+    "years": [
+      {
+        "year": 2023,
+        "wholesale": [
+          1981.4,
+          804.7,
+          485,
+          49.2
+        ],
+        "dtc": [
+          1105.5,
+          774.8,
+          574.7,
+          66.8
+        ],
+        "total": 5842.1
+      },
+      {
+        "year": 2024,
+        "wholesale": [
+          1919.8,
+          756.4,
+          493.3,
+          53.4
+        ],
+        "dtc": [
+          1280.8,
+          861.5,
+          589.1,
+          77.7
+        ],
+        "total": 6032
+      },
+      {
+        "year": 2025,
+        "wholesale": [
+          1921.5,
+          756.6,
+          477.7,
+          49.4
+        ],
+        "dtc": [
+          1375.5,
+          942.7,
+          656.7,
+          101.9
+        ],
+        "total": 6282
+      }
+    ]
+  },
+  "presenter": {
+    "plannedDurationSeconds": 355,
+    "mainPages": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ]
+  },
+  "slides": [
+    {
+      "layout": "cover",
+      "title": "直营离批发\n还有多远？",
+      "figures": [
+        {
+          "reuse": "channels"
+        }
+      ]
+    },
+    {
+      "layout": "feature",
+      "title": "两年追近 6.70 亿美元",
+      "lead": "到 2025 财年，直营已占净营收的 49.0%。",
+      "figures": [
+        {
+          "reuse": "channels"
+        }
+      ]
+    },
+    {
+      "layout": "feature",
+      "title": "四个分部直营都增长，美洲贡献最多",
+      "lead": "美洲直营增加 9,470 万美元；亚洲批发减少 1,560 万美元，是最大的批发减项。",
+      "figures": [
+        {
+          "id": "segment-change",
+          "kind": "periodContributions",
+          "title": "各分部净营收同比增减",
+          "unit": "百万美元",
+          "labels": [
+            "直营",
+            "批发"
+          ],
+          "data": [
+            [
+              "美洲",
+              94.7,
+              1.7
+            ],
+            [
+              "欧洲",
+              81.2,
+              0.2
+            ],
+            [
+              "亚洲",
+              67.6,
+              -15.6
+            ],
+            [
+              "Beyond Yoga",
+              24.2,
+              -4
+            ]
+          ]
+        }
+      ],
+      "presenter": {
+        "seconds": 70,
+        "notes": "逐行看美洲、欧洲、亚洲和Beyond Yoga。四个分部直营都增长，但亚洲和Beyond Yoga的批发减少。金额能说明增量发生在哪里；客流、单价和利润需要单独的证据。"
+      }
+    },
+    {
+      "layout": "actions",
+      "title": "下季先看美洲的渠道差额",
+      "actions": [
+        {
+          "primary": true,
+          "subject": "美洲渠道负责人",
+          "action": "美洲直营能否继续追近批发？",
+          "check": "按上年同季复算「批发净营收 − 直营净营收」。"
+        }
+      ],
+      "reviewMetric": {
+        "label": "下一次复盘",
+        "name": "美洲 · 批发减直营",
+        "scope": "若差额缩小，拆看是直营增长，还是批发回落。年度基线为 5.46 亿美元。"
+      },
+      "presenter": {
+        "seconds": 60,
+        "notes": "取美洲当季批发减去直营的净营收差额，与上年同季比较。若差额缩小，再拆两条渠道的同比增量。全年5.46亿美元是年度基线，不能和单季直接作差。"
+      }
+    }
+  ],
+  "presentationLook": "feature-story",
+  "sharedFigures": {
+    "channels": {
+      "id": "channels",
+      "kind": "line",
+      "title": "两条渠道的年度净营收",
+      "unit": "百万美元",
+      "endGap": true,
+      "digits": 1,
+      "domain": [
+        2400,
+        3400
+      ],
+      "labels": [
+        "2023 财年",
+        "2024 财年",
+        "2025 财年"
+      ],
+      "series": [
+        [
+          "直营",
+          [
+            2521.8,
+            2809.1,
+            3076.8
+          ]
+        ],
+        [
+          "批发",
+          [
+            3320.3,
+            3222.9,
+            3205.2
+          ]
+        ]
+      ]
+    }
+  },
+  "styleProfile": "auto",
+  "readingTask": "explain"
+}

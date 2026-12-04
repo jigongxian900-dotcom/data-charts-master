@@ -24,9 +24,11 @@
 
 ## 来源对应
 
-按原目录核对 [Lieflat Diagrams](https://github.com/larashero3-dotcom/lieflat-diagrams/blob/main/skill/catalog.md) 的 35 项和 [Diagram Design](https://github.com/cathrynlavery/diagram-design#what-it-makes) 的 50 项，以及后者单列的 9 个变体。同义条目复用一个原创实例。保留定性与定量、定性重叠与精确集合、层级金字塔与同批次漏斗的不同入口。下表列出每项对应的图形和样例链接。
+按原目录核对 [Lieflat Diagrams](https://github.com/larashero3-dotcom/lieflat-diagrams/blob/main/skill/catalog.md) 的 35 项和 [Diagram Design](https://github.com/cathrynlavery/diagram-design#what-it-makes) 的 54 项，以及后者另列的 9 个变体。同义条目复用一个原创实例。保留定性与定量、定性重叠与精确集合、层级金字塔与同批次漏斗的不同入口。
 
-| 目录 | 上游标识 | Jee Charts Master |
+要复用关键路径、版本分支、字段结构或文件规程时，打开图谱选取对应图，按其输入模型替换数据。用 `python scripts/build_diagram_atlas.py --fixtures input.json --output output.html`。输入为若干图形记录的数组，每项包括 `group`、`kind`、`id`、`title`、`claim`、`input` 和 `model`。图谱会按原始工期、父提交、位宽或文件实际流转重画。关键路径用固定工期和前置关系计算，资源限制需另核。文件规程符号参考 [AFMAN 38-102 图 11.4](https://static.e-publishing.af.mil/production/1/af_a1/publication/afman38-102/afman38-102.pdf#page=85)。
+
+| 目录 | 上游标识 | Jee Charts |
 |---|---|---|
 | Lieflat 主类 | `decision` | [决策流程](../examples/diagram-atlas/index.html#decision) |
 | Lieflat 主类 | `mind-map` | [思维导图](../examples/diagram-atlas/index.html#mind-map) |
@@ -102,17 +104,18 @@
 | Diagram Design 主类 | `story-map` | [故事地图](../examples/diagram-atlas/index.html#story-map) |
 | Diagram Design 主类 | `db-schema` | [物理数据库结构](../examples/diagram-atlas/index.html#db-schema) |
 | Diagram Design 主类 | `polar` | [极坐标径向图](../examples/diagram-atlas/index.html#polar) |
-| Diagram Design 主类 | `waterfall` | [增减瀑布图](../examples/diagram-atlas/index.html#waterfall) |
+| Diagram Design 主类 | `waterfall` | [增减瀑布图 · 固定画幅观察样例](../examples/diagram-atlas/index.html#waterfall)。本例的轴域固定为 0–150。换业务数据用[正式瀑布与贡献条入口](production-routes.md#容易走错的三个入口)，让坐标随金额重算。 |
 | Diagram Design 主类 | `architecture-delta` | [架构变更图](../examples/diagram-atlas/index.html#architecture-delta) |
-| Diagram Design 主类 | `exploded` | [爆炸轴测图](../examples/diagram-atlas/index.html#exploded) |
-| Diagram Design 主类 | `axonometric-plan` | [轴测平面图](../examples/diagram-atlas/index.html#axonometric-plan) |
 | Diagram Design 主类 | `heatmap` | [热力图](../examples/diagram-atlas/index.html#heatmap) |
 | Diagram Design 主类 | `service-blueprint` | [服务蓝图](../examples/diagram-atlas/index.html#blueprint) |
-| Diagram Design 主类 | `sbgn` | [生物过程描述图（SBGN）](../examples/diagram-atlas/index.html#sbgn) |
 | Diagram Design 主类 | `requirement-traceability` | [需求追踪矩阵](../examples/diagram-atlas/index.html#requirement-traceability) |
 | Diagram Design 主类 | `event-modeling` | [事件建模](../examples/diagram-atlas/index.html#event-modeling) |
 | Diagram Design 主类 | `steps` | [有序步骤](../examples/diagram-atlas/index.html#steps) |
 | Diagram Design 主类 | `unit-grid` | [单位网格](../examples/diagram-atlas/index.html#unit-grid) |
+| Diagram Design 主类 | `schedule-network` | [关键路径网络](../examples/diagram-atlas/index.html#schedule-network) |
+| Diagram Design 主类 | `git-graph` | [版本分支图](../examples/diagram-atlas/index.html#git-graph) |
+| Diagram Design 主类 | `packet-structure` | [字段结构图](../examples/diagram-atlas/index.html#packet-structure) |
+| Diagram Design 主类 | `procedure-chart` | [文件规程图](../examples/diagram-atlas/index.html#procedure-chart) |
 | Diagram Design 变体 | `slopegraph` | [斜率图](../examples/diagram-atlas/index.html#slopegraph) |
 | Diagram Design 变体 | `ridgeline` | [山脊分布图](../examples/diagram-atlas/index.html#ridgeline) |
 | Diagram Design 变体 | `streamgraph` | [河流图](../examples/diagram-atlas/index.html#streamgraph) |

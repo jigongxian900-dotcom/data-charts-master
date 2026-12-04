@@ -1,0 +1,416 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>美国住宅小型光伏｜7 月发电量最高，5 月同比增量最大</title><style>:root{--serif:"Noto Serif SC","Songti SC",SimSun,serif;--sans:"Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif;font:16px/1.55 var(--sans)}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;color:var(--ink);background:var(--paper)}
+main{width:min(1220px,calc(100% - 104px));margin:0 auto;padding:36px 0 28px}
+a{color:inherit;text-underline-offset:4px}
+.top{display:flex;justify-content:space-between;gap:12px;align-items:baseline;border-bottom:1px solid var(--rule);padding-bottom:13px}
+.top strong{font-size:17px;font-weight:700}.top span{color:var(--muted);font-size:14px}
+h1{font:700 clamp(34px,4vw,58px)/1.18 var(--serif);margin:0;letter-spacing:-.036em}
+h1 span{display:block;text-wrap:pretty}
+.summary{max-width:720px;font-size:17px;margin:13px 0 0}
+.overview-intro{padding:36px 0 21px}
+.window-total{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 12px;margin:9px 0 0;padding:14px 0 0;border-top:1px solid var(--rule);font-size:16px;color:var(--ink);font-variant-numeric:tabular-nums}
+.window-total b{font-weight:700;color:var(--primary)}
+.window-change{margin-inline-start:14px;padding-inline-start:14px;border-inline-start:1px solid var(--rule)}
+.focus-layout{display:grid;grid-template-columns:minmax(258px,.73fr) minmax(0,1.86fr);gap:clamp(30px,5vw,76px);align-items:center;margin:38px 0 22px}
+.focus-lead{min-width:0;border-top:3px solid var(--ink);padding:20px 0 16px}
+.focus-lead h1{font-size:clamp(29px,2.75vw,40px);line-height:1.23}
+.focus-value{margin:30px 0 11px;font-variant-numeric:tabular-nums}
+.focus-value strong{display:block;font:550 clamp(50px,6.5vw,98px)/.95 Georgia,serif;letter-spacing:-.055em;color:var(--focus)}
+.focus-value span{color:var(--muted);display:block;margin-top:12px;font-size:16px}
+.focus-explanation{font-size:17px;line-height:1.65;margin:19px 0 0;max-width:300px}
+.number-group{white-space:nowrap}
+.share-line{display:block;margin-top:4px}
+.focus-explanation strong,.split-explanation strong{color:var(--focus);font-weight:700}
+.focus-chart{min-width:0}.focus-chart svg text{font-size:18px}.focus-chart svg .axis-type{font-size:17px}.focus-chart svg .peak-number,.focus-chart svg .delta-number{font-size:24px}
+.split-intro{padding:30px 0 16px}
+.split-intro h1{font-size:clamp(32px,3.5vw,50px)}
+.split-intro h1 span{display:inline}
+.split-intro h1 span + span::before{content:"，"}
+.split-explanation{display:flex;gap:10px 24px;flex-wrap:wrap;font-size:17px;margin:14px 0 0}
+.split-explanation>strong{color:var(--primary)}
+.split-explanation>span{padding-left:23px;border-left:1px solid var(--rule)}
+[data-stage=level] [data-proof=level],[data-stage=delta] [data-proof=delta],[data-stage=delta] [data-proof=share]{text-decoration:underline;text-decoration-color:var(--focus);text-underline-offset:4px;text-decoration-thickness:1.5px}
+figure{position:relative;margin:0}
+figcaption{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:35px;margin:0 0 3px}
+.chart-key{display:flex;align-items:center;gap:16px;flex-wrap:wrap;color:var(--muted);font-size:15px}
+.key{display:inline-block;width:12px;height:9px;margin:0 5px 0 0;background:var(--primary)}
+.key.previous{background:var(--ref);border:1px solid var(--prior-line)}
+button{background:none;border:0;border-bottom:1px solid var(--rule);color:var(--ink);font:inherit;font-size:15px;min-width:67px;padding:3px 5px;cursor:pointer}
+button:hover{border-color:var(--focus)}
+:focus-visible{outline:2px solid var(--focus);outline-offset:3px}
+.plot-scroller{overflow-x:auto;scrollbar-color:var(--prior-line) var(--paper)}
+svg{width:100%;display:block;height:auto;min-width:580px;font-variant-numeric:tabular-nums}
+svg text{fill:var(--ink);font:600 15px "Microsoft YaHei","PingFang SC","Noto Sans SC",sans-serif}
+svg .axis-type{fill:var(--muted);font-size:14px;font-weight:400}
+.partition,.baseline,.tick{stroke:var(--rule);stroke-width:1}
+.month-type{font-size:15px}
+.bar.prior{--mark:var(--ref);--edge:var(--prior-line)}
+.bar.current{--mark:var(--primary);--edge:var(--primary)}
+.bar.delta{--mark:var(--delta);--edge:var(--delta)}
+.bar.emphasis-delta,.bar.delta-cue{--mark:var(--focus);--edge:var(--focus)}
+.bar-face,.bar-tip{fill:var(--mark)}
+.prior .bar-face,.prior .bar-tip{stroke:var(--edge);stroke-width:1.15}
+.bar-outline,.bar-rail{fill:none;stroke:var(--edge);stroke-width:2.4;stroke-linejoin:round}
+.bar.prior .bar-outline,.bar.prior .bar-rail{stroke-width:1.25}
+.bar.current .bar-rail{stroke-width:2.9}.bar.emphasis-delta .bar-outline,.bar.emphasis-delta .bar-rail{stroke-width:3.2}
+.bar.prior .bar-tip{fill:var(--paper);stroke-width:1.5}
+.cap{stroke:var(--primary);stroke-width:1}
+.peak-number{fill:var(--primary);font-size:21px}.delta-number{fill:var(--focus);font-size:18px}
+.compare-number,.focus-chart svg .compare-number{fill:var(--primary);font-size:17px}
+.comparison-prior{fill:var(--muted);font-weight:500}
+.pair-peak .comparison-current{font-weight:850;font-size:20px}
+.baseline-number,.focus-chart svg .baseline-number{fill:var(--muted);font-size:18px;font-weight:500}
+.secondary-delta-number,.focus-chart svg .secondary-delta-number{fill:var(--muted);font-size:16px;font-weight:500}
+.hit{fill:transparent;cursor:pointer}.focus-tint{fill:var(--tint)}
+[data-layout=two-months]:not([data-visit=month]) .focus-level{opacity:0}
+[data-layout][data-stage=level] .focus-level{opacity:1}
+[data-stage=level] .focus-delta{opacity:0}
+.series{fill:none;stroke-width:3;stroke-linejoin:round;stroke-linecap:round}
+.prior-line{stroke:var(--prior-line);stroke-width:2;stroke-dasharray:5 6}.current-line{stroke:var(--primary)}
+.prior-dot{fill:var(--paper);stroke:var(--prior-line);stroke-width:1.4}.current-dot{fill:var(--primary);stroke:var(--paper);stroke-width:1}
+.current-dot.level-peak{r:5.5px}
+[data-mode=lines] .key{width:24px;height:0;border:0;border-top:2px solid var(--primary);vertical-align:middle}
+[data-mode=lines] .key.previous{border-top-color:var(--prior-line);border-top-style:dashed}
+[data-bar-shape=outline] [data-mode=columns] .key,[data-bar-shape=rail] [data-mode=columns] .key{background:none;border:1px solid var(--primary)}
+[data-bar-shape=outline] [data-mode=columns] .key.previous,[data-bar-shape=rail] [data-mode=columns] .key.previous{border-color:var(--prior-line);border-width:1px}
+[data-bar-shape=rounded] [data-mode=columns] .key{border-radius:4px 4px 0 0}
+[data-bar-shape=stem] [data-mode=columns] .key{width:7px;height:7px;border-radius:50%}
+.focus-bracket{fill:none;stroke:var(--focus);stroke-width:2;visibility:hidden;stroke-dasharray:1;stroke-dashoffset:var(--remaining,0)}
+.is-active:not(.watch-level) .focus-bracket{visibility:visible}
+.level-cue,.delta-cue{opacity:0;pointer-events:none}
+.level-cue{fill:none;stroke:var(--focus);stroke-width:3}
+[data-stage=level] .is-active .level-cue{opacity:var(--ring,.35)}
+.delta-cue{fill:var(--focus);transform-box:fill-box;transform-origin:center bottom;transform:scaleY(var(--draw,1))}
+.delta-cue.negative{transform-origin:center top}
+[data-stage=delta] .is-active .delta-cue{opacity:1}
+[data-stage=delta] .is-active .emphasis-delta{opacity:.2}
+[data-stage=delta] .is-active .delta-number{opacity:var(--draw,1)}
+output{display:block;margin:5px 0 0;padding:5px 11px;border-inline-start:2px solid var(--focus);font-size:15px;font-variant-numeric:tabular-nums}
+output strong{color:var(--focus)}
+footer{color:var(--muted);font-size:14px;margin-top:13px}
+[data-shape-preview] main{padding-top:25px}
+[data-shape-preview] .top,[data-shape-preview] .split-intro,[data-shape-preview] .window-total,[data-shape-preview] #play,[data-shape-preview] footer{display:none}
+
+[data-style=paper] .top{border-top:2px solid var(--ink);padding-top:10px}
+[data-style=paper] .focus-value strong{font-weight:700}
+[data-style=wine] .focus-lead{border-top-color:var(--focus)}
+[data-style=wine] .current-line{stroke-width:3.6}
+
+[data-composition=briefing] h1{font-family:var(--sans);font-weight:760;letter-spacing:-.055em}
+[data-composition=briefing] .focus-value strong{font:700 clamp(44px,5.5vw,78px)/.98 Arial,var(--sans);letter-spacing:-.07em;color:var(--primary)}
+[data-composition=briefing] .top{border-top:3px solid var(--primary);padding-top:9px}
+[data-composition=briefing] .focus-value span{margin-top:7px}
+[data-composition=briefing] .split-explanation{padding-top:12px;border-top:1px solid var(--rule)}
+
+[data-composition=folio] main{max-width:1050px}
+[data-composition=folio] .top{border-bottom:0}
+[data-composition=folio] h1{font-weight:700}
+[data-composition=folio] .focus-value strong{color:var(--primary)}
+[data-composition=folio] figcaption{border-block:1px solid var(--rule);padding:7px 0}
+[data-composition=folio] .prior-line{stroke-dasharray:2 7}
+
+[data-composition=reverse] .focus-lead{border-top:0;border-left:1px solid var(--rule);padding-left:25px}
+[data-composition=reverse] .focus-value strong{font-weight:550}
+[data-composition=reverse] .focus-lead h1{font-size:clamp(27px,2.35vw,34px)}
+[data-composition=reverse] .split-intro{padding-left:17px;border-left:2px solid var(--focus);margin:30px 0 10px;padding-top:4px;padding-bottom:6px}
+[data-composition=reverse] .series{stroke-width:3.7}
+
+[data-composition=stage]{color-scheme:dark}
+[data-composition=stage] main{max-width:1160px}
+[data-composition=stage] .focus-lead{border-top-color:var(--focus);border-top-width:1px}
+[data-composition=stage] .focus-value strong{font-family:Arial,var(--sans);font-weight:600}
+[data-composition=stage] .split-intro h1{font-family:var(--sans);font-weight:715}
+[data-composition=stage] .split-explanation>strong{color:var(--primary)}
+[data-composition=stage] .focus-chart .plot-scroller{border-bottom:1px solid var(--rule)}
+[data-composition=stage] .current-line{stroke-width:3.5}
+
+[data-composition=peak-study] main{width:min(1232px,calc(100% - 96px));padding-top:30px}
+[data-composition=peak-study] .top{border-top:3px solid var(--ink);padding-top:9px}
+.study-title{font-size:clamp(30px,3.85vw,58px);letter-spacing:-.048em;margin:31px 0 27px;line-height:1.21}
+.study-title span{display:inline}
+.study-title span+span::before{content:"，"}
+.study-layout{display:grid;grid-template-columns:minmax(225px,.91fr) minmax(0,3fr);gap:32px;border-top:1px solid var(--rule)}
+.study-notes{display:grid;grid-template-rows:3fr 1.45fr;padding:17px 22px 21px 0;border-right:1px solid var(--rule)}
+.study-notes section:first-child{align-self:center}
+.study-notes section+section{align-self:start;border-top:1px solid var(--rule);padding-top:17px}
+.study-notes h2{margin:0;font-size:17px;font-weight:750;line-height:1.4}
+.study-notes h2 span{margin-left:11px;font-weight:550}
+.study-notes p{margin:5px 0 0;color:var(--muted);font-size:15px;line-height:1.48}
+.study-notes p b{font:500 clamp(45px,5vw,80px)/1 Georgia,serif;letter-spacing:-.067em;color:var(--primary);white-space:nowrap}
+.study-notes section+section p b{font-size:clamp(39px,4.2vw,65px);color:var(--focus)}
+[data-composition=peak-study] figure{min-width:0;padding-top:9px}
+[data-composition=peak-study] figcaption{padding-left:8.6%}
+[data-composition=peak-study] .chart-key{color:var(--ink)}
+[data-composition=peak-study] .plot-scroller{scrollbar-width:thin}
+[data-composition=peak-study] svg{min-width:590px;overflow:visible}
+.study-axis{stroke:var(--rule);stroke-width:1}
+.study-line,.study-trace{fill:none;stroke-linejoin:round;stroke-linecap:round}
+.study-line.current-line{stroke-width:3.2;opacity:calc(1 - .65 * var(--level-focus,0))}
+.study-line.prior-line{stroke-width:1.65;stroke-dasharray:4 4}
+.study-trace{stroke:var(--primary);stroke-width:5;stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--level-run,0));opacity:var(--level-focus,0)}
+.study-prior{fill:var(--paper);stroke:var(--prior-line);stroke-width:1.4}
+.study-current{fill:var(--primary);stroke:var(--paper);stroke-width:1;opacity:calc(1 - .42 * var(--level-focus,0))}
+.study-peak .study-current{opacity:1}
+.study-delta{stroke:var(--delta);stroke-width:1.4}
+.study-delta-tip{fill:var(--delta)}
+.study-gain .study-delta{stroke:var(--focus);stroke-width:2.6}
+.study-gain .study-delta-tip{fill:var(--focus);r:5.5px}
+.study-month{fill:var(--muted);font-size:15px;font-weight:500}
+.study-month,.study-gain-label{paint-order:stroke;stroke:var(--paper);stroke-width:5;stroke-linejoin:round}
+.study-peak .study-month{fill:var(--primary);font-weight:700}
+.study-gain .study-month{fill:var(--focus);font-weight:700}
+.study-peak-label,.study-gain-label{font-size:21px;font-weight:750}
+.study-peak-label{fill:var(--primary)}
+.study-gain-label{fill:var(--focus)}
+.study-subtitle{font-size:13px;fill:var(--muted)}
+.study-guide,.study-gap,.study-level-cue,.study-delta-cue{fill:none;stroke-width:1.7;opacity:0;pointer-events:none}
+.study-guide,.study-gap,.study-delta-cue{stroke:var(--focus)}
+.study-level-cue{stroke:var(--primary)}
+.study-peak .study-level-cue{opacity:var(--level-focus,0)}
+.study-gain .study-guide{stroke-dasharray:1;stroke-dashoffset:calc(1 - var(--handoff,0));opacity:calc(var(--handoff,0) * (.92 - var(--delta-focus,0) * .44))}
+.study-gain .study-gap{opacity:clamp(0,var(--handoff,0) * 4,1)}
+.study-gain .study-delta-cue{opacity:var(--delta-focus,0)}
+[data-composition=peak-study][data-settled]:not([data-stage]):not([data-visit]){--handoff:1;--delta-focus:1}
+[data-composition=peak-study][data-visit=month] .is-active .study-gap{opacity:.9}
+[data-composition=peak-study][data-visit=month] .is-active .study-delta-cue,.month-mark:focus-visible .study-level-cue{opacity:1}
+[data-composition=peak-study] .window-total{padding-top:16px;margin-top:0}
+[data-composition=peak-study] footer{margin-top:16px}
+@media(max-width:900px){
+  .study-layout{display:block}
+  .study-notes{display:flex;gap:24px;border-right:0;border-bottom:1px solid var(--rule);padding:14px 0}
+  .study-notes section:first-child{align-self:start;padding-right:24px;border-right:1px solid var(--rule)}
+  .study-notes section+section{border-top:0;padding-top:0}
+}
+@media(max-width:600px){
+  [data-composition=peak-study] main{width:calc(100% - 30px);padding-top:16px}
+  .study-title{margin:22px 0 18px}
+  .study-notes{gap:12px}
+  .study-notes section:first-child{padding-right:12px}
+  .study-notes h2 span{display:block;margin:0}
+}
+@media(min-width:961px){
+  [data-composition=briefing] .focus-layout{display:block;margin-top:27px}
+  [data-composition=briefing] .focus-lead{display:grid;grid-template-columns:1fr .7fr .75fr;align-items:center;gap:30px;padding:12px 0 20px;border-top:0;border-bottom:1px solid var(--rule)}
+  [data-composition=briefing] .focus-value,[data-composition=briefing] .focus-explanation{margin:0}
+  [data-composition=briefing] .focus-chart{max-width:925px;margin:10px auto 0}
+  [data-composition=briefing] .split-intro{display:grid;grid-template-columns:1.28fr .72fr;gap:30px;align-items:end}
+  [data-composition=briefing] .split-intro h1 span{display:block}
+  [data-composition=briefing] .split-intro h1 span + span::before{content:none}
+  [data-composition=briefing] .split-intro h1{font-size:clamp(33px,3.05vw,48px)}
+  [data-composition=briefing] .split-explanation{display:grid;border:0;border-left:1px solid var(--rule);padding:4px 0 4px 21px;margin:0}
+  [data-composition=briefing] .split-explanation>span{padding:0;border:0}
+  [data-composition=folio] .focus-layout{display:block;margin-top:24px}
+  [data-composition=folio] .focus-lead{display:grid;grid-template-columns:1.26fr .63fr;align-items:end;gap:4px 45px;padding:15px 0 24px;border-top:1px solid var(--rule)}
+  [data-composition=folio] .focus-value{grid-column:2;grid-row:1/span 2;margin:0;justify-self:end;text-align:right}
+  [data-composition=folio] .focus-explanation{grid-column:1;margin:5px 0 0;max-width:48ch}
+  [data-composition=folio] .focus-chart{max-width:880px;margin:auto}
+  [data-composition=folio] .split-intro{max-width:860px;margin:0 auto;padding-top:20px;text-align:center}
+  [data-composition=folio] .split-explanation{justify-content:center}
+  [data-composition=reverse] .focus-layout{grid-template-columns:minmax(0,1.8fr) minmax(245px,.67fr);gap:40px}
+  [data-composition=reverse] .focus-lead{grid-column:2;grid-row:1}
+  [data-composition=reverse] .focus-chart{grid-column:1;grid-row:1}
+  [data-composition=stage] .focus-layout{grid-template-columns:minmax(285px,.82fr) minmax(0,1.4fr);gap:52px}
+  [data-composition=stage] .split-intro{text-align:center;padding-top:34px}
+  [data-composition=stage] .split-explanation{justify-content:center}
+}
+@media(max-width:960px){.focus-layout{grid-template-columns:minmax(0,1fr);gap:20px}.focus-lead{padding:15px 0}.focus-value{margin-top:19px}.focus-explanation{max-width:440px}}
+@media(max-width:700px){main{width:calc(100% - 32px);padding:16px 0 22px}.top span{font-size:13px}.split-explanation>span{padding:0;border:0}.chart-key{gap:7px 11px;font-size:13px}.window-change{margin:0;padding:0;border:0}}
+@media print{main{width:100%;padding:0}button,output{display:none}.plot-scroller{overflow:visible}svg{min-width:0}*{print-color-adjust:exact}}
+</style><body data-layout="two-months" data-style="peak-study" data-bar-shape="none" data-composition="peak-study" style="--paper:#F8F6F0;--ink:#222825;--primary:#28443B;--muted:#575A51;--rule:#C8C9BE;--focus:#9C442B;--prior-line:#777E71;--delta:#777E71"><main><header class="top"><strong>美国住宅小型光伏</strong><span>2026 年 1–8 月 · 估算净发电量</span></header><h1 class="study-title"><span>7 月发电量最高</span> <span>5 月同比增量最大</span></h1><section class="study-layout"><aside class="study-notes" aria-label="关键读数"><section><h2>7 月<span>发电量最高</span></h2><p><b>7,273</b> 千兆瓦时</p><p>2025 年同月 6,693，同比 +580</p></section><section><h2>5 月<span>同比增量最大</span></h2><p><b>+901</b> 千兆瓦时</p><p>6,277 → 7,178，占同期净增量 18.2%</p></section></aside><figure data-mode="lines"><figcaption><div class="chart-key"><span><i class="key previous"></i>2025 年</span><span><i class="key present"></i>2026 年</span></div><button type="button" id="play"><span aria-hidden="true">▷</span> 播放</button></figcaption><div class="plot-scroller"><svg viewBox="0 0 883 422" role="group" aria-label="7 月发电量达 7,273 千兆瓦时。5 月比上年同月多 901 千兆瓦时，约占 1–8 月净增量的 18.2%。"><text x="76" y="16" class="axis-type" text-anchor="start">千兆瓦时</text><text x="76" y="297" class="study-subtitle" text-anchor="end">同比差额</text><path class="study-axis" d="M 76 225 H 844 M 76 380 H 844"/><text x="61" y="230" class="axis-type" text-anchor="end">0</text><text x="61" y="144" class="axis-type" text-anchor="end">4,000</text><text x="61" y="58" class="axis-type" text-anchor="end">8,000</text><text x="61" y="385" class="axis-type" text-anchor="end">0</text><path class="study-line prior-line" d="M 76 145.2135 L 185.71428571428572 139.49450000000002 L 295.42857142857144 107.481 L 405.1428571428571 96.51599999999999 L 514.8571428571429 90.0445 L 624.5714285714286 87.7655 L 734.2857142857142 81.10050000000001 L 844 90.066"/><path class="study-line current-line" d="M 76 136.377 L 185.71428571428572 131.389 L 295.42857142857144 95.4195 L 405.1428571428571 83.27199999999999 L 514.8571428571429 70.673 L 624.5714285714286 70.13550000000001 L 734.2857142857142 68.63050000000001 L 844 75.59649999999999"/><path class="study-trace" pathLength="1" d="M 76 136.377 L 185.71428571428572 131.389 L 295.42857142857144 95.4195 L 405.1428571428571 83.27199999999999 L 514.8571428571429 70.673 L 624.5714285714286 70.13550000000001 L 734.2857142857142 68.63050000000001"/><g class="month-mark" data-month="1" role="button" tabindex="0" aria-label="1 月，2025 年 3,711，2026 年 4,122，同比 +411 千兆瓦时"><path class="study-delta" d="M 76 380 V 343.5072142064373"/><circle class="study-delta-tip" cx="76" cy="343.5072142064373" r="3.5"/><circle class="study-prior" cx="76" cy="145.2135" r="4"/><circle class="study-current" cx="76" cy="136.377" r="4"/><path class="study-gap" pathLength="1" d="M 70 145.2135 h 12 M 76 145.2135 V 136.377 M 70 136.377 h 12"/><path class="study-guide" pathLength="1" d="M 76 145.2135 V 343.5072142064373"/><circle class="study-level-cue" cx="76" cy="136.377" r="11"/><circle class="study-delta-cue" cx="76" cy="343.5072142064373" r="10"/><text x="76" y="264" class="study-month" text-anchor="middle">1 月</text><rect class="hit" x="50" y="29" width="80.85714285714286" height="385"/></g><g class="month-mark" data-month="2" role="button" tabindex="0" aria-label="2 月，2025 年 3,977，2026 年 4,354，同比 +377 千兆瓦时"><path class="study-delta" d="M 185.71428571428572 380 V 346.5260821309656"/><circle class="study-delta-tip" cx="185.71428571428572" cy="346.5260821309656" r="3.5"/><circle class="study-prior" cx="185.71428571428572" cy="139.49450000000002" r="4"/><circle class="study-current" cx="185.71428571428572" cy="131.389" r="4"/><path class="study-gap" pathLength="1" d="M 179.71428571428572 139.49450000000002 h 12 M 185.71428571428572 139.49450000000002 V 131.389 M 179.71428571428572 131.389 h 12"/><path class="study-guide" pathLength="1" d="M 185.71428571428572 139.49450000000002 V 346.5260821309656"/><circle class="study-level-cue" cx="185.71428571428572" cy="131.389" r="11"/><circle class="study-delta-cue" cx="185.71428571428572" cy="346.5260821309656" r="10"/><text x="185.71428571428572" y="264" class="study-month" text-anchor="middle">2 月</text><rect class="hit" x="130.85714285714286" y="29" width="109.71428571428572" height="385"/></g><g class="month-mark" data-month="3" role="button" tabindex="0" aria-label="3 月，2025 年 5,466，2026 年 6,027，同比 +561 千兆瓦时"><path class="study-delta" d="M 295.42857142857144 380 V 330.188679245283"/><circle class="study-delta-tip" cx="295.42857142857144" cy="330.188679245283" r="3.5"/><circle class="study-prior" cx="295.42857142857144" cy="107.481" r="4"/><circle class="study-current" cx="295.42857142857144" cy="95.4195" r="4"/><path class="study-gap" pathLength="1" d="M 289.42857142857144 107.481 h 12 M 295.42857142857144 107.481 V 95.4195 M 289.42857142857144 95.4195 h 12"/><path class="study-guide" pathLength="1" d="M 295.42857142857144 107.481 V 330.188679245283"/><circle class="study-level-cue" cx="295.42857142857144" cy="95.4195" r="11"/><circle class="study-delta-cue" cx="295.42857142857144" cy="330.188679245283" r="10"/><text x="295.42857142857144" y="264" class="study-month" text-anchor="middle">3 月</text><rect class="hit" x="240.57142857142858" y="29" width="109.7142857142857" height="385"/></g><g class="month-mark" data-month="4" role="button" tabindex="0" aria-label="4 月，2025 年 5,976，2026 年 6,592，同比 +616 千兆瓦时"><path class="study-delta" d="M 405.1428571428571 380 V 325.3052164261931"/><circle class="study-delta-tip" cx="405.1428571428571" cy="325.3052164261931" r="3.5"/><circle class="study-prior" cx="405.1428571428571" cy="96.51599999999999" r="4"/><circle class="study-current" cx="405.1428571428571" cy="83.27199999999999" r="4"/><path class="study-gap" pathLength="1" d="M 399.1428571428571 96.51599999999999 h 12 M 405.1428571428571 96.51599999999999 V 83.27199999999999 M 399.1428571428571 83.27199999999999 h 12"/><path class="study-guide" pathLength="1" d="M 405.1428571428571 96.51599999999999 V 325.3052164261931"/><circle class="study-level-cue" cx="405.1428571428571" cy="83.27199999999999" r="11"/><circle class="study-delta-cue" cx="405.1428571428571" cy="325.3052164261931" r="10"/><text x="405.1428571428571" y="264" class="study-month" text-anchor="middle">4 月</text><rect class="hit" x="350.2857142857143" y="29" width="109.71428571428567" height="385"/></g><g class="month-mark study-gain" data-month="5" role="button" tabindex="0" aria-label="5 月，2025 年 6,277，2026 年 7,178，同比 +901 千兆瓦时"><path class="study-delta" d="M 514.8571428571429 380 V 300"/><circle class="study-delta-tip" cx="514.8571428571429" cy="300" r="3.5"/><circle class="study-prior" cx="514.8571428571429" cy="90.0445" r="4"/><circle class="study-current" cx="514.8571428571429" cy="70.673" r="4"/><path class="study-gap" pathLength="1" d="M 508.8571428571429 90.0445 h 12 M 514.8571428571429 90.0445 V 70.673 M 508.8571428571429 70.673 h 12"/><path class="study-guide" pathLength="1" d="M 514.8571428571429 90.0445 V 300"/><circle class="study-level-cue" cx="514.8571428571429" cy="70.673" r="11"/><circle class="study-delta-cue" cx="514.8571428571429" cy="300" r="10"/><text x="514.8571428571429" y="287" class="study-gain-label" text-anchor="middle">+901</text><text x="514.8571428571429" y="264" class="study-month" text-anchor="middle">5 月</text><rect class="hit" x="460.00000000000006" y="29" width="109.71428571428572" height="385"/></g><g class="month-mark" data-month="6" role="button" tabindex="0" aria-label="6 月，2025 年 6,383，2026 年 7,203，同比 +820 千兆瓦时"><path class="study-delta" d="M 624.5714285714286 380 V 307.1920088790233"/><circle class="study-delta-tip" cx="624.5714285714286" cy="307.1920088790233" r="3.5"/><circle class="study-prior" cx="624.5714285714286" cy="87.7655" r="4"/><circle class="study-current" cx="624.5714285714286" cy="70.13550000000001" r="4"/><path class="study-gap" pathLength="1" d="M 618.5714285714286 87.7655 h 12 M 624.5714285714286 87.7655 V 70.13550000000001 M 618.5714285714286 70.13550000000001 h 12"/><path class="study-guide" pathLength="1" d="M 624.5714285714286 87.7655 V 307.1920088790233"/><circle class="study-level-cue" cx="624.5714285714286" cy="70.13550000000001" r="11"/><circle class="study-delta-cue" cx="624.5714285714286" cy="307.1920088790233" r="10"/><text x="624.5714285714286" y="264" class="study-month" text-anchor="middle">6 月</text><rect class="hit" x="569.7142857142857" y="29" width="109.71428571428578" height="385"/></g><g class="month-mark study-peak" data-month="7" role="button" tabindex="0" aria-label="7 月，2025 年 6,693，2026 年 7,273，同比 +580 千兆瓦时"><path class="study-delta" d="M 734.2857142857142 380 V 328.5016648168702"/><circle class="study-delta-tip" cx="734.2857142857142" cy="328.5016648168702" r="3.5"/><circle class="study-prior" cx="734.2857142857142" cy="81.10050000000001" r="4"/><circle class="study-current" cx="734.2857142857142" cy="68.63050000000001" r="6"/><path class="study-gap" pathLength="1" d="M 728.2857142857142 81.10050000000001 h 12 M 734.2857142857142 81.10050000000001 V 68.63050000000001 M 728.2857142857142 68.63050000000001 h 12"/><path class="study-guide" pathLength="1" d="M 734.2857142857142 81.10050000000001 V 328.5016648168702"/><circle class="study-level-cue" cx="734.2857142857142" cy="68.63050000000001" r="11"/><circle class="study-delta-cue" cx="734.2857142857142" cy="328.5016648168702" r="10"/><text x="734.2857142857142" y="51.63050000000001" class="study-peak-label" text-anchor="middle">7,273</text><text x="734.2857142857142" y="264" class="study-month" text-anchor="middle">7 月</text><rect class="hit" x="679.4285714285713" y="29" width="109.71428571428578" height="385"/></g><g class="month-mark" data-month="8" role="button" tabindex="0" aria-label="8 月，2025 年 6,276，2026 年 6,949，同比 +673 千兆瓦时"><path class="study-delta" d="M 844 380 V 320.2441731409545"/><circle class="study-delta-tip" cx="844" cy="320.2441731409545" r="3.5"/><circle class="study-prior" cx="844" cy="90.066" r="4"/><circle class="study-current" cx="844" cy="75.59649999999999" r="4"/><path class="study-gap" pathLength="1" d="M 838 90.066 h 12 M 844 90.066 V 75.59649999999999 M 838 75.59649999999999 h 12"/><path class="study-guide" pathLength="1" d="M 844 90.066 V 320.2441731409545"/><circle class="study-level-cue" cx="844" cy="75.59649999999999" r="11"/><circle class="study-delta-cue" cx="844" cy="320.2441731409545" r="10"/><text x="844" y="264" class="study-month" text-anchor="middle">8 月</text><rect class="hit" x="789.1428571428571" y="29" width="80.85714285714289" height="385"/></g></svg></div><output id="readout" aria-live="polite" hidden></output></figure></section><p class="window-total"><span>1–8 月累计</span><span>2025 年 <b>44,758</b> → 2026 年 <b>49,698</b> 千兆瓦时</span><span class="window-change">比上年同期多 4,940 千兆瓦时（+11.0%）</span></p><footer><a href="https://www.eia.gov/electricity/monthly/epm_table_grapher.php?t=epmt_1_02_e">美国能源信息署 · Electric Power Monthly 1.2.E</a> <span>· 2026-10-23</span> <span>· 2026 年为初值，累计采用发布值，月值独立取整。</span></footer></main><script type="application/json" id="monthly-data">{"pair":[{"month":1,"prior":3711,"current":4122,"delta":411},{"month":2,"prior":3977,"current":4354,"delta":377},{"month":3,"prior":5466,"current":6027,"delta":561},{"month":4,"prior":5976,"current":6592,"delta":616},{"month":5,"prior":6277,"current":7178,"delta":901},{"month":6,"prior":6383,"current":7203,"delta":820},{"month":7,"prior":6693,"current":7273,"delta":580},{"month":8,"prior":6276,"current":6949,"delta":673}],"peak":7,"gain":5,"unit":"千兆瓦时"}</script><script>(function(root){
+"use strict";
+
+function create({request, cancel} = {}) {
+  const requestFrame = request ?? (callback => root.requestAnimationFrame(callback));
+  const cancelFrame = cancel ?? (id => root.cancelAnimationFrame(id));
+  let generation = 0;
+  let pending = null;
+  let running = false;
+
+  function stop() {
+    generation++;
+    if (pending !== null) cancelFrame(pending);
+    pending = null;
+    running = false;
+  }
+
+  function start(beats, paint, done = () => {}) {
+    const ends = [];
+    let total = 0;
+    for (const beat of beats) {
+      if (![beat.move, beat.hold].every(time => Number.isFinite(time) && time >= 0) ||
+          beat.move + beat.hold === 0) throw new RangeError("Each beat needs a duration.");
+      total += beat.move + beat.hold;
+      ends.push(total);
+    }
+    if (!ends.length) throw new RangeError("At least one beat is required.");
+    stop();
+    running = true;
+    const id = generation;
+    let origin;
+    function frame(time) {
+      if (id !== generation) return;
+      pending = null;
+      origin ??= time;
+      const elapsed = Math.max(0, time - origin);
+      const index = ends.findIndex(end => elapsed < end);
+      if (index === -1) {
+        running = false;
+        done();
+        return;
+      }
+      const offset = elapsed - (ends[index - 1] || 0);
+      const move = beats[index].move;
+      const progress = move ? Math.min(1, offset / move) : 1;
+      paint({index, progress, arrived: progress === 1});
+      if (id === generation) pending = requestFrame(frame);
+    }
+    pending = requestFrame(frame);
+  }
+
+  return {start, stop, isRunning: () => running};
+}
+
+const api = {create};
+if (typeof module === "object" && module.exports) module.exports = api;
+else root.JeeEvidenceTimeline = api;
+})(globalThis);
+
+(() => {
+  'use strict';
+  const data=JSON.parse(document.querySelector('#monthly-data').textContent);
+  const marks=[...document.querySelectorAll('.month-mark')];
+  const output=document.querySelector('#readout');
+  const play=document.querySelector('#play');
+  const tints=document.querySelectorAll('.focus-tint');
+  const preference=matchMedia('(prefers-reduced-motion: reduce)');
+  const clock=JeeEvidenceTimeline.create();
+  const study=document.body.dataset.composition==='peak-study';
+  const nf=new Intl.NumberFormat('zh-CN');
+  const signed=v=>(v>0?'+':v<0?'−':'')+nf.format(Math.abs(v));
+  const stages=[{month:data.peak,name:'level'},{month:data.gain,name:'delta'}];
+  let active=null;
+  let next=0;
+  let pending=0;
+
+  function label(){
+    play.textContent=preference.matches?'看关键月份':clock.isRunning()?'停止':'▷ 播放';
+  }
+
+  function highlight(month,stage=''){
+    if(active?.month===month&&active?.stage===stage)return;
+    if(active)marks[active.month-1].classList.remove('is-active','watch-level');
+    const mark=marks[month-1];
+    mark.classList.add('is-active');
+    mark.classList.toggle('watch-level',stage==='level');
+    const x=mark.querySelector('.hit').getAttribute('x');
+    for(const tint of tints)tint.setAttribute('x',x);
+    active={month,stage};
+  }
+
+  function read(month){
+    const row=data.pair[month-1];
+    const delta=document.createElement('strong');
+    delta.textContent=signed(row.delta);
+    output.replaceChildren(month+' 月　'+nf.format(row.prior)+' → '+nf.format(row.current)+'，同比 ',delta,' '+data.unit);
+    output.hidden=false;
+  }
+
+  function paint(stage,progress){
+    const eased=1-(1-progress)**3;
+    document.body.dataset.stage=stage.name;
+    highlight(stage.month,stage.name);
+    const mark=marks[stage.month-1];
+    mark.style.setProperty('--draw',String(eased));
+    mark.style.setProperty('--remaining',String(1-eased));
+    mark.style.setProperty('--ring',String(0.15+0.7*Math.sin(Math.PI*eased)));
+  }
+
+  function paintStudy(index,progress){
+    const eased=progress*progress*(3-2*progress);
+    document.body.dataset.stage=['level','handoff','delta'][index];
+    document.body.style.setProperty('--level-run',String(index===0?eased:1));
+    document.body.style.setProperty('--level-focus',String(index===0?eased:index===1?1-eased:0));
+    document.body.style.setProperty('--handoff',String(index===0?0:index===1?eased:1));
+    document.body.style.setProperty('--delta-focus',String(index===2?eased:0));
+  }
+
+  function stop(){
+    clearTimeout(pending);
+    clock.stop();
+    delete document.body.dataset.stage;
+    for(const variable of ['--level-run','--level-focus','--handoff','--delta-focus']){
+      document.body.style.removeProperty(variable);
+    }
+    for(const mark of marks){
+      mark.style.removeProperty('--draw');
+      mark.style.removeProperty('--remaining');
+      mark.style.removeProperty('--ring');
+    }
+    if(active)highlight(active.month);
+    label();
+  }
+
+  function choose(month){
+    stop();
+    document.body.dataset.visit='month';
+    highlight(month);
+    read(month);
+  }
+
+  function start(){
+    clearTimeout(pending);
+    delete document.body.dataset.visit;
+    delete document.body.dataset.settled;
+    output.hidden=true;
+    if(study){
+      highlight(data.gain);
+      paintStudy(0,0);
+      clock.start([{move:860,hold:760},{move:720,hold:0},{move:320,hold:1140}],
+        ({index,progress})=>paintStudy(index,progress),()=>{
+          document.body.dataset.settled='';
+          stop();
+        });
+      label();
+      return;
+    }
+    paint(stages[0],0);
+    clock.start([{move:620,hold:810},{move:640,hold:1030}],({index,progress})=>{
+      paint(stages[index],progress);
+    },stop);
+    label();
+  }
+
+  play.addEventListener('click',()=>{
+    if(clock.isRunning()){stop();return;}
+    if(preference.matches){
+      if(study){
+        choose(stages[next].month);
+        next=1-next;
+        return;
+      }
+      delete document.body.dataset.visit;
+      paint(stages[next],1);
+      read(stages[next].month);
+      next=1-next;
+      return;
+    }
+    start();
+  });
+  for(const mark of marks){
+    const month=Number(mark.dataset.month);
+    mark.addEventListener('click',()=>choose(month));
+    mark.addEventListener('keydown',event=>{
+      if(event.key==='Enter'||event.key===' '){event.preventDefault();choose(month);}
+      if(event.key==='Escape')output.hidden=true;
+    });
+  }
+  preference.addEventListener('change',()=>{stop();next=0;});
+  highlight(data.gain);
+  label();
+  if(!play.hidden&&!preference.matches&&!document.body.hasAttribute('data-preview')){
+    pending=setTimeout(()=>{if(!document.hidden)start();},720);
+  }
+})();
+</script></body></html>

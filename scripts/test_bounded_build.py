@@ -11,6 +11,7 @@ SKILL=Path(os.environ.get('CHART_SKILL_TEST_ROOT', str(HERE.parent)))
 EVIDENCE=SKILL/'.test-output'/'router'
 class RouterTests(unittest.TestCase):
     def run_case(self, req):
+        EVIDENCE.mkdir(parents=True, exist_ok=True)
         folder=Path(tempfile.mkdtemp(prefix='route-test-',dir=EVIDENCE))
         path=folder/'request.json'; path.write_text(json.dumps(req, ensure_ascii=False),encoding='utf-8')
         run=subprocess.run([sys.executable,str(HERE/'bounded_build.py'),str(path),str(folder/'result'),'--skill-dir',str(SKILL)],capture_output=True,text=True,encoding='utf-8',errors='replace')
@@ -32,6 +33,16 @@ class RouterTests(unittest.TestCase):
         payload=json.loads((SKILL/'scripts/scene-builder/manufacturing.json').read_text(encoding='utf-8-sig'))
         code,r,p=self.run_case({'intent':'svg-scenes','payload':payload})
         self.assertEqual(code,4);self.assertTrue((p/'result/index.html').is_file());self.assertIn('scripts/scene-builder/scene-template.html',r['dependency_sha256'])
+
+    def test_matched_months_use_the_formal_brief(self):
+        payload = json.loads((SKILL/'examples/editorial-monthly/food.json').read_text(encoding='utf-8-sig'))
+        code, receipt, folder = self.run_case({'intent':'matched-months-brief','payload':payload})
+        self.assertEqual(code, 4)
+        self.assertFalse(receipt['release_ready'])
+        self.assertIn('assets/editorial-monthly.js', receipt['dependency_sha256'])
+        page = (folder/'result/index.html').read_text(encoding='utf-8')
+        self.assertIn('data-layout="one-month"', page)
+        self.assertNotIn('<details', page)
     def test_custom_is_not_success(self):
         code,r,p=self.run_case({'intent':'bump-trajectories','payload':{}})
         self.assertEqual(code,3);self.assertEqual(r['status'],'custom_required');self.assertFalse((p/'result/index.html').exists())

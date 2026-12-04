@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>从偏差到处置 · 从依赖到交期</title>
+<style>@@THEME@@</style>
+<style>
+  :root{--text:"Microsoft YaHei UI","PingFang SC",sans-serif;--edit:"Noto Serif CJK SC","Songti SC",SimSun,serif;font-family:var(--text);color:var(--ink);background:var(--paper);font-variant-numeric:tabular-nums}
+  *{box-sizing:border-box}body{width:min(1160px,92vw);margin:32px auto 50px;line-height:1.55}
+  header,section,footer{border-top:1px solid var(--rule);padding:15px 0 24px}
+  body>header{border-top:2px solid var(--ink);padding-bottom:16px}
+  header>span{font-size:13px;color:var(--muted);font-weight:660}
+  h1,h2,p{margin:0}
+  h1{font:720 clamp(29px,3.7vw,51px)/1.15 var(--edit);margin-top:5px;letter-spacing:-.04em}
+  h2{font-size:clamp(21px,2.4vw,32px);line-height:1.24;letter-spacing:-.025em}
+  .heading{display:flex;justify-content:space-between;align-items:end;gap:12px 28px;flex-wrap:wrap;margin-bottom:14px}
+  .summary{color:var(--muted);font-size:14px;margin-top:5px}
+  .spread{display:grid;grid-template-columns:minmax(0,2.52fr) minmax(235px,1fr);gap:27px;align-items:start}
+  .chart{overflow-x:auto;border-block:1px solid var(--rule);min-width:0}
+  svg{display:block;width:100%;min-width:495px;height:auto;overflow:visible}
+  svg text{font:14px var(--text);fill:var(--ink)}
+  svg .tick{font-size:12px;fill:var(--muted)}
+  svg .duration{paint-order:stroke;stroke:var(--paper);stroke-width:4}
+  .grid{stroke:var(--rule);stroke-width:1}
+  .plan{stroke:var(--muted);stroke-width:2;stroke-dasharray:5 4;fill:none}
+  .actual{stroke:var(--accent);stroke-width:2.5;fill:none}
+  .cursor{stroke:var(--accent);opacity:.58;stroke-width:1}
+  .datepoint{fill:var(--paper);stroke:var(--muted);stroke-width:2}
+  .measured{fill:var(--accent);stroke:var(--paper);stroke-width:1}
+  .gapline{stroke:var(--accent);stroke-width:2}
+  .baseline{fill:none;stroke:var(--muted);stroke-width:1;stroke-dasharray:3 2;opacity:.66}
+  .activity{fill:var(--muted);opacity:.66}.activity[data-critical=true]{fill:var(--accent);opacity:1}
+  .joint{stroke:var(--muted);stroke-width:1;fill:none}
+  .joint[data-critical=true]{stroke:var(--accent);stroke-width:2}
+  .controls{display:flex;align-items:center;gap:8px;font-size:14px}
+  select{font:inherit;border:1px solid var(--muted);max-width:100%;color:var(--ink);background:var(--paper);padding:5px 8px}
+  select:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+  #verdict{color:var(--accent);font-size:18px;font-weight:700;min-height:56px;padding:4px 0 10px}
+  #verdict span{white-space:nowrap}
+  .condition{margin:0;padding:0;list-style:none;border-top:1px solid var(--rule)}
+  .condition li{border-bottom:1px solid var(--rule);padding:8px 10px;font-size:14px}
+  .condition li.active{background:color-mix(in srgb,var(--accent) 8%,var(--paper));border-left:3px solid var(--accent);padding-left:7px;font-weight:650}
+  .footnote{color:var(--muted);font-size:13px;margin-top:7px}
+  .schedule .chart svg{max-width:1000px;margin-inline:auto}
+  .schedule-notes{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px 28px;margin-top:12px}
+  .schedule-notes .footnote{max-width:47ch;margin:0}
+  #status{font-weight:700;color:var(--accent)}
+  #slack{font-size:14px}
+  footer{padding:11px 0;color:var(--muted);font-size:13px}footer a{color:var(--ink);text-underline-offset:3px}
+  @media(max-width:760px){.spread{grid-template-columns:1fr;gap:13px}}
+</style>
+</head>
+<body>
+<header><span>设备巡检 · 冷库验收</span><h1>项目进度复核</h1></header>
+<main>
+<section aria-labelledby="progress-title">
+  <div class="heading">
+    <div><h2 id="progress-title">设备巡检在哪一期需要升级</h2><p class="summary">同一批设备的累计巡检覆盖率</p></div>
+    <div class="controls"><label for="checkpoint">报告日期</label><select id="checkpoint"></select></div>
+  </div>
+  <div class="spread">
+    <div class="chart"><svg id="progress" viewBox="0 0 740 298" role="img" aria-label="累计巡检覆盖率，计划与已报实际对比"></svg></div>
+    <aside>
+      <p id="verdict" aria-live="polite"></p>
+      <ul class="condition" id="routes"></ul>
+      <p class="footnote">高亮表示该日期适用的处理规则。</p>
+    </aside>
+  </div>
+</section>
+<section class="schedule" aria-labelledby="schedule-title">
+  <div class="heading">
+    <h2 id="schedule-title">探头校准拖几天会影响验收</h2>
+    <div class="controls"><label for="delay">工期假设</label>
+      <select id="delay"><option value="0">原排期</option><option value="2">校准延长 2 天</option><option value="3">校准延长 3 天</option></select></div>
+  </div>
+  <div class="chart"><svg id="schedule" viewBox="0 0 740 287" role="img" aria-label="冷库验收的计划任务和工期依赖"></svg></div>
+  <aside class="schedule-notes"><div><p id="status" aria-live="polite"></p><p id="slack"></p></div><p class="footnote">深色为关键路径，虚线框为原排期。连接线表示前置任务。工期变化为演算假设。</p></aside>
+</section>
+</main>
+<footer>合成案例 · <a href="@@URL@@" download="chart-workflow-input.json">下载原始数据及规则</a></footer>
+<script id="source" type="application/json">@@DATA@@</script>
+<script>@@MOTION@@</script>
+<script>@@SCRIPT@@</script>
+</body>
+</html>

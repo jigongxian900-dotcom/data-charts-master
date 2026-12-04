@@ -1,0 +1,40 @@
+{
+  "title": "园区充电周报",
+  "question": "下周能否全场统一加推充电优惠，还是先调整峰时配额？",
+  "scope": "五个充电场站",
+  "source": "见数合成样例",
+  "periods": [
+    {
+      "id": "current", "label": "11 月 9–15 日", "dates": ["11.9","11.10","11.11","11.12","11.13","11.14","11.15"],
+      "dailyPeak": [386,405,397,409,414,418,428],
+      "dailyRevenue": [21800,22800,23200,24400,27600,31400,35200],
+      "availability": {"online":9680,"planned":10000},
+      "energy": {"offPeak":20150,"total":47300},
+      "limit": 420, "offPeakGoal":48,
+      "snapshot": "11 月 15 日 19:15",
+      "sites": [
+        {"id":"north","name":"北园","actual":128,"allocation":120},
+        {"id":"east","name":"东园","actual":103,"allocation":105},
+        {"id":"expo","name":"会展站","actual":80,"allocation":75},
+        {"id":"south","name":"南园","actual":69,"allocation":70},
+        {"id":"west","name":"西园","actual":48,"allocation":50}
+      ]
+    },
+    {
+      "id": "previous", "label": "11 月 2–8 日", "dates": ["11.2","11.3","11.4","11.5","11.6","11.7","11.8"],
+      "dailyPeak": [374,389,392,393,410,405,414],
+      "dailyRevenue": [21200,22100,22800,23500,24700,27300,31400],
+      "availability": {"online":9740,"planned":10000},
+      "energy": {"offPeak":20525,"total":44500},
+      "limit": 420, "offPeakGoal":48,
+      "snapshot": "11 月 8 日 19:15",
+      "sites": [
+        {"id":"north","name":"北园","actual":121,"allocation":120},
+        {"id":"east","name":"东园","actual":100,"allocation":105},
+        {"id":"expo","name":"会展站","actual":74,"allocation":75},
+        {"id":"south","name":"南园","actual":69,"allocation":70},
+        {"id":"west","name":"西园","actual":50,"allocation":50}
+      ]
+    }
+  ]
+}
