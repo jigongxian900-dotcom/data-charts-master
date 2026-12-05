@@ -1,4 +1,4 @@
-# Jee Charts
+# jee-charts
 
 **从第一张图到完整报告，把数据讲到可以做决定。**
 
@@ -59,7 +59,7 @@ GIF 是实物界面录制。点任一画面进入可操作页面；下面三案�
 
 [下载练习题和输入](docs/showcase/retail-style/brief.md) · [查看 A/B 方法与数据出处](docs/showcase/retail-style/method.md) · [下载图表计划 JSON](docs/showcase/retail-style/retail-plan.json)
 
-## Jee Charts 5.83.3
+## jee-charts 5.83.3
 
 [打开最新作品 ↗](https://jigongxian900-dotcom.github.io/data-charts-master/showcase/#latest) · [浏览九类 121 个图表条目 ↗](https://jigongxian900-dotcom.github.io/data-charts-master/chart-library/catalog.html#inventory)
 
@@ -73,7 +73,7 @@ GIF 是实物界面录制。点任一画面进入可操作页面；下面三案�
 在项目根目录运行安装命令，再选择你正在用的 Agent。
 
 ```sh
-npx skills add jigongxian900-dotcom/data-charts-master --skill jee-charts
+npx skills add jigongxian900-dotcom/jee-charts-skill --skill jee-charts
 ```
 
 也可以用 Git 安装整个技能目录。
@@ -81,19 +81,19 @@ npx skills add jigongxian900-dotcom/data-charts-master --skill jee-charts
 **Codex**
 
 ```sh
-git clone https://github.com/jigongxian900-dotcom/data-charts-master.git .agents/skills/jee-charts
+git clone https://github.com/jigongxian900-dotcom/jee-charts-skill.git .agents/skills/jee-charts
 ```
 
 **Claude Code**
 
 ```sh
-git clone https://github.com/jigongxian900-dotcom/data-charts-master.git .claude/skills/jee-charts
+git clone https://github.com/jigongxian900-dotcom/jee-charts-skill.git .claude/skills/jee-charts
 ```
 
 把数据交给 Agent，在 Codex 中点名 `$jee-charts`，在 Claude Code 中使用 `/jee-charts`。也可以直接把下面的请求和数据一起交给 Agent。
 
 ```text
-用 Jee Charts 把这份运营数据做成带交互的 16:9 HTML 演示。
+用 jee-charts 把这份运营数据做成带交互的 16:9 HTML 演示。
 开场回答一个经营问题，两期原值和走势先给全，再拆主要变化。
 最后给出动作和复核时点。
 ```

@@ -4,12 +4,12 @@ description: 当用户要把表格、论文、PDF、截图或网页中的数据�
 metadata:
   version: "5.83.3"
   keywords:
-    - Jee Charts
+    - jee-charts
     - 见数
     - data charts master
 ---
 
-# Jee Charts
+# jee-charts
 
 ## 先定成品
 

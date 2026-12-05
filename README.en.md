@@ -1,4 +1,4 @@
-# Jee Charts
+# jee-charts
 
 Build charts, interactive reports, and animated presentations around a business decision.
 
@@ -101,7 +101,7 @@ The 54-case gallery recomposes KPI cards, mini-trends and complete readings for 
   <img src="docs/assets/mobile-showcase.png" alt="Mobile KPI, target and butterfly layouts" width="100%">
 </picture>
 
-## Jee Charts 5.83.3
+## jee-charts 5.83.3
 
 [Latest interactive work](https://jigongxian900-dotcom.github.io/data-charts-master/showcase/#latest) · [121 chart entries in nine categories](https://jigongxian900-dotcom.github.io/data-charts-master/chart-library/catalog.html#inventory)
 
@@ -112,12 +112,12 @@ Continuous technical reports compare model capability, deployment performance an
 
 ## Install and use
 
-**Only browsing?** Open the [gallery](https://jigongxian900-dotcom.github.io/data-charts-master/), or download the [latest release](https://github.com/jigongxian900-dotcom/data-charts-master/releases/latest) and open `docs/index.html`. Viewing needs no Node.js, Python or API key.
+**Only browsing?** Open the [gallery](https://jigongxian900-dotcom.github.io/data-charts-master/), or download the [latest release](https://github.com/jigongxian900-dotcom/jee-charts-skill/releases/latest) and open `docs/index.html`. Viewing needs no Node.js, Python or API key.
 
 **For an agent:** run this command from your project root and choose your agent.
 
 ```sh
-npx skills add jigongxian900-dotcom/data-charts-master --skill jee-charts
+npx skills add jigongxian900-dotcom/jee-charts-skill --skill jee-charts
 ```
 
 You can also install the skill with Git.
@@ -125,13 +125,13 @@ You can also install the skill with Git.
 Codex:
 
 ```sh
-git clone https://github.com/jigongxian900-dotcom/data-charts-master.git .agents/skills/jee-charts
+git clone https://github.com/jigongxian900-dotcom/jee-charts-skill.git .agents/skills/jee-charts
 ```
 
 Claude Code:
 
 ```sh
-git clone https://github.com/jigongxian900-dotcom/data-charts-master.git .claude/skills/jee-charts
+git clone https://github.com/jigongxian900-dotcom/jee-charts-skill.git .claude/skills/jee-charts
 ```
 
 Open an agent session in that project. Invoke `$jee-charts` in Codex or `/jee-charts` in Claude Code. If discovery is unavailable, ask the agent to read the installed `SKILL.md` directly.

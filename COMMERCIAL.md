@@ -8,7 +8,7 @@ View the live examples without installing. The new original v5.3+ code is availa
 
 For commercial work involving the new code or new original materials, request separate written permission from the project maintainer. Typical requests include business reports for an employer, paid consulting or training, client deliverables, team use, or embedding the engine in another product. These examples do not override the standard license's organizational permissions or statutory rights.
 
-[Request commercial permission](https://github.com/jigongxian900-dotcom/data-charts-master/issues/new?template=commercial-license.md)
+[Request commercial permission](https://github.com/jigongxian900-dotcom/jee-charts-skill/issues/new?template=commercial-license.md)
 
 **Self-service payment is not enabled. There is no published price or automatic commercial grant.** The legal contracting party, fee, applicable version, named users or team, duration, updates, support and effective date must be stated in the agreed written order/license. A GitHub Star, download, or inquiry is not a purchase or license certificate.
 
